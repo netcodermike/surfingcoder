@@ -1,0 +1,8 @@
+{
+  "name": "polarizer-transmission-lab",
+  "kind": "runtime",
+  "caption": "Browser capture of the running application.",
+  "capture_date": "2026-11-29T04:19:01.703989+00:00",
+  "demo_data": true,
+  "capture_method": "Chrome workspace capture at 2x device scale"
+}

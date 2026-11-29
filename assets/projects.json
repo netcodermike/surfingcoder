@@ -1271,6 +1271,76 @@
     "applicationUrl": "/apps/thin-lens-ray-desk/"
   },
   {
+    "name": "four-bar-linkage-studio",
+    "title": "Four-Bar Linkage Studio",
+    "description": "Drag a crank through a four-bar linkage and inspect both assembly modes and unreachable positions.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/four-bar-linkage-studio",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 413,
+    "image": "assets/screenshots/four-bar-linkage-studio.webp",
+    "capture": {
+      "name": "four-bar-linkage-studio",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-11-29T04:19:01.359618+00:00",
+      "demo_data": true,
+      "capture_method": "Chrome workspace capture at 2x device scale"
+    },
+    "ci": "https://github.com/netcodermike/four-bar-linkage-studio/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/four-bar-linkage-studio/"
+  },
+  {
+    "name": "polarizer-transmission-lab",
+    "title": "Polarizer Transmission Lab",
+    "description": "Rotate three ideal linear polarizers and see how each angle changes the transmitted intensity.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/polarizer-transmission-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 414,
+    "image": "assets/screenshots/polarizer-transmission-lab.webp",
+    "capture": {
+      "name": "polarizer-transmission-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-11-29T04:19:01.703989+00:00",
+      "demo_data": true,
+      "capture_method": "Chrome workspace capture at 2x device scale"
+    },
+    "ci": "https://github.com/netcodermike/polarizer-transmission-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/polarizer-transmission-lab/"
+  },
+  {
+    "name": "map-tile-pixel-envelope",
+    "title": "Map Tile Pixel Envelope",
+    "description": "Convert a Web Mercator point and zoom into tile and pixel coordinates, handling antimeridian wrapping and latitude limits.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/map-tile-pixel-envelope",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 418,
+    "image": "assets/screenshots/map-tile-pixel-envelope.webp",
+    "capture": {
+      "name": "map-tile-pixel-envelope",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:09.241905+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/map-tile-pixel-envelope/actions/workflows/verify.yml"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -2760,6 +2830,72 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/sheet-edge-offcut-counter/actions/workflows/verify.yml"
+  },
+  {
+    "name": "basketball-possession-segmenter",
+    "title": "Basketball Possession Segmenter",
+    "description": "Reconstruct possession spans and points from an explicit synthetic event log, with turnover and period-break handling.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/basketball-possession-segmenter",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 416,
+    "image": "assets/screenshots/basketball-possession-segmenter.webp",
+    "capture": {
+      "name": "basketball-possession-segmenter",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:09.286604+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/basketball-possession-segmenter/actions/workflows/verify.yml"
+  },
+  {
+    "name": "recipe-cooling-log-summary",
+    "title": "Recipe Cooling Log Summary",
+    "description": "Summarize supplied cooling measurements and estimate elapsed time between user-chosen temperature thresholds.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/recipe-cooling-log-summary",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 422,
+    "image": "assets/screenshots/recipe-cooling-log-summary.webp",
+    "capture": {
+      "name": "recipe-cooling-log-summary",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:11.860246+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/recipe-cooling-log-summary/actions/workflows/verify.yml"
+  },
+  {
+    "name": "storm-event-gap-segmenter",
+    "title": "Storm Event Gap Segmenter",
+    "description": "Group supplied rainfall readings into separate storms by dry-gap length and report accumulation and missing records.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/storm-event-gap-segmenter",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 423,
+    "image": "assets/screenshots/storm-event-gap-segmenter.webp",
+    "capture": {
+      "name": "storm-event-gap-segmenter",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:11.997964+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/storm-event-gap-segmenter/actions/workflows/verify.yml"
   },
   {
     "name": "coinbase-ladder",
@@ -4418,6 +4554,28 @@
     "ci": "https://github.com/netcodermike/trail-sign-arrow-index/actions/workflows/verify.yml"
   },
   {
+    "name": "stage-riser-module-grid",
+    "title": "Stage Riser Module Grid",
+    "description": "Calculate whether rectangular stage riser modules cover a provided floor plan and show overlaps or uncovered cells.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/stage-riser-module-grid",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 425,
+    "image": "assets/screenshots/stage-riser-module-grid.webp",
+    "capture": {
+      "name": "stage-riser-module-grid",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:12.556491+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/stage-riser-module-grid/actions/workflows/verify.yml"
+  },
+  {
     "name": "fractal-render-lab",
     "title": "Fractal Render Lab",
     "description": "Explore Mandelbrot views through center/zoom controls and export rendered PNGs.",
@@ -5850,6 +6008,138 @@
     "ci": "https://github.com/netcodermike/storybook-spread-check/actions/workflows/verify.yml"
   },
   {
+    "name": "frame-aspect-letterbox-audit",
+    "title": "Frame Aspect Letterbox Audit",
+    "description": "Fit multiple square-pixel source frames into a fixed output resolution and calculate integer padding for each edge.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/frame-aspect-letterbox-audit",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 419,
+    "image": "assets/screenshots/frame-aspect-letterbox-audit.webp",
+    "capture": {
+      "name": "frame-aspect-letterbox-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:09.261585+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/frame-aspect-letterbox-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "cloth-bolt-pattern-nester",
+    "title": "Cloth Bolt Pattern Nester",
+    "description": "Lay simple rectangular patterns into fixed-width fabric rows with grain direction and estimated offcuts.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/cloth-bolt-pattern-nester",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 420,
+    "image": "assets/screenshots/cloth-bolt-pattern-nester.webp",
+    "capture": {
+      "name": "cloth-bolt-pattern-nester",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:12.022661+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/cloth-bolt-pattern-nester/actions/workflows/verify.yml"
+  },
+  {
+    "name": "bookbinding-signature-page-map",
+    "title": "Bookbinding Signature Page Map",
+    "description": "Map a book into saddle-stitch signatures with paired printer pages and explicit padding blanks.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/bookbinding-signature-page-map",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 421,
+    "image": "assets/screenshots/bookbinding-signature-page-map.webp",
+    "capture": {
+      "name": "bookbinding-signature-page-map",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:11.945849+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/bookbinding-signature-page-map/actions/workflows/verify.yml"
+  },
+  {
+    "name": "knitting-gauge-resize-table",
+    "title": "Knitting Gauge Resize Table",
+    "description": "Convert target measurements into stitches and rows, with rounding to a pattern repeat and size-deviation readouts.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/knitting-gauge-resize-table",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 424,
+    "image": "assets/screenshots/knitting-gauge-resize-table.webp",
+    "capture": {
+      "name": "knitting-gauge-resize-table",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:12.478494+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/knitting-gauge-resize-table/actions/workflows/verify.yml"
+  },
+  {
+    "name": "subtitle-reel-offset-map",
+    "title": "Subtitle Reel Offset Map",
+    "description": "Translate subtitle times across a sequence of kept reel intervals, splitting or dropping cues around edits.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/subtitle-reel-offset-map",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 426,
+    "image": "assets/screenshots/subtitle-reel-offset-map.webp",
+    "capture": {
+      "name": "subtitle-reel-offset-map",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:12.629474+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/subtitle-reel-offset-map/actions/workflows/verify.yml"
+  },
+  {
+    "name": "calligraphy-nib-angle-grid",
+    "title": "Calligraphy Nib Angle Grid",
+    "description": "Calculate the stroke widths of an ideal broad-edge nib for common writing directions and compare a second nib angle.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/calligraphy-nib-angle-grid",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 427,
+    "image": "assets/screenshots/calligraphy-nib-angle-grid.webp",
+    "capture": {
+      "name": "calligraphy-nib-angle-grid",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:12.671320+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/calligraphy-nib-angle-grid/actions/workflows/verify.yml"
+  },
+  {
     "name": "guitar-chord-desk",
     "title": "Guitar Chord Desk",
     "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
@@ -7105,6 +7395,30 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/stage-light-address-map/actions/workflows/verify.yml"
+  },
+  {
+    "name": "meter-attack-release-lab",
+    "title": "Meter Attack and Release Lab",
+    "description": "Move a synthetic signal through a simple peak envelope detector and compare separate attack and release settings.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/meter-attack-release-lab",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 415,
+    "image": "assets/screenshots/meter-attack-release-lab.webp",
+    "capture": {
+      "name": "meter-attack-release-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-11-29T04:19:02.081309+00:00",
+      "demo_data": true,
+      "capture_method": "Chrome workspace capture at 2x device scale"
+    },
+    "ci": "https://github.com/netcodermike/meter-attack-release-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/meter-attack-release-lab/"
   },
   {
     "name": "festival-set-planner",
@@ -9109,6 +9423,28 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/museum-handling-kit-routes/actions/workflows/verify.yml"
+  },
+  {
+    "name": "tabletop-turn-order-rotation",
+    "title": "Tabletop Turn Order Rotation",
+    "description": "Build balanced starting-player rotations with byes for different table sizes and audit first-seat counts.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/tabletop-turn-order-rotation",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 417,
+    "image": "assets/screenshots/tabletop-turn-order-rotation.webp",
+    "capture": {
+      "name": "tabletop-turn-order-rotation",
+      "kind": "terminal",
+      "caption": "Excerpt from actual sample command output using synthetic inputs.",
+      "capture_date": "2026-11-29T04:18:09.300135+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/tabletop-turn-order-rotation/actions/workflows/verify.yml"
   },
   {
     "name": "linux-backup-server",
