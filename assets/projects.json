@@ -1341,6 +1341,29 @@
     "ci": "https://github.com/netcodermike/map-tile-pixel-envelope/actions/workflows/verify.yml"
   },
   {
+    "name": "polygon-area-dissection-board",
+    "title": "Polygon Area Dissection Board",
+    "description": "Build a polygon and inspect its signed edge contributions to the shoelace formula on a coordinate grid.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/polygon-area-dissection-board",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 431,
+    "image": "assets/screenshots/polygon-area-dissection-board.webp",
+    "capture": {
+      "name": "polygon-area-dissection-board",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-11-30T07:38:09.053819+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/polygon-area-dissection-board/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/polygon-area-dissection-board/"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -2896,6 +2919,50 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/storm-event-gap-segmenter/actions/workflows/verify.yml"
+  },
+  {
+    "name": "park-bench-route-gap-check",
+    "title": "Park Bench Route Gap Check",
+    "description": "Summarize distances between rest stops along a measured route and identify gaps above a user-set threshold.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/park-bench-route-gap-check",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 432,
+    "image": "assets/screenshots/park-bench-route-gap-check.webp",
+    "capture": {
+      "name": "park-bench-route-gap-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:34:34.148952+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/park-bench-route-gap-check/actions/workflows/verify.yml"
+  },
+  {
+    "name": "library-shelf-sample-audit",
+    "title": "Library Shelf Sample Audit",
+    "description": "Sample shelf positions and report observations of misplaced or missing books against a synthetic catalog.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/library-shelf-sample-audit",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 437,
+    "image": "assets/screenshots/library-shelf-sample-audit.webp",
+    "capture": {
+      "name": "library-shelf-sample-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:34:03.544569+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/library-shelf-sample-audit/actions/workflows/verify.yml"
   },
   {
     "name": "coinbase-ladder",
@@ -4576,6 +4643,72 @@
     "ci": "https://github.com/netcodermike/stage-riser-module-grid/actions/workflows/verify.yml"
   },
   {
+    "name": "acrylic-sheet-offcut-planner",
+    "title": "Acrylic Sheet Offcut Planner",
+    "description": "Fit rectangular parts onto sheets with a cut allowance and compare waste under two packing orders.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/acrylic-sheet-offcut-planner",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 434,
+    "image": "assets/screenshots/acrylic-sheet-offcut-planner.webp",
+    "capture": {
+      "name": "acrylic-sheet-offcut-planner",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:34:34.415764+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/acrylic-sheet-offcut-planner/actions/workflows/verify.yml"
+  },
+  {
+    "name": "workbench-bin-capacity-map",
+    "title": "Workbench Bin Capacity Map",
+    "description": "Match part counts with compatible storage bins and report shortages and overflow before sorting.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/workbench-bin-capacity-map",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 436,
+    "image": "assets/screenshots/workbench-bin-capacity-map.webp",
+    "capture": {
+      "name": "workbench-bin-capacity-map",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:34:03.530097+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/workbench-bin-capacity-map/actions/workflows/verify.yml"
+  },
+  {
+    "name": "timesheet-punch-pair-audit",
+    "title": "Timesheet Punch Pair Audit",
+    "description": "Pair clock-in and clock-out events, calculate elapsed minutes, and flag duplicate or unmatched punches.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/timesheet-punch-pair-audit",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 440,
+    "image": "assets/screenshots/timesheet-punch-pair-audit.webp",
+    "capture": {
+      "name": "timesheet-punch-pair-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:32:51.579871+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/timesheet-punch-pair-audit/actions/workflows/verify.yml"
+  },
+  {
     "name": "fractal-render-lab",
     "title": "Fractal Render Lab",
     "description": "Explore Mandelbrot views through center/zoom controls and export rendered PNGs.",
@@ -6140,6 +6273,52 @@
     "ci": "https://github.com/netcodermike/calligraphy-nib-angle-grid/actions/workflows/verify.yml"
   },
   {
+    "name": "paper-fold-panel-designer",
+    "title": "Paper Fold Panel Designer",
+    "description": "Lay out accordion and roll fold panels, preview the flat sheet, and check whether shorter panels fold inward cleanly.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/paper-fold-panel-designer",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 429,
+    "image": "assets/screenshots/paper-fold-panel-designer.webp",
+    "capture": {
+      "name": "paper-fold-panel-designer",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-11-30T07:38:08.403629+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/paper-fold-panel-designer/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/paper-fold-panel-designer/"
+  },
+  {
+    "name": "lamp-beam-layout-board",
+    "title": "Lamp Beam Layout Board",
+    "description": "Plot overlapping spot beams on a work surface and inspect the beam footprint as height and angle change.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/lamp-beam-layout-board",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 430,
+    "image": "assets/screenshots/lamp-beam-layout-board.webp",
+    "capture": {
+      "name": "lamp-beam-layout-board",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-11-30T07:38:08.725074+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/lamp-beam-layout-board/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/lamp-beam-layout-board/"
+  },
+  {
     "name": "guitar-chord-desk",
     "title": "Guitar Chord Desk",
     "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
@@ -7421,6 +7600,50 @@
     "applicationUrl": "/apps/meter-attack-release-lab/"
   },
   {
+    "name": "wav-silence-segment-map",
+    "title": "WAV Silence Segment Map",
+    "description": "Find quiet spans in a PCM WAV with configurable thresholds and report time ranges for editing.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/wav-silence-segment-map",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 438,
+    "image": "assets/screenshots/wav-silence-segment-map.webp",
+    "capture": {
+      "name": "wav-silence-segment-map",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:34:03.545945+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/wav-silence-segment-map/actions/workflows/verify.yml"
+  },
+  {
+    "name": "practice-tempo-step-list",
+    "title": "Practice Tempo Step List",
+    "description": "Generate a rehearsal tempo progression with repeated checkpoints and a total practice duration.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/practice-tempo-step-list",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 441,
+    "image": "assets/screenshots/practice-tempo-step-list.webp",
+    "capture": {
+      "name": "practice-tempo-step-list",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:32:53.558191+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/practice-tempo-step-list/actions/workflows/verify.yml"
+  },
+  {
     "name": "festival-set-planner",
     "title": "Festival Set Planner",
     "description": "Build a festival itinerary around favorite sets while accounting for walking time between stages.",
@@ -8554,6 +8777,50 @@
     "ci": "https://github.com/netcodermike/library-hold-shelf-expiry/actions/workflows/verify.yml"
   },
   {
+    "name": "tool-lending-return-ledger",
+    "title": "Tool Lending Return Ledger",
+    "description": "Reconcile a synthetic tool inventory with lending events and flag overdue or conflicting checkouts.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/tool-lending-return-ledger",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 433,
+    "image": "assets/screenshots/tool-lending-return-ledger.webp",
+    "capture": {
+      "name": "tool-lending-return-ledger",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:34:34.170700+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/tool-lending-return-ledger/actions/workflows/verify.yml"
+  },
+  {
+    "name": "seed-envelope-rotation",
+    "title": "Seed Envelope Rotation",
+    "description": "Prioritize older open seed packets and allocate stock to a list of sowing runs without overselling inventory.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/seed-envelope-rotation",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 439,
+    "image": "assets/screenshots/seed-envelope-rotation.webp",
+    "capture": {
+      "name": "seed-envelope-rotation",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:34:03.543152+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/seed-envelope-rotation/actions/workflows/verify.yml"
+  },
+  {
     "name": "surfingcoder-arcade",
     "title": "SurfingCoder Arcade",
     "description": "Collect pearls through reef mazes in Surf Break, throw boards at diving sea creatures in Barrel Patrol, or open a compatible MAME ROM ZIP in your browser.",
@@ -9447,6 +9714,30 @@
     "ci": "https://github.com/netcodermike/tabletop-turn-order-rotation/actions/workflows/verify.yml"
   },
   {
+    "name": "mancala-seed-path-lab",
+    "title": "Mancala Seed Path Lab",
+    "description": "Step through legal Kalah sowing, captures, extra turns, and endgame collection on an interactive practice board.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/mancala-seed-path-lab",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 428,
+    "image": "assets/screenshots/mancala-seed-path-lab.webp",
+    "capture": {
+      "name": "mancala-seed-path-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-11-30T07:39:32.231425+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/mancala-seed-path-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/mancala-seed-path-lab/",
+    "gameMenuLabel": "Mancala Seed Path Lab"
+  },
+  {
     "name": "linux-backup-server",
     "title": "Linux Backup Vault",
     "description": "Store client-encrypted folder backups in a self-hosted content-addressed vault, list snapshots, and restore files with verified hashes.",
@@ -9973,5 +10264,49 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/log-rotation-retention-simulator/actions/workflows/verify.yml"
+  },
+  {
+    "name": "csv-fixture-key-linker",
+    "title": "CSV Fixture Key Linker",
+    "description": "Check linked fixture tables for duplicate primary keys and unresolved foreign keys before loading a test database.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/csv-fixture-key-linker",
+    "category": "Systems & Linux",
+    "featured": false,
+    "order": 435,
+    "image": "assets/screenshots/csv-fixture-key-linker.webp",
+    "capture": {
+      "name": "csv-fixture-key-linker",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:34:34.215064+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/csv-fixture-key-linker/actions/workflows/verify.yml"
+  },
+  {
+    "name": "release-asset-size-budget",
+    "title": "Release Asset Size Budget",
+    "description": "Compare release manifests against per-artifact and total byte budgets and report growth or missing assets.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/release-asset-size-budget",
+    "category": "Systems & Linux",
+    "featured": false,
+    "order": 442,
+    "image": "assets/screenshots/release-asset-size-budget.webp",
+    "capture": {
+      "name": "release-asset-size-budget",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-11-30T07:32:54.063639+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/release-asset-size-budget/actions/workflows/verify.yml"
   }
 ]
