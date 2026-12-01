@@ -1364,6 +1364,52 @@
     "applicationUrl": "/apps/polygon-area-dissection-board/"
   },
   {
+    "name": "jigsaw-tiling-parity-lab",
+    "title": "Jigsaw Tiling Parity Lab",
+    "description": "Build a checkerboard region and test whether domino tiling is ruled out by parity or by a matching obstruction.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/jigsaw-tiling-parity-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 443,
+    "image": "assets/screenshots/jigsaw-tiling-parity-lab.webp",
+    "capture": {
+      "name": "jigsaw-tiling-parity-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-01T02:43:47.161690+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/jigsaw-tiling-parity-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/jigsaw-tiling-parity-lab/"
+  },
+  {
+    "name": "hydrophone-bearing-intersection-lab",
+    "title": "Hydrophone Bearing Intersection Lab",
+    "description": "Move two hydrophones and compare how angle uncertainty changes the estimated intersection of their bearings.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/hydrophone-bearing-intersection-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 446,
+    "image": "assets/screenshots/hydrophone-bearing-intersection-lab.webp",
+    "capture": {
+      "name": "hydrophone-bearing-intersection-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-01T02:43:48.291269+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/hydrophone-bearing-intersection-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/hydrophone-bearing-intersection-lab/"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -2963,6 +3009,51 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/library-shelf-sample-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "catalog-grid-sampling-lab",
+    "title": "Catalog Grid Sampling Lab",
+    "description": "Compare random and stratified samples on a synthetic grid and see how sampling choices affect an estimate.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/catalog-grid-sampling-lab",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 445,
+    "image": "assets/screenshots/catalog-grid-sampling-lab.webp",
+    "capture": {
+      "name": "catalog-grid-sampling-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-01T02:43:47.907471+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/catalog-grid-sampling-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/catalog-grid-sampling-lab/"
+  },
+  {
+    "name": "street-tree-recheck-sampler",
+    "title": "Street Tree Recheck Sampler",
+    "description": "Choose repeatable reinspection samples across synthetic blocks while honoring risk-independent quotas and historical visits.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/street-tree-recheck-sampler",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 452,
+    "image": "assets/screenshots/street-tree-recheck-sampler.webp",
+    "capture": {
+      "name": "street-tree-recheck-sampler",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:41:10.501982+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/street-tree-recheck-sampler/actions/workflows/verify.yml"
   },
   {
     "name": "coinbase-ladder",
@@ -4709,6 +4800,72 @@
     "ci": "https://github.com/netcodermike/timesheet-punch-pair-audit/actions/workflows/verify.yml"
   },
   {
+    "name": "print-shop-proof-queue",
+    "title": "Print Shop Proof Queue",
+    "description": "Order print proof jobs by available time and deadline across a fixed number of proofing stations.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/print-shop-proof-queue",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 450,
+    "image": "assets/screenshots/print-shop-proof-queue.webp",
+    "capture": {
+      "name": "print-shop-proof-queue",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:40:49.877652+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/print-shop-proof-queue/actions/workflows/verify.yml"
+  },
+  {
+    "name": "grain-storage-rotation-check",
+    "title": "Grain Storage Rotation Check",
+    "description": "Reconcile synthetic bulk lots against dated usage and report inventory and unfilled requests by grade.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/grain-storage-rotation-check",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 451,
+    "image": "assets/screenshots/grain-storage-rotation-check.webp",
+    "capture": {
+      "name": "grain-storage-rotation-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:41:10.508419+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/grain-storage-rotation-check/actions/workflows/verify.yml"
+  },
+  {
+    "name": "printer-meter-rollup",
+    "title": "Printer Meter Rollup",
+    "description": "Sum dated device counter changes and flag resets or missing series using synthetic monthly readings.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/printer-meter-rollup",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 457,
+    "image": "assets/screenshots/printer-meter-rollup.webp",
+    "capture": {
+      "name": "printer-meter-rollup",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:40:00.414656+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/printer-meter-rollup/actions/workflows/verify.yml"
+  },
+  {
     "name": "fractal-render-lab",
     "title": "Fractal Render Lab",
     "description": "Explore Mandelbrot views through center/zoom controls and export rendered PNGs.",
@@ -6317,6 +6474,73 @@
     },
     "ci": "https://github.com/netcodermike/lamp-beam-layout-board/actions/workflows/verify.yml",
     "applicationUrl": "/apps/lamp-beam-layout-board/"
+  },
+  {
+    "name": "tool-library-shelf-label-layout",
+    "title": "Tool Library Shelf Label Layout",
+    "description": "Fit multiline labels to a configurable sheet and preview their print-safe spacing and alignment.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/tool-library-shelf-label-layout",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 444,
+    "image": "assets/screenshots/tool-library-shelf-label-layout.webp",
+    "capture": {
+      "name": "tool-library-shelf-label-layout",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-01T02:43:47.540575+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/tool-library-shelf-label-layout/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/tool-library-shelf-label-layout/"
+  },
+  {
+    "name": "record-sleeve-spine-fit",
+    "title": "Record Sleeve Spine Fit",
+    "description": "Compare sleeve insert dimensions and detect when spine, flap, or bleed settings exceed a flat board size.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/record-sleeve-spine-fit",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 448,
+    "image": "assets/screenshots/record-sleeve-spine-fit.webp",
+    "capture": {
+      "name": "record-sleeve-spine-fit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:40:49.798339+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/record-sleeve-spine-fit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "photo-contact-sheet-index",
+    "title": "Photo Contact Sheet Index",
+    "description": "Build a numbered contact-sheet layout from a synthetic image manifest and export an HTML index for selecting frames.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/photo-contact-sheet-index",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 453,
+    "image": "assets/screenshots/photo-contact-sheet-index.webp",
+    "capture": {
+      "name": "photo-contact-sheet-index",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:41:10.597752+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/photo-contact-sheet-index/actions/workflows/verify.yml"
   },
   {
     "name": "guitar-chord-desk",
@@ -8821,6 +9045,72 @@
     "ci": "https://github.com/netcodermike/seed-envelope-rotation/actions/workflows/verify.yml"
   },
   {
+    "name": "bike-parts-compatibility-ledger",
+    "title": "Bike Parts Compatibility Ledger",
+    "description": "Compare part and frame interface tags in a catalog and report missing or conflicting adapters.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/bike-parts-compatibility-ledger",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 449,
+    "image": "assets/screenshots/bike-parts-compatibility-ledger.webp",
+    "capture": {
+      "name": "bike-parts-compatibility-ledger",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:40:49.893382+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/bike-parts-compatibility-ledger/actions/workflows/verify.yml"
+  },
+  {
+    "name": "mail-drop-walk-window",
+    "title": "Mail Drop Walk Window",
+    "description": "Compare synthetic collection times with a walking loop and identify drops reached before cutoff.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/mail-drop-walk-window",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 454,
+    "image": "assets/screenshots/mail-drop-walk-window.webp",
+    "capture": {
+      "name": "mail-drop-walk-window",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:41:10.518047+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/mail-drop-walk-window/actions/workflows/verify.yml"
+  },
+  {
+    "name": "sqlite-community-room-changeover",
+    "title": "SQLite Community Room Changeover",
+    "description": "Flag overlapping or too-close room bookings using a SQLite window query and synthetic reservations.",
+    "languages": [
+      "SQL"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/sqlite-community-room-changeover",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 455,
+    "image": "assets/screenshots/sqlite-community-room-changeover.webp",
+    "capture": {
+      "name": "sqlite-community-room-changeover",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:39:58.249485+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/sqlite-community-room-changeover/actions/workflows/verify.yml"
+  },
+  {
     "name": "surfingcoder-arcade",
     "title": "SurfingCoder Arcade",
     "description": "Collect pearls through reef mazes in Surf Break, throw boards at diving sea creatures in Barrel Patrol, or open a compatible MAME ROM ZIP in your browser.",
@@ -9738,6 +10028,28 @@
     "gameMenuLabel": "Mancala Seed Path Lab"
   },
   {
+    "name": "chess-tournament-bye-audit",
+    "title": "Chess Tournament Bye Audit",
+    "description": "Read a tournament pairing log and flag players assigned multiple byes, repeat pairings, and games with inconsistent results.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/chess-tournament-bye-audit",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 447,
+    "image": "assets/screenshots/chess-tournament-bye-audit.webp",
+    "capture": {
+      "name": "chess-tournament-bye-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:40:49.830087+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/chess-tournament-bye-audit/actions/workflows/verify.yml"
+  },
+  {
     "name": "linux-backup-server",
     "title": "Linux Backup Vault",
     "description": "Store client-encrypted folder backups in a self-hosted content-addressed vault, list snapshots, and restore files with verified hashes.",
@@ -10308,5 +10620,27 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/release-asset-size-budget/actions/workflows/verify.yml"
+  },
+  {
+    "name": "tabular-cut-list-balance",
+    "title": "Tabular Cut List Balance",
+    "description": "Audit material issued versus cut and returned quantities from a plain TSV using Bash and AWK.",
+    "languages": [
+      "Shell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/tabular-cut-list-balance",
+    "category": "Systems & Linux",
+    "featured": false,
+    "order": 456,
+    "image": "assets/screenshots/tabular-cut-list-balance.webp",
+    "capture": {
+      "name": "tabular-cut-list-balance",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-01T02:39:58.835882+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/tabular-cut-list-balance/actions/workflows/verify.yml"
   }
 ]
