@@ -1,0 +1,124 @@
+export function readSample(text) {
+  const fields = text.trim().split(/[,\s]+/).filter(Boolean);
+  if (fields.length < 3 || fields.length > 100 ||
+      fields.some(field => !/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?$/i.test(field))) {
+    throw new RangeError('Enter 3–100 numbers separated by commas or whitespace.');
+  }
+  const sample = fields.map(Number);
+  if (sample.some(value => !Number.isFinite(value) || Math.abs(value) > 1e9)) {
+    throw new RangeError('Each observation must be between −1 billion and 1 billion.');
+  }
+  return sample;
+}
+
+const median = values => (values[Math.floor((values.length - 1) / 2)] + values[Math.ceil((values.length - 1) / 2)]) / 2;
+
+function percentile(sorted, fraction) {
+  const index = fraction * (sorted.length - 1);
+  const lower = Math.floor(index);
+  return sorted[lower] + (sorted[Math.ceil(index)] - sorted[lower]) * (index - lower);
+}
+
+export function summarize(sample, rule) {
+  if (rule !== 'linear' && rule !== 'halves') throw new RangeError('Choose a supported quartile rule.');
+  if (sample.length < 3 || sample.some(value => !Number.isFinite(value))) throw new RangeError('At least three finite numbers are required.');
+  const values = sample.slice().sort((a, b) => a - b);
+  const middle = median(values);
+  const q1 = rule === 'halves' ? median(values.slice(0, Math.floor(values.length / 2))) : percentile(values, .25);
+  const q3 = rule === 'halves' ? median(values.slice(Math.ceil(values.length / 2))) : percentile(values, .75);
+  const fence = (q3 - q1) * 1.5;
+  const inside = values.filter(value => value >= q1 - fence && value <= q3 + fence);
+  return {
+    min: values[0], q1, median: middle, q3, max: values.at(-1), range: q3 - q1,
+    low: inside[0], high: inside.at(-1), outliers: values.filter(value => value < q1 - fence || value > q3 + fence),
+  };
+}
+
+if (typeof document !== 'undefined') {
+  const get = id => document.getElementById(id);
+  const svg = get('plot');
+  const colors = ['var(--accent)', 'var(--secondary)'];
+  const display = value => Number(value.toPrecision(5)).toString().replace(/^-/u, '−');
+  function draw(tag, attributes, content) {
+    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    for (const [name, value] of Object.entries(attributes)) node.setAttribute(name, value);
+    if (content !== undefined) node.textContent = content;
+    svg.append(node);
+    return node;
+  }
+  const line = (x1, y1, x2, y2, attributes = {}) => draw('line', { x1, y1, x2, y2, ...attributes });
+
+  function renderTable(summaries) {
+    const table = document.createElement('table');
+    const header = table.createTHead().insertRow();
+    for (const label of ['Sample', 'Min', 'Q1', 'Median', 'Q3', 'Max']) {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = label;
+      header.append(cell);
+    }
+    const body = table.createTBody();
+    summaries.forEach((item, index) => {
+      const row = body.insertRow();
+      const label = document.createElement('th');
+      label.scope = 'row';
+      label.textContent = index === 0 ? 'A' : 'B';
+      row.append(label);
+      for (const key of ['min', 'q1', 'median', 'q3', 'max']) row.insertCell().textContent = display(item[key]);
+    });
+    get('results').className = 'table-wrap';
+    get('results').replaceChildren(table);
+  }
+
+  function render() {
+    svg.replaceChildren();
+    try {
+      const summaries = ['a', 'b'].map(label => summarize(readSample(get(label).value), get('rule').value));
+      renderTable(summaries);
+      const minimum = Math.min(...summaries.map(item => item.min));
+      const maximum = Math.max(...summaries.map(item => item.max));
+      const padding = maximum > minimum ? (maximum - minimum) * .075 : 1;
+      const start = minimum - padding;
+      const end = maximum + padding;
+      const project = value => 50 + (value - start) * 500 / (end - start);
+      for (let index = 0; index <= 5; index++) {
+        const value = minimum === maximum ? start + (end - start) * index / 5 : minimum + (maximum - minimum) * index / 5;
+        const x = project(value);
+        line(x, 48, x, 278, { class: 'grid' });
+        draw('text', { x, y: 301, class: 'muted', 'text-anchor': 'middle', 'font-size': 14 }, display(value));
+      }
+      line(50, 278, 550, 278, { class: 'axis' });
+      summaries.forEach((item, index) => {
+        const y = 107 + index * 103;
+        const color = colors[index];
+        draw('text', { x: 25, y: y + 5, 'font-size': 18, class: index === 0 ? 'accent-text' : 'secondary-text' },
+          index === 0 ? 'A' : 'B');
+        line(project(item.low), y, project(item.high), y, { stroke: color, 'stroke-width': 2 });
+        for (const value of [item.low, item.high]) {
+          line(project(value), y - 12, project(value), y + 12, { stroke: color, 'stroke-width': 2 });
+        }
+        draw('rect', { x: project(item.q1) - (item.range === 0 ? 1 : 0), y: y - 23,
+          width: Math.max(2, project(item.q3) - project(item.q1)), height: 46, rx: 4,
+          fill: color, 'fill-opacity': .27, stroke: color, 'stroke-width': 2, class: 'quartile-box' });
+        line(project(item.median), y - 23, project(item.median), y + 23, { stroke: color, 'stroke-width': 4 });
+        if (get('show-outliers').checked) {
+          item.outliers.forEach((value, offset) => {
+            const point = draw('circle', { cx: project(value), cy: y + ((offset % 3) - 1) * 6,
+              r: 6, fill: 'var(--plot)', stroke: color, 'stroke-width': 2, class: 'outlier' });
+            const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+            tip.textContent = 'Outlier ' + display(value);
+            point.append(tip);
+          });
+        }
+      });
+      get('status').textContent = summaries.map((item, index) => (index === 0 ? 'A' : 'B') +
+        ' · IQR ' + display(item.range) + ' · ' + item.outliers.length + (item.outliers.length === 1 ? ' outlier' : ' outliers')).join(' | ');
+    } catch (error) {
+      get('results').replaceChildren();
+      get('status').textContent = error.message;
+    }
+  }
+  for (const id of ['a', 'b', 'rule', 'show-outliers']) get(id).addEventListener('input', render);
+  render();
+  document.documentElement.dataset.ready = 'true';
+}

@@ -1410,6 +1410,52 @@
     "applicationUrl": "/apps/hydrophone-bearing-intersection-lab/"
   },
   {
+    "name": "bezier-handle-continuity-lab",
+    "title": "Bezier Handle Continuity Lab",
+    "description": "Join two cubic Bézier curves and inspect position, tangent, and curvature at the join as you move their handles.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/bezier-handle-continuity-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 459,
+    "image": "assets/screenshots/bezier-handle-continuity-lab.webp",
+    "capture": {
+      "name": "bezier-handle-continuity-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-02T15:10:48.459073+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/bezier-handle-continuity-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/bezier-handle-continuity-lab/"
+  },
+  {
+    "name": "shade-stick-angle-explorer",
+    "title": "Shade Stick Angle Explorer",
+    "description": "Move a virtual light and compare a vertical stick’s height, shadow length, and angle of elevation.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/shade-stick-angle-explorer",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 461,
+    "image": "assets/screenshots/shade-stick-angle-explorer.webp",
+    "capture": {
+      "name": "shade-stick-angle-explorer",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-02T15:10:49.161949+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/shade-stick-angle-explorer/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/shade-stick-angle-explorer/"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -3054,6 +3100,73 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/street-tree-recheck-sampler/actions/workflows/verify.yml"
+  },
+  {
+    "name": "five-number-summary-builder",
+    "title": "Five Number Summary Builder",
+    "description": "Compare two small samples on aligned box plots with selectable quartile rules and marked outliers.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/five-number-summary-builder",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 458,
+    "image": "assets/screenshots/five-number-summary-builder.webp",
+    "capture": {
+      "name": "five-number-summary-builder",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-02T15:10:48.126440+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/five-number-summary-builder/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/five-number-summary-builder/"
+  },
+  {
+    "name": "storm-drain-transect-index",
+    "title": "Storm Drain Transect Index",
+    "description": "Tie synthetic drain observations to a route and flag skipped segments and duplicate survey IDs.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/storm-drain-transect-index",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 464,
+    "image": "assets/screenshots/storm-drain-transect-index.webp",
+    "capture": {
+      "name": "storm-drain-transect-index",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:07:41.063316+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/storm-drain-transect-index/actions/workflows/verify.yml"
+  },
+  {
+    "name": "footpath-surface-inventory",
+    "title": "Footpath Surface Inventory",
+    "description": "Aggregate surface types and missing inspection lengths from synthetic measured segment entries.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/footpath-surface-inventory",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 468,
+    "image": "assets/screenshots/footpath-surface-inventory.webp",
+    "capture": {
+      "name": "footpath-surface-inventory",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:07:22.042184+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/footpath-surface-inventory/actions/workflows/verify.yml"
   },
   {
     "name": "coinbase-ladder",
@@ -4866,6 +4979,50 @@
     "ci": "https://github.com/netcodermike/printer-meter-rollup/actions/workflows/verify.yml"
   },
   {
+    "name": "stage-prop-call-sheet-builder",
+    "title": "Stage Prop Call Sheet Builder",
+    "description": "Build act-by-act prop lists, track reset instructions, and flag props needed in conflicting places.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/stage-prop-call-sheet-builder",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 463,
+    "image": "assets/screenshots/stage-prop-call-sheet-builder.webp",
+    "capture": {
+      "name": "stage-prop-call-sheet-builder",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:07:41.015915+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/stage-prop-call-sheet-builder/actions/workflows/verify.yml"
+  },
+  {
+    "name": "botanical-plot-tag-reconciler",
+    "title": "Botanical Plot Tag Reconciler",
+    "description": "Compare labeled plants in two synthetic inventories and flag duplicate tags, moves, and record mismatches.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/botanical-plot-tag-reconciler",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 466,
+    "image": "assets/screenshots/botanical-plot-tag-reconciler.webp",
+    "capture": {
+      "name": "botanical-plot-tag-reconciler",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:07:21.918219+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/botanical-plot-tag-reconciler/actions/workflows/verify.yml"
+  },
+  {
     "name": "fractal-render-lab",
     "title": "Fractal Render Lab",
     "description": "Explore Mandelbrot views through center/zoom controls and export rendered PNGs.",
@@ -6543,6 +6700,94 @@
     "ci": "https://github.com/netcodermike/photo-contact-sheet-index/actions/workflows/verify.yml"
   },
   {
+    "name": "ceramic-kiln-shelf-load-plan",
+    "title": "Ceramic Kiln Shelf Load Plan",
+    "description": "Place pieces on model shelves from a synthetic inventory and flag clearance failures for an existing layout.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/ceramic-kiln-shelf-load-plan",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 462,
+    "image": "assets/screenshots/ceramic-kiln-shelf-load-plan.webp",
+    "capture": {
+      "name": "ceramic-kiln-shelf-load-plan",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:07:40.986331+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/ceramic-kiln-shelf-load-plan/actions/workflows/verify.yml"
+  },
+  {
+    "name": "stencil-bridge-island-checker",
+    "title": "Stencil Bridge Island Checker",
+    "description": "Flag disconnected stencil islands in a small text grid and report the adjacency-dependent support count.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/stencil-bridge-island-checker",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 469,
+    "image": "assets/screenshots/stencil-bridge-island-checker.webp",
+    "capture": {
+      "name": "stencil-bridge-island-checker",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:07:22.087805+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/stencil-bridge-island-checker/actions/workflows/verify.yml"
+  },
+  {
+    "name": "photo-take-sequence-audit",
+    "title": "Photo Take Sequence Audit",
+    "description": "Use Bash and AWK to find missing, repeated, and out-of-order photograph numbers in a synthetic session list.",
+    "languages": [
+      "Shell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/photo-take-sequence-audit",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 471,
+    "image": "assets/screenshots/photo-take-sequence-audit.webp",
+    "capture": {
+      "name": "photo-take-sequence-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:06:20.894604+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/photo-take-sequence-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "stage-light-cue-duration-check",
+    "title": "Stage Light Cue Duration Check",
+    "description": "Audit synthetic lighting cues for overlaps within a fixture group and report cue time totals.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/stage-light-cue-duration-check",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 472,
+    "image": "assets/screenshots/stage-light-cue-duration-check.webp",
+    "capture": {
+      "name": "stage-light-cue-duration-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:06:22.588831+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/stage-light-cue-duration-check/actions/workflows/verify.yml"
+  },
+  {
     "name": "guitar-chord-desk",
     "title": "Guitar Chord Desk",
     "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
@@ -7868,6 +8113,28 @@
     "ci": "https://github.com/netcodermike/practice-tempo-step-list/actions/workflows/verify.yml"
   },
   {
+    "name": "percussion-stickings-density-map",
+    "title": "Percussion Stickings Density Map",
+    "description": "Turn a written sticking pattern into hand balance, longest runs, and accent distribution per bar.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/percussion-stickings-density-map",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 467,
+    "image": "assets/screenshots/percussion-stickings-density-map.webp",
+    "capture": {
+      "name": "percussion-stickings-density-map",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:07:21.914900+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/percussion-stickings-density-map/actions/workflows/verify.yml"
+  },
+  {
     "name": "festival-set-planner",
     "title": "Festival Set Planner",
     "description": "Build a festival itinerary around favorite sets while accounting for walking time between stages.",
@@ -9111,6 +9378,50 @@
     "ci": "https://github.com/netcodermike/sqlite-community-room-changeover/actions/workflows/verify.yml"
   },
   {
+    "name": "kitchen-proofing-timeline",
+    "title": "Kitchen Proofing Timeline",
+    "description": "Back-plan mixing, proofing, and baking windows around a target time across synthetic recipes.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/kitchen-proofing-timeline",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 465,
+    "image": "assets/screenshots/kitchen-proofing-timeline.webp",
+    "capture": {
+      "name": "kitchen-proofing-timeline",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:07:41.029700+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/kitchen-proofing-timeline/actions/workflows/verify.yml"
+  },
+  {
+    "name": "sqlite-craft-fair-booth-turnover",
+    "title": "SQLite Craft Fair Booth Turnover",
+    "description": "Audit synthetic booth sales and replenishment per vendor and show items that ran out during the day.",
+    "languages": [
+      "SQL"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/sqlite-craft-fair-booth-turnover",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 470,
+    "image": "assets/screenshots/sqlite-craft-fair-booth-turnover.webp",
+    "capture": {
+      "name": "sqlite-craft-fair-booth-turnover",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-02T15:06:20.212691+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/sqlite-craft-fair-booth-turnover/actions/workflows/verify.yml"
+  },
+  {
     "name": "surfingcoder-arcade",
     "title": "SurfingCoder Arcade",
     "description": "Collect pearls through reef mazes in Surf Break, throw boards at diving sea creatures in Barrel Patrol, or open a compatible MAME ROM ZIP in your browser.",
@@ -10048,6 +10359,30 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/chess-tournament-bye-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "fractions-on-a-number-axis",
+    "title": "Fractions on a Number Axis",
+    "description": "Build and compare rational numbers on a shared axis and explain when they reduce to the same value.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/fractions-on-a-number-axis",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 460,
+    "image": "assets/screenshots/fractions-on-a-number-axis.webp",
+    "capture": {
+      "name": "fractions-on-a-number-axis",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-02T15:10:48.830552+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/fractions-on-a-number-axis/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/fractions-on-a-number-axis/",
+    "gameMenuLabel": "Fractions on a Number Axis"
   },
   {
     "name": "linux-backup-server",
