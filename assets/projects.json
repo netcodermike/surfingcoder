@@ -1456,6 +1456,52 @@
     "applicationUrl": "/apps/shade-stick-angle-explorer/"
   },
   {
+    "name": "parabolic-mirror-ray-bench",
+    "title": "Parabolic Mirror Ray Bench",
+    "description": "Trace synthetic rays on a parabola and inspect how the focus changes with the reflector width and depth.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/parabolic-mirror-ray-bench",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 473,
+    "image": "assets/screenshots/parabolic-mirror-ray-bench.webp",
+    "capture": {
+      "name": "parabolic-mirror-ray-bench",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-03T02:36:28.265069+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/parabolic-mirror-ray-bench/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/parabolic-mirror-ray-bench/"
+  },
+  {
+    "name": "raster-edge-coverage-lab",
+    "title": "Raster Edge Coverage Lab",
+    "description": "Move triangle vertices over a pixel grid and compare coverage with center sampling and multisampling.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/raster-edge-coverage-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 476,
+    "image": "assets/screenshots/raster-edge-coverage-lab.webp",
+    "capture": {
+      "name": "raster-edge-coverage-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-03T02:36:29.268842+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/raster-edge-coverage-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/raster-edge-coverage-lab/"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -3167,6 +3213,72 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/footpath-surface-inventory/actions/workflows/verify.yml"
+  },
+  {
+    "name": "trail-sign-reflector-facing-audit",
+    "title": "Trail Sign Reflector Facing Audit",
+    "description": "Compare recorded sign orientations to route headings and calculate circular angular differences.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/trail-sign-reflector-facing-audit",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 479,
+    "image": "assets/screenshots/trail-sign-reflector-facing-audit.webp",
+    "capture": {
+      "name": "trail-sign-reflector-facing-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:33:00.764758+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/trail-sign-reflector-facing-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "reef-photo-belt-transect-summary",
+    "title": "Reef Photo Belt Transect Summary",
+    "description": "Aggregate labeled synthetic transect quadrats by zone and report relative counts and sampled coverage.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/reef-photo-belt-transect-summary",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 481,
+    "image": "assets/screenshots/reef-photo-belt-transect-summary.webp",
+    "capture": {
+      "name": "reef-photo-belt-transect-summary",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:35:06.888370+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/reef-photo-belt-transect-summary/actions/workflows/verify.yml"
+  },
+  {
+    "name": "sqlite-reading-room-occupancy",
+    "title": "SQLite Reading Room Occupancy",
+    "description": "Reconstruct occupancy from synthetic arrivals and departures, report peaks, and flag inconsistent event totals.",
+    "languages": [
+      "SQL"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/sqlite-reading-room-occupancy",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 486,
+    "image": "assets/screenshots/sqlite-reading-room-occupancy.webp",
+    "capture": {
+      "name": "sqlite-reading-room-occupancy",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:33:25.028634+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/sqlite-reading-room-occupancy/actions/workflows/verify.yml"
   },
   {
     "name": "coinbase-ladder",
@@ -6788,6 +6900,50 @@
     "ci": "https://github.com/netcodermike/stage-light-cue-duration-check/actions/workflows/verify.yml"
   },
   {
+    "name": "camera-memory-card-rollover",
+    "title": "Camera Memory Card Rollover",
+    "description": "Assign an ordered synthetic shot list to memory cards and report rollover points, over-capacity shots, and card headroom.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/camera-memory-card-rollover",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 478,
+    "image": "assets/screenshots/camera-memory-card-rollover.webp",
+    "capture": {
+      "name": "camera-memory-card-rollover",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:33:00.759497+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/camera-memory-card-rollover/actions/workflows/verify.yml"
+  },
+  {
+    "name": "animation-hold-frame-summary",
+    "title": "Animation Hold Frame Summary",
+    "description": "Calculate holds and timing at chosen frame rates from synthetic keyframe maps, including trailing holds.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/animation-hold-frame-summary",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 482,
+    "image": "assets/screenshots/animation-hold-frame-summary.webp",
+    "capture": {
+      "name": "animation-hold-frame-summary",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:35:06.860477+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/animation-hold-frame-summary/actions/workflows/verify.yml"
+  },
+  {
     "name": "guitar-chord-desk",
     "title": "Guitar Chord Desk",
     "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
@@ -8135,6 +8291,28 @@
     "ci": "https://github.com/netcodermike/percussion-stickings-density-map/actions/workflows/verify.yml"
   },
   {
+    "name": "synth-patch-knob-range-index",
+    "title": "Synth Patch Knob Range Index",
+    "description": "Compare synthetic synthesizer patches to declared knob ranges and summarize changed parameters across presets.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/synth-patch-knob-range-index",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 484,
+    "image": "assets/screenshots/synth-patch-knob-range-index.webp",
+    "capture": {
+      "name": "synth-patch-knob-range-index",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:35:06.892879+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/synth-patch-knob-range-index/actions/workflows/verify.yml"
+  },
+  {
     "name": "festival-set-planner",
     "title": "Festival Set Planner",
     "description": "Build a festival itinerary around favorite sets while accounting for walking time between stages.",
@@ -9422,6 +9600,50 @@
     "ci": "https://github.com/netcodermike/sqlite-craft-fair-booth-turnover/actions/workflows/verify.yml"
   },
   {
+    "name": "reading-list-edition-crosscheck",
+    "title": "Reading List Edition Crosscheck",
+    "description": "Match a list of expected editions to catalog entries using normalized ISBNs and flag conflicts and check-digit errors.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/reading-list-edition-crosscheck",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 477,
+    "image": "assets/screenshots/reading-list-edition-crosscheck.webp",
+    "capture": {
+      "name": "reading-list-edition-crosscheck",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:33:00.760759+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/reading-list-edition-crosscheck/actions/workflows/verify.yml"
+  },
+  {
+    "name": "bicycle-drive-ratio-span",
+    "title": "Bicycle Drive Ratio Span",
+    "description": "Compare gear ratios, ratio jumps, and duplicate combinations for a synthetic multi-ring bicycle setup.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/bicycle-drive-ratio-span",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 483,
+    "image": "assets/screenshots/bicycle-drive-ratio-span.webp",
+    "capture": {
+      "name": "bicycle-drive-ratio-span",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:35:06.855469+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/bicycle-drive-ratio-span/actions/workflows/verify.yml"
+  },
+  {
     "name": "surfingcoder-arcade",
     "title": "SurfingCoder Arcade",
     "description": "Collect pearls through reef mazes in Surf Break, throw boards at diving sea creatures in Barrel Patrol, or open a compatible MAME ROM ZIP in your browser.",
@@ -10385,6 +10607,98 @@
     "gameMenuLabel": "Fractions on a Number Axis"
   },
   {
+    "name": "carry-bit-adder-lab",
+    "title": "Carry Bit Adder Lab",
+    "description": "Step through binary addition to inspect carry bits, unsigned wraparound, and signed overflow.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/carry-bit-adder-lab",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 474,
+    "image": "assets/screenshots/carry-bit-adder-lab.webp",
+    "capture": {
+      "name": "carry-bit-adder-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-03T02:36:28.632193+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/carry-bit-adder-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/carry-bit-adder-lab/",
+    "gameMenuLabel": "Carry Bit Adder Lab"
+  },
+  {
+    "name": "modular-clock-walk",
+    "title": "Modular Clock Walk",
+    "description": "Take equal jumps on a numbered clock, mark reachable positions, and compare the cycle length with the greatest common divisor.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/modular-clock-walk",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 475,
+    "image": "assets/screenshots/modular-clock-walk.webp",
+    "capture": {
+      "name": "modular-clock-walk",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-03T02:36:28.914852+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/modular-clock-walk/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/modular-clock-walk/",
+    "gameMenuLabel": "Modular Clock Walk"
+  },
+  {
+    "name": "shuffle-bag-coverage-check",
+    "title": "Shuffle Bag Coverage Check",
+    "description": "Verify that a synthetic shuffle-bag draw log honors multiplicities between resets and detect early resets.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/shuffle-bag-coverage-check",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 480,
+    "image": "assets/screenshots/shuffle-bag-coverage-check.webp",
+    "capture": {
+      "name": "shuffle-bag-coverage-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:33:00.760759+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/shuffle-bag-coverage-check/actions/workflows/verify.yml"
+  },
+  {
+    "name": "indoor-court-rotation-check",
+    "title": "Indoor Court Rotation Check",
+    "description": "Audit a synthetic round log for double bookings, idle runs, and each team’s time on court.",
+    "languages": [
+      "Java"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/indoor-court-rotation-check",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 485,
+    "image": "assets/screenshots/indoor-court-rotation-check.webp",
+    "capture": {
+      "name": "indoor-court-rotation-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:33:24.469778+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/indoor-court-rotation-check/actions/workflows/verify.yml"
+  },
+  {
     "name": "linux-backup-server",
     "title": "Linux Backup Vault",
     "description": "Store client-encrypted folder backups in a self-hosted content-addressed vault, list snapshots, and restore files with verified hashes.",
@@ -10977,5 +11291,27 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/tabular-cut-list-balance/actions/workflows/verify.yml"
+  },
+  {
+    "name": "tab-separated-hardware-sort-card",
+    "title": "Tab Separated Hardware Sort Card",
+    "description": "Canonicalize synthetic hardware descriptions and report repeated part numbers with conflicting measurements.",
+    "languages": [
+      "Shell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/tab-separated-hardware-sort-card",
+    "category": "Systems & Linux",
+    "featured": false,
+    "order": 487,
+    "image": "assets/screenshots/tab-separated-hardware-sort-card.webp",
+    "capture": {
+      "name": "tab-separated-hardware-sort-card",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-03T02:33:25.695482+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/tab-separated-hardware-sort-card/actions/workflows/verify.yml"
   }
 ]

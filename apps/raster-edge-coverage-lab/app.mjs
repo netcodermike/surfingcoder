@@ -1,0 +1,120 @@
+const width = 10;
+const height = 8;
+const edge = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+
+export function rasterize(vertices, sampleCount) {
+  if (![1, 4].includes(sampleCount) || vertices.length !== 3 || vertices.some(point =>
+    point.length !== 2 || !point.every(Number.isFinite) || point[0] < 0 || point[0] > width || point[1] < 0 || point[1] > height)) {
+    throw new RangeError('Use three points inside the grid and one or four samples.');
+  }
+  const [a, b, c] = vertices;
+  const area = edge(a, b, c);
+  const winding = Math.sign(area);
+  const offsets = sampleCount === 1 ? [[.5, .5]] : [[.25, .25], [.75, .25], [.25, .75], [.75, .75]];
+  const cells = Array.from({ length: width * height }, (_, index) => {
+    const x = index % width;
+    const y = Math.floor(index / width);
+    const samples = offsets.map(([u, v]) => {
+      const point = [x + u, y + v];
+      const hits = winding !== 0 && [edge(a, b, point), edge(b, c, point), edge(c, a, point)]
+        .every(value => value * winding >= -1e-10);
+      return { point, hits };
+    });
+    return { x, y, samples, coverage: samples.filter(sample => sample.hits).length / samples.length };
+  });
+  return { cells, area: Math.abs(area) / 2, estimate: cells.reduce((sum, cell) => sum + cell.coverage, 0) };
+}
+
+if (typeof document !== 'undefined') {
+  const get = id => document.getElementById(id);
+  const plot = get('plot');
+  const ns = 'http://www.w3.org/2000/svg';
+  const defaults = [[1, 2], [9, 3], [3, 7]];
+  const scale = 32;
+  const origin = [143, 308];
+  const pixel = ([x, y]) => [origin[0] + x * scale, origin[1] - y * scale];
+  let drag = null;
+  function draw(tag, attrs, text) {
+    const node = document.createElementNS(ns, tag);
+    for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+    if (text !== undefined) node.textContent = text;
+    plot.append(node);
+  }
+  function render() {
+    plot.replaceChildren();
+    get('stats').replaceChildren();
+    try {
+      const vertices = [0, 1, 2].map(index => [get('x' + index).valueAsNumber, get('y' + index).valueAsNumber]);
+      if (vertices.some(point => !point.every(Number.isInteger))) throw new RangeError('Enter whole-number coordinates inside the grid.');
+      const result = rasterize(vertices, Number(get('mode').value));
+      draw('text', { x: 145, y: 31, class: 'accent-text', 'font-size': 15 }, 'Covered samples');
+      draw('text', { x: 302, y: 31, class: 'secondary-text', 'font-size': 15 }, 'Triangle boundary');
+      for (const cell of result.cells) {
+        const [x, y] = pixel([cell.x, cell.y + 1]);
+        draw('rect', { x, y, width: scale, height: scale, fill: 'var(--accent)',
+          'fill-opacity': cell.coverage * .48, class: 'grid' });
+        for (const { point, hits } of cell.samples) {
+          const [cx, cy] = pixel(point);
+          draw('circle', { cx, cy, r: hits ? 2.4 : 1.7, fill: hits ? 'var(--accent)' : 'var(--muted)',
+            opacity: hits ? 1 : .48 });
+        }
+      }
+      for (let x = 0; x <= width; x += 1) {
+        draw('text', { x: pixel([x, 0])[0], y: 330, class: 'muted', 'text-anchor': 'middle', 'font-size': 14 }, x);
+      }
+      for (let y = 1; y <= height; y += 1) {
+        draw('text', { x: 130, y: pixel([0, y])[1] + 4, class: 'muted', 'text-anchor': 'end', 'font-size': 14 }, y);
+      }
+      draw('polygon', { points: vertices.map(point => pixel(point).join(',')).join(' '),
+        fill: 'none', stroke: 'var(--secondary)', 'stroke-width': 2.7 });
+      vertices.forEach((point, index) => {
+        const [cx, cy] = pixel(point);
+        draw('circle', { cx, cy, r: 12, class: 'vertex', 'data-index': index,
+          fill: 'var(--plot)', stroke: 'var(--secondary)', 'stroke-width': 2.7 });
+        draw('text', { x: cx, y: cy + 5, 'text-anchor': 'middle', 'pointer-events': 'none',
+          class: 'secondary-text', 'font-weight': 750, 'font-size': 14 }, 'ABC'[index]);
+      });
+      const partial = result.cells.filter(cell => cell.coverage > 0 && cell.coverage < 1).length;
+      for (const [label, value] of [
+        ['Exact area', result.area.toFixed(2)],
+        ['Sampled area', result.estimate.toFixed(2)],
+        ['Partially covered pixels', partial],
+      ]) {
+        const wrapper = document.createElement('div');
+        for (const [tag, text] of [['dt', label], ['dd', value]]) {
+          const child = document.createElement(tag);
+          child.textContent = text;
+          wrapper.append(child);
+        }
+        get('stats').append(wrapper);
+      }
+      get('status').textContent = result.area === 0 ? 'The vertices are collinear. The triangle covers no pixels.'
+        : 'Coverage is estimated by adding the sampled fraction in each pixel.';
+    } catch (error) {
+      get('status').textContent = error.message;
+    }
+  }
+  for (const id of ['mode', 'x0', 'y0', 'x1', 'y1', 'x2', 'y2']) get(id).addEventListener('input', render);
+  get('reset').addEventListener('click', () => {
+    defaults.forEach(([x, y], index) => { get('x' + index).value = x; get('y' + index).value = y; });
+    render();
+  });
+  plot.addEventListener('pointerdown', event => {
+    if (!event.target.classList.contains('vertex') || event.button !== 0) return;
+    drag = { index: Number(event.target.dataset.index), pointer: event.pointerId };
+    plot.setPointerCapture(event.pointerId);
+  });
+  plot.addEventListener('pointermove', event => {
+    if (!drag || event.pointerId !== drag.pointer) return;
+    const result = new DOMPoint(event.clientX, event.clientY).matrixTransform(plot.getScreenCTM().inverse());
+    const x = Math.max(0, Math.min(width, Math.round((result.x - origin[0]) / scale)));
+    const y = Math.max(0, Math.min(height, Math.round((origin[1] - result.y) / scale)));
+    if (get('x' + drag.index).valueAsNumber === x && get('y' + drag.index).valueAsNumber === y) return;
+    get('x' + drag.index).value = x;
+    get('y' + drag.index).value = y;
+    render();
+  });
+  plot.addEventListener('lostpointercapture', () => { drag = null; });
+  render();
+  document.documentElement.dataset.ready = 'true';
+}
