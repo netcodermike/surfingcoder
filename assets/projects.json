@@ -1502,6 +1502,29 @@
     "applicationUrl": "/apps/raster-edge-coverage-lab/"
   },
   {
+    "name": "stepped-volume-slice-lab",
+    "title": "Stepped Volume Slice Lab",
+    "description": "Compare midpoint and endpoint volume estimates from circular cross-sections with a 3D solid’s exact volume.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/stepped-volume-slice-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 491,
+    "image": "assets/screenshots/stepped-volume-slice-lab.webp",
+    "capture": {
+      "name": "stepped-volume-slice-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-04T02:36:40.522797+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/stepped-volume-slice-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/stepped-volume-slice-lab/"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -3279,6 +3302,51 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/sqlite-reading-room-occupancy/actions/workflows/verify.yml"
+  },
+  {
+    "name": "pictogram-legend-scale-lab",
+    "title": "Pictogram Legend Scale Lab",
+    "description": "Build a pictogram from small counts and inspect how unit size and partial symbols change the displayed values.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/pictogram-legend-scale-lab",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 490,
+    "image": "assets/screenshots/pictogram-legend-scale-lab.webp",
+    "capture": {
+      "name": "pictogram-legend-scale-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-04T02:36:40.233477+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/pictogram-legend-scale-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/pictogram-legend-scale-lab/"
+  },
+  {
+    "name": "grain-mill-sieve-profile",
+    "title": "Grain Mill Sieve Profile",
+    "description": "Reconcile synthetic sieve mass readings against a sample and compute cumulative retained and passing percentages.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/grain-mill-sieve-profile",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 499,
+    "image": "assets/screenshots/grain-mill-sieve-profile.webp",
+    "capture": {
+      "name": "grain-mill-sieve-profile",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:35:23.719516+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/grain-mill-sieve-profile/actions/workflows/verify.yml"
   },
   {
     "name": "coinbase-ladder",
@@ -5135,6 +5203,28 @@
     "ci": "https://github.com/netcodermike/botanical-plot-tag-reconciler/actions/workflows/verify.yml"
   },
   {
+    "name": "merch-table-change-float-plan",
+    "title": "Merch Table Change Float Plan",
+    "description": "Simulate change from synthetic cash sales using a finite denomination inventory and list transactions without exact change.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/merch-table-change-float-plan",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 494,
+    "image": "assets/screenshots/merch-table-change-float-plan.webp",
+    "capture": {
+      "name": "merch-table-change-float-plan",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:35:19.663589+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/merch-table-change-float-plan/actions/workflows/verify.yml"
+  },
+  {
     "name": "fractal-render-lab",
     "title": "Fractal Render Lab",
     "description": "Explore Mandelbrot views through center/zoom controls and export rendered PNGs.",
@@ -6944,6 +7034,95 @@
     "ci": "https://github.com/netcodermike/animation-hold-frame-summary/actions/workflows/verify.yml"
   },
   {
+    "name": "embroidery-stitch-path-planner",
+    "title": "Embroidery Stitch Path Planner",
+    "description": "Arrange counted stitches on a grid, preview the reverse-side path, and estimate thread length by color.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/embroidery-stitch-path-planner",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 489,
+    "image": "assets/screenshots/embroidery-stitch-path-planner.webp",
+    "capture": {
+      "name": "embroidery-stitch-path-planner",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-04T02:36:39.938900+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/embroidery-stitch-path-planner/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/embroidery-stitch-path-planner/"
+  },
+  {
+    "name": "dye-batch-strip-sequence",
+    "title": "Dye Batch Strip Sequence",
+    "description": "Compare synthetic swatch sequences and rank neighboring color steps by perceptual difference.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/dye-batch-strip-sequence",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 498,
+    "image": "assets/screenshots/dye-batch-strip-sequence.webp",
+    "capture": {
+      "name": "dye-batch-strip-sequence",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:35:23.703823+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/dye-batch-strip-sequence/actions/workflows/verify.yml"
+  },
+  {
+    "name": "row-run-picture-profile",
+    "title": "Row Run Picture Profile",
+    "description": "Count runs in a plain-text pixel grid and compare symbol usage and run-length storage by row.",
+    "languages": [
+      "C"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/row-run-picture-profile",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 500,
+    "image": "assets/screenshots/row-run-picture-profile.webp",
+    "capture": {
+      "name": "row-run-picture-profile",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:34:08.022302+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/row-run-picture-profile/actions/workflows/verify.yml"
+  },
+  {
+    "name": "carousel-frame-angle-check",
+    "title": "Carousel Frame Angle Check",
+    "description": "Check synthetic turntable image angles for gaps and near-duplicates in a full rotation.",
+    "languages": [
+      "Java"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/carousel-frame-angle-check",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 501,
+    "image": "assets/screenshots/carousel-frame-angle-check.webp",
+    "capture": {
+      "name": "carousel-frame-angle-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:34:09.435990+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/carousel-frame-angle-check/actions/workflows/verify.yml"
+  },
+  {
     "name": "guitar-chord-desk",
     "title": "Guitar Chord Desk",
     "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
@@ -8313,6 +8492,50 @@
     "ci": "https://github.com/netcodermike/synth-patch-knob-range-index/actions/workflows/verify.yml"
   },
   {
+    "name": "tempered-interval-cent-offset",
+    "title": "Tempered Interval Cent Offset",
+    "description": "Compare synthetic measured intervals with equal temperament and show signed cent deviations by pair.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/tempered-interval-cent-offset",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 493,
+    "image": "assets/screenshots/tempered-interval-cent-offset.webp",
+    "capture": {
+      "name": "tempered-interval-cent-offset",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:35:19.726739+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/tempered-interval-cent-offset/actions/workflows/verify.yml"
+  },
+  {
+    "name": "oscillator-zero-crossing-audit",
+    "title": "Oscillator Zero Crossing Audit",
+    "description": "Estimate a quiet synthetic audio tone’s cycles from zero crossings and report timing variation and skipped cycles.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/oscillator-zero-crossing-audit",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 496,
+    "image": "assets/screenshots/oscillator-zero-crossing-audit.webp",
+    "capture": {
+      "name": "oscillator-zero-crossing-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:35:23.719516+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/oscillator-zero-crossing-audit/actions/workflows/verify.yml"
+  },
+  {
     "name": "festival-set-planner",
     "title": "Festival Set Planner",
     "description": "Build a festival itinerary around favorite sets while accounting for walking time between stages.",
@@ -9644,6 +9867,50 @@
     "ci": "https://github.com/netcodermike/bicycle-drive-ratio-span/actions/workflows/verify.yml"
   },
   {
+    "name": "folder-divider-punch-fit",
+    "title": "Folder Divider Punch Fit",
+    "description": "Compare measured hole patterns in dividers and binders and report whether a shift can bring all holes inside a chosen tolerance.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/folder-divider-punch-fit",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 492,
+    "image": "assets/screenshots/folder-divider-punch-fit.webp",
+    "capture": {
+      "name": "folder-divider-punch-fit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:35:19.758517+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/folder-divider-punch-fit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "sqlite-instrument-case-fit",
+    "title": "SQLite Instrument Case Fit",
+    "description": "Match synthetic instrument dimensions to suitable cases and rank the clearances using a SQLite join.",
+    "languages": [
+      "SQL"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/sqlite-instrument-case-fit",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 502,
+    "image": "assets/screenshots/sqlite-instrument-case-fit.webp",
+    "capture": {
+      "name": "sqlite-instrument-case-fit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:34:10.149235+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/sqlite-instrument-case-fit/actions/workflows/verify.yml"
+  },
+  {
     "name": "surfingcoder-arcade",
     "title": "SurfingCoder Arcade",
     "description": "Collect pearls through reef mazes in Surf Break, throw boards at diving sea creatures in Barrel Patrol, or open a compatible MAME ROM ZIP in your browser.",
@@ -10697,6 +10964,74 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/indoor-court-rotation-check/actions/workflows/verify.yml"
+  },
+  {
+    "name": "balanced-scale-integer-puzzle",
+    "title": "Balanced Scale Integer Puzzle",
+    "description": "Use numbered weights to solve original balance puzzles and inspect the integer equations that represent each scale.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/balanced-scale-integer-puzzle",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 488,
+    "image": "assets/screenshots/balanced-scale-integer-puzzle.webp",
+    "capture": {
+      "name": "balanced-scale-integer-puzzle",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-04T02:36:39.627360+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/balanced-scale-integer-puzzle/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/balanced-scale-integer-puzzle/",
+    "gameMenuLabel": "Balanced Scale Integer Puzzle"
+  },
+  {
+    "name": "draft-order-index-audit",
+    "title": "Draft Order Index Audit",
+    "description": "Validate a synthetic snake-draft pick log against round ordering, available pieces, and unique selections.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/draft-order-index-audit",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 495,
+    "image": "assets/screenshots/draft-order-index-audit.webp",
+    "capture": {
+      "name": "draft-order-index-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:35:19.719712+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/draft-order-index-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "triplet-tile-puzzle-scorer",
+    "title": "Triplet Tile Puzzle Scorer",
+    "description": "Score three-letter tile combinations against a user-defined puzzle dictionary and score table.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/triplet-tile-puzzle-scorer",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 497,
+    "image": "assets/screenshots/triplet-tile-puzzle-scorer.webp",
+    "capture": {
+      "name": "triplet-tile-puzzle-scorer",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-04T02:35:23.703823+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/triplet-tile-puzzle-scorer/actions/workflows/verify.yml"
   },
   {
     "name": "linux-backup-server",
