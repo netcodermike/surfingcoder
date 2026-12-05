@@ -1525,6 +1525,52 @@
     "applicationUrl": "/apps/stepped-volume-slice-lab/"
   },
   {
+    "name": "spherical-triangle-excess-lab",
+    "title": "Spherical Triangle Excess Lab",
+    "description": "Move three vertices on a unit sphere and compare side arcs, interior angles, and spherical excess.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/spherical-triangle-excess-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 503,
+    "image": "assets/screenshots/spherical-triangle-excess-lab.webp",
+    "capture": {
+      "name": "spherical-triangle-excess-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-05T02:36:35.465850+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/spherical-triangle-excess-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/spherical-triangle-excess-lab/"
+  },
+  {
+    "name": "line-sweep-closest-pair-lab",
+    "title": "Line Sweep Closest Pair Lab",
+    "description": "Add points to a plane, step a vertical sweep across them, and compare its closest pair with an exhaustive check.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/line-sweep-closest-pair-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 506,
+    "image": "assets/screenshots/line-sweep-closest-pair-lab.webp",
+    "capture": {
+      "name": "line-sweep-closest-pair-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-05T02:36:36.550489+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/line-sweep-closest-pair-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/line-sweep-closest-pair-lab/"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -3347,6 +3393,50 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/grain-mill-sieve-profile/actions/workflows/verify.yml"
+  },
+  {
+    "name": "weigh-station-bin-tare-reconciler",
+    "title": "Weigh Station Bin Tare Reconciler",
+    "description": "Compute synthetic net bin mass from paired gross and tare measurements and flag mismatched tare IDs.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/weigh-station-bin-tare-reconciler",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 510,
+    "image": "assets/screenshots/weigh-station-bin-tare-reconciler.webp",
+    "capture": {
+      "name": "weigh-station-bin-tare-reconciler",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:35:41.136335+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/weigh-station-bin-tare-reconciler/actions/workflows/verify.yml"
+  },
+  {
+    "name": "dial-indicator-repeatability-ledger",
+    "title": "Dial Indicator Repeatability Ledger",
+    "description": "Compare synthetic reading spreads across operators and runs and report repeatability statistics.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/dial-indicator-repeatability-ledger",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 514,
+    "image": "assets/screenshots/dial-indicator-repeatability-ledger.webp",
+    "capture": {
+      "name": "dial-indicator-repeatability-ledger",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:35:31.691968+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/dial-indicator-repeatability-ledger/actions/workflows/verify.yml"
   },
   {
     "name": "coinbase-ladder",
@@ -5223,6 +5313,50 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/merch-table-change-float-plan/actions/workflows/verify.yml"
+  },
+  {
+    "name": "market-stall-aisle-width-check",
+    "title": "Market Stall Aisle Width Check",
+    "description": "Audit synthetic rectangles for intersections and measure the smallest open cross-section between rows.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/market-stall-aisle-width-check",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 507,
+    "image": "assets/screenshots/market-stall-aisle-width-check.webp",
+    "capture": {
+      "name": "market-stall-aisle-width-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:35:41.132317+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/market-stall-aisle-width-check/actions/workflows/verify.yml"
+  },
+  {
+    "name": "classroom-desk-supply-balance",
+    "title": "Classroom Desk Supply Balance",
+    "description": "Balance synthetic desk supply needs against storage and report what can be delivered by priority.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/classroom-desk-supply-balance",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 512,
+    "image": "assets/screenshots/classroom-desk-supply-balance.webp",
+    "capture": {
+      "name": "classroom-desk-supply-balance",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:35:31.690139+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/classroom-desk-supply-balance/actions/workflows/verify.yml"
   },
   {
     "name": "fractal-render-lab",
@@ -7123,6 +7257,140 @@
     "ci": "https://github.com/netcodermike/carousel-frame-angle-check/actions/workflows/verify.yml"
   },
   {
+    "name": "barycentric-color-mixing-lab",
+    "title": "Barycentric Color Mixing Lab",
+    "description": "Move a point inside a triangle and see how each vertex contributes to the blended color.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/barycentric-color-mixing-lab",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 504,
+    "image": "assets/screenshots/barycentric-color-mixing-lab.webp",
+    "capture": {
+      "name": "barycentric-color-mixing-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-05T02:36:35.838035+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/barycentric-color-mixing-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/barycentric-color-mixing-lab/"
+  },
+  {
+    "name": "two-color-print-registration-lab",
+    "title": "Two Color Print Registration Lab",
+    "description": "Offset and rotate two synthetic print plates and inspect their overlap and registration marks.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/two-color-print-registration-lab",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 505,
+    "image": "assets/screenshots/two-color-print-registration-lab.webp",
+    "capture": {
+      "name": "two-color-print-registration-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-05T02:36:36.180848+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/two-color-print-registration-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/two-color-print-registration-lab/"
+  },
+  {
+    "name": "folded-map-panel-index",
+    "title": "Folded Map Panel Index",
+    "description": "Index synthetic map grid references to panel numbers and flag positions ambiguous at fold boundaries.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/folded-map-panel-index",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 511,
+    "image": "assets/screenshots/folded-map-panel-index.webp",
+    "capture": {
+      "name": "folded-map-panel-index",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:35:31.674462+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/folded-map-panel-index/actions/workflows/verify.yml"
+  },
+  {
+    "name": "postcard-title-stamp-layout",
+    "title": "Postcard Title Stamp Layout",
+    "description": "Fit synthetic title, subtitle, and date lines into a postcard stamp area and export their positions.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/postcard-title-stamp-layout",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 513,
+    "image": "assets/screenshots/postcard-title-stamp-layout.webp",
+    "capture": {
+      "name": "postcard-title-stamp-layout",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:35:31.721946+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/postcard-title-stamp-layout/actions/workflows/verify.yml"
+  },
+  {
+    "name": "deck-board-print-mask",
+    "title": "Deck Board Print Mask",
+    "description": "Generate a text stencil for striped board graphics with configurable offsets and inspect coverage per stripe.",
+    "languages": [
+      "Java"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/deck-board-print-mask",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 516,
+    "image": "assets/screenshots/deck-board-print-mask.webp",
+    "capture": {
+      "name": "deck-board-print-mask",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:33:35.717765+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/deck-board-print-mask/actions/workflows/verify.yml"
+  },
+  {
+    "name": "clip-label-case-audit",
+    "title": "Clip Label Case Audit",
+    "description": "Normalize synthetic recorder clip labels and report filenames that collide after case and separator normalization.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/clip-label-case-audit",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 517,
+    "image": "assets/screenshots/clip-label-case-audit.webp",
+    "capture": {
+      "name": "clip-label-case-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:33:37.229148+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/clip-label-case-audit/actions/workflows/verify.yml"
+  },
+  {
     "name": "guitar-chord-desk",
     "title": "Guitar Chord Desk",
     "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
@@ -8534,6 +8802,28 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/oscillator-zero-crossing-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "guitar-stand-footprint-allocation",
+    "title": "Guitar Stand Footprint Allocation",
+    "description": "Match synthetic guitars to stands by shape and width and report the most constrained matches.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/guitar-stand-footprint-allocation",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 508,
+    "image": "assets/screenshots/guitar-stand-footprint-allocation.webp",
+    "capture": {
+      "name": "guitar-stand-footprint-allocation",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:35:41.084784+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/guitar-stand-footprint-allocation/actions/workflows/verify.yml"
   },
   {
     "name": "festival-set-planner",
@@ -11034,6 +11324,28 @@
     "ci": "https://github.com/netcodermike/triplet-tile-puzzle-scorer/actions/workflows/verify.yml"
   },
   {
+    "name": "tabletop-trick-history-audit",
+    "title": "Tabletop Trick History Audit",
+    "description": "Check a synthetic trick-taking log for legal follows, repeated cards, and winner order.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/tabletop-trick-history-audit",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 509,
+    "image": "assets/screenshots/tabletop-trick-history-audit.webp",
+    "capture": {
+      "name": "tabletop-trick-history-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:35:41.070122+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/tabletop-trick-history-audit/actions/workflows/verify.yml"
+  },
+  {
     "name": "linux-backup-server",
     "title": "Linux Backup Vault",
     "description": "Store client-encrypted folder backups in a self-hosted content-addressed vault, list snapshots, and restore files with verified hashes.",
@@ -11648,5 +11960,27 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/tab-separated-hardware-sort-card/actions/workflows/verify.yml"
+  },
+  {
+    "name": "page-cache-trace-replay",
+    "title": "Page Cache Trace Replay",
+    "description": "Replay synthetic page references under FIFO and LRU and compare the hits, misses, and evictions.",
+    "languages": [
+      "C++"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/page-cache-trace-replay",
+    "category": "Systems & Linux",
+    "featured": false,
+    "order": 515,
+    "image": "assets/screenshots/page-cache-trace-replay.webp",
+    "capture": {
+      "name": "page-cache-trace-replay",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-05T02:33:34.533831+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/page-cache-trace-replay/actions/workflows/verify.yml"
   }
 ]
