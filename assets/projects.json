@@ -1571,6 +1571,97 @@
     "applicationUrl": "/apps/line-sweep-closest-pair-lab/"
   },
   {
+    "name": "weighted-center-coordinate-board",
+    "title": "Weighted Center Coordinate Board",
+    "description": "Place weighted dots on a plane and see their center and each point’s contribution update.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/weighted-center-coordinate-board",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 519,
+    "image": "assets/screenshots/weighted-center-coordinate-board.webp",
+    "capture": {
+      "name": "weighted-center-coordinate-board",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-06T02:36:41.113596+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/weighted-center-coordinate-board/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/weighted-center-coordinate-board/"
+  },
+  {
+    "name": "contour-saddle-cell-lab",
+    "title": "Contour Saddle Cell Lab",
+    "description": "Set the corner heights of a synthetic cell and inspect how the saddle determines contour connectivity.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/contour-saddle-cell-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 520,
+    "image": "assets/screenshots/contour-saddle-cell-lab.webp",
+    "capture": {
+      "name": "contour-saddle-cell-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-06T02:36:41.462711+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/contour-saddle-cell-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/contour-saddle-cell-lab/"
+  },
+  {
+    "name": "discrete-spring-chain-mode-explorer",
+    "title": "Discrete Spring Chain Mode Explorer",
+    "description": "Change the number of masses and choose a normal mode to see its displacement pattern and frequency.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/discrete-spring-chain-mode-explorer",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 521,
+    "image": "assets/screenshots/discrete-spring-chain-mode-explorer.webp",
+    "capture": {
+      "name": "discrete-spring-chain-mode-explorer",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-06T02:36:42.024239+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/discrete-spring-chain-mode-explorer/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/discrete-spring-chain-mode-explorer/"
+  },
+  {
+    "name": "folding-bin-hinge-stop-check",
+    "title": "Folding Bin Hinge Stop Check",
+    "description": "Compose synthetic hinge angle ranges and compare allowed orientations across linked panels.",
+    "languages": [
+      "F#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/folding-bin-hinge-stop-check",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 530,
+    "image": "assets/screenshots/folding-bin-hinge-stop-check.webp",
+    "capture": {
+      "name": "folding-bin-hinge-stop-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:36:18.571246+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/folding-bin-hinge-stop-check/actions/workflows/verify.yml"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -5359,6 +5450,72 @@
     "ci": "https://github.com/netcodermike/classroom-desk-supply-balance/actions/workflows/verify.yml"
   },
   {
+    "name": "window-seat-hold-release-audit",
+    "title": "Window Seat Hold Release Audit",
+    "description": "Replay a synthetic reservation log and flag confirmations after a seat hold expired.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/window-seat-hold-release-audit",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 522,
+    "image": "assets/screenshots/window-seat-hold-release-audit.webp",
+    "capture": {
+      "name": "window-seat-hold-release-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:34:29.661795+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/window-seat-hold-release-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "typed-marker-three-way-review",
+    "title": "Typed Marker Three-Way Review",
+    "description": "Compare each key in a synthetic base marker manifest and two edited versions to identify compatible changes and conflicts.",
+    "languages": [
+      "TypeScript"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/typed-marker-three-way-review",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 531,
+    "image": "assets/screenshots/typed-marker-three-way-review.webp",
+    "capture": {
+      "name": "typed-marker-three-way-review",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:36:19.380171+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/typed-marker-three-way-review/actions/workflows/verify.yml"
+  },
+  {
+    "name": "sqlite-paper-stock-slack-check",
+    "title": "SQLite Paper Stock Slack Check",
+    "description": "Join synthetic paper stock to incoming and reserved quantities and report what remains available per stock code.",
+    "languages": [
+      "SQL"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/sqlite-paper-stock-slack-check",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 532,
+    "image": "assets/screenshots/sqlite-paper-stock-slack-check.webp",
+    "capture": {
+      "name": "sqlite-paper-stock-slack-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:36:20.242307+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/sqlite-paper-stock-slack-check/actions/workflows/verify.yml"
+  },
+  {
     "name": "fractal-render-lab",
     "title": "Fractal Render Lab",
     "description": "Explore Mandelbrot views through center/zoom controls and export rendered PNGs.",
@@ -7391,6 +7548,94 @@
     "ci": "https://github.com/netcodermike/clip-label-case-audit/actions/workflows/verify.yml"
   },
   {
+    "name": "transcript-speaker-turn-audit",
+    "title": "Transcript Speaker Turn Audit",
+    "description": "Inspect synthetic transcript segments for overlaps, handoff gaps, and speaking time by narrator.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/transcript-speaker-turn-audit",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 524,
+    "image": "assets/screenshots/transcript-speaker-turn-audit.webp",
+    "capture": {
+      "name": "transcript-speaker-turn-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:34:29.524303+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/transcript-speaker-turn-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "book-exhibit-page-width-check",
+    "title": "Book Exhibit Page Width Check",
+    "description": "Check how far synthetic book spreads can open under a width bound and report remaining space.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/book-exhibit-page-width-check",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 525,
+    "image": "assets/screenshots/book-exhibit-page-width-check.webp",
+    "capture": {
+      "name": "book-exhibit-page-width-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:34:29.874529+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/book-exhibit-page-width-check/actions/workflows/verify.yml"
+  },
+  {
+    "name": "ceramic-glaze-layer-order-audit",
+    "title": "Ceramic Glaze Layer Order Audit",
+    "description": "Compare synthetic recorded stacking orders with planned decorative layers and flag absent or extra layers.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/ceramic-glaze-layer-order-audit",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 527,
+    "image": "assets/screenshots/ceramic-glaze-layer-order-audit.webp",
+    "capture": {
+      "name": "ceramic-glaze-layer-order-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:34:28.884719+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/ceramic-glaze-layer-order-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "quilting-seam-thread-color-check",
+    "title": "Quilting Seam Thread Color Check",
+    "description": "Compare synthetic adjoining panels and count mismatched thread-color tags along their shared seams.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/quilting-seam-thread-color-check",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 528,
+    "image": "assets/screenshots/quilting-seam-thread-color-check.webp",
+    "capture": {
+      "name": "quilting-seam-thread-color-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:34:28.889836+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/quilting-seam-thread-color-check/actions/workflows/verify.yml"
+  },
+  {
     "name": "guitar-chord-desk",
     "title": "Guitar Chord Desk",
     "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
@@ -8826,6 +9071,51 @@
     "ci": "https://github.com/netcodermike/guitar-stand-footprint-allocation/actions/workflows/verify.yml"
   },
   {
+    "name": "rhythm-swing-pair-grid",
+    "title": "Rhythm Swing Pair Grid",
+    "description": "Compare straight and swung timing on a grid and audition the pattern at a chosen tempo.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/rhythm-swing-pair-grid",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 518,
+    "image": "assets/screenshots/rhythm-swing-pair-grid.webp",
+    "capture": {
+      "name": "rhythm-swing-pair-grid",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-06T02:36:40.656954+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/rhythm-swing-pair-grid/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/rhythm-swing-pair-grid/"
+  },
+  {
+    "name": "melody-interval-fold-index",
+    "title": "Melody Interval Fold Index",
+    "description": "Summarize ascending and descending intervals in synthetic note sequences and group octave-equivalent steps.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/melody-interval-fold-index",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 526,
+    "image": "assets/screenshots/melody-interval-fold-index.webp",
+    "capture": {
+      "name": "melody-interval-fold-index",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:34:28.877708+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/melody-interval-fold-index/actions/workflows/verify.yml"
+  },
+  {
     "name": "festival-set-planner",
     "title": "Festival Set Planner",
     "description": "Build a festival itinerary around favorite sets while accounting for walking time between stages.",
@@ -10199,6 +10489,50 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/sqlite-instrument-case-fit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "donation-box-sorting-caps",
+    "title": "Donation Box Sorting Caps",
+    "description": "Sort a synthetic donation manifest into accepted categories under count caps and show deferred items.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/donation-box-sorting-caps",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 523,
+    "image": "assets/screenshots/donation-box-sorting-caps.webp",
+    "capture": {
+      "name": "donation-box-sorting-caps",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:34:29.494816+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/donation-box-sorting-caps/actions/workflows/verify.yml"
+  },
+  {
+    "name": "community-library-bundle-rotation",
+    "title": "Community Library Bundle Rotation",
+    "description": "Allocate synthetic book bundles to waiting groups while honoring capacities and older requests.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/community-library-bundle-rotation",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 529,
+    "image": "assets/screenshots/community-library-bundle-rotation.webp",
+    "capture": {
+      "name": "community-library-bundle-rotation",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-06T02:34:28.867188+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/community-library-bundle-rotation/actions/workflows/verify.yml"
   },
   {
     "name": "surfingcoder-arcade",

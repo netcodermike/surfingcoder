@@ -1,0 +1,189 @@
+const element = id => document.getElementById(id);
+const ns = 'http://www.w3.org/2000/svg';
+const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
+const rad = value => value * Math.PI / 180;
+const deg = value => value * 180 / Math.PI;
+
+function svg(parent, tag, properties = {}, content) {
+  const child = document.createElementNS(ns, tag);
+  for (const [name, value] of Object.entries(properties)) child.setAttribute(name, value);
+  if (content !== undefined) child.textContent = content;
+  parent.append(child);
+  return child;
+}
+
+function stats(entries) {
+  element('stats').replaceChildren(...entries.map(([name, value]) => {
+    const section = document.createElement('div');
+    const term = document.createElement('dt');
+    const description = document.createElement('dd');
+    term.textContent = name;
+    description.textContent = value;
+    section.append(term, description);
+    return section;
+  }));
+}
+
+function table(headings, rows) {
+  const wrapper = document.createElement('div');
+  wrapper.className = 'table-wrap';
+  const result = document.createElement('table');
+  const header = result.createTHead().insertRow();
+  for (const heading of headings) {
+    const cell = document.createElement('th');
+    cell.scope = 'col';
+    cell.textContent = heading;
+    header.append(cell);
+  }
+  const body = result.createTBody();
+  for (const [title, ...values] of rows) {
+    const row = body.insertRow();
+    const key = document.createElement('th');
+    key.scope = 'row';
+    key.textContent = title;
+    row.append(key);
+    for (const value of values) row.insertCell().textContent = value;
+  }
+  wrapper.append(result);
+  element('results').replaceChildren(wrapper);
+}
+
+function pointer(plot, event) {
+  const point = plot.createSVGPoint();
+  point.x = event.clientX;
+  point.y = event.clientY;
+  const transformed = point.matrixTransform(plot.getScreenCTM().inverse());
+  return [transformed.x, transformed.y];
+}
+
+function connect(handler, ids) {
+  for (const id of ids) element(id).addEventListener('input', handler);
+}
+
+function ready() {
+  document.documentElement.dataset.ready = 'true';
+}
+
+export function weightedCenter(points) {
+  let total = 0;
+  let momentX = 0;
+  let momentY = 0;
+  for (const { x, y, weight } of points) {
+    if (![x, y, weight].every(Number.isFinite) || weight < 0) throw new RangeError('Coordinates must be finite and weights nonnegative.');
+    total += weight;
+    momentX += x * weight;
+    momentY += y * weight;
+  }
+  return { total, momentX, momentY, center: total > 0 ? { x: momentX / total, y: momentY / total } : null };
+}
+
+if (typeof document !== 'undefined') {
+  const samples = [{ x: -6, y: 4, weight: 2 }, { x: 5, y: 5, weight: 4 }, { x: -4, y: -5, weight: 3 }];
+  const colors = ['var(--secondary)', 'var(--warm)', '#78aaff', '#f497bb', '#a5bf77', '#e7a281'];
+  const plot = element('plot');
+  const projectX = value => 300 + 14 * value;
+  const projectY = value => 180 - 14 * value;
+  const format = value => new Intl.NumberFormat('en', { maximumFractionDigits: 2 }).format(value);
+  let points;
+  const pointName = index => String.fromCharCode(65 + index);
+
+  function draw() {
+    const { total, momentX, momentY, center } = weightedCenter(points);
+    plot.replaceChildren();
+    for (let coordinate = -10; coordinate <= 10; coordinate += 2) {
+      const px = projectX(coordinate);
+      const py = projectY(coordinate);
+      const className = coordinate === 0 ? 'axis' : 'grid';
+      svg(plot, 'line', { x1: px, x2: px, y1: 40, y2: 320, class: className });
+      svg(plot, 'line', { x1: 160, x2: 440, y1: py, y2: py, class: className });
+      svg(plot, 'text', { x: px, y: 343, 'text-anchor': 'middle', class: 'muted', 'font-size': 13 }, coordinate);
+      svg(plot, 'text', { x: 147, y: py + 4, 'text-anchor': 'end', class: 'muted', 'font-size': 13 }, coordinate);
+    }
+    svg(plot, 'text', { x: 460, y: 184, class: 'muted', 'font-size': 16 }, 'x');
+    svg(plot, 'text', { x: 296, y: 27, class: 'muted', 'font-size': 16 }, 'y');
+    for (const [index, point] of points.entries()) {
+      const cx = projectX(point.x);
+      const cy = projectY(point.y);
+      const radius = Math.max(5, 7 * Math.sqrt(point.weight));
+      svg(plot, 'circle', { cx, cy, r: radius, stroke: colors[index], fill: point.weight > 0 ? colors[index] : 'none', 'fill-opacity': .66, 'stroke-width': 2, class: 'weight-point' });
+      svg(plot, 'text', { x: cx, y: cy - radius - 5, 'text-anchor': 'middle', 'font-size': 14, 'font-weight': 700 }, pointName(index));
+    }
+    if (center) {
+      const x = projectX(center.x);
+      const y = projectY(center.y);
+      svg(plot, 'path', { d: `M ${x-12} ${y} h24 M ${x} ${y-12} v24`, stroke: 'var(--accent)', 'stroke-width': 3, class: 'center-mark' });
+      svg(plot, 'circle', { cx: x, cy: y, r: 7, stroke: 'var(--accent)', fill: 'none', 'stroke-width': 2 });
+    }
+    stats([['Weighted center', center ? `(${format(center.x)}, ${format(center.y)})` : '—'], ['Total weight', format(total)], ['Σ(w·x), Σ(w·y)', `${format(momentX)}, ${format(momentY)}`]]);
+    table(['Point', 'w·x', 'w·y', 'Share'], points.map(({ weight, x, y }, index) => [pointName(index), format(weight*x), format(weight*y), total ? `${format(100*weight/total)}%` : '—']));
+    element('status').textContent = center ? 'The crosshair marks the weighted center.' : 'Add a positive weight to locate the center.';
+  }
+
+  function field(index, labelText, key, min, max) {
+    const label = document.createElement('label');
+    label.textContent = labelText;
+    const input = document.createElement('input');
+    input.id = `point-${index}-${key}`;
+    input.type = 'number';
+    input.step = 'any';
+    input.min = min;
+    input.max = max;
+    input.value = points[index][key];
+    input.addEventListener('input', () => {
+      if (input.value && input.validity.valid) {
+        points[index][key] = input.valueAsNumber;
+        draw();
+      }
+    });
+    input.addEventListener('change', () => { input.value = points[index][key]; });
+    label.append(input);
+    return label;
+  }
+
+  function controls() {
+    element('points').replaceChildren(...points.map((point, index) => {
+      const group = document.createElement('fieldset');
+      const legend = document.createElement('legend');
+      legend.textContent = `Point ${pointName(index)}`;
+      const row = document.createElement('div');
+      row.className = 'point-fields';
+      const remove = document.createElement('button');
+      remove.type = 'button';
+      remove.textContent = 'Remove';
+      remove.setAttribute('aria-label', `Remove point ${pointName(index)}`);
+      remove.addEventListener('click', () => {
+        points.splice(index, 1);
+        controls();
+        element('add').focus();
+      });
+      row.append(field(index, 'x', 'x', -10, 10), field(index, 'y', 'y', -10, 10), field(index, 'Weight', 'weight', 0, 20), remove);
+      group.append(legend, row);
+      return group;
+    }));
+    element('add').disabled = points.length === colors.length;
+    draw();
+  }
+
+  function reset() {
+    points = samples.map(point => ({ ...point }));
+    controls();
+  }
+
+  function add(x = 0, y = 0) {
+    if (points.length === colors.length) return;
+    points.push({ x, y, weight: 1 });
+    controls();
+    element(`point-${points.length - 1}-x`).focus({ preventScroll: true });
+  }
+
+  plot.addEventListener('click', event => {
+    const [px, py] = pointer(plot, event);
+    if (px < 160 || px > 440 || py < 40 || py > 320) return;
+    const snap = value => Math.round(value * 10) / 10;
+    add(snap((px - 300) / 14), snap((180 - py) / 14));
+  });
+  element('add').addEventListener('click', () => add());
+  element('reset').addEventListener('click', reset);
+  reset();
+  ready();
+}

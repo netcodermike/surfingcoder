@@ -1,0 +1,7 @@
+{
+  "name": "window-seat-hold-release-audit",
+  "kind": "terminal",
+  "caption": "Excerpt from an actual sample run using synthetic inputs.",
+  "capture_date": "2026-12-06T02:34:29.661795+00:00",
+  "demo_data": true
+}
