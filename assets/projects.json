@@ -1662,6 +1662,52 @@
     "ci": "https://github.com/netcodermike/folding-bin-hinge-stop-check/actions/workflows/verify.yml"
   },
   {
+    "name": "rational-bezier-weight-lab",
+    "title": "Rational Bézier Weight Lab",
+    "description": "Move quadratic Bézier control points and adjust their weights to see how the curve bends.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/rational-bezier-weight-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 534,
+    "image": "assets/screenshots/rational-bezier-weight-lab.webp",
+    "capture": {
+      "name": "rational-bezier-weight-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-07T05:21:34.715653+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/rational-bezier-weight-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/rational-bezier-weight-lab/"
+  },
+  {
+    "name": "twisted-strip-surface-lab",
+    "title": "Twisted Strip Surface Lab",
+    "description": "Rotate a three-dimensional ribbon with adjustable twists and follow a marker around its edge.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/twisted-strip-surface-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 536,
+    "image": "assets/screenshots/twisted-strip-surface-lab.webp",
+    "capture": {
+      "name": "twisted-strip-surface-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-07T05:21:35.247985+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/twisted-strip-surface-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/twisted-strip-surface-lab/"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -3528,6 +3574,138 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/dial-indicator-repeatability-ledger/actions/workflows/verify.yml"
+  },
+  {
+    "name": "parcel-tare-spread-audit",
+    "title": "Parcel Tare Spread Audit",
+    "description": "Summarize tare variation in synthetic parcel batches and flag readings outside the configured allowance.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/parcel-tare-spread-audit",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 538,
+    "image": "assets/screenshots/parcel-tare-spread-audit.webp",
+    "capture": {
+      "name": "parcel-tare-spread-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:19:11.148389+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/parcel-tare-spread-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "fixture-slot-geometry-check",
+    "title": "Fixture Slot Geometry Check",
+    "description": "Check whether synthetic mounting holes lie within slot and edge tolerances.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/fixture-slot-geometry-check",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 540,
+    "image": "assets/screenshots/fixture-slot-geometry-check.webp",
+    "capture": {
+      "name": "fixture-slot-geometry-check",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:19:31.861198+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/fixture-slot-geometry-check/actions/workflows/verify.yml"
+  },
+  {
+    "name": "drawbridge-log-interval-merge",
+    "title": "Drawbridge Log Interval Merge",
+    "description": "Merge overlapping synthetic bridge closures and report open intervals inside a requested time window.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/drawbridge-log-interval-merge",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 542,
+    "image": "assets/screenshots/drawbridge-log-interval-merge.webp",
+    "capture": {
+      "name": "drawbridge-log-interval-merge",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:17:27.700392+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/drawbridge-log-interval-merge/actions/workflows/verify.yml"
+  },
+  {
+    "name": "solar-log-interval-energy",
+    "title": "Solar Log Interval Energy",
+    "description": "Approximate energy from sampled synthetic solar power readings and report skipped gaps separately.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/solar-log-interval-energy",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 543,
+    "image": "assets/screenshots/solar-log-interval-energy.webp",
+    "capture": {
+      "name": "solar-log-interval-energy",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:17:27.707717+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/solar-log-interval-energy/actions/workflows/verify.yml"
+  },
+  {
+    "name": "trail-surface-segment-rollup",
+    "title": "Trail Surface Segment Rollup",
+    "description": "Aggregate synthetic distance-marked trail segments by surface and find gaps or overlaps.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/trail-surface-segment-rollup",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 544,
+    "image": "assets/screenshots/trail-surface-segment-rollup.webp",
+    "capture": {
+      "name": "trail-surface-segment-rollup",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:17:27.716991+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/trail-surface-segment-rollup/actions/workflows/verify.yml"
+  },
+  {
+    "name": "monotone-response-envelope",
+    "title": "Monotone Response Envelope",
+    "description": "Fit a nondecreasing response to weighted synthetic measurements and report pooled blocks.",
+    "languages": [
+      "C++"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/monotone-response-envelope",
+    "category": "Data & analysis",
+    "featured": false,
+    "order": 545,
+    "image": "assets/screenshots/monotone-response-envelope.webp",
+    "capture": {
+      "name": "monotone-response-envelope",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:20:25.588153+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/monotone-response-envelope/actions/workflows/verify.yml"
   },
   {
     "name": "coinbase-ladder",
@@ -7636,6 +7814,73 @@
     "ci": "https://github.com/netcodermike/quilting-seam-thread-color-check/actions/workflows/verify.yml"
   },
   {
+    "name": "oblique-projection-drawing-board",
+    "title": "Oblique Projection Drawing Board",
+    "description": "Turn a three-dimensional stack of blocks into an oblique drawing with adjustable depth angle and scale.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/oblique-projection-drawing-board",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 533,
+    "image": "assets/screenshots/oblique-projection-drawing-board.webp",
+    "capture": {
+      "name": "oblique-projection-drawing-board",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-07T05:21:34.450545+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/oblique-projection-drawing-board/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/oblique-projection-drawing-board/"
+  },
+  {
+    "name": "call-sheet-scene-continuity",
+    "title": "Call Sheet Scene Continuity",
+    "description": "Check a synthetic shooting schedule for costume and prop state discontinuities between adjoining scenes.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/call-sheet-scene-continuity",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 541,
+    "image": "assets/screenshots/call-sheet-scene-continuity.webp",
+    "capture": {
+      "name": "call-sheet-scene-continuity",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:17:27.683476+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/call-sheet-scene-continuity/actions/workflows/verify.yml"
+  },
+  {
+    "name": "paper-fold-stack-index",
+    "title": "Paper Fold Stack Index",
+    "description": "Track labeled paper panels through a stack of left and right simulated folds.",
+    "languages": [
+      "Java"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/paper-fold-stack-index",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 546,
+    "image": "assets/screenshots/paper-fold-stack-index.webp",
+    "capture": {
+      "name": "paper-fold-stack-index",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:20:26.903595+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/paper-fold-stack-index/actions/workflows/verify.yml"
+  },
+  {
     "name": "guitar-chord-desk",
     "title": "Guitar Chord Desk",
     "description": "Explore major, minor, and dominant seventh guitar chords with open and movable voicings, note labels, synthesized strums, and text export.",
@@ -9116,6 +9361,29 @@
     "ci": "https://github.com/netcodermike/melody-interval-fold-index/actions/workflows/verify.yml"
   },
   {
+    "name": "sample-and-hold-filter-step-lab",
+    "title": "Sample-and-Hold Filter Step Lab",
+    "description": "Compare held samples of a square wave with the output of a one-pole low-pass filter and measure the response time.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/sample-and-hold-filter-step-lab",
+    "category": "Music & audio",
+    "featured": false,
+    "order": 535,
+    "image": "assets/screenshots/sample-and-hold-filter-step-lab.webp",
+    "capture": {
+      "name": "sample-and-hold-filter-step-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-07T05:21:34.988465+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/sample-and-hold-filter-step-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/sample-and-hold-filter-step-lab/"
+  },
+  {
     "name": "festival-set-planner",
     "title": "Festival Set Planner",
     "description": "Build a festival itinerary around favorite sets while accounting for walking time between stages.",
@@ -10535,6 +10803,28 @@
     "ci": "https://github.com/netcodermike/community-library-bundle-rotation/actions/workflows/verify.yml"
   },
   {
+    "name": "garden-station-rotation-board",
+    "title": "Garden Station Rotation Board",
+    "description": "Build a synthetic garden shift rotation that respects volunteer availability and balances assignments.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/garden-station-rotation-board",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 539,
+    "image": "assets/screenshots/garden-station-rotation-board.webp",
+    "capture": {
+      "name": "garden-station-rotation-board",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:19:11.042986+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/garden-station-rotation-board/actions/workflows/verify.yml"
+  },
+  {
     "name": "surfingcoder-arcade",
     "title": "SurfingCoder Arcade",
     "description": "Collect pearls through reef mazes in Surf Break, throw boards at diving sea creatures in Barrel Patrol, or open a compatible MAME ROM ZIP in your browser.",
@@ -11680,6 +11970,28 @@
     "ci": "https://github.com/netcodermike/tabletop-trick-history-audit/actions/workflows/verify.yml"
   },
   {
+    "name": "rolling-scorecard-handicap",
+    "title": "Rolling Scorecard Handicap",
+    "description": "Compute a rolling adjustment for a synthetic casual league from a configurable subset of recent scores.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/rolling-scorecard-handicap",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 537,
+    "image": "assets/screenshots/rolling-scorecard-handicap.webp",
+    "capture": {
+      "name": "rolling-scorecard-handicap",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:19:11.148389+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/rolling-scorecard-handicap/actions/workflows/verify.yml"
+  },
+  {
     "name": "linux-backup-server",
     "title": "Linux Backup Vault",
     "description": "Store client-encrypted folder backups in a self-hosted content-addressed vault, list snapshots, and restore files with verified hashes.",
@@ -12316,5 +12628,27 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/page-cache-trace-replay/actions/workflows/verify.yml"
+  },
+  {
+    "name": "offline-folder-shape-audit",
+    "title": "Offline Folder Shape Audit",
+    "description": "Check synthetic project tree listings for Windows and Linux filename portability issues.",
+    "languages": [
+      "PowerShell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/offline-folder-shape-audit",
+    "category": "Systems & Linux",
+    "featured": false,
+    "order": 547,
+    "image": "assets/screenshots/offline-folder-shape-audit.webp",
+    "capture": {
+      "name": "offline-folder-shape-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-07T05:20:29.672305+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/offline-folder-shape-audit/actions/workflows/verify.yml"
   }
 ]
