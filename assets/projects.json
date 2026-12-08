@@ -1708,6 +1708,97 @@
     "applicationUrl": "/apps/twisted-strip-surface-lab/"
   },
   {
+    "name": "river-cross-section-area-lab",
+    "title": "River Cross-Section Area Lab",
+    "description": "Place depth samples and compare area estimates across a synthetic stream section.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/river-cross-section-area-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 548,
+    "image": "assets/screenshots/river-cross-section-area-lab.webp",
+    "capture": {
+      "name": "river-cross-section-area-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-08T02:43:36.540718+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/river-cross-section-area-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/river-cross-section-area-lab/"
+  },
+  {
+    "name": "phase-wrap-reconstruction-lab",
+    "title": "Phase Wrap Reconstruction Lab",
+    "description": "Adjust phase slope and sample spacing to see when nearest-step unwrapping recovers the original signal.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/phase-wrap-reconstruction-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 550,
+    "image": "assets/screenshots/phase-wrap-reconstruction-lab.webp",
+    "capture": {
+      "name": "phase-wrap-reconstruction-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-08T02:43:37.072340+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/phase-wrap-reconstruction-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/phase-wrap-reconstruction-lab/"
+  },
+  {
+    "name": "rectangle-billiards-unfolding-lab",
+    "title": "Rectangle Billiards Unfolding Lab",
+    "description": "Trace a bouncing ball in a rectangle and compare it with a straight line through reflected copies.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/rectangle-billiards-unfolding-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 551,
+    "image": "assets/screenshots/rectangle-billiards-unfolding-lab.webp",
+    "capture": {
+      "name": "rectangle-billiards-unfolding-lab",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-08T02:43:37.259135+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/rectangle-billiards-unfolding-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/rectangle-billiards-unfolding-lab/"
+  },
+  {
+    "name": "fern-frond-simulation-count",
+    "title": "Fern Frond Simulation Count",
+    "description": "Summarize a finite synthetic branching pattern by tier, taper cutoff, and counted tips.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/fern-frond-simulation-count",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 556,
+    "image": "assets/screenshots/fern-frond-simulation-count.webp",
+    "capture": {
+      "name": "fern-frond-simulation-count",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:39:51.595031+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/fern-frond-simulation-count/actions/workflows/verify.yml"
+  },
+  {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
     "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
@@ -5694,6 +5785,50 @@
     "ci": "https://github.com/netcodermike/sqlite-paper-stock-slack-check/actions/workflows/verify.yml"
   },
   {
+    "name": "drawing-lock-revision-audit",
+    "title": "Drawing Lock Revision Audit",
+    "description": "Trace synthetic revision claims and report releases or check-ins that violate the recorded editor lock.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/drawing-lock-revision-audit",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 554,
+    "image": "assets/screenshots/drawing-lock-revision-audit.webp",
+    "capture": {
+      "name": "drawing-lock-revision-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:41:41.995245+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/drawing-lock-revision-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "call-number-range-splitter",
+    "title": "Call Number Range Splitter",
+    "description": "Split an ordered synthetic shelf index into labeled sections without breaking same-prefix groups.",
+    "languages": [
+      "TypeScript"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/call-number-range-splitter",
+    "category": "Work & productivity",
+    "featured": false,
+    "order": 561,
+    "image": "assets/screenshots/call-number-range-splitter.webp",
+    "capture": {
+      "name": "call-number-range-splitter",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:39:57.925640+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/call-number-range-splitter/actions/workflows/verify.yml"
+  },
+  {
     "name": "fractal-render-lab",
     "title": "Fractal Render Lab",
     "description": "Explore Mandelbrot views through center/zoom controls and export rendered PNGs.",
@@ -7879,6 +8014,73 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/paper-fold-stack-index/actions/workflows/verify.yml"
+  },
+  {
+    "name": "truchet-tile-flow-studio",
+    "title": "Truchet Tile Flow Studio",
+    "description": "Rotate arc tiles to connect paths and inspect shared edges, open chains, and closed loops.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web",
+    "url": "https://github.com/netcodermike/truchet-tile-flow-studio",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 549,
+    "image": "assets/screenshots/truchet-tile-flow-studio.webp",
+    "capture": {
+      "name": "truchet-tile-flow-studio",
+      "kind": "runtime",
+      "caption": "Browser capture of the running application.",
+      "capture_date": "2026-12-08T02:43:36.817705+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/truchet-tile-flow-studio/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/truchet-tile-flow-studio/"
+  },
+  {
+    "name": "rehearsal-cue-frame-index",
+    "title": "Rehearsal Cue Frame Index",
+    "description": "Convert synthetic frame cues into elapsed times and flag clips whose cue ranges overlap.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/rehearsal-cue-frame-index",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 555,
+    "image": "assets/screenshots/rehearsal-cue-frame-index.webp",
+    "capture": {
+      "name": "rehearsal-cue-frame-index",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:41:41.995245+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/rehearsal-cue-frame-index/actions/workflows/verify.yml"
+  },
+  {
+    "name": "spoken-verse-stress-template",
+    "title": "Spoken Verse Stress Template",
+    "description": "Compare manually annotated stresses in synthetic lines with a chosen repeating meter.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/spoken-verse-stress-template",
+    "category": "Creative tools",
+    "featured": false,
+    "order": 558,
+    "image": "assets/screenshots/spoken-verse-stress-template.webp",
+    "capture": {
+      "name": "spoken-verse-stress-template",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:39:51.610801+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/spoken-verse-stress-template/actions/workflows/verify.yml"
   },
   {
     "name": "guitar-chord-desk",
@@ -10825,6 +11027,94 @@
     "ci": "https://github.com/netcodermike/garden-station-rotation-board/actions/workflows/verify.yml"
   },
   {
+    "name": "lending-return-grace-calendar",
+    "title": "Lending Return Grace Calendar",
+    "description": "Compute a synthetic tool library’s return deadlines after excluding specified closed dates.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/lending-return-grace-calendar",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 552,
+    "image": "assets/screenshots/lending-return-grace-calendar.webp",
+    "capture": {
+      "name": "lending-return-grace-calendar",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:41:42.043851+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/lending-return-grace-calendar/actions/workflows/verify.yml"
+  },
+  {
+    "name": "shared-coupon-expiry-plan",
+    "title": "Shared Coupon Expiry Plan",
+    "description": "Assign synthetic vouchers to scheduled activities before expiration while preserving more flexible vouchers.",
+    "languages": [
+      "C#"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/shared-coupon-expiry-plan",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 553,
+    "image": "assets/screenshots/shared-coupon-expiry-plan.webp",
+    "capture": {
+      "name": "shared-coupon-expiry-plan",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:41:42.027912+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/shared-coupon-expiry-plan/actions/workflows/verify.yml"
+  },
+  {
+    "name": "plant-marker-spacing-audit",
+    "title": "Plant Marker Spacing Audit",
+    "description": "Find pairs of synthetic garden markers whose separation is below a supplied clearance.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/plant-marker-spacing-audit",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 557,
+    "image": "assets/screenshots/plant-marker-spacing-audit.webp",
+    "capture": {
+      "name": "plant-marker-spacing-audit",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:39:51.610801+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/plant-marker-spacing-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "receipt-rounding-reconciliation",
+    "title": "Receipt Rounding Reconciliation",
+    "description": "Compare per-line and per-receipt tax rounding on synthetic receipts using decimal arithmetic.",
+    "languages": [
+      "Python"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/receipt-rounding-reconciliation",
+    "category": "Everyday apps",
+    "featured": false,
+    "order": 559,
+    "image": "assets/screenshots/receipt-rounding-reconciliation.webp",
+    "capture": {
+      "name": "receipt-rounding-reconciliation",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:39:51.610801+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/receipt-rounding-reconciliation/actions/workflows/verify.yml"
+  },
+  {
     "name": "surfingcoder-arcade",
     "title": "SurfingCoder Arcade",
     "description": "Collect pearls through reef mazes in Surf Break, throw boards at diving sea creatures in Barrel Patrol, or open a compatible MAME ROM ZIP in your browser.",
@@ -12650,5 +12940,49 @@
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/offline-folder-shape-audit/actions/workflows/verify.yml"
+  },
+  {
+    "name": "edition-digest-parity",
+    "title": "Edition Digest Parity",
+    "description": "Compare two synthetic content inventories to distinguish changed files, unchanged files, and digest matches at different paths.",
+    "languages": [
+      "Shell"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/edition-digest-parity",
+    "category": "Systems & Linux",
+    "featured": false,
+    "order": 560,
+    "image": "assets/screenshots/edition-digest-parity.webp",
+    "capture": {
+      "name": "edition-digest-parity",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:39:57.312888+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/edition-digest-parity/actions/workflows/verify.yml"
+  },
+  {
+    "name": "sqlite-archive-window-growth",
+    "title": "SQLite Archive Window Growth",
+    "description": "Track the rolling storage footprint of the latest synthetic local snapshots in each archive group.",
+    "languages": [
+      "SQL"
+    ],
+    "platform": "Cross-platform CLI",
+    "url": "https://github.com/netcodermike/sqlite-archive-window-growth",
+    "category": "Systems & Linux",
+    "featured": false,
+    "order": 562,
+    "image": "assets/screenshots/sqlite-archive-window-growth.webp",
+    "capture": {
+      "name": "sqlite-archive-window-growth",
+      "kind": "terminal",
+      "caption": "Excerpt from an actual sample run using synthetic inputs.",
+      "capture_date": "2026-12-08T02:39:58.603679+00:00",
+      "demo_data": true
+    },
+    "ci": "https://github.com/netcodermike/sqlite-archive-window-growth/actions/workflows/verify.yml"
   }
 ]

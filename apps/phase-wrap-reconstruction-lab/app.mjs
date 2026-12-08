@@ -1,0 +1,132 @@
+const element = id => document.getElementById(id);
+const ns = 'http://www.w3.org/2000/svg';
+
+function svg(parent, tag, properties = {}, content) {
+  const child = document.createElementNS(ns, tag);
+  for (const [name, value] of Object.entries(properties)) child.setAttribute(name, value);
+  if (content !== undefined) child.textContent = content;
+  parent.append(child);
+  return child;
+}
+
+function stats(entries) {
+  element('stats').replaceChildren(...entries.map(([name, value]) => {
+    const section = document.createElement('div');
+    const term = document.createElement('dt');
+    const description = document.createElement('dd');
+    term.textContent = name;
+    description.textContent = value;
+    section.append(term, description);
+    return section;
+  }));
+}
+
+function connect(handler, ids) {
+  for (const id of ids) element(id).addEventListener('input', handler);
+}
+
+function ready() {
+  document.documentElement.dataset.ready = 'true';
+}
+
+export function wrapDegrees(angle) {
+  return ((angle + 180) % 360 + 360) % 360 - 180;
+}
+
+export function unwrapDegrees(samples) {
+  if (!samples.every(Number.isFinite)) throw new RangeError('Provide finite phase angles.');
+  const result = [];
+  for (const [index, sample] of samples.entries()) {
+    const wrapped = wrapDegrees(sample);
+    result.push(index === 0 ? wrapped : result[index - 1] + wrapDegrees(wrapped - wrapDegrees(samples[index - 1])));
+  }
+  return result;
+}
+
+export function sampleRamp(slope, spacing, count = 9) {
+  if (!Number.isFinite(slope) || !Number.isFinite(spacing) || spacing <= 0 ||
+      !Number.isInteger(count) || count < 2 || count > 2000 || !Number.isFinite(slope * spacing * count)) {
+    throw new RangeError('Provide a finite slope, positive spacing, and two to 2,000 samples.');
+  }
+  const samples = Array.from({ length: count }, (_, index) => {
+    const position = index * spacing;
+    return { position, original: slope * position, wrapped: wrapDegrees(slope * position) };
+  });
+  const reconstructed = unwrapDegrees(samples.map(sample => sample.wrapped));
+  return samples.map((sample, index) => ({ ...sample, estimate: reconstructed[index] }));
+}
+
+if (typeof document !== 'undefined') {
+  const plot = element('plot');
+  const degrees = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 });
+  const ids = ['slope', 'spacing'];
+  const x = (index, total) => 74 + index * 481 / (total - 1);
+  const wrapY = phase => 282 - phase * 34 / 180;
+
+  function line(x1, y1, x2, y2, properties) {
+    svg(plot, 'line', { x1, y1, x2, y2, ...properties });
+  }
+
+  function update() {
+    const [slope, spacing] = ids.map(id => element(id).valueAsNumber);
+    const actualStep = slope * spacing;
+    const step = wrapDegrees(actualStep);
+    const showOriginal = element('original').checked;
+    const points = sampleRamp(slope, spacing);
+    const bounds = points.flatMap(point => showOriginal ? [point.estimate, point.original] : [point.estimate]);
+    const peak = Math.max(180, ...bounds.map(Math.abs));
+    const limit = Math.ceil(peak / 180) * 180;
+    const y = phase => 129 - phase / limit * 74;
+    const position = index => x(index, points.length);
+    const maximum = position(points.length - 1);
+    element('slope-value').value = degrees.format(slope) + '°/unit';
+    element('spacing-value').value = spacing + ' units';
+
+    plot.replaceChildren();
+    const legend = (label, start, color, dash) => {
+      line(start, 28, start + 25, 28, { stroke: color, 'stroke-width': 3, 'stroke-dasharray': dash });
+      svg(plot, 'text', { x: start + 33, y: 33, 'font-size': 15 }, label);
+    };
+    if (showOriginal) legend('Original phase', 74, 'var(--secondary)', '6 4');
+    legend('Unwrapped estimate', showOriginal ? 286 : 74, 'var(--accent)', 'none');
+    for (const phase of [-limit, 0, limit]) {
+      line(position(0), y(phase), maximum, y(phase), { class: phase === 0 ? 'axis' : 'grid' });
+      svg(plot, 'text', { x: 65, y: y(phase) + 5, 'text-anchor': 'end', 'font-size': 14, class: 'muted' }, degrees.format(phase) + '°');
+    }
+    svg(plot, 'text', { x: 74, y: 229, 'font-size': 15, class: 'warm-text' }, 'Samples received, wrapped');
+    for (const phase of [-180, 0, 180]) {
+      line(position(0), wrapY(phase), maximum, wrapY(phase), { class: 'grid' });
+      svg(plot, 'text', { x: 65, y: wrapY(phase) + 5, 'text-anchor': 'end', 'font-size': 14, class: 'muted' }, phase + '°');
+    }
+    for (const [index, point] of points.entries()) {
+      const px = position(index);
+      line(px, 55, px, 203, { class: 'grid' });
+      line(px, 248, px, 316, { class: 'grid' });
+      const dot = svg(plot, 'circle', { cx: px, cy: wrapY(point.wrapped), r: 5, fill: 'var(--warm)', class: 'wrapped-sample' });
+      svg(dot, 'title', {}, `${degrees.format(point.wrapped)}° at ${degrees.format(point.position)} units`);
+      if (index % 2 === 0) svg(plot, 'text', { x: px, y: 335, 'text-anchor': 'middle', 'font-size': 14, class: 'muted' }, point.position);
+    }
+    svg(plot, 'text', { x: 315, y: 353, 'text-anchor': 'middle', 'font-size': 14 }, 'Position (units)');
+    const series = (key, color, dash) => svg(plot, 'polyline', {
+      points: points.map((point, index) => `${position(index)},${y(point[key])}`).join(' '),
+      class: key, fill: 'none', stroke: color, 'stroke-width': 3, 'stroke-dasharray': dash,
+    });
+    series('estimate', 'var(--accent)', 'none');
+    if (showOriginal) series('original', 'var(--secondary)', '6 6');
+    stats([['True step', degrees.format(actualStep) + '°'], ['Inferred step', degrees.format(step) + '°'],
+      ['End error', degrees.format(points.at(-1).estimate - points.at(-1).original) + '°']]);
+    element('status').textContent = Math.abs(actualStep) < 180 ? 'The nearest-step estimate recovers the synthetic phase.' :
+      'This spacing makes the phase ambiguous. A different phase slope fits the same wrapped observations.';
+  }
+
+  connect(update, [...ids, 'original']);
+  for (const [button, slope, spacing] of [['reliable', 105, 1.25], ['alias', 185, 1.75]]) {
+    element(button).addEventListener('click', () => {
+      element('slope').value = slope;
+      element('spacing').value = spacing;
+      update();
+    });
+  }
+  update();
+  ready();
+}
