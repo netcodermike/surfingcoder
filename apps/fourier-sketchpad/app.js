@@ -112,14 +112,32 @@ function nearest(sites,x,y){
   const distances=sites.map(([a,b])=>Math.hypot(a-x,b-y));
   return {index:distances.indexOf(Math.min(...distances)),distances};
 }
+const harmonicKeys = range(5).map(index => 'a' + index);
+
+export function harmonicWeights(options) {
+  const weights = harmonicKeys.map(key => options[key]);
+  if (!weights.every(Number.isFinite)) throw new RangeError('Set all five harmonic coefficients.');
+  return weights;
+}
+
 export const app={
  title:'Fourier Sketchpad',description:'Combine sinusoidal harmonics and inspect the waveform and its frequency spectrum.',
- controls:range(5).map(i=>slider('a'+i,'Harmonic '+(i+1),[1,0,.42,0,.24][i],-1.5,1.5,.01)),
+ controls:[...harmonicKeys.map((key,i)=>slider(key,'Harmonic '+(i+1),[1,0,.42,0,.24][i],-1.5,1.5,.01)),
+   select('display','Waveform display','sum',[['sum','Combined only'],['terms','Combined and individual terms']])],
  method:'The waveform is the sum of the chosen sine terms. The spectrum shows the magnitude of each coefficient. A negative coefficient reverses that sine term.',
  check(){expect(near(harmonics([1,2],Math.PI/2),1)&&near(harmonics([0,2],Math.PI/4),2),'Fourier synthesis');},
  render(p,opt){
-   const a=Object.values(opt);
-   chart(p,'Combined waveform',[{name:'Sum of harmonics',points:range(257).map(i=>[i/256,harmonics(a,i/256*2*Math.PI)])}],{xLabel:'Cycles',yLabel:'Amplitude'});
-   chart(p,'Frequency spectrum',a.map((v,i)=>({name:'Harmonic '+(i+1),points:[[i+1,0],[i+1,Math.abs(v)]]})),{xLabel:'Harmonic number',yLabel:'Magnitude',yBounds:[0,1.5],xBounds:[.5,5.5]});
+   const a = harmonicWeights(opt);
+   const waveform = callback => range(257).map(i => [i/256, callback(i/256 * 2 * Math.PI)]);
+   const terms = opt.display === 'terms' ? a.flatMap((weight, index) => weight === 0 ? [] : [{
+     name: 'Harmonic ' + (index + 1),
+     color: colors[(index + 1) % colors.length],
+     points: waveform(angle => weight * Math.sin((index + 1) * angle)),
+   }]) : [];
+   chart(p,'Combined waveform',[...terms,{name:'Sum of harmonics',color:colors[0],points:waveform(angle => harmonics(a,angle))}],{xLabel:'Cycles',yLabel:'Amplitude'});
+   badge(p,'RMS amplitude · ' + fmt(Math.hypot(...a) / Math.sqrt(2)));
+   chart(p,'Frequency spectrum',a.map((v,i)=>({name:'Harmonic '+(i+1),points:[[i+1,0],[i+1,Math.abs(v)]]})),{
+     xLabel:'Harmonic number',yLabel:'Magnitude',yBounds:[0,1.5],xBounds:[.5,5.5],xTicks:[1,2,3,4,5],
+   });
  }
 };

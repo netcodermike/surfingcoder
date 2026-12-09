@@ -56,13 +56,13 @@ export function stackCells(profile, bridge = false) {
   const cells = profile.flatMap((row, z) => row.flatMap((height, x) =>
     Array.from({ length: height }, (_, y) => [x, y, z])));
   if (bridge) cells.push([1, 2, 0], [2, 2, 0], [1, 2, 1], [2, 2, 1]);
-  return cells;
+  return [...new Map(cells.map(cell => [cell.join(','), cell])).values()];
 }
 
 export function visibleFaces(cells) {
-  const space = new Set(cells.map(cell => cell.join(',')));
+  const space = new Map(cells.map(cell => [cell.join(','), cell]));
   const faces = [];
-  const order = [...cells].sort((a, b) => b[2] - a[2] || a[1] - b[1] || a[0] - b[0]);
+  const order = [...space.values()].sort((a, b) => b[2] - a[2] || a[1] - b[1] || a[0] - b[0]);
   for (const [x, y, z] of order) {
     const right = x + 1;
     const top = y + 1;
@@ -82,7 +82,7 @@ export function visibleFaces(cells) {
 
 if (typeof document !== 'undefined') {
   const plot = element('plot');
-  const ids = ['stack', 'angle', 'depth'];
+  const ids = ['stack', 'angle', 'depth', 'faces'];
   const faceColor = { front: 'var(--accent)', top: 'var(--warm)', right: 'var(--secondary)' };
   const tint = { front: 32, top: 61, right: 44 };
   const fixed = value => value.toFixed(2);
@@ -91,6 +91,7 @@ if (typeof document !== 'undefined') {
     const stack = element('stack').value;
     const angle = element('angle').valueAsNumber;
     const ratio = element('depth').valueAsNumber;
+    const faceFilter = element('faces').value;
     element('angle-value').value = angle + '°';
     element('depth-value').value = fixed(ratio) + '×';
     const cells = stackCells(stacks[stack], stack === 'bridge');
@@ -109,6 +110,7 @@ if (typeof document !== 'undefined') {
     }
     for (const { side, corners } of visibleFaces(cells)) {
       if (side !== 'front' && ratio === 0) continue;
+      if (faceFilter !== 'all' && faceFilter !== side) continue;
       const points = corners.map(project).map(pair => pair.join(',')).join(' ');
       svg(plot, 'polygon', {
         points, class: 'block-face ' + side,
@@ -128,7 +130,9 @@ if (typeof document !== 'undefined') {
     svg(plot, 'circle', { cx: axisX, cy: axisY, r: 3.5, fill: 'var(--text)' });
 
     stats([['Blocks', String(cells.length)], ['Depth offset · x', fixed(xUnit) + ' units'], ['Depth offset · y', fixed(yUnit) + ' units']]);
-    element('status').textContent = ratio === 0 ? 'Zero depth scale shows the front elevation.' :
+    element('status').textContent = ratio === 0 && ['top', 'right'].includes(faceFilter) ?
+      'At zero depth, the selected faces have no visible area.' :
+      ratio === 0 ? 'Zero depth scale shows the front elevation.' :
       'Front faces keep their dimensions. The depth direction uses a ' + fixed(ratio) + '× scale at ' + angle + '°.';
   }
 

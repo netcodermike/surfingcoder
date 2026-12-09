@@ -66,21 +66,27 @@ function watchControls(draw) {
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', draw);
   draw();
+  document.documentElement.dataset.ready = 'true';
 }
 
 export function imageForLens(distance, focalLength, objectHeight) {
   if (![distance, focalLength, objectHeight].every(Number.isFinite) || distance <= 0 ||
       focalLength === 0 || objectHeight <= 0) throw RangeError('Enter positive distances and a nonzero focal length.');
   if (distance === focalLength) return { kind: 'at infinity', distance: null, magnification: null, height: null };
-  const location = distance * focalLength / (distance - focalLength);
-  const magnification = -location / distance;
-  return { kind: location < 0 ? 'virtual' : 'real', distance: location, magnification, height: magnification * objectHeight };
+  const outside = distance >= Math.abs(focalLength);
+  const ratio = outside ? focalLength / distance : distance / focalLength;
+  const shift = (distance - focalLength) / (outside ? distance : focalLength);
+  const denominator = Number.isFinite(shift) ? shift : outside ? 1 - ratio : ratio - 1;
+  const location = (outside ? focalLength : distance) / denominator;
+  const magnification = -(outside ? ratio : 1) / denominator;
+  return { kind: focalLength > 0 && distance > focalLength ? 'real' : 'virtual',
+    distance: location, magnification, height: magnification * objectHeight };
 }
 
 if (typeof document !== 'undefined') watchControls(() => {
   const distance = get('distance').valueAsNumber;
   const focal = get('focal').valueAsNumber * (get('lens-kind').value === 'diverging' ? -1 : 1);
-  const objectHeight = 5;
+  const objectHeight = get('height').valueAsNumber;
   const image = imageForLens(distance, focal, objectHeight);
   const chart = plot({ xMin: -80, xMax: 80, yMin: -18, yMax: 18,
     xTicks: values(-80, 80, 8), yTicks: values(-18, 18, 6),
@@ -110,8 +116,10 @@ if (typeof document !== 'undefined') watchControls(() => {
   }
   get('distance-value').value = distance + ' cm';
   get('focal-value').value = focal + ' cm';
+  get('height-value').value = objectHeight + ' cm';
   writeStats([['Image type', image.kind], ['Image position', image.distance === null ? '∞' : image.distance.toFixed(1) + ' cm'],
-    ['Magnification', image.magnification === null ? '—' : image.magnification.toFixed(2) + '×']]);
+    ['Magnification', image.magnification === null ? '—' : image.magnification.toFixed(2) + '×'],
+    ['Image height', image.height === null ? '—' : image.height.toFixed(2) + ' cm']]);
   get('reading').textContent = image.kind === 'at infinity' ? 'The outgoing rays are parallel.'
     : image.kind === 'virtual' ? `The dashed extensions meet on the object side.${inFrame ? '' : ' The image lies outside the plotted window.'}`
     : `The refracted rays meet on the far side of the lens.${inFrame ? '' : ' The image lies outside the plotted window.'}`;

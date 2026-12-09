@@ -112,7 +112,8 @@
     <section class="panel settings" aria-label="Experiment controls">
       <h2>Controls</h2>
       <label>Rim width<output id="width-value"></output><input id="width" type="range" min="6" max="16" step="0.5" value="12"></label><label>Rim depth<output id="depth-value"></output><input id="depth" type="range" min="1" max="5" step="0.25" value="3"></label><label>Ray count<output id="rays-value"></output><input id="rays" type="range" min="3" max="9" step="2" value="7"></label><label class="check"><input id="guide" type="checkbox" checked> Show focal guide</label>
-      <details><summary>How it works</summary><p>In this ideal two-dimensional model the mirror has vertex at the origin. Width is measured between rim points and depth from the rim down to the vertex. The focal distance is width squared divided by sixteen times depth. Reflected directions come from the local surface normal.</p></details>
+      <label>Incident ray tilt<output id="tilt-value"></output><input type="range" id="tilt" min="-12" max="12" step="1" value="0"></label>
+      <details><summary>How it works</summary><p>The mirror vertex is at the origin. The focal distance is width squared divided by sixteen times depth. Reflected directions come from the local surface normal. Tilt the incoming bundle to compare its spread with the on-axis focus.</p></details>
     </section>
   </div>
 </main>

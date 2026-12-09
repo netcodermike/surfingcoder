@@ -108,9 +108,10 @@
     <section class="panel stage" aria-label="Project workspace">
       <canvas width="760" height="410" aria-label="Light transmission diagram and curve"></canvas>
       <p id="reading" role="status"></p>
+      <p id="target-reading"></p>
     </section>
     <section class="panel controls" aria-label="Controls">
-      <form id="settings"><label for="angle">Relative angle (degrees)<output id="angle-value" for="angle"></output><input id="angle" type="range" min="0" max="180" step="1" value="35"></label><label for="incoming">Input intensity (%)<output id="incoming-value" for="incoming"></output><input id="incoming" type="range" min="10" max="100" step="1" value="100"></label><p>The input is already polarized. Rotate the second filter to see how quickly it blocks the light.</p></form>
+      <form id="settings"><label for="angle">Relative angle (degrees)<output id="angle-value" for="angle"></output><input id="angle" type="range" min="0" max="180" step="1" value="35"></label><label for="incoming">Input intensity (%)<output id="incoming-value" for="incoming"></output><input id="incoming" type="range" min="10" max="100" step="1" value="100"></label><label for="transmission-target">Target fraction of input<output id="target-value"></output><input id="transmission-target" type="range" min="0" max="100" step="1" value="50"></label><p>The dashed line marks a target transmission. The purple dots show the angles that reach it.</p></form>
     </section>
   </div>
 </main>

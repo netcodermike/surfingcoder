@@ -16,10 +16,21 @@ export function fraction(numerator, denominator) {
 }
 
 export function compare(a, b) {
+  a = fraction(a?.numerator, a?.denominator);
+  b = fraction(b?.numerator, b?.denominator);
   const denominator = a.denominator * b.denominator / gcd(a.denominator, b.denominator);
   const first = a.numerator * (denominator / a.denominator);
   const second = b.numerator * (denominator / b.denominator);
   return { denominator, converted: [first, second], order: Math.sign(first - second) };
+}
+
+export function segmentBetween(a, b) {
+  const { denominator, converted: [left, right] } = compare(a, b);
+  const reduce = (top, bottom) => {
+    const common = gcd(top, bottom);
+    return [top / common, bottom / common];
+  };
+  return { gap: reduce(Math.abs(left - right), denominator), midpoint: reduce(left + right, 2 * denominator) };
 }
 
 export const examples = { equal: [2, 3, 4, 6], negative: [-3, 4, 1, 2], close: [4, 7, 5, 9] };
@@ -43,6 +54,7 @@ if (typeof document !== 'undefined') {
   function render() {
     svg.replaceChildren();
     get('stats').replaceChildren();
+    get('results').textContent = '';
     try {
       const numbers = ids.map(id => get(id).valueAsNumber);
       const pair = [fraction(numbers[0], numbers[1]), fraction(numbers[2], numbers[3])];
@@ -66,6 +78,14 @@ if (typeof document !== 'undefined') {
         const x = project(value);
         line(x, axisY - 7, x, axisY + 7, { stroke: 'var(--muted)', 'stroke-width': value === 0 ? 3 : 1.5 });
         draw('text', { x, y: 207, class: 'muted', 'font-size': 14, 'text-anchor': 'middle' }, format(value));
+      }
+      if (get('show-segment').checked) {
+        const { gap, midpoint } = segmentBetween(...pair);
+        const [first, second] = pair.map(item => project(item.value));
+        line(first, axisY - 22, second, axisY - 22, { stroke: 'var(--warm)', 'stroke-width': 3, class: 'fraction-gap' });
+        draw('circle', { cx: project(midpoint[0] / midpoint[1]), cy: axisY - 22, r: 5,
+          fill: 'var(--warm)', class: 'fraction-midpoint' });
+        get('results').textContent = 'Exact gap ' + notation(gap) + ' · Midpoint ' + notation(midpoint);
       }
       pair.forEach((item, index) => {
         const x = project(item.value);
@@ -103,6 +123,7 @@ if (typeof document !== 'undefined') {
     render();
   }
   get('preset').addEventListener('change', load);
+  get('show-segment').addEventListener('change', render);
   ids.forEach(id => get(id).addEventListener('input', () => {
     get('preset').value = 'custom';
     render();

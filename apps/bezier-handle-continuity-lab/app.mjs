@@ -14,7 +14,7 @@ export function endpoint(points, side) {
     point: side === 'start' ? a : d,
     derivative: first,
     speed,
-    curvature: speed > tolerance ? cross(first, second) / speed ** 3 : null,
+    curvature: speed > tolerance ? cross(first.map(value => value / speed), second.map(value => value / speed)) / speed : null,
   };
 }
 
@@ -23,11 +23,12 @@ export function inspectJoin(first, second) {
   const right = endpoint(second, 'start');
   const gap = magnitude(difference(left.point, right.point));
   const positioned = gap <= tolerance;
-  const product = left.speed * right.speed;
-  const aligned = left.speed > tolerance && right.speed > tolerance &&
-    Math.abs(cross(left.derivative, right.derivative) / product) <= tolerance &&
-    dot(left.derivative, right.derivative) > 0;
-  const g1 = positioned && aligned;
+  const unit = end => end.speed > tolerance ? end.derivative.map(value => value / end.speed) : null;
+  const leftDirection = unit(left);
+  const rightDirection = unit(right);
+  const aligned = leftDirection && rightDirection &&
+    Math.abs(cross(leftDirection, rightDirection)) <= tolerance && dot(leftDirection, rightDirection) > 0;
+  const g1 = Boolean(positioned && aligned);
   const g2 = g1 && Math.abs(left.curvature - right.curvature) <= tolerance;
   const c1 = positioned && magnitude(difference(left.derivative, right.derivative)) <= tolerance;
   return { left, right, gap, positioned, g1, g2, c1 };
@@ -110,6 +111,20 @@ if (typeof document !== 'undefined') {
         class: index === 0 ? 'accent-text' : 'secondary-text', 'text-anchor': index === 0 ? 'start' : 'end' },
       index === 0 ? 'Incoming curve' : 'Outgoing curve');
     });
+    if (get('show-tangents').checked) {
+      [assessment.left, assessment.right].forEach((end, index) => {
+        if (end.speed === 0) return;
+        const [ux, uy] = [end.derivative[0] / end.speed, -end.derivative[1] / end.speed];
+        const [x, y] = project(end.point);
+        const distance = Math.min(85, end.speed * 13);
+        const [tipX, tipY] = [x + ux * distance, y + uy * distance];
+        const start = index === 0 ? [x - ux * distance, y - uy * distance] : [x, y];
+        line(...start, tipX, tipY, { stroke: colors[index], 'stroke-width': 3, 'stroke-dasharray': '4 4', class: 'tangent-guide' });
+        draw('path', { d: 'M ' + tipX + ',' + tipY + ' l ' +
+          (-9 * ux - 5 * uy) + ',' + (-9 * uy + 5 * ux) + ' l ' + (10 * uy) + ',' + (-10 * ux) + ' z',
+        fill: colors[index], class: 'tangent-tip' });
+      });
+    }
     const join = assessment.g2 ? 'G2 · Curvature match' : assessment.g1 ? 'G1 · Smooth tangent' :
       assessment.positioned ? 'G0 · Connected corner' : 'Open join';
     const fields = [
@@ -154,6 +169,7 @@ if (typeof document !== 'undefined') {
     render();
   };
   get('preset').addEventListener('change', load);
+  get('show-tangents').addEventListener('change', render);
   ids.forEach(id => get(id).addEventListener('input', () => {
     get('preset').value = 'custom';
     render();

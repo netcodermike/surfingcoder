@@ -3,33 +3,70 @@ function neighbors(index, side) {
   return [[row - 1, column], [row + 1, column], [row, column - 1], [row, column + 1]]
     .filter(([y, x]) => x >= 0 && x < side && y >= 0 && y < side).map(([y, x]) => y * side + x);
 }
-export function island(board, side) {
+function validateSide(side) {
+  if (!Number.isInteger(side) || side < 1 || side > 100) throw new RangeError('Use a whole board side from 1 to 100.');
+}
+
+const isColor = value => Number.isInteger(value) && value >= 0 && value < 5;
+
+function validateBoard(board, side) {
+  validateSide(side);
+  if (!Array.isArray(board) || board.length !== side ** 2 || !Array.from(board).every(isColor)) {
+    throw new RangeError('Use a complete square board of five supported colors.');
+  }
+}
+
+function connected(board, side) {
   const colored = new Set([0]);
   for (const cell of colored) {
     for (const next of neighbors(cell, side)) if (board[next] === board[0]) colored.add(next);
   }
   return colored;
 }
+export function island(board, side) {
+  validateBoard(board, side);
+  return connected(board, side);
+}
+
 export function flood(board, side, color) {
+  if (!isColor(color)) throw new RangeError('Choose one of the five board colors.');
   const filled = island(board, side);
   return board.map((value, index) => filled.has(index) ? color : value);
 }
 export function newBoard(seed, side = 6) {
+  validateSide(side);
+  if (!Number.isInteger(seed) || seed < 0 || seed >= 2 ** 32) throw new RangeError('Use a 32-bit unsigned seed.');
   let state = seed >>> 0;
   return Array.from({ length: side ** 2 }, () => {
     state = (Math.imul(1664525, state) + 1013904223) >>> 0;
     return Math.floor(state / 4294967296 * 5);
   });
 }
+function bestChoice(board, side, region) {
+  let choice = null;
+  for (let color = 0; color < 5; color++) {
+    if (board[0] === color) continue;
+    const next = board.map((value, index) => region.has(index) ? color : value);
+    const gained = connected(next, side).size - region.size;
+    if (gained > (choice?.gained ?? 0)) choice = { color, gained, board: next };
+  }
+  return choice;
+}
+
+export function hint(board, side) {
+  const choice = bestChoice(board, side, island(board, side));
+  return choice ? { color: choice.color, gained: choice.gained } : null;
+}
+
 export function budget(board, side) {
+  validateBoard(board, side);
   let moves = 0;
-  while (island(board, side).size < board.length) {
-    const size = island(board, side).size;
-    const choices = Array.from({ length: 5 }, (_, color) => flood(board, side, color));
-    const sizes = choices.map(choice => island(choice, side).size);
-    const best = Math.max(...sizes);
-    if (best <= size) throw new Error('No adjacent color to absorb.');
-    board = choices[sizes.indexOf(best)];
+  let region = connected(board, side);
+  while (region.size < board.length) {
+    const choice = bestChoice(board, side, region);
+    if (!choice) throw new Error('No adjacent color to absorb.');
+    board = choice.board;
+    region = connected(board, side);
     moves++;
   }
   return moves + 2;
@@ -60,6 +97,8 @@ if (typeof document !== 'undefined') {
     get('reading').textContent = won ? 'Island complete in ' + history.length + ' moves!' :
       remaining ? filled.size + ' of 36 tiles · ' + remaining + ' moves left' : 'Out of moves. Undo or replay this board.';
     get('undo').disabled = !history.length;
+    get('hint').disabled = won || remaining === 0;
+    get('hint-result').textContent = '';
     for (const button of get('colors').children) {
       button.disabled = won || remaining === 0;
       button.setAttribute('aria-pressed', String(Number(button.dataset.color) === board[0]));
@@ -88,8 +127,14 @@ if (typeof document !== 'undefined') {
   }
   get('undo').addEventListener('click', () => { board = history.pop(); render(); });
   get('replay').addEventListener('click', reset);
+  get('hint').addEventListener('click', () => {
+    const suggested = hint(board, size);
+    if (!suggested) return;
+    const { color, gained } = suggested;
+    get('hint-result').textContent = 'Try ' + names[color] + ' to connect ' + gained + (gained === 1 ? ' more tile.' : ' more tiles.');
+  });
   get('new-board').addEventListener('click', () => {
-    original = newBoard(Math.random() * 2 ** 32);
+    original = newBoard(Math.floor(Math.random() * 2 ** 32));
     reset();
   });
   render();

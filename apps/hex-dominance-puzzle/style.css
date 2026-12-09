@@ -107,6 +107,8 @@ label.check input { width: auto; margin: 0; accent-color: #d8a6f7; }
 .hex-cell[data-state="beacon"], .hex-legend [data-legend="beacon"] { --hex-color: #ffd188; }
 .hex-cell[data-state="blocked"], .hex-legend [data-legend="blocked"] { --hex-color: #7c668c; }
 .hex-cell[data-hint="true"]::before { background: #ffde9f; }
+.hex-cell[data-preview="true"]::before { background: #defdff; }
+.hex-cell[data-preview="true"]::after { background: #678bb0; }
 .hex-cell:disabled { color: #f7edf9; opacity: .75; }
 .hex-cell:focus-visible::before { background: #ffde9f; }
 .hex-legend { display: flex; flex-wrap: wrap; gap: 8px 12px; padding: 0; margin: 0; font-size: .78rem; list-style: none; }

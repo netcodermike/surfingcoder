@@ -125,4 +125,5 @@ label.check input { width: auto; margin: 0; accent-color: #d8a6f7; }
 .mirror-tile { display: grid; place-items: center; padding: 0; aspect-ratio: 1; font-size: clamp(18px, 3vw, 34px); border: 1px solid #5c486d; border-radius: 6px; background: #252137; color: #eee7f6; }
 button.mirror-tile { background: #403250; color: #fff0ff; }
 .mirror-tile[data-lit="true"] { border-color: #a0e8ca; box-shadow: inset 0 0 0 2px #a0e8ca; background: #284f4b; }
+.mirror-tile[data-hint="true"] { outline: 3px dashed #f6cf8d; outline-offset: -4px; }
 button.mirror-tile:focus-visible { outline: 3px solid #f6cf8d; outline-offset: 2px; }

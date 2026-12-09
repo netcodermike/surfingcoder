@@ -111,7 +111,8 @@
     </section>
     <section class="panel controls" aria-label="Controls">
       <form id="settings"><label for="length">Length<output id="length-value" for="length"></output><input id="length" type="range" min="0.25" max="3" step="0.05" value="1.5"></label><label for="angle">Release angle<output id="angle-value" for="angle"></output><input id="angle" type="range" min="5" max="150" step="1" value="70"></label><div class="actions"><button type="button" id="play" aria-pressed="false">Play</button><button type="button" id="reset-settings">Reset</button></div>
-        <p>Release the pendulum at different angles and compare the two period estimates. The bob starts from rest.</p></form>
+        <label class="check"><input id="show-linear" type="checkbox">Show small-angle reference bob</label>
+        <p>The outline traces the small-angle approximation. Both bobs start from rest at the same angle.</p></form>
     </section>
   </div>
 </main>

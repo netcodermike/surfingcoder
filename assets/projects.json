@@ -92,11 +92,12 @@
       "name": "quantum-interference-lab",
       "kind": "runtime",
       "caption": "Simulated electron impacts form interference fringes above the measured histogram and predicted probability curve.",
-      "capture_date": "2026-11-28T01:50:10.769375+00:00",
+      "capture_date": "2026-12-09T02:17:28.888501+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
-    "applicationUrl": "/apps/quantum-interference-lab/"
+    "applicationUrl": "/apps/quantum-interference-lab/",
+    "ci": "https://github.com/netcodermike/quantum-interference-lab/actions/workflows/verify.yml"
   },
   {
     "name": "quantum-tunneling-lab",
@@ -115,11 +116,12 @@
       "name": "quantum-tunneling-lab",
       "kind": "runtime",
       "caption": "A scattered wave packet shows probability on each side of a rectangular barrier, with a separate plane-wave transmission prediction.",
-      "capture_date": "2026-11-28T01:50:11.604211+00:00",
+      "capture_date": "2026-12-09T02:17:29.322775+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
-    "applicationUrl": "/apps/quantum-tunneling-lab/"
+    "applicationUrl": "/apps/quantum-tunneling-lab/",
+    "ci": "https://github.com/netcodermike/quantum-tunneling-lab/actions/workflows/verify.yml"
   },
   {
     "name": "qubit-workbench",
@@ -170,7 +172,7 @@
   {
     "name": "wave-pool-lab",
     "title": "Wave Pool Lab",
-    "description": "Send a wave set through a virtual pool, shape the beach, and compare two designs using live gauge plots.",
+    "description": "Shape a wave pool, rotate the 3D basin, and estimate water volume, wavelength, and wave power alongside live gauge plots.",
     "languages": [
       "JavaScript"
     ],
@@ -182,16 +184,17 @@
     "image": "assets/screenshots/wave-pool-lab.webp",
     "capture": {
       "name": "wave-pool-lab",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-09T02:23:27.074183+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "4f4cd302bbfd92d5a02198f2e7f1f468278177dc",
+      "source_commit": "62f7734780ca96029a8ac8fce5360905f5228c96",
       "validation_commands": [
         "node --check app.mjs",
+        "node --check basin-view.mjs",
         "node --test model.test.mjs"
       ],
       "kind": "runtime",
-      "caption": "A simulated wave packet crossing the sloped basin, with a reflecting-basin comparison on the gauge chart.",
+      "caption": "A wave set in the rotatable 3D basin alongside design calculations and gauge history.",
       "capture_method": "Headless Chrome running the published app interface without the shared site navigation"
     },
     "ci": "https://github.com/netcodermike/wave-pool-lab/actions",
@@ -239,7 +242,7 @@
       "name": "fourier-sketchpad",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:44.993498+00:00",
+      "capture_date": "2026-12-09T02:17:58.818059+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/fourier-sketchpad/",
@@ -262,7 +265,7 @@
       "name": "voronoi-playground",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:46.042819+00:00",
+      "capture_date": "2026-12-09T02:17:59.213319+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/voronoi-playground/",
@@ -285,7 +288,7 @@
       "name": "wave-packet-dispersion-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-22T02:53:40.650764+00:00",
+      "capture_date": "2026-12-09T02:17:59.497759+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/wave-packet-dispersion-lab/actions/workflows/verify.yml",
@@ -331,7 +334,7 @@
       "name": "second-order-ode-grapher",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:46.235339+00:00",
+      "capture_date": "2026-12-09T02:16:07.173890+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/second-order-ode-grapher/",
@@ -354,7 +357,7 @@
       "name": "fractal-dimension-lab",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:45.348962+00:00",
+      "capture_date": "2026-12-09T02:17:28.464699+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/fractal-dimension-lab/",
@@ -590,7 +593,7 @@
       "name": "numerical-integration-race",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:45.513833+00:00",
+      "capture_date": "2026-12-09T02:22:59.063777+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/numerical-integration-race/",
@@ -902,7 +905,7 @@
       "name": "triangle-center-playground",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-17T02:41:25.314263+00:00",
+      "capture_date": "2026-12-09T02:22:59.368075+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/triangle-center-playground/actions/workflows/verify.yml",
@@ -925,7 +928,7 @@
       "name": "pendulum-period-playground",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-17T02:41:25.564519+00:00",
+      "capture_date": "2026-12-09T02:19:15.927079+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/pendulum-period-playground/actions/workflows/verify.yml",
@@ -948,7 +951,7 @@
       "name": "projection-latitude-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-18T14:59:19.145255+00:00",
+      "capture_date": "2026-12-09T02:16:07.969706+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/projection-latitude-lab/actions/workflows/verify.yml",
@@ -1038,7 +1041,7 @@
       "name": "sampling-alias-studio",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-21T02:33:17.705627+00:00",
+      "capture_date": "2026-12-09T02:17:27.917413+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/sampling-alias-studio/actions/workflows/verify.yml",
@@ -1105,7 +1108,7 @@
       "name": "spirograph-gear-trace",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-24T05:02:01.810573+00:00",
+      "capture_date": "2026-12-09T02:16:07.644130+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/spirograph-gear-trace/actions/workflows/verify.yml",
@@ -1194,7 +1197,7 @@
       "name": "stellar-parallax-viewer",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-26T02:34:56.570497+00:00",
+      "capture_date": "2026-12-09T02:16:06.562275+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/stellar-parallax-viewer/actions/workflows/verify.yml",
@@ -1239,7 +1242,7 @@
       "name": "spring-resonance-sweep",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-28T02:37:33.081063+00:00",
+      "capture_date": "2026-12-09T02:12:28.980201+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
@@ -1263,7 +1266,7 @@
       "name": "thin-lens-ray-desk",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-28T02:37:33.397535+00:00",
+      "capture_date": "2026-12-09T02:12:28.649168+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
@@ -1287,7 +1290,7 @@
       "name": "four-bar-linkage-studio",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-29T04:19:01.359618+00:00",
+      "capture_date": "2026-12-09T02:12:28.301570+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
@@ -1311,7 +1314,7 @@
       "name": "polarizer-transmission-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-29T04:19:01.703989+00:00",
+      "capture_date": "2026-12-09T02:12:28.006454+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
@@ -1357,7 +1360,7 @@
       "name": "polygon-area-dissection-board",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-30T07:38:09.053819+00:00",
+      "capture_date": "2026-12-09T02:19:14.266128+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/polygon-area-dissection-board/actions/workflows/verify.yml",
@@ -1380,7 +1383,7 @@
       "name": "jigsaw-tiling-parity-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-01T02:43:47.161690+00:00",
+      "capture_date": "2026-12-09T02:19:13.922546+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/jigsaw-tiling-parity-lab/actions/workflows/verify.yml",
@@ -1403,7 +1406,7 @@
       "name": "hydrophone-bearing-intersection-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-01T02:43:48.291269+00:00",
+      "capture_date": "2026-12-09T02:15:01.140603+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/hydrophone-bearing-intersection-lab/actions/workflows/verify.yml",
@@ -1426,7 +1429,7 @@
       "name": "bezier-handle-continuity-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-02T15:10:48.459073+00:00",
+      "capture_date": "2026-12-09T02:15:00.813149+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/bezier-handle-continuity-lab/actions/workflows/verify.yml",
@@ -1449,7 +1452,7 @@
       "name": "shade-stick-angle-explorer",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-02T15:10:49.161949+00:00",
+      "capture_date": "2026-12-09T02:15:00.172177+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/shade-stick-angle-explorer/actions/workflows/verify.yml",
@@ -1472,7 +1475,7 @@
       "name": "parabolic-mirror-ray-bench",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-03T02:36:28.265069+00:00",
+      "capture_date": "2026-12-09T02:10:38.082545+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/parabolic-mirror-ray-bench/actions/workflows/verify.yml",
@@ -1495,7 +1498,7 @@
       "name": "raster-edge-coverage-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-03T02:36:29.268842+00:00",
+      "capture_date": "2026-12-09T02:14:22.342149+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/raster-edge-coverage-lab/actions/workflows/verify.yml",
@@ -1518,7 +1521,7 @@
       "name": "stepped-volume-slice-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-04T02:36:40.522797+00:00",
+      "capture_date": "2026-12-09T02:14:21.946355+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/stepped-volume-slice-lab/actions/workflows/verify.yml",
@@ -1541,7 +1544,7 @@
       "name": "spherical-triangle-excess-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-05T02:36:35.465850+00:00",
+      "capture_date": "2026-12-09T02:14:21.626118+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/spherical-triangle-excess-lab/actions/workflows/verify.yml",
@@ -1564,7 +1567,7 @@
       "name": "line-sweep-closest-pair-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-05T02:36:36.550489+00:00",
+      "capture_date": "2026-12-09T02:14:21.228055+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/line-sweep-closest-pair-lab/actions/workflows/verify.yml",
@@ -1610,7 +1613,7 @@
       "name": "contour-saddle-cell-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-06T02:36:41.462711+00:00",
+      "capture_date": "2026-12-09T02:10:32.301417+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/contour-saddle-cell-lab/actions/workflows/verify.yml",
@@ -1633,7 +1636,7 @@
       "name": "discrete-spring-chain-mode-explorer",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-06T02:36:42.024239+00:00",
+      "capture_date": "2026-12-09T02:10:31.960899+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/discrete-spring-chain-mode-explorer/actions/workflows/verify.yml",
@@ -1701,7 +1704,7 @@
       "name": "twisted-strip-surface-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-07T05:21:35.247985+00:00",
+      "capture_date": "2026-12-09T02:10:31.210847+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/twisted-strip-surface-lab/actions/workflows/verify.yml",
@@ -6498,7 +6501,7 @@
       "name": "bezier-curve-playground",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-16T02:42:45.257248+00:00",
+      "capture_date": "2026-12-09T02:23:29.538723+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/bezier-curve-playground/actions/workflows/verify.yml",
@@ -6744,7 +6747,7 @@
       "name": "moire-angle-studio",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-21T02:33:17.513472+00:00",
+      "capture_date": "2026-12-09T02:23:29.109582+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/moire-angle-studio/actions/workflows/verify.yml",
@@ -6789,7 +6792,7 @@
       "name": "lissajous-phase-canvas",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-22T02:53:40.816025+00:00",
+      "capture_date": "2026-12-09T02:23:28.564865+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/lissajous-phase-canvas/actions/workflows/verify.yml",
@@ -7121,7 +7124,7 @@
       "name": "floorplan-sightline-sketch",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-27T03:46:39.280268+00:00",
+      "capture_date": "2026-12-09T02:20:51.887448+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/floorplan-sightline-sketch/actions/workflows/verify.yml",
@@ -7743,7 +7746,7 @@
       "name": "barycentric-color-mixing-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-05T02:36:35.838035+00:00",
+      "capture_date": "2026-12-09T02:14:22.645557+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/barycentric-color-mixing-lab/actions/workflows/verify.yml",
@@ -7965,7 +7968,7 @@
       "name": "oblique-projection-drawing-board",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-07T05:21:34.450545+00:00",
+      "capture_date": "2026-12-09T02:10:31.562620+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/oblique-projection-drawing-board/actions/workflows/verify.yml",
@@ -9310,7 +9313,7 @@
       "name": "stereo-pan-law-desk",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-28T02:37:32.713704+00:00",
+      "capture_date": "2026-12-09T02:20:51.568638+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
@@ -9356,7 +9359,7 @@
       "name": "meter-attack-release-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-29T04:19:02.081309+00:00",
+      "capture_date": "2026-12-09T02:20:51.217241+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
@@ -11658,7 +11661,7 @@
       "name": "island-flood-puzzle",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-16T02:42:45.591515+00:00",
+      "capture_date": "2026-12-09T02:23:15.071409+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/island-flood-puzzle/actions/workflows/verify.yml",
@@ -11730,7 +11733,7 @@
       "name": "karnaugh-map-simplifier",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-17T02:41:25.756843+00:00",
+      "capture_date": "2026-12-09T02:23:14.732543+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/karnaugh-map-simplifier/actions/workflows/verify.yml",
@@ -11820,7 +11823,7 @@
       "name": "polarizer-light-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-20T02:41:01.963879+00:00",
+      "capture_date": "2026-12-09T02:23:28.012011+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/polarizer-light-lab/actions/workflows/verify.yml",
@@ -11843,7 +11846,7 @@
       "name": "elementary-cell-loom",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-24T05:02:01.470416+00:00",
+      "capture_date": "2026-12-09T02:23:27.536316+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/elementary-cell-loom/actions/workflows/verify.yml",
@@ -11910,7 +11913,7 @@
       "name": "hex-dominance-puzzle",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-25T02:40:51.745237+00:00",
+      "capture_date": "2026-12-09T02:21:37.418892+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/hex-dominance-puzzle/actions/workflows/verify.yml",
@@ -11956,7 +11959,7 @@
       "name": "mirror-beacon-grid",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-26T02:34:56.386619+00:00",
+      "capture_date": "2026-12-09T02:21:37.043615+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/mirror-beacon-grid/actions/workflows/verify.yml",
@@ -12024,7 +12027,7 @@
       "name": "mancala-seed-path-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-30T07:39:32.231425+00:00",
+      "capture_date": "2026-12-09T02:20:50.872936+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/mancala-seed-path-lab/actions/workflows/verify.yml",
@@ -12070,7 +12073,7 @@
       "name": "fractions-on-a-number-axis",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-02T15:10:48.830552+00:00",
+      "capture_date": "2026-12-09T02:15:00.515153+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/fractions-on-a-number-axis/actions/workflows/verify.yml",
@@ -12094,7 +12097,7 @@
       "name": "carry-bit-adder-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-03T02:36:28.632193+00:00",
+      "capture_date": "2026-12-09T02:10:37.717159+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/carry-bit-adder-lab/actions/workflows/verify.yml",
@@ -12118,7 +12121,7 @@
       "name": "modular-clock-walk",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-03T02:36:28.914852+00:00",
+      "capture_date": "2026-12-09T02:10:37.415595+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/modular-clock-walk/actions/workflows/verify.yml",

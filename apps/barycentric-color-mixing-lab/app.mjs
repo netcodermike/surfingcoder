@@ -68,13 +68,21 @@ const triangle = [[105, 301], [495, 301], [300, 35]];
 
 export function barycentric(point, vertices = triangle) {
   const [a, b, c] = vertices;
-  const denominator = (b[1] - c[1]) * (a[0] - c[0]) + (c[0] - b[0]) * (a[1] - c[1]);
-  if (!Number.isFinite(denominator) || Math.abs(denominator) < 1e-10 || !point.every(Number.isFinite)) {
+  const edges = [a[0] - c[0], a[1] - c[1], b[0] - c[0], b[1] - c[1]];
+  const scale = Math.max(...edges.map(Math.abs));
+  if (!Number.isFinite(scale) || scale === 0 || !point.every(Number.isFinite)) {
     throw new RangeError('Choose a finite point and a non-degenerate triangle.');
   }
-  const x = point[0] - c[0], y = point[1] - c[1];
-  const u = ((b[1] - c[1]) * x + (c[0] - b[0]) * y) / denominator;
-  const v = ((c[1] - a[1]) * x + (a[0] - c[0]) * y) / denominator;
+  const [ax, ay, bx, by] = edges.map(value => value / scale);
+  const first = by * ax;
+  const second = bx * ay;
+  const denominator = first - second;
+  if (Math.abs(denominator) <= 4 * Number.EPSILON * (Math.abs(first) + Math.abs(second))) {
+    throw new RangeError('Choose a finite point and a non-degenerate triangle.');
+  }
+  const x = (point[0] - c[0]) / scale, y = (point[1] - c[1]) / scale;
+  const u = (by * x - bx * y) / denominator;
+  const v = (-ay * x + ax * y) / denominator;
   return [u || 0, v || 0, (1 - u - v) || 0];
 }
 
@@ -83,7 +91,8 @@ export function closestProbe(point, vertices = triangle) {
   const candidates = vertices.map((a, index) => {
     const b = vertices[(index + 1) % 3];
     const x = b[0] - a[0], y = b[1] - a[1];
-    const t = clamp(((point[0] - a[0]) * x + (point[1] - a[1]) * y) / (x * x + y * y), 0, 1);
+    const length = Math.hypot(x, y);
+    const t = clamp(((point[0] - a[0]) * (x / length) + (point[1] - a[1]) * (y / length)) / length, 0, 1);
     return [a[0] + x * t, a[1] + y * t];
   });
   return candidates.reduce((best, candidate) => {
@@ -138,6 +147,15 @@ if (typeof document !== 'undefined') {
     swatch.style.backgroundColor = color;
     swatch.setAttribute('aria-hidden', 'true');
     element('results').replaceChildren(swatch);
+    if (element('compare-spaces').checked) {
+      const alternate = mode() === 'linear' ? 'srgb' : 'linear';
+      const alternateColor = mixColor(palette(), weights, alternate);
+      const caption = document.createElement('p');
+      caption.textContent = (alternate === 'linear' ? 'Linear-light blend' : 'Encoded sRGB blend') + ' · ' + alternateColor.toUpperCase();
+      const comparison = swatch.cloneNode();
+      comparison.style.backgroundColor = alternateColor;
+      element('results').append(caption, comparison);
+    }
     element('status').textContent = color.toUpperCase() + ' · ' + (mode() === 'linear' ? 'Linear-light blend' : 'Encoded sRGB blend');
   }
 
@@ -191,6 +209,7 @@ if (typeof document !== 'undefined') {
   connect(() => setProbe([+element('probe-x').value, +element('probe-y').value], false), ['probe-x', 'probe-y']);
   element('center').addEventListener('click', () => setProbe(center));
   connect(mesh, ['color-a', 'color-b', 'color-c', 'space']);
+  connect(renderProbe, ['compare-spaces']);
   mesh();
   ready();
 }

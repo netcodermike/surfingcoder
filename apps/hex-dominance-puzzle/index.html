@@ -111,6 +111,8 @@
     <section class="panel controls" aria-label="Controls">
       <label for="level">Puzzle<select id="level"></select></label>
         <div class="actions"><button id="hint" type="button">Hint</button><button id="reset" type="button">Reset</button></div>
+        <label class="check"><input id="preview" type="checkbox">Preview a beacon's coverage</label>
+        <p id="preview-reading" role="status"></p>
         <p>Each beacon covers its tile and every neighboring open tile. Place or remove one by selecting a tile. You win when every open tile is covered.</p>
         <ul class="hex-legend" aria-label="Tile key">
           <li><i data-legend="open"></i>Open</li><li><i data-legend="covered"></i>Covered</li>

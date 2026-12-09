@@ -1,9 +1,13 @@
-import { createBasin, depthAt, estimates, normalizeSettings, PRESETS } from './model.mjs';
+import { createBasin, depthAt, designMetrics, estimates, normalizeSettings, PRESETS } from './model.mjs';
+import { drawBasin3d } from './basin-view.mjs';
 
 const element = id => document.getElementById(id);
 const form = element('settings');
 const section = element('section');
 const chart = element('chart');
+const basinView = element('basin-view');
+const basinWidth = element('basin-width');
+const basinAngle = element('basin-angle');
 const traceColors = ['#83ece0', '#cc9cf9'];
 const sampleRate = 10;
 let currentSettings = PRESETS['Gentle beach'];
@@ -41,8 +45,33 @@ function restart() {
   element('gauge-info').textContent = stats.gaugeRange.toFixed(1) + ' m from inlet · ' + stats.gaugeDepth.toFixed(2) + ' m still-water depth';
   element('baseline-key').hidden = element('clear-baseline').hidden = !comparisonSettings;
   element('download').disabled = true;
+  showDesignMetrics();
   updateLimits();
   render();
+}
+
+function showDesignMetrics() {
+  const width = basinWidth.valueAsNumber;
+  const stats = designMetrics(currentSettings, width);
+  element('basin-width-value').value = width + ' m';
+  element('basin-volume').textContent = stats.volume.toLocaleString('en-US', { maximumFractionDigits: 1 }) + ' m³';
+  element('inlet-wave').textContent = stats.inlet.wavelength.toFixed(1) + ' m';
+  element('gauge-wave').textContent = stats.gauge.wavelength.toFixed(1) + ' m';
+  element('inlet-group').textContent = stats.inlet.groupSpeed.toFixed(2) + ' m/s';
+  element('inlet-power').textContent = (stats.wavePower / 1000).toFixed(2) + ' kW';
+}
+
+function renderBasin() {
+  const spatial = basinView.value === 'spatial';
+  section.hidden = spatial;
+  element('basin-3d').hidden = !spatial;
+  element('basin-camera').hidden = !spatial;
+  element('basin-heading').textContent = spatial ? '3D basin view' : 'Basin cross-section';
+  if (spatial) {
+    element('basin-angle-value').value = basinAngle.value + '°';
+    drawBasin3d(element('basin-3d'), runs[0].basin, basinWidth.valueAsNumber, basinAngle.valueAsNumber);
+    element('magnification').textContent = 'Surface elevation enlarged';
+  } else plotSection();
 }
 
 function updateLimits() {
@@ -168,11 +197,15 @@ function plotHistory() {
 }
 
 function render() {
-  plotSection();
+  renderBasin();
   plotHistory();
   element('range').textContent = sampleIndex ? ((range.high - range.low) * 100).toFixed(1) + ' cm' : '—';
   element('elapsed').textContent = time.toFixed(1) + ' / ' + duration + ' s';
 }
+
+basinView.addEventListener('change', renderBasin);
+basinAngle.addEventListener('input', renderBasin);
+basinWidth.addEventListener('input', () => { showDesignMetrics(); renderBasin(); });
 
 function advance(target) {
   while ((sampleIndex + 1) / sampleRate <= target) {
@@ -260,4 +293,4 @@ element('download').onclick = () => {
 
 setFields(currentSettings);
 restart();
-new ResizeObserver(render).observe(section);
+new ResizeObserver(render).observe(section.parentElement);

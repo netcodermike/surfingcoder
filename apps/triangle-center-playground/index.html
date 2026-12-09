@@ -107,12 +107,13 @@
   <div class="workspace">
     <section class="panel stage" aria-label="Project workspace">
       <canvas width="760" height="429" tabindex="0" aria-label="Draggable triangle. Move the selected vertex using the arrow keys."></canvas>
-      <p id="reading" role="status"></p>
+      <p id="reading" role="status"></p><p id="euler-reading" hidden></p>
     </section>
     <section class="panel controls" aria-label="Controls">
       <label for="shape">Triangle preset<select id="shape"><option value="acute">Acute</option><option value="right">Right</option><option value="obtuse">Obtuse</option></select></label>
         <label for="vertex">Keyboard vertex<select id="vertex"><option value="0">A</option><option value="1">B</option><option value="2">C</option></select></label>
         <label class="check"><input id="circles" type="checkbox" checked>Show incircle and circumcircle</label>
+        <label class="check"><input id="euler" type="checkbox">Show Euler line and nine-point circle</label>
         <dl class="values">
           <div><dt>G · Centroid</dt><dd id="centroid"></dd></div><div><dt>I · Incenter</dt><dd id="incenter"></dd></div>
           <div><dt>O · Circumcenter</dt><dd id="circumcenter"></dd></div><div><dt>H · Orthocenter</dt><dd id="orthocenter"></dd></div>

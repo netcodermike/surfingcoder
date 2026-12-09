@@ -66,27 +66,44 @@ function watchControls(draw) {
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', draw);
   draw();
+  document.documentElement.dataset.ready = 'true';
 }
 
 export function fourBar(ground, crank, coupler, rocker, angle, branch = 1) {
   if (![ground, crank, coupler, rocker].every(length => Number.isFinite(length) && length > 0) ||
       !Number.isFinite(angle) || ![-1, 1].includes(branch)) throw RangeError('Use positive link lengths and a known assembly mode.');
-  const radians = angle * Math.PI / 180;
-  const crankPin = [crank * Math.cos(radians), crank * Math.sin(radians)];
-  const dx = ground - crankPin[0], dy = -crankPin[1];
+  const scale = Math.max(ground, crank, coupler, rocker);
+  const [g, c, u, r] = [ground, crank, coupler, rocker].map(length => length / scale);
+  const radians = (angle % 360) * Math.PI / 180;
+  const pinX = c * Math.cos(radians), pinY = c * Math.sin(radians);
+  const crankPin = [pinX * scale, pinY * scale];
+  const dx = g - pinX, dy = -pinY;
   const span = Math.hypot(dx, dy);
-  const precision = 1e-10 * Math.max(ground, crank, coupler, rocker);
+  const precision = 16 * Number.EPSILON;
   if (span <= precision) return { crankPin, joint: null, state: 'Coincident pivot' };
-  if (span > coupler + rocker + precision || span < Math.abs(coupler - rocker) - precision) {
+  if (span > u + r + precision || span < Math.abs(u - r) - precision) {
     return { crankPin, joint: null, state: 'Out of reach' };
   }
-  const along = (coupler ** 2 - rocker ** 2 + span ** 2) / (2 * span);
-  const across = Math.sqrt(Math.max(0, coupler ** 2 - along ** 2)) * branch;
+  const along = ((u - r) * (u + r) / span + span) / 2;
+  const distanceToTangent = Math.min(u + r - span, span - Math.abs(u - r));
+  const across = distanceToTangent <= precision ? 0 : Math.sqrt(Math.max(0, (u - along) * (u + along))) * branch;
   const joint = [
-    crankPin[0] + (along * dx - across * dy) / span,
-    crankPin[1] + (along * dy + across * dx) / span,
+    (pinX + along * (dx / span) - across * (dy / span)) * scale,
+    (pinY + along * (dy / span) + across * (dx / span)) * scale,
   ];
   return { crankPin, joint, state: Math.abs(across) <= precision ? 'Toggle position' : 'Assembled' };
+}
+
+export function rockerPath(lengths, branch) {
+  const paths = [];
+  let points = [];
+  for (let angle = 0; angle <= 360; angle++) {
+    const { joint } = fourBar(...lengths, angle, branch);
+    if (joint) points.push(joint);
+    else if (points.length) { paths.push(points); points = []; }
+  }
+  if (points.length) paths.push(points);
+  return paths;
 }
 
 if (typeof document !== 'undefined') {
@@ -111,6 +128,9 @@ if (typeof document !== 'undefined') {
       const a = degree * Math.PI / 180;
       return [crank * Math.cos(a), crank * Math.sin(a)];
     }), 'quiet dashed');
+    if (get('rocker-path').checked) {
+      for (const points of rockerPath(lengths, branch)) chart.trace(points, 'amber dashed rocker-path');
+    }
     chart.trace([[0, 0], [ground, 0]], 'quiet dashed');
     chart.trace([[0, 0], crankPin], 'violet');
     chart.dot(0, 0, 'paper');

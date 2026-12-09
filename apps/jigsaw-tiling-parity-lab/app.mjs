@@ -1,12 +1,26 @@
 const directions = [[-1, 0], [0, -1], [1, 0], [0, 1]];
 
-export function analyzeTiling(width, height, removed = []) {
+function validatedCuts(width, height, removed) {
   if (![width, height].every(value => Number.isInteger(value) && value >= 2 && value <= 10)) {
     throw new RangeError('Grid dimensions must be integers from 2 to 10.');
   }
   const valid = id => Number.isInteger(id) && id >= 0 && id < width * height;
   const cut = new Set(removed);
   if (![...cut].every(valid)) throw new RangeError('A removed cell is outside the grid.');
+  return cut;
+}
+
+export function rotateRegion(width, height, removed = []) {
+  const cuts = validatedCuts(width, height, removed);
+  return {
+    width: height,
+    height: width,
+    removed: [...cuts].map(id => (id % width) * height + height - 1 - Math.floor(id / width)),
+  };
+}
+
+export function analyzeTiling(width, height, removed = []) {
+  const cut = validatedCuts(width, height, removed);
   const colors = [[], []];
   const parity = id => (id % width + Math.floor(id / width)) % 2;
   for (let id = 0; id < width * height; id++) {
@@ -84,6 +98,7 @@ if (typeof document !== 'undefined') {
       }
       button.addEventListener('click', () => {
         if (!removed.delete(id)) removed.add(id);
+        get('example').value = 'custom';
         render(id);
       });
       return button;
@@ -121,7 +136,7 @@ if (typeof document !== 'undefined') {
     if ([w, h].every(value => Number.isInteger(value) && value >= 2 && value <= 10)) {
       width = w;
       height = h;
-      get('example').value = 'full';
+      get('example').value = 'custom';
       removed.clear();
       render();
     } else {
@@ -129,7 +144,16 @@ if (typeof document !== 'undefined') {
       get('height').value = height;
     }
   });
-  get('restore').addEventListener('click', () => { removed.clear(); render(); });
+  get('restore').addEventListener('click', () => { removed.clear(); get('example').value = 'custom'; render(); });
+  get('rotate').addEventListener('click', () => {
+    const rotated = rotateRegion(width, height, removed);
+    ({ width, height } = rotated);
+    removed = new Set(rotated.removed);
+    get('width').value = width;
+    get('height').value = height;
+    get('example').value = 'custom';
+    render();
+  });
   get('solution').addEventListener('change', () => render());
   load(get('example').value);
   document.documentElement.dataset.ready = 'true';

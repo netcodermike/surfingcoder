@@ -85,12 +85,19 @@ const integrands={
   sine:{name:'sin(πx)',fn:x=>Math.sin(Math.PI*x),integral:2/Math.PI},
   gaussian:{name:'eˣ',fn:Math.exp,integral:Math.E-1}
 };
-function quadrature(f,n){
+export function quadrature(f,n){
+  if(!Number.isInteger(n)||n<2||n>2048||n%2!==0)
+    throw new RangeError('Use an even subinterval count from 2 to 2048 for Simpson’s rule.');
   const h=1/n;
   const middle=sum(range(n).map(i=>f((i+.5)*h)))*h;
   const inner=range(n-1).map(i=>f((i+1)*h));
   const edges=f(0)+f(1);
   return [middle,(edges/2+sum(inner))*h,(edges+sum(inner.map((v,i)=>v*(i%2?2:4))))*h/3];
+}
+const errorFloor=1e-15;
+export function observedOrder(coarseError,fineError){
+  if(!Number.isFinite(coarseError)||!Number.isFinite(fineError)||coarseError<=errorFloor||fineError<=errorFloor) return null;
+  return Math.log2(coarseError)-Math.log2(fineError);
 }
 const mod=(a,m)=>((a%m)+m)%m;
 function inverse(a,m){
@@ -114,14 +121,24 @@ function nearest(sites,x,y){
 }
 export const app={
  title:'Numerical Integration Race',description:'Compare three quadrature rules as the grid is refined.',
- controls:[select('fn','Function','sine',Object.entries(integrands).map(([k,v])=>[k,v.name])),slider('levels','Refinement levels',8,2,11)],
+ controls:[select('fn','Function','sine',Object.entries(integrands).map(([k,v])=>[k,v.name])),slider('levels','Refinement levels',8,2,11),
+   select('metric','Table metric','error',[['error','Absolute error'],['estimate','Integral estimate'],['order','Observed order']])],
  method:'Composite midpoint, trapezoidal and Simpson’s rules integrate over [0, 1]. The error plot uses base-10 logarithms and floors round-off-level errors at 10⁻¹⁵.',
  check(){expect(near(quadrature(x=>x**3,4)[2],.25)&&Math.abs(quadrature(Math.exp,16)[0]-(Math.E-1))<Math.abs(quadrature(Math.exp,4)[0]-(Math.E-1)),'Quadrature checks');},
- render(p,{fn,levels}){
+ render(p,{fn,levels,metric}){
    const {fn:f,integral}=integrands[fn], methods=['Midpoint','Trapezoidal','Simpson'];
    const cases=range(levels).map(i=>{const n=2**(i+1);return [n,quadrature(f,n)];});
+   const errors=cases.map(([,r])=>r.map(x=>Math.abs(x-integral)));
    badge(p,'Exact integral '+fmt(integral)+' · '+cases.at(-1)[0]+' finest intervals');
-   chart(p,'Convergence',methods.map((name,i)=>({name,points:cases.map(([n,r])=>[Math.log2(n),Math.log10(Math.max(1e-15,Math.abs(r[i]-integral)))])})),{xLabel:'log₂(subintervals)',yLabel:'log₁₀(error)'});
-   table(p,['Subintervals',...methods],cases.map(([n,r])=>[n,...r.map(x=>fmt(Math.abs(x-integral)))]));
+   chart(p,'Convergence',methods.map((name,i)=>({name,points:cases.map(([n],level)=>[Math.log2(n),Math.log10(Math.max(errorFloor,errors[level][i]))])})),
+     {xLabel:'log₂(subintervals)',yLabel:'log₁₀(error)'});
+   const names={error:'Absolute errors',estimate:'Integral estimates',order:'Observed convergence order'};
+   const result=table(p,['Subintervals',...methods],cases.map(([n,r],level)=>[n,...r.map((estimate,i)=>{
+     if(metric==='estimate') return fmt(estimate);
+     if(metric==='order') return level ? fmt(observedOrder(errors[level-1][i],errors[level][i])) : '—';
+     return fmt(errors[level][i]);
+   })]));
+   result.createCaption().textContent=names[metric]??names.error;
+   if(metric==='order') element('p','Order estimates require two successive errors above the numerical floor.',p);
  }
 };

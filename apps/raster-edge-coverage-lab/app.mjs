@@ -1,23 +1,30 @@
 const width = 10;
 const height = 8;
-const edge = (a, b, c) => (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+const edgeTerms = (a, b, c) => [(b[0] - a[0]) * (c[1] - a[1]), (b[1] - a[1]) * (c[0] - a[0])];
+const edge = (a, b, c) => {
+  const [positive, negative] = edgeTerms(a, b, c);
+  return positive - negative;
+};
 
 export function rasterize(vertices, sampleCount) {
-  if (![1, 4].includes(sampleCount) || vertices.length !== 3 || vertices.some(point =>
+  if (![1, 4, 16].includes(sampleCount) || vertices.length !== 3 || vertices.some(point =>
     point.length !== 2 || !point.every(Number.isFinite) || point[0] < 0 || point[0] > width || point[1] < 0 || point[1] > height)) {
-    throw new RangeError('Use three points inside the grid and one or four samples.');
+    throw new RangeError('Use three points inside the grid and one, four, or sixteen samples.');
   }
   const [a, b, c] = vertices;
   const area = edge(a, b, c);
   const winding = Math.sign(area);
-  const offsets = sampleCount === 1 ? [[.5, .5]] : [[.25, .25], [.75, .25], [.25, .75], [.75, .75]];
+  const side = Math.sqrt(sampleCount);
+  const offsets = Array.from({ length: sampleCount }, (_, index) =>
+    [(index % side + .5) / side, (Math.floor(index / side) + .5) / side]);
   const cells = Array.from({ length: width * height }, (_, index) => {
     const x = index % width;
     const y = Math.floor(index / width);
     const samples = offsets.map(([u, v]) => {
       const point = [x + u, y + v];
-      const hits = winding !== 0 && [edge(a, b, point), edge(b, c, point), edge(c, a, point)]
-        .every(value => value * winding >= -1e-10);
+      const hits = winding !== 0 && [edgeTerms(a, b, point), edgeTerms(b, c, point), edgeTerms(c, a, point)]
+        .every(([positive, negative]) => (positive - negative) * winding >=
+          -4 * Number.EPSILON * (Math.abs(positive) + Math.abs(negative)));
       return { point, hits };
     });
     return { x, y, samples, coverage: samples.filter(sample => sample.hits).length / samples.length };
@@ -47,15 +54,16 @@ if (typeof document !== 'undefined') {
       const vertices = [0, 1, 2].map(index => [get('x' + index).valueAsNumber, get('y' + index).valueAsNumber]);
       if (vertices.some(point => !point.every(Number.isInteger))) throw new RangeError('Enter whole-number coordinates inside the grid.');
       const result = rasterize(vertices, Number(get('mode').value));
+      const showSamples = get('show-samples').checked;
       draw('text', { x: 145, y: 31, class: 'accent-text', 'font-size': 15 }, 'Covered samples');
       draw('text', { x: 302, y: 31, class: 'secondary-text', 'font-size': 15 }, 'Triangle boundary');
       for (const cell of result.cells) {
         const [x, y] = pixel([cell.x, cell.y + 1]);
         draw('rect', { x, y, width: scale, height: scale, fill: 'var(--accent)',
           'fill-opacity': cell.coverage * .48, class: 'grid' });
-        for (const { point, hits } of cell.samples) {
+        for (const { point, hits } of showSamples ? cell.samples : []) {
           const [cx, cy] = pixel(point);
-          draw('circle', { cx, cy, r: hits ? 2.4 : 1.7, fill: hits ? 'var(--accent)' : 'var(--muted)',
+          draw('circle', { cx, cy, r: cell.samples.length > 4 ? 1.2 : hits ? 2.4 : 1.7, fill: hits ? 'var(--accent)' : 'var(--muted)',
             opacity: hits ? 1 : .48 });
         }
       }
@@ -94,7 +102,7 @@ if (typeof document !== 'undefined') {
       get('status').textContent = error.message;
     }
   }
-  for (const id of ['mode', 'x0', 'y0', 'x1', 'y1', 'x2', 'y2']) get(id).addEventListener('input', render);
+  for (const id of ['mode', 'show-samples', 'x0', 'y0', 'x1', 'y1', 'x2', 'y2']) get(id).addEventListener('input', render);
   get('reset').addEventListener('click', () => {
     defaults.forEach(([x, y], index) => { get('x' + index).value = x; get('y' + index).value = y; });
     render();

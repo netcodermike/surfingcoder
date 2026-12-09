@@ -111,15 +111,22 @@
     <div class="visuals">
       <section class="panel">
         <div class="panel-head">
-          <h2>Basin cross-section</h2>
+          <h2 id="basin-heading">3D basin view</h2>
           <div class="controls" aria-label="Simulation playback">
             <button class="primary" id="play" type="button">Play</button>
             <button id="reset" type="button">Reset</button>
             <label class="visually-hidden" for="rate">Playback speed</label>
             <select id="rate"><option value="1">1×</option><option value="3" selected>3×</option><option value="6">6×</option></select>
+            <label class="visually-hidden" for="basin-view">Basin view</label>
+            <select id="basin-view"><option value="spatial">3D view</option><option value="section">Cross-section</option></select>
           </div>
         </div>
-        <canvas id="section" width="920" height="340" role="img" aria-label="A cross-section showing the wave surface, basin floor, and gauge position."></canvas>
+        <canvas id="section" width="920" height="340" role="img" hidden aria-label="A cross-section showing the wave surface, basin floor, and gauge position."></canvas>
+        <canvas id="basin-3d" width="920" height="390" role="img" aria-label="Angled basin mesh showing the water surface, sloping floor, and gauge position."></canvas>
+        <div class="basin-options">
+          <label for="basin-width">Basin width <output id="basin-width-value" for="basin-width"></output><input id="basin-width" type="range" min="4" max="40" step="1" value="12"></label>
+          <label id="basin-camera" for="basin-angle">View angle <output id="basin-angle-value" for="basin-angle"></output><input id="basin-angle" type="range" min="-30" max="55" step="1" value="32"></label>
+        </div>
         <div class="panel-foot">
           <div class="legend"><span><i></i> Surface</span><span><i></i> Floor</span><span><i></i> Gauge</span></div>
           <span id="magnification"></span>
@@ -131,6 +138,17 @@
         <div><span>Travel to gauge</span><strong id="arrival"></strong></div>
         <div><span>Gauge crest-to-trough</span><strong id="range"></strong></div>
       </div>
+      <section class="panel design-calculations" aria-labelledby="design-heading">
+        <h2 id="design-heading">Basin calculations</h2>
+        <dl class="design-metrics">
+          <div><dt>Still-water volume</dt><dd id="basin-volume"></dd></div>
+          <div><dt>Inlet wavelength</dt><dd id="inlet-wave"></dd></div>
+          <div><dt>Wavelength at gauge</dt><dd id="gauge-wave"></dd></div>
+          <div><dt>Inlet group speed</dt><dd id="inlet-group"></dd></div>
+          <div><dt>Inlet wave power estimate</dt><dd id="inlet-power"></dd></div>
+        </dl>
+        <p>Wavelength and power use linear wave theory at the set period. The 3D view carries the same simulated cross-section across the basin width.</p>
+      </section>
       <section class="panel history">
         <div class="panel-head">
           <div><h2>Gauge history</h2><p id="gauge-info"></p></div>

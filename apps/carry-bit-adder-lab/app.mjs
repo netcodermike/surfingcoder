@@ -1,11 +1,12 @@
-export function addBits(a, b, width) {
+export function addBits(a, b, width, carryIn = 0) {
   if (!Number.isInteger(width) || width < 2 || width > 16) throw new RangeError('Use a register width from 2 to 16.');
+  if (carryIn !== 0 && carryIn !== 1) throw new RangeError('Carry-in must be zero or one.');
   const modulus = 2 ** width;
   if (![a, b].every(value => Number.isInteger(value) && value >= 0 && value < modulus)) {
     throw new RangeError('Each operand must be a whole number from 0 to ' + (modulus - 1) + '.');
   }
   const rows = [];
-  let carry = 0;
+  let carry = carryIn;
   let result = 0;
   for (let bit = 0; bit < width; bit += 1) {
     const abit = a >> bit & 1;
@@ -35,10 +36,11 @@ if (typeof document !== 'undefined') {
   }
   function render() {
     const width = Number(get('width').value);
+    const carryIn = Number(get('carry-in').checked);
     plot.replaceChildren();
     get('stats').replaceChildren();
     try {
-      const result = addBits(get('a').valueAsNumber, get('b').valueAsNumber, width);
+      const result = addBits(get('a').valueAsNumber, get('b').valueAsNumber, width, carryIn);
       const keys = [['Carry in', 'incoming'], ['Operand A', 'abit'], ['Operand B', 'bbit'], ['Result', 'output'], ['Carry out', 'outgoing']];
       const side = Math.min(67, 440 / width);
       const start = 139 + (440 - side * width) / 2;
@@ -80,7 +82,7 @@ if (typeof document !== 'undefined') {
         get('status').textContent = 'Carry-out ' + result.carry + ' · signed overflow ' +
           (result.signedOverflow ? 'yes' : 'no') + '. Signed operands are ' + result.signedA + ' and ' + result.signedB + '.';
       } else if (progress === 0) {
-        get('status').textContent = 'Start at the rightmost column with carry-in zero.';
+        get('status').textContent = 'Start at the rightmost column with carry-in ' + carryIn + '.';
       } else {
         const row = result.rows[progress - 1];
         get('status').textContent = 'Bit ' + (progress - 1) + ': ' + row.abit + ' + ' + row.bbit +
@@ -94,12 +96,11 @@ if (typeof document !== 'undefined') {
       for (const id of ['back', 'next', 'all']) get(id).disabled = true;
     }
   }
-  for (const id of ['a', 'b', 'width']) get(id).addEventListener('input', () => {
+  for (const id of ['a', 'b', 'width', 'carry-in']) get(id).addEventListener('input', () => {
     const max = 2 ** Number(get('width').value) - 1;
     for (const operand of ['a', 'b']) {
       const input = get(operand);
       input.max = max;
-      if (id === 'width' && input.valueAsNumber > max) input.value = max;
     }
     progress = 0;
     render();

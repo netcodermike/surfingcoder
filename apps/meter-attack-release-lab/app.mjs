@@ -70,7 +70,7 @@ function watchControls(draw) {
 
 export function envelope(samples, interval, attack, release) {
   if (!Array.isArray(samples) || ![interval, attack, release].every(value => Number.isFinite(value) && value > 0) ||
-      !samples.every(value => Number.isFinite(value) && Math.abs(value) <= 1)) {
+      !Array.from(samples).every(value => Number.isFinite(value) && Math.abs(value) <= 1)) {
     throw RangeError('Use normalized samples and positive time constants.');
   }
   const attackStep = -Math.expm1(-interval / attack), releaseStep = -Math.expm1(-interval / release);
@@ -93,15 +93,21 @@ if (typeof document !== 'undefined') watchControls(() => {
   const release = get('release').valueAsNumber;
   const pattern = patterns[get('pattern').value];
   const times = values(0, 2400, 600);
+  const inspection = get('inspect-time').valueAsNumber;
+  const index = Math.round(inspection / 4);
+  const selectedTime = times[index] / 1000;
   const signal = times.map(pattern);
   const measured = [0, ...envelope(signal.slice(0, -1), 4, attack, release)];
   const chart = plot({ xMin: 0, xMax: 2.4, yMin: 0, yMax: 1.1, xTicks: values(0, 2.4, 6),
     yTicks: values(0, 1, 4), xTitle: 'Time (s)', yTitle: 'Normalized level' });
   chart.trace(times.map((time, index) => [time / 1000, signal[index]]), 'quiet dashed');
   chart.trace(times.map((time, index) => [time / 1000, measured[index]]), 'cyan');
+  chart.trace([[selectedTime, 0], [selectedTime, 1.1]], 'amber dashed');
+  chart.dot(selectedTime, measured[index], 'amber');
+  get('inspect-value').value = inspection + ' ms';
   get('attack-value').value = attack + ' ms';
   get('release-value').value = release + ' ms';
   writeStats([['Input peak', Math.max(...signal).toFixed(3)], ['Meter peak', Math.max(...measured).toFixed(3)],
-    ['Final meter', measured.at(-1).toFixed(3)]]);
+    ['Final meter', measured.at(-1).toFixed(3)], ['Input / meter at cursor', signal[index].toFixed(3) + ' / ' + measured[index].toFixed(3)]]);
   get('reading').textContent = 'A faster attack follows short peaks more closely. A longer release keeps the meter elevated after the input drops.';
 });

@@ -106,14 +106,14 @@
   <div class="workspace">
     <section class="panel" aria-labelledby="graph-title">
       <h2 id="graph-title">Steady-state displacement versus frequency</h2>
-      <ul class="legend" aria-label="Chart legend"><li class="cyan">Displacement</li><li class="amber">Drive frequency</li><li class="violet">Peak</li><li class="quiet">Static response</li></ul>
+      <ul class="legend" aria-label="Chart legend"><li id="metric-legend" class="cyan">Displacement</li><li class="amber">Drive frequency</li><li id="peak-legend" class="violet">Peak</li><li id="reference-legend" class="quiet">Static response</li></ul>
       <svg id="plot" viewBox="0 0 680 348" role="img" aria-label="Steady-state displacement versus frequency" aria-describedby="reading"></svg>
       <dl id="stats"></dl>
       <p id="reading"></p>
     </section>
     <section class="panel" aria-labelledby="settings-title">
       <h2 id="settings-title">Experiment settings</h2>
-      <form id="experiment-options"><label for="natural">Natural frequency <output for="natural" id="natural-value"></output><input id="natural" type="range" min="5" max="85" step="1" value="45"></label><label for="damping">Damping ratio <output for="damping" id="damping-value"></output><input id="damping" type="range" min=".05" max="1.5" step=".01" value=".14"></label><label for="drive">Drive frequency <output for="drive" id="drive-value"></output><input id="drive" type="range" min="0" max="150" step="1" value="40"></label></form>
+      <form id="experiment-options"><label for="metric">Chart metric<select id="metric"><option value="amplitude">Displacement</option><option value="phase">Phase lag</option></select></label><label for="natural">Natural frequency <output for="natural" id="natural-value"></output><input id="natural" type="range" min="5" max="85" step="1" value="45"></label><label for="damping">Damping ratio <output for="damping" id="damping-value"></output><input id="damping" type="range" min=".05" max="1.5" step=".01" value=".14"></label><label for="drive">Drive frequency <output for="drive" id="drive-value"></output><input id="drive" type="range" min="0" max="150" step="1" value="40"></label></form>
       <details class="details"><summary>Model and assumptions</summary>
         <p>The steady-state response of a linear spring and mass is normalized to its static displacement. The amplitude ratio is 1/√((1 − r²)² + (2ζr)²), with frequency ratio r and damping ratio ζ. The plot describes sinusoidal forcing after the transient has decayed.</p><p><a href="https://openstax.org/books/university-physics-volume-1/pages/15-6-forced-oscillations">Model reference ↗</a></p>
       </details>

@@ -106,14 +106,14 @@
   <div class="workspace">
     <section class="panel" aria-labelledby="graph-title">
       <h2 id="graph-title">Gain and power across a stereo pan</h2>
-      <ul class="legend" aria-label="Chart legend"><li class="violet">Left gain</li><li class="cyan">Right gain</li><li class="amber">Combined power</li><li class="quiet">Other law’s power</li></ul>
+      <ul class="legend" aria-label="Chart legend"><li class="violet">Left gain</li><li class="cyan">Right gain</li><li id="combined-label" class="amber">Combined power</li><li id="comparison-label" class="quiet">Other law’s power</li></ul>
       <svg id="plot" viewBox="0 0 680 348" role="img" aria-label="Gain and power across a stereo pan" aria-describedby="reading"></svg>
       <dl id="stats"></dl>
       <p id="reading"></p>
     </section>
     <section class="panel" aria-labelledby="settings-title">
       <h2 id="settings-title">Experiment settings</h2>
-      <form id="experiment-options"><label for="law">Pan law<select id="law"><option value="equal">Equal power</option><option value="linear">Linear amplitude</option></select></label><label for="pan">Pan position <output for="pan" id="pan-value"></output><input id="pan" type="range" min="-1" max="1" step=".01" value="0"></label></form>
+      <form id="experiment-options"><label for="metric">Chart metric<select id="metric"><option value="power">Combined power</option><option value="mono">Coherent mono sum</option></select></label><label for="law">Pan law<select id="law"><option value="equal">Equal power</option><option value="linear">Linear amplitude</option></select></label><label for="pan">Pan position <output for="pan" id="pan-value"></output><input id="pan" type="range" min="-1" max="1" step=".01" value="0"></label></form>
       <details class="details"><summary>Model and assumptions</summary>
         <p>The inputs describe a single mono source distributed equally in phase to left and right speakers. Combined electrical power is L² + R². Acoustic loudness and the level of a coherent mono sum depend on other factors.</p><p><a href="https://www.w3.org/TR/webaudio-1.0/#StereoPannerNode">Model reference ↗</a></p>
       </details>

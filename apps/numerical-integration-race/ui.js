@@ -39,14 +39,16 @@ export function chart(parent, title, series, {xLabel='',yLabel='', height=290, y
   const padded = (a,b) => a===b ? [a-1,b+1] : [a,b];
   const [xmin,xmax] = xBounds ?? padded(Math.min(...points.map(p=>p[0])),Math.max(...points.map(p=>p[0])));
   const [ymin,ymax] = yBounds ?? padded(Math.min(...points.map(p=>p[1])),Math.max(...points.map(p=>p[1])));
-  const left=67, right=width-24, top=22, bottom=height-51;
+  ctx.font='13px system-ui';
+  const tickText = range(6).map(i=>fmt(ymax-(ymax-ymin)*i/5));
+  const widestTick = Math.max(...tickText.map(label=>ctx.measureText(label).width));
+  const left=Math.max(67,Math.ceil(widestTick)+34), right=width-24, top=22, bottom=height-51;
   const x = v=>left+(v-xmin)/(xmax-xmin)*(right-left);
   const y = v=>bottom-(v-ymin)/(ymax-ymin)*(bottom-top);
-  ctx.font='13px system-ui';
   for (let i=0;i<=5;i++) {
     const xx=left+(right-left)*i/5, yy=top+(bottom-top)*i/5;
     ctx.strokeStyle='#34344b';ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();
-    ctx.fillStyle='#ccc9df';ctx.textAlign='right';ctx.fillText(fmt(ymax-(ymax-ymin)*i/5),left-8,yy+4);
+    ctx.fillStyle='#ccc9df';ctx.textAlign='right';ctx.fillText(tickText[i],left-8,yy+4);
     ctx.textAlign='center';ctx.fillText(fmt(xmin+(xmax-xmin)*i/5),xx,bottom+18);
   }
   ctx.fillText(xLabel,(left+right)/2,height-9);

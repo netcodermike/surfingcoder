@@ -108,33 +108,40 @@ function sieve(n,limit=n){
   }
   return {remaining:range(n+1).filter(i=>prime[i]),pivots};
 }
-function nearest(sites,x,y){
-  const distances=sites.map(([a,b])=>Math.hypot(a-x,b-y));
-  return {index:distances.indexOf(Math.min(...distances)),distances};
+export function nearest(sites, x, y, metric = 'euclidean') {
+  if (metric !== 'euclidean' && metric !== 'manhattan') throw new RangeError('Choose an available distance metric.');
+  const distances = sites.map(([a,b]) => metric === 'manhattan' ? Math.abs(a-x) + Math.abs(b-y) : Math.hypot(a-x,b-y));
+  const shortest = Math.min(...distances);
+  const ties = distances.flatMap((distance, index) => distance === shortest ? [index] : []);
+  return { index: ties[0] ?? -1, distances, ties };
 }
 export const app={
  title:'Voronoi Playground',description:'Move sites and watch the nearest-neighbor regions change.',
- controls:[select('mode','Interaction','move',[['move','Drag sites'],['probe','Probe distances']])],
- method:'Every point is assigned to its nearest site by Euclidean distance. Drag a site, or select Probe distances to compare the distances from a point.',
+ controls:[select('mode','Interaction','move',[['move','Drag sites'],['probe','Probe distances']]),
+   select('metric','Distance metric','euclidean',[['euclidean','Euclidean'],['manhattan','Manhattan']])],
+ method:'Select Euclidean straight-line or Manhattan grid distance to compare cell shapes. Drag sites or select Probe distances to inspect the nearest sites. Arrow keys move the probe in Probe distances mode and move site 1 in Drag sites mode.',
  check(){expect(nearest([[0,0],[3,4]],2,3).index===1&&nearest([[0,0],[3,4]],0,0).distances[1]===5,'Voronoi distances');},
- render(p,{mode},state){
+ render(p,{mode,metric},state){
    const sites=state.sites??=[[142,98],[421,70],[634,157],[279,260],[506,287]];
-   const {canvas,ctx,width,height}=surface(p,'Interactive nearest-neighbor regions. Use keyboard arrow keys to move the first site.',360);
+   const label = mode === 'probe' ? 'Interactive nearest-neighbor regions. Use arrow keys to move the probe.' :
+     'Interactive nearest-neighbor regions. Use arrow keys to move the first site.';
+   const {canvas,ctx,width,height}=surface(p,label,360);
    canvas.tabIndex=0;
    const info=badge(p,'Drag a colored site or switch to Probe distances.'), data=element('p','',p);
    function draw(){
      ctx.fillStyle='#111222';ctx.fillRect(0,0,width,height);
      const step=5;
      for(let y=0;y<height;y+=step)for(let x=0;x<width;x+=step){
-       ctx.fillStyle=colors[nearest(sites,x,y).index]+'55';ctx.fillRect(x,y,step,step);
+       const chosen = nearest(sites, x + step/2, y + step/2, metric).index;
+       ctx.fillStyle=colors[chosen]+'55';ctx.fillRect(x,y,step,step);
      }
      sites.forEach(([x,y],i)=>{
        ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(x,y,9,0,2*Math.PI);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.fillText(i+1,x+13,y+5);
      });
      if(state.probe){
-       const [x,y]=state.probe, {index,distances}=nearest(sites,x,y);
+       const [x,y]=state.probe, {index,distances,ties}=nearest(sites,x,y,metric);
        ctx.fillStyle='#fff';ctx.fillRect(x-3,y-3,6,6);
-       info.textContent='Nearest site · '+(index+1);
+       info.textContent=ties.length > 1 ? 'Tied nearest sites · '+ties.map(i=>i+1).join(', ') : 'Nearest site · '+(index+1);
        data.textContent=distances.map((d,i)=>'Site '+(i+1)+': '+fmt(d)).join('  ·  ');
      }
    }
@@ -143,7 +150,16 @@ export const app={
    canvas.onpointerdown=e=>{const [x,y]=position(e);if(mode==='probe'){state.probe=[x,y];draw();return;}const pick=nearest(sites,x,y);if(pick.distances[pick.index]<30){drag=pick.index;canvas.setPointerCapture(e.pointerId);}};
    canvas.onpointermove=e=>{if(drag!==null){const [x,y]=position(e);sites[drag]=[bounds(x,5,width-5),bounds(y,5,height-5)];draw();}};
    canvas.onlostpointercapture=()=>{drag=null;};
-   canvas.onkeydown=e=>{const d={ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[e.key];if(d){e.preventDefault();sites[0]=[bounds(sites[0][0]+d[0],5,width-5),bounds(sites[0][1]+d[1],5,height-5)];draw();}};
+   canvas.onkeydown = event => {
+     const delta = {ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[event.key];
+     if (!delta) return;
+     event.preventDefault();
+     const source = mode === 'probe' ? state.probe ?? [width/2, height/2] : sites[0];
+     const moved = [bounds(source[0]+delta[0],5,width-5),bounds(source[1]+delta[1],5,height-5)];
+     if (mode === 'probe') state.probe = moved;
+     else sites[0] = moved;
+     draw();
+   };
    draw();
  }
 };

@@ -104,13 +104,14 @@
   <div class="workspace">
     <section class="panel stage" aria-labelledby="stage-title">
       <h2 id="stage-title">Practice board</h2>
-      <div id="board" class="board"></div><p id="status" aria-live="polite"></p><ol id="history" aria-label="Move log" class="history"></ol>
+      <div id="board" class="board"></div><p id="status" aria-live="polite"></p><p id="frame-count"></p><ol id="history" aria-label="Move log" class="history"></ol>
     </section>
     <section class="panel settings" aria-labelledby="settings-title">
       <h2 id="settings-title">Positions and controls</h2>
 
         <label>Position<select id="scenario"><option value="opening">Opening</option><option value="capture">Capture setup</option><option value="again">Extra turn</option><option value="finish">Closing move</option></select></label>
         <div class="actions">
+          <button id="back" type="button" disabled>Previous step</button>
           <button id="step" type="button" disabled>Next step</button><button id="complete" type="button" disabled>Finish move</button>
           <button id="reset" type="button">Reset position</button>
         </div>

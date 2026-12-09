@@ -1,4 +1,9 @@
-const rules = { left: 0, middle: .5, right: 1 };
+const rules = {
+  left: (profile, low) => profile(low),
+  middle: (profile, low, high) => profile((low + high) / 2),
+  right: (profile, low, high) => profile(high),
+  trapezoid: (profile, low, high) => (profile(low) + profile(high)) / 2,
+};
 const solids = {
   cone: { profile: t => t * t, factor: 1 / 3 },
   sphere: { profile: t => 4 * t * (1 - t), factor: 2 / 3 },
@@ -14,13 +19,17 @@ export function volumeSlices(shape, radius, height, count, rule) {
   const { profile, factor } = solids[shape];
   const thickness = usedHeight / count;
   const slices = Array.from({ length: count }, (_, index) => {
-    const sampledAt = (index + rules[rule]) / count;
-    return { bottom: index / count, top: (index + 1) / count, radius: radius * Math.sqrt(profile(sampledAt)) };
+    const bottom = index / count;
+    const top = (index + 1) / count;
+    return { bottom, top, radius: radius * Math.sqrt(rules[rule](profile, bottom, top)) };
   });
   const estimate = Math.PI * thickness * slices.reduce((sum, item) => sum + item.radius ** 2, 0);
   const exact = Math.PI * radius ** 2 * usedHeight * factor;
-  return { height: usedHeight, estimate, exact, difference: estimate - exact, slices,
-    radiusAt: fraction => radius * Math.sqrt(profile(fraction)) };
+  function radiusAt(fraction) {
+    if (!Number.isFinite(fraction) || fraction < 0 || fraction > 1) throw new RangeError('Choose a profile position from 0 to 1.');
+    return radius * Math.sqrt(profile(fraction));
+  }
+  return { height: usedHeight, estimate, exact, difference: estimate - exact, slices, radiusAt };
 }
 
 if (typeof document !== 'undefined') {

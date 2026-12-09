@@ -116,14 +116,14 @@
 
         <label>Region<select id="example">
           <option value="missing">Mutilated checkerboard</option><option value="blocked">Balanced, impossible</option>
-          <option value="notch">Tiled notch</option><option value="full">Full rectangle</option>
+          <option value="notch">Tiled notch</option><option value="full">Full rectangle</option><option value="custom" disabled>Custom</option>
         </select></label>
         <div class="fields">
           <label>Columns<input id="width" type="number" value="8" min="2" max="10" step="1"></label>
           <label>Rows<input id="height" type="number" value="8" min="2" max="10" step="1"></label>
         </div>
         <label class="toggle"><input id="solution" type="checkbox" checked> Show one maximum matching</label>
-        <div class="actions"><button id="restore" type="button">Restore all cells</button></div>
+        <div class="actions"><button id="restore" type="button">Restore all cells</button><button id="rotate" type="button">Rotate ↻</button></div>
         <p>Click any cell to cut it out or return it to the region.</p>
 
       <details><summary>How it works</summary><p>A domino always joins opposite colors. Equal counts are necessary. The matching solver then checks whether every remaining cell can get a distinct neighbor.</p></details>

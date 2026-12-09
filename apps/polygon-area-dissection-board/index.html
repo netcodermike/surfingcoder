@@ -109,10 +109,10 @@
     <section class="panel settings" aria-labelledby="settings-title">
       <h2 id="settings-title">Vertices and edge terms</h2>
 
-        <label>Example<select id="example"><option value="concave">Concave polygon</option><option value="triangle">Triangle</option><option value="bow">Crossing edges</option></select></label>
+        <label>Example<select id="example"><option value="concave">Concave polygon</option><option value="triangle">Triangle</option><option value="bow">Crossing edges</option><option value="custom" disabled>Custom</option></select></label>
         <form id="vertex-form">
           <div class="fields"><label>X<input id="x" type="number" value="0" min="-8" max="8" step="1" required></label><label>Y<input id="y" type="number" value="0" min="-5" max="5" step="1" required></label></div>
-          <button type="submit">Add vertex</button>
+          <button type="submit">Add vertex</button><button type="submit" id="move-vertex">Move vertex</button>
         </form>
         <div class="actions"><button id="undo" type="button">Undo</button><button id="reverse" type="button">Reverse order</button><button id="clear" type="button">Clear</button></div>
         <div class="terms" id="terms" aria-label="Signed edge contributions"></div>

@@ -8,6 +8,7 @@ const separation = get('separation');
 const run = get('run');
 const step = get('step');
 const batch = get('batch');
+const comparePaths = get('compare-paths');
 const pointLimit = 18000;
 const hitsPerSecond = 150;
 const counter = new Intl.NumberFormat('en-US');
@@ -19,6 +20,7 @@ const notes = {
 
 let settings;
 let distribution;
+let comparison;
 let palette;
 let count = 0;
 let centralCount = 0;
@@ -59,6 +61,8 @@ function refreshStats() {
   get('spacing').textContent = spacing === null ? '—' : spacing.toFixed(2) + ' mm';
   get('central-share').textContent = count ? (100 * centralCount / count).toFixed(1) + '%' : '—';
   get('sample-label').textContent = count === pointLimit ? 'Detector full' : example ? 'Example run' : '';
+  get('comparison-note').hidden = !comparePaths.checked;
+  get('comparison-note').textContent = 'Dashed: ' + (settings.mode === 'coherent' ? 'with a path detector' : 'with coherent slits');
   get('detector-summary').textContent = formattedCount + ' recorded hits. ' +
     (spacing === null ? 'No two-path fringes.' : 'Central fringes are approximately ' + spacing.toFixed(2) + ' millimeters apart.') +
     (count ? ' ' + get('central-share').textContent + ' of hits lie within 1 millimeter of the center.' : '');
@@ -87,7 +91,8 @@ function draw() {
   const plotWidth = right - left;
   const x = position => left + (position + HALF_SCREEN_MM) * plotWidth / (2 * HALF_SCREEN_MM);
   const sampleDensity = bin => count ? bins[bin] / (count * BIN_WIDTH_MM) : 0;
-  const peak = Math.max(distribution.density(0), ...Array.from(bins, (_, index) => sampleDensity(index)));
+  const peak = Math.max(distribution.density(0), comparePaths.checked ? comparison.density(0) : 0,
+    ...Array.from(bins, (_, index) => sampleDensity(index)));
   const niceStep = Math.max(5, Math.ceil(100 * peak / 15) * 5);
   const y = density => bottom - density * 100 * (bottom - top) / (3 * niceStep);
 
@@ -148,18 +153,24 @@ function draw() {
     context.fillRect(left + index * barWidth, yy, Math.max(1, barWidth - .8), bottom - yy);
   }
   context.globalAlpha = 1;
-  context.strokeStyle = palette.theory;
   context.lineWidth = 2.05;
   context.lineJoin = 'round';
-  context.beginPath();
   const samples = Math.max(320, Math.ceil(plotWidth));
-  for (let index = 0; index <= samples; index++) {
-    const position = -HALF_SCREEN_MM + 2 * HALF_SCREEN_MM * index / samples;
-    const yy = y(distribution.density(position));
-    if (index === 0) context.moveTo(x(position), yy);
-    else context.lineTo(x(position), yy);
+  function trace(model, color, dash) {
+    context.strokeStyle = color;
+    context.setLineDash(dash);
+    context.beginPath();
+    for (let index = 0; index <= samples; index++) {
+      const position = -HALF_SCREEN_MM + 2 * HALF_SCREEN_MM * index / samples;
+      const yy = y(model.density(position));
+      if (index === 0) context.moveTo(x(position), yy);
+      else context.lineTo(x(position), yy);
+    }
+    context.stroke();
+    context.setLineDash([]);
   }
-  context.stroke();
+  if (comparePaths.checked) trace(comparison, palette.text, [6, 5]);
+  trace(distribution, palette.theory, []);
 }
 
 function announce(message) {
@@ -180,6 +191,7 @@ function configure() {
     separation: Number(separation.value),
   };
   distribution = makeDistribution(settings);
+  comparison = makeDistribution({ ...settings, mode: settings.mode === 'coherent' ? 'distinguished' : 'coherent' });
   separation.disabled = settings.mode === 'single';
   get('wavelength-output').textContent = settings.wavelength.toFixed(2) + ' nm';
   get('separation-output').textContent = settings.separation.toFixed(2) + ' μm';
@@ -252,6 +264,7 @@ for (const control of document.querySelectorAll('[name="mode"], #wavelength, #se
   control.addEventListener('input', configure);
 }
 
+comparePaths.addEventListener('input', draw);
 readColors();
 configure();
 let seed = 872913;

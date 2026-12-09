@@ -67,7 +67,8 @@ function ready() {
 const distance = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
 
 function prepare(points) {
-  if (points.length > 30 || points.some(point => point.length !== 2 || !point.every(Number.isFinite) ||
+  if (!Array.isArray(points) || points.length > 30 || Array.from(points).some(point => !Array.isArray(point) ||
+      point.length !== 2 || !Array.from(point).every(Number.isFinite) ||
       point[0] < 0 || point[0] > 20 || point[1] < 0 || point[1] > 12)) {
     throw new RangeError('Use up to 30 points in the 20 by 12 plane.');
   }
@@ -92,8 +93,8 @@ export function exhaustive(points) {
 
 export function sweepPoints(points) {
   const ordered = prepare(points).sort((a, b) => a.x - b.x || a.y - b.y || a.index - b.index);
-  let best = Infinity, pair = null, comparisons = 0, active = [];
-  const snapshots = [{ current: null, active: [], pair, best, comparisons }];
+  let best = Infinity, pair = null, comparisons = 0, active = [], pairs = [];
+  const snapshots = [{ current: null, active: [], pair, pairs: [], best, comparisons }];
   for (const current of ordered) {
     active = active.filter(previous => current.x - previous.x <= best);
     for (const previous of active) {
@@ -103,10 +104,13 @@ export function sweepPoints(points) {
       if (separation < best) {
         best = separation;
         pair = [previous, current];
+        pairs = [pair];
+      } else if (separation === best) {
+        pairs.push([previous, current]);
       }
     }
     active.push(current);
-    snapshots.push({ current, active: active.filter(previous => current.x - previous.x <= best), pair, best, comparisons });
+    snapshots.push({ current, active: active.filter(previous => current.x - previous.x <= best), pair, pairs: pairs.slice(), best, comparisons });
   }
   return { ordered, snapshots };
 }
@@ -143,14 +147,15 @@ if (typeof document !== 'undefined') {
       svg(plot, 'rect', { x: start, y: top, width: x - start, height: bottom - top, fill: 'var(--accent)', opacity: .18 });
       svg(plot, 'line', { x1: x, y1: top, x2: x, y2: bottom, stroke: 'var(--accent)', 'stroke-width': 2 });
     }
-    if (snapshot.pair) {
-      const [[x1, y1], [x2, y2]] = snapshot.pair.map(point => project(point.x, point.y));
-      svg(plot, 'line', { x1, y1, x2, y2, stroke: 'var(--secondary)', 'stroke-width': 4, 'stroke-linecap': 'round' });
+    const displayedPairs = element('show-ties').checked ? snapshot.pairs : snapshot.pairs.slice(0, 1);
+    for (const pair of displayedPairs) {
+      const [[x1, y1], [x2, y2]] = pair.map(point => project(point.x, point.y));
+      svg(plot, 'line', { x1, y1, x2, y2, stroke: 'var(--secondary)', 'stroke-width': 4, 'stroke-linecap': 'round', class: 'closest-link' });
     }
     const active = new Set(snapshot.active.map(point => point.index));
     model.ordered.forEach((point, rank) => {
       const [x, y] = project(point.x, point.y);
-      const pair = snapshot.pair?.some(candidate => candidate.index === point.index);
+      const pair = displayedPairs.some(pair => pair.some(candidate => candidate.index === point.index));
       const fill = pair ? 'var(--secondary)' : active.has(point.index) ? 'var(--accent)' :
         rank < step ? 'var(--muted)' : 'var(--line)';
       svg(plot, 'circle', { cx: x, cy: y, r: pair ? 6.8 : 5.8, fill, stroke: 'var(--text)', 'stroke-width': 1.1 });
@@ -165,7 +170,7 @@ if (typeof document !== 'undefined') {
     element('finish').disabled = step === last(model);
     element('undo').disabled = points.length === 0;
     stats([['Sweep distance', format(snapshot.best)], ['Exhaustive distance', format(baseline.best)],
-      ['Pairs checked', snapshot.comparisons + ' / ' + baseline.comparisons]]);
+      ['Pairs checked', snapshot.comparisons + ' / ' + baseline.comparisons], ['Closest pairs so far', String(snapshot.pairs.length)]]);
     element('status').textContent = points.length < 2 ? 'Add at least two points.' :
       step === last(model) ? 'Complete. Both searches agree on the nearest distance.' :
       'The band keeps points close enough horizontally to improve the best pair.';
@@ -211,6 +216,7 @@ if (typeof document !== 'undefined') {
   element('undo').addEventListener('click', () => { points.pop(); update(true); });
   connect(() => { step = +element('step').value; render(); }, ['step']);
   connect(example, ['example']);
+  connect(render, ['show-ties']);
   example();
   ready();
 }

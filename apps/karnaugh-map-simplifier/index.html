@@ -111,7 +111,8 @@
       <p id="reading" role="status"></p>
     </section>
     <section class="panel controls" aria-label="Controls">
-      <p>Toggle cells between 0 and 1. Select a product term to highlight all the minterms it covers. The first and last columns are adjacent.</p>
+      <p>Toggle cells between 0 and 1. In don’t-care mode, cells cycle 0, 1, X. Select a product term to highlight all the minterms it covers. The first and last columns are adjacent.</p>
+        <label class="check"><input id="dont-care-mode" type="checkbox"> Edit don’t-care cells</label>
         <div id="terms" class="term-list" role="group" aria-label="Product terms"></div>
         <div class="actions"><button id="clear" type="button">Clear map</button><button id="example" type="button">Load example</button></div>
     </section>

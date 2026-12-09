@@ -10,6 +10,11 @@ export function clockWalk(size, start, jump) {
   return { divisor: a, length, positions };
 }
 
+export function clockCycles(size, jump) {
+  const { divisor } = clockWalk(size, 0, jump);
+  return Array.from({ length: divisor }, (_, start) => clockWalk(size, start, jump).positions);
+}
+
 if (typeof document !== 'undefined') {
   const get = id => document.getElementById(id);
   const plot = get('plot');
@@ -28,6 +33,7 @@ if (typeof document !== 'undefined') {
     const [size, start, jump] = ['size', 'start', 'jump'].map(id => get(id).valueAsNumber);
     plot.replaceChildren();
     get('stats').replaceChildren();
+    get('results').textContent = '';
     try {
       const { divisor, length, positions } = clockWalk(size, start, jump);
       const visited = new Set(positions.slice(0, progress + 1));
@@ -43,6 +49,16 @@ if (typeof document !== 'undefined') {
       draw('circle', { cx: ctr[0], cy: ctr[1], r, fill: 'none', stroke: 'var(--line)', 'stroke-width': 2.5 });
       draw('text', { x: 27, y: 28, class: 'accent-text', 'font-size': 15 }, 'Visited');
       draw('text', { x: 27, y: 51, class: 'secondary-text', 'font-size': 15 }, 'Jump');
+      if (get('show-cycles').checked) {
+        const cycles = clockCycles(size, jump);
+        cycles.forEach((cycle, index) => {
+          const points = cycle.map(position => pointAt(position, r - 6).join(',')).join(' ');
+          draw('polyline', { points, fill: 'none', stroke: index === start % divisor ? 'var(--accent)' : 'var(--muted)',
+            'stroke-dasharray': '5 5', 'stroke-width': 2, class: 'cycle-guide', opacity: .7 });
+        });
+        get('results').textContent = cycles.length + (cycles.length === 1 ? ' distinct cycle' : ' distinct cycles') +
+          ' · ' + length + (length === 1 ? ' position each' : ' positions each');
+      }
       for (let i = 1; i <= progress; i += 1) {
         const [x, y] = pointAt(positions[i - 1]);
         const [tx, ty] = pointAt(positions[i]);
@@ -89,8 +105,9 @@ if (typeof document !== 'undefined') {
     }
   }
   for (const field of ['size', 'start', 'jump']) get(field).addEventListener('input', () => {
-    if (field === 'size' && get('size').valueAsNumber > 1) {
-      const max = get('size').valueAsNumber - 1;
+    const size = get('size').valueAsNumber;
+    if (field === 'size' && Number.isInteger(size) && size >= 2 && size <= 24) {
+      const max = size - 1;
       get('start').max = max;
       if (get('start').valueAsNumber > max) get('start').value = max;
     }
@@ -98,6 +115,7 @@ if (typeof document !== 'undefined') {
     render();
   });
   get('next').addEventListener('click', () => { progress += 1; render(); });
+  get('show-cycles').addEventListener('change', render);
   get('back').addEventListener('click', () => { progress -= 1; render(); });
   get('all').addEventListener('click', () => {
     progress = clockWalk(...['size', 'start', 'jump'].map(id => get(id).valueAsNumber)).length;

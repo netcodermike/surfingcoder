@@ -112,8 +112,9 @@
     <section class="panel controls" aria-label="Controls">
       <p>The outlined island starts in the upper-left corner. Pick a color to repaint it and absorb any matching neighbors. Fill the board before you run out of moves.</p>
         <div id="colors" class="colors" role="group" aria-label="Island colors"></div>
-        <div class="actions"><button type="button" id="undo" disabled>Undo</button><button type="button" id="replay">Replay</button>
+        <div class="actions"><button type="button" id="undo" disabled>Undo</button><button type="button" id="replay">Replay</button><button type="button" id="hint">Hint</button>
         <button type="button" id="new-board">New board</button></div>
+        <p id="hint-result" aria-live="polite"></p>
     </section>
   </div>
 </main>

@@ -33,7 +33,7 @@ function cut(polygon, distance) {
     const toInside = b >= -epsilon;
     if (fromInside) clipped.push(from);
     if (fromInside !== toInside) {
-      const ratio = a / (a - b);
+      const ratio = Math.min(1, Math.max(0, a / (a - b)));
       clipped.push(from.map((value, axis) => value + ratio * (to[axis] - value)));
     }
   }
@@ -58,16 +58,16 @@ export function area(polygon) {
   ), 0) / 2);
 }
 
-export function bearingDemo(left, right, first, second, error) {
-  if (![left, right, first, second, error].every(Number.isFinite) ||
+export function bearingDemo(left, right, first, second, error, otherError = error) {
+  if (![left, right, first, second, error, otherError].every(Number.isFinite) ||
       left < -9 || left > 1 || right < -1 || right > 9 ||
-      Math.abs(first) > 70 || Math.abs(second) > 70 || error < 0 || error > 15) {
+      Math.abs(first) > 70 || Math.abs(second) > 70 || error < 0 || error > 15 || otherError < 0 || otherError > 15) {
     throw new RangeError('Coordinates or bearings are outside the classroom grid.');
   }
   const sensors = [{ position: [left, 0], bearing: first }, { position: [right, 0], bearing: second }];
   const window = [[bounds[0], bounds[1]], [bounds[2], bounds[1]], [bounds[2], bounds[3]], [bounds[0], bounds[3]]];
-  const ranges = sensors.map(sensor => clipBearing(window, sensor, error));
-  const overlap = clipBearing(ranges[0], sensors[1], error);
+  const ranges = sensors.map((sensor, index) => clipBearing(window, sensor, index === 0 ? error : otherError));
+  const overlap = clipBearing(ranges[0], sensors[1], otherError);
   const fix = intersectRays(...sensors);
   return { sensors, ranges, overlap, overlapArea: area(overlap), ...fix };
 }
@@ -99,7 +99,11 @@ if (typeof document !== 'undefined') {
     fields.forEach((key, index) => {
       get(key + '-value').textContent = values[index] + (index < 2 ? ' units' : '°');
     });
-    const data = bearingDemo(...values);
+    const distinct = get('split-error').checked;
+    const otherError = distinct ? get('other-error').valueAsNumber : values[4];
+    get('other-error').disabled = !distinct;
+    get('other-error-value').textContent = otherError + '°';
+    const data = bearingDemo(...values, otherError);
     plot.replaceChildren();
     const bottom = project([0, 0])[1];
     for (let x = -10; x <= 10; x += 2) {
@@ -150,8 +154,12 @@ if (typeof document !== 'undefined') {
     }[data.state];
   }
   fields.forEach(key => get(key).addEventListener('input', render));
+  get('split-error').addEventListener('change', render);
+  get('other-error').addEventListener('input', render);
   get('reset').addEventListener('click', () => {
     fields.forEach((key, index) => { get(key).value = [-6, 6, 37, -37, 5][index]; });
+    get('split-error').checked = false;
+    get('other-error').value = 5;
     render();
   });
   render();

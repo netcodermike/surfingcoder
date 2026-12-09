@@ -66,19 +66,26 @@ function watchControls(draw) {
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', draw);
   draw();
+  document.documentElement.dataset.ready = 'true';
 }
 
 export function response(drive, natural, damping) {
   if (![drive, natural, damping].every(Number.isFinite) || drive < 0 || natural <= 0 || damping <= 0) {
     throw RangeError('Use a nonnegative drive frequency and positive natural frequency and damping.');
   }
-  const ratio = drive / natural;
-  const stiffness = 1 - ratio ** 2;
-  const friction = 2 * damping * ratio;
-  return { amplitude: 1 / Math.hypot(stiffness, friction), phase: Math.atan2(friction, stiffness) * 180 / Math.PI };
+  const over = drive > natural;
+  const ratio = over ? natural / drive : drive / natural;
+  const extent = ratio ** 2;
+  const stiffness = (over ? extent - 1 : 1 - extent) / 2;
+  const friction = damping * ratio;
+  return { amplitude: (over ? extent : 1) / 2 / Math.hypot(stiffness, friction),
+    phase: Math.atan2(friction, stiffness) * 180 / Math.PI };
 }
 
 export function peakFrequency(natural, damping) {
+  if (![natural, damping].every(value => Number.isFinite(value) && value > 0)) {
+    throw RangeError('Use positive natural frequency and damping.');
+  }
   return natural * Math.sqrt(Math.max(0, 1 - 2 * damping ** 2));
 }
 
@@ -89,23 +96,30 @@ if (typeof document !== 'undefined') watchControls(() => {
   const atDrive = response(drive, natural, damping);
   const peak = peakFrequency(natural, damping);
   const maxDrive = 150;
-  const maxAmplitude = Math.ceil(response(peak, natural, damping).amplitude * 1.1);
-  const chart = plot({ xMin: 0, xMax: maxDrive, yMin: 0, yMax: maxAmplitude,
-    xTicks: values(0, maxDrive, 5), yTicks: values(0, maxAmplitude, 4),
-    xTitle: 'Drive frequency (Hz)', yTitle: 'Amplitude / static displacement' });
+  const phaseMode = get('metric').value === 'phase';
+  const metric = phaseMode ? 'phase' : 'amplitude';
+  const maxValue = phaseMode ? 180 : Math.ceil(response(peak, natural, damping).amplitude * 1.1);
+  const chart = plot({ xMin: 0, xMax: maxDrive, yMin: 0, yMax: maxValue,
+    xTicks: values(0, maxDrive, 5), yTicks: values(0, maxValue, 4),
+    xTitle: 'Drive frequency (Hz)', yTitle: phaseMode ? 'Phase lag (degrees)' : 'Amplitude / static displacement' });
   const samples = values(0, maxDrive, 360).concat([drive, peak]).sort((a, b) => a - b);
-  const curve = samples.map(point => [point, response(point, natural, damping).amplitude]);
-  chart.trace([[0, 1], [maxDrive, 1]], 'quiet dashed');
+  const curve = samples.map(point => [point, response(point, natural, damping)[metric]]);
+  const reference = phaseMode ? 90 : 1;
+  chart.trace([[0, reference], [maxDrive, reference]], 'quiet dashed');
   chart.trace(curve, 'cyan');
-  chart.trace([[drive, 0], [drive, atDrive.amplitude]], 'amber dashed');
-  chart.dot(drive, atDrive.amplitude, 'amber');
-  if (peak > 0) chart.dot(peak, response(peak, natural, damping).amplitude, 'violet');
+  chart.trace([[drive, 0], [drive, atDrive[metric]]], 'amber dashed');
+  chart.dot(drive, atDrive[metric], 'amber');
+  if (phaseMode) chart.dot(natural, 90, 'violet');
+  else if (peak > 0) chart.dot(peak, response(peak, natural, damping).amplitude, 'violet');
+  get('metric-legend').textContent = phaseMode ? 'Phase lag' : 'Displacement';
+  get('peak-legend').textContent = phaseMode ? 'Natural frequency' : 'Peak';
+  get('reference-legend').textContent = phaseMode ? '90° lag' : 'Static response';
   get('natural-value').value = natural + ' Hz';
   get('damping-value').value = damping.toFixed(2);
   get('drive-value').value = drive + ' Hz';
   writeStats([['Amplification', atDrive.amplitude.toFixed(3) + '×'], ['Phase lag', atDrive.phase.toFixed(1) + '°'],
     ['Peak frequency', peak ? peak.toFixed(2) + ' Hz' : '0 Hz']]);
-  get('reading').textContent = peak > 0
+  get('reading').textContent = phaseMode ? 'The natural frequency crosses the 90° phase-lag line.' : peak > 0
     ? 'The violet point marks peak displacement. The amber point tracks your drive frequency.'
     : 'At this damping ratio the largest displacement occurs at zero frequency.';
 });

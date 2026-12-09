@@ -112,7 +112,8 @@
     <section class="panel settings" aria-label="Experiment controls">
       <h2>Controls</h2>
       <label>Register width<select id="width"><option value="4">4 bits</option><option value="6">6 bits</option><option value="8">8 bits</option></select></label><div class="fields"><label>First operand<input id="a" type="number" min="0" max="15" step="1" value="7"></label><label>Second operand<input id="b" type="number" min="0" max="15" step="1" value="5"></label></div><div class="buttons"><button type="button" id="back">Back</button><button type="button" id="next">Next bit</button><button type="button" id="all">Finish</button></div>
-      <details><summary>How it works</summary><p>Each column adds two input bits and the carry from the column on its right. The last carry indicates unsigned wraparound. Signed overflow instead means the two input signs agree and the truncated result has the opposite sign.</p></details>
+      <label class="check"><input type="checkbox" id="carry-in"> Carry-in of 1</label>
+      <details><summary>How it works</summary><p>Each column adds two input bits and the carry from the column on its right. The last carry indicates unsigned wraparound. Signed overflow means the true signed sum lies outside the selected register.</p></details>
     </section>
   </div>
 </main>

@@ -141,21 +141,37 @@ function init() {
       ' · Select an edge to inspect its triangle contribution.';
     byId('undo').disabled = !points.length;
     byId('reverse').disabled = points.length < 2;
+    const move = byId('move-vertex');
+    move.disabled = points.length < 3 || selected < 0 || selected >= points.length;
+    move.textContent = move.disabled ? 'Move vertex' : 'Move vertex ' + letter(selected);
   }
 
-  function appendPoint(x, y) {
+  function changePoint(x, y, index = -1) {
     const next = [x, y];
-    if (points.length >= 40 || points.some(point => equals(point, next))) {
-      byId('status').textContent = points.length >= 40 ? 'Maximum 40 vertices.' : 'There is already a vertex at this point.';
+    if (!next.every((value, axis) => Number.isInteger(value) && Math.abs(value) <= [8, 5][axis])) {
+      byId('status').textContent = 'Enter an integer vertex inside the grid.';
       return;
     }
-    points.push(next);
-    selected = points.length - 2;
+    if (index < 0 && points.length >= 40) {
+      byId('status').textContent = 'Maximum 40 vertices.';
+      return;
+    }
+    if (points.some((point, current) => current !== index && equals(point, next))) {
+      byId('status').textContent = 'There is already a vertex at this point.';
+      return;
+    }
+    if (index >= 0) points[index] = next;
+    else {
+      points.push(next);
+      selected = points.length - 2;
+    }
+    byId('example').value = 'custom';
     draw();
   }
   byId('vertex-form').addEventListener('submit', event => {
     event.preventDefault();
-    appendPoint(byId('x').valueAsNumber, byId('y').valueAsNumber);
+    const index = event.submitter?.id === 'move-vertex' ? selected : -1;
+    changePoint(byId('x').valueAsNumber, byId('y').valueAsNumber, index);
   });
   svg.addEventListener('click', event => {
     const location = new DOMPoint(event.clientX, event.clientY).matrixTransform(svg.getScreenCTM().inverse());
@@ -163,7 +179,7 @@ function init() {
         location.y < py(5) - step / 2 || location.y > py(-5) + step / 2) return;
     const x = Math.round((location.x - px(0)) / step);
     const y = Math.round((py(0) - location.y) / step);
-    if (Math.abs(x) <= 8 && Math.abs(y) <= 5) appendPoint(x, y);
+    if (Math.abs(x) <= 8 && Math.abs(y) <= 5) changePoint(x, y);
   });
   byId('example').addEventListener('change', event => {
     const example = examples[event.target.value];
@@ -171,9 +187,14 @@ function init() {
     selected = 0;
     draw();
   });
-  byId('undo').addEventListener('click', () => { points.pop(); selected = points.length - 2; draw(); });
-  byId('reverse').addEventListener('click', () => { points.reverse(); selected = 0; draw(); });
-  byId('clear').addEventListener('click', () => { points = []; selected = -1; draw(); });
+  function edit(action) {
+    action();
+    byId('example').value = 'custom';
+    draw();
+  }
+  byId('undo').addEventListener('click', () => edit(() => { points.pop(); selected = points.length - 2; }));
+  byId('reverse').addEventListener('click', () => edit(() => { points.reverse(); selected = 0; }));
+  byId('clear').addEventListener('click', () => edit(() => { points = []; selected = -1; }));
   draw();
 }
 

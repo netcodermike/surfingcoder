@@ -11,6 +11,7 @@ const distribution = [...lab.querySelectorAll('.distribution span')];
 const preset = byId('preset');
 const play = byId('play');
 const jump = byId('jump');
+const step = byId('step-packet');
 const speed = byId('speed');
 const progress = byId('progress');
 const clock = byId('clock');
@@ -156,6 +157,7 @@ function updateButtons() {
   play.textContent = packet.finished ? 'Replay packet' : mode === 'playing' ? 'Pause' : packet.time ? 'Resume' : 'Play packet';
   play.disabled = mode === 'jumping';
   jump.disabled = mode === 'jumping' || packet.finished;
+  step.disabled = mode !== 'paused' || packet.finished;
 }
 
 function stop() {
@@ -176,7 +178,7 @@ function prepare() {
   packet = createPacket(config);
   prediction.textContent = percent(planeTransmission(config));
   const excess = config.energy - config.height;
-  regime.textContent = Math.abs(excess) < 1e-9 ? 'At barrier height'
+  regime.textContent = excess === 0 ? 'At barrier height'
     : excess > 0 ? 'Above barrier height' : 'Below barrier height';
   status.textContent = 'Packet ready on the left.';
   updateButtons();
@@ -233,6 +235,14 @@ play.onclick = () => {
 };
 byId('restart').onclick = prepare;
 jump.onclick = () => run('jumping');
+step.onclick = () => {
+  if (mode !== 'paused' || packet.finished) return;
+  packet.advance(10);
+  status.textContent = packet.finished ? 'Run complete. The right-side probability estimates transmission for this packet.'
+    : 'Paused at t = ' + packet.time.toFixed(2) + '.';
+  render();
+  updateButtons();
+};
 
 loadColors();
 prepare();

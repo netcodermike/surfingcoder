@@ -114,6 +114,7 @@
         <label>Block stack<select id="stack"><option value="steps">Staircase</option><option value="bridge">Bridge</option><option value="elbow">Corner stack</option></select></label>
         <label>Depth angle <output id="angle-value"></output><input id="angle" type="range" min="15" max="75" value="40"></label>
         <label>Depth scale <output id="depth-value"></output><input id="depth" type="range" min="0" max="1" step=".05" value=".5"></label>
+        <label>Visible faces<select id="faces"><option value="all">All faces</option><option value="front">Front faces</option><option value="top">Top faces</option><option value="right">Right faces</option></select></label>
         <div class="actions"><button id="cabinet" type="button">Cabinet · ½ depth</button><button id="cavalier" type="button">Cavalier · full depth</button></div>
       <details><summary>How it works</summary><p>Every unit of depth adds k·cos θ horizontally and k·sin θ vertically, while the front coordinates keep their original scale.</p></details>
     </section>

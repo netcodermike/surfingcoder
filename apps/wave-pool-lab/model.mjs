@@ -20,7 +20,8 @@ const bounds = {
 export function normalizeSettings(input) {
   const settings = {};
   for (const [key, [min, max]] of Object.entries(bounds)) {
-    const value = Number(input[key]);
+    const supplied = input[key];
+    const value = supplied === null || (typeof supplied === 'string' && !supplied.trim()) ? NaN : Number(supplied);
     settings[key] = Number.isFinite(value) ? Math.max(min, Math.min(max, value)) : PRESETS['Gentle beach'][key];
   }
   settings.endDepth = Math.min(settings.endDepth, settings.depth);
@@ -96,4 +97,41 @@ export function estimates(settings) {
     slope: beachLength / (settings.depth - settings.endDepth),
     gaugeDepth: depthAt(settings, gaugeRange),
   };
+}
+
+export function waveKinematics(period, depth) {
+  if (!Number.isFinite(period) || !Number.isFinite(depth) || period <= 0 || depth <= 0) {
+    throw RangeError('Use a positive finite period and water depth.');
+  }
+  const omega = 2 * Math.PI / period;
+  const target = omega ** 2 * depth / G;
+  if (!Number.isFinite(target) || target <= 0) throw RangeError('Wave parameters exceed the numeric range.');
+  // Solve the dimensionless Airy dispersion equation kd·tanh(kd) = omega²d/g.
+  let low = 0, high = target + Math.sqrt(target);
+  for (let iteration = 0; iteration < 56; iteration++) {
+    const middle = (low + high) / 2;
+    if (middle * Math.tanh(middle) < target) low = middle;
+    else high = middle;
+  }
+  const kd = (low + high) / 2;
+  const waveNumber = kd / depth;
+  const phaseSpeed = omega / waveNumber;
+  const groupSpeed = phaseSpeed * (.5 + kd / Math.sinh(2 * kd));
+  const wavelength = 2 * Math.PI / waveNumber;
+  if (![phaseSpeed, groupSpeed, wavelength].every(value => Number.isFinite(value) && value > 0)) {
+    throw RangeError('Wave parameters exceed the numeric range.');
+  }
+  return { wavelength, phaseSpeed, groupSpeed };
+}
+
+export function designMetrics(input, width) {
+  if (!Number.isFinite(width) || width < 4 || width > 40) throw RangeError('Choose a width from 4 to 40 metres.');
+  const settings = normalizeSettings(input);
+  const beachStartsAt = settings.length * settings.beachStart / 100;
+  const crossSection = beachStartsAt * settings.depth + (settings.length - beachStartsAt) * (settings.depth + settings.endDepth) / 2;
+  const inland = waveKinematics(settings.period, settings.depth);
+  const gaugeDepth = depthAt(settings, settings.length * settings.gauge / 100);
+  const gauge = waveKinematics(settings.period, gaugeDepth);
+  const energyPerArea = 1000 * G * (2 * settings.amplitude) ** 2 / 8;
+  return { volume: crossSection * width, inlet: inland, gauge, wavePower: energyPerArea * inland.groupSpeed * width };
 }

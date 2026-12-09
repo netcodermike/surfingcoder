@@ -12,6 +12,13 @@ export function measureShadow(height, degrees) {
 
 export const examples = { mid: [2, 37], low: [2, 15], high: [2, 70] };
 
+export function elevationFromShadow(height, shadow) {
+  if (!Number.isFinite(height) || height < .3 || height > 5 || !Number.isFinite(shadow) || shadow <= 0) {
+    throw new RangeError('Enter a positive measured shadow and a stick height of 0.3–5 m.');
+  }
+  return Math.atan2(height, shadow) * 180 / Math.PI;
+}
+
 if (typeof document !== 'undefined') {
   const get = id => document.getElementById(id);
   const svg = get('plot');
@@ -63,7 +70,8 @@ if (typeof document !== 'undefined') {
     const arcY = ground - radius * Math.sin(angle);
     draw('path', { d: 'M ' + (tip - radius) + ' ' + ground + ' A ' + radius + ' ' + radius +
       ' 0 0 1 ' + arcX + ' ' + arcY, fill: 'none', stroke: 'var(--accent)', 'stroke-width': 2 });
-    label(tip + 9, ground - 15, result.degrees + '°', { class: 'accent-text', 'font-weight': 750 });
+    label(tip - (radius + 12) * Math.cos(angle / 2), ground - (radius + 12) * Math.sin(angle / 2),
+      result.degrees + '°', { class: 'accent-text angle-label', 'font-weight': 750, 'text-anchor': 'end' });
     label(left - 10, (upper + ground) / 2 + 5, meters(result.height),
       { class: 'secondary-text', 'text-anchor': 'end' });
     line(left, 313, tip, 313, { stroke: 'var(--secondary)', 'stroke-width': 1.5 });
@@ -92,6 +100,23 @@ if (typeof document !== 'undefined') {
     render();
   };
   get('preset').addEventListener('change', load);
+  get('measurement-form').addEventListener('submit', event => {
+    event.preventDefault();
+    const note = get('measurement-note');
+    try {
+      const angle = elevationFromShadow(get('height').valueAsNumber, get('measured-shadow').valueAsNumber);
+      if (angle < 6 || angle > 84) {
+        note.textContent = 'Estimated elevation ' + angle.toFixed(1) + '°. The plot spans 6°–84°.';
+        return;
+      }
+      get('angle').value = angle.toFixed(1);
+      get('preset').value = 'custom';
+      render();
+      note.textContent = 'Estimated elevation ' + angle.toFixed(1) + '° from the measured shadow.';
+    } catch (error) {
+      note.textContent = error.message;
+    }
+  });
   for (const id of ['height', 'angle']) get(id).addEventListener('input', () => {
     get('preset').value = 'custom';
     render();

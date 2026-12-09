@@ -118,7 +118,9 @@
         <label>B position <output id="right-value"></output><input id="right" type="range" min="-1" max="9" step=".5" value="6"></label>
         <label>A bearing <output id="first-value"></output><input id="first" type="range" min="-70" max="70" step="1" value="37"></label>
         <label>B bearing <output id="second-value"></output><input id="second" type="range" min="-70" max="70" step="1" value="-37"></label>
-        <label>Uncertainty per bearing <output id="error-value"></output><input id="error" type="range" min="0" max="15" step=".5" value="5"></label>
+        <label>A or shared uncertainty <output id="error-value"></output><input id="error" type="range" min="0" max="15" step=".5" value="5"></label>
+        <label class="toggle"><input id="split-error" type="checkbox"> Set B uncertainty separately</label>
+        <label>B uncertainty <output id="other-error-value"></output><input id="other-error" type="range" min="0" max="15" step=".5" value="5" disabled></label>
         <div class="actions"><button id="reset" type="button">Reset classroom example</button></div>
 
       <details><summary>How it works</summary><p>This classroom model uses synthetic positions and ideal rays. The shaded area is the overlap of the two angle ranges inside the plotted window. Parallel rays and intersections behind a sensor have no unique forward fix.</p></details>

@@ -23,7 +23,7 @@ function pitName(index) {
 export function sow(state, start) {
   const { counts, player } = state ?? {};
   if (![0, 1].includes(player) || !Array.isArray(counts) || counts.length !== 14 ||
-      counts.some(value => !Number.isSafeInteger(value) || value < 0) ||
+      Array.from(counts).some(value => !Number.isSafeInteger(value) || value < 0) ||
       counts.reduce((sum, value) => sum + value, 0) > 120) {
     throw new RangeError('Use a two-player board with fourteen non-negative counts and at most 120 seeds');
   }
@@ -127,6 +127,8 @@ function init() {
     board.append(label(1), store(1), store(0), ...[...pitGroups[1]].reverse().map(index => pit(index, 1)),
       ...pitGroups[0].map(index => pit(index, 0)), label(0));
     byId('step').disabled = !move;
+    byId('back').disabled = !move || frame === 0;
+    byId('frame-count').textContent = move ? 'Step ' + (frame + 1) + ' / ' + move.frames.length : '';
     byId('complete').disabled = !move;
     const winner = counts[6] === counts[13] ? 'Tie game.' : playerNames[counts[6] > counts[13] ? 0 : 1] + ' wins.';
     byId('status').textContent = current?.text ?? (state.finished ? winner : playerNames[state.player] +
@@ -158,6 +160,13 @@ function init() {
     frame = -1;
     draw();
   }
+  byId('back').addEventListener('click', () => {
+    if (!move || frame === 0) return;
+    frame -= 1;
+    log.pop();
+    draw();
+    if (frame === 0) byId('step').focus();
+  });
   byId('step').addEventListener('click', () => advance(false));
   byId('complete').addEventListener('click', () => advance(true));
   byId('reset').addEventListener('click', reset);

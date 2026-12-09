@@ -108,9 +108,10 @@
     <section class="panel stage" aria-label="Project workspace">
       <canvas width="760" height="390" aria-label="Carrier wave inside a moving Gaussian envelope"></canvas>
       <p id="reading" role="status"></p>
+      <p class="extra" id="markers" hidden></p>
     </section>
     <section class="panel controls" aria-label="Controls">
-      <form id="settings"><label for="frequency">Carrier wavenumber<output id="frequency-value" for="frequency"></output><input id="frequency" type="range" min="1" max="4" step="0.1" value="2"></label><label for="dispersion">Dispersion coefficient<output id="dispersion-value" for="dispersion"></output><input id="dispersion" type="range" min="0.05" max="0.45" step="0.05" value="0.25"></label><label for="elapsed">Elapsed time<output id="elapsed-value" for="elapsed"></output><input id="elapsed" type="range" min="0" max="5" step="0.05" value="2"></label><button id="play" type="button">Play</button><p>The purple carrier sits inside the dashed teal envelope.</p></form>
+      <form id="settings"><label for="frequency">Carrier wavenumber<output id="frequency-value" for="frequency"></output><input id="frequency" type="range" min="1" max="4" step="0.1" value="2"></label><label for="dispersion">Dispersion coefficient<output id="dispersion-value" for="dispersion"></output><input id="dispersion" type="range" min="0.05" max="0.45" step="0.05" value="0.25"></label><label for="elapsed">Elapsed time<output id="elapsed-value" for="elapsed"></output><input id="elapsed" type="range" min="0" max="5" step="0.05" value="2"></label><label class="check"><input id="show-markers" type="checkbox"> Track crest and envelope</label><button id="play" type="button">Play</button><p>The purple carrier sits inside the dashed teal envelope.</p></form>
     </section>
   </div>
 </main>

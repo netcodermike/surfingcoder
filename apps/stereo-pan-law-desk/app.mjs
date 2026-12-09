@@ -73,10 +73,12 @@ export function panGains(position, law) {
   const rightFraction = (position + 1) / 2;
   if (law === 'linear') return [1 - rightFraction, rightFraction];
   if (law !== 'equal') throw RangeError('Choose linear or equal-power panning.');
-  return [Math.cos(rightFraction * Math.PI / 2), Math.sin(rightFraction * Math.PI / 2)];
+  const leftFraction = (1 - position) / 2;
+  return [Math.sin(leftFraction * Math.PI / 2), Math.sin(rightFraction * Math.PI / 2)];
 }
 
 const power = pair => pair[0] ** 2 + pair[1] ** 2;
+export const monoSum = ([left, right]) => left + right;
 const decibels = gain => gain < 1e-12 ? '−∞ dB' : (20 * Math.log10(gain)).toFixed(2) + ' dB';
 
 if (typeof document !== 'undefined') watchControls(() => {
@@ -84,22 +86,28 @@ if (typeof document !== 'undefined') watchControls(() => {
   const law = get('law').value;
   const gains = panGains(position, law);
   const otherLaw = law === 'equal' ? 'linear' : 'equal';
-  const chart = plot({ xMin: -1, xMax: 1, yMin: 0, yMax: 1.1,
-    xTicks: values(-1, 1, 4), yTicks: values(0, 1, 4), xTitle: 'Pan position (−1 left, +1 right)', yTitle: 'Relative gain or power' });
+  const sumMode = get('metric').value === 'mono';
+  const summary = sumMode ? monoSum : power;
+  const ceiling = sumMode ? 1.5 : 1.1;
+  const chart = plot({ xMin: -1, xMax: 1, yMin: 0, yMax: ceiling,
+    xTicks: values(-1, 1, 4), yTicks: sumMode ? values(0, 1.5, 6) : values(0, 1, 4),
+    xTitle: 'Pan position (−1 left, +1 right)', yTitle: sumMode ? 'Gain or summed amplitude' : 'Relative gain or power' });
   const pans = values(-1, 1, 160);
   const channels = pans.map(point => panGains(point, law));
-  chart.trace(pans.map(point => [point, power(panGains(point, otherLaw))]), 'quiet dashed');
+  chart.trace(pans.map(point => [point, summary(panGains(point, otherLaw))]), 'quiet dashed');
   chart.trace(pans.map((point, index) => [point, channels[index][0]]), 'violet');
   chart.trace(pans.map((point, index) => [point, channels[index][1]]), 'cyan');
-  chart.trace(pans.map((point, index) => [point, power(channels[index])]), 'amber');
-  chart.trace([[position, 0], [position, 1.1]], 'quiet dashed');
+  chart.trace(pans.map((point, index) => [point, summary(channels[index])]), 'amber');
+  chart.trace([[position, 0], [position, ceiling]], 'quiet dashed');
   chart.dot(position, gains[0], 'violet');
   chart.dot(position, gains[1], 'cyan');
-  chart.dot(position, power(gains), 'amber');
+  chart.dot(position, summary(gains), 'amber');
+  get('combined-label').textContent = sumMode ? 'Coherent mono sum' : 'Combined power';
+  get('comparison-label').textContent = sumMode ? 'Other law’s mono sum' : 'Other law’s power';
   get('pan-value').value = position.toFixed(2);
   writeStats([['Left gain', decibels(gains[0])], ['Right gain', decibels(gains[1])],
-    ['Combined power', (power(gains) * 100).toFixed(1) + '%']]);
-  get('reading').textContent = law === 'equal'
+    ['Combined power', (power(gains) * 100).toFixed(1) + '%'], ['Mono sum level', decibels(monoSum(gains))]]);
+  get('reading').textContent = sumMode ? 'The coherent mono sum adds left and right amplitudes before converting to decibels.' : law === 'equal'
     ? 'Equal-power panning keeps the sum of the two squared gains at 100%.'
     : 'Linear panning keeps the gains adding to one. The combined power falls near the center.';
 });

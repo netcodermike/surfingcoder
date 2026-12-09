@@ -116,6 +116,7 @@
           <option value="wide">Wide triangle</option><option value="small">Small triangle</option>
           <option value="octant">Right-sphere region</option><option value="flat">Great-circle line</option>
         </select></label>
+        <label>Sphere radius<input id="sphere-radius" type="number" min=".1" max="10000" step="any" value="1"></label>
         <div id="coordinates"></div>
       <details><summary>How it works</summary><p>Each side follows the shorter great-circle arc. A spherical triangle on a unit sphere has area equal to its angle sum minus 180°, expressed in radians. The front view is orthographic, so screen angles can differ from the angles along the curved surface.</p></details>
     </section>

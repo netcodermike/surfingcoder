@@ -55,7 +55,16 @@ h1 span { color: #d9a7fb; }
 .history .legend span:nth-child(2) i { background: var(--purple); }
 canvas { display: block; width: 100%; border-radius: 9px; background: #181424; }
 #section { height: clamp(200px, 22vw, 280px); }
+#basin-3d { height: clamp(220px, 32vw, 386px); }
 #chart { height: clamp(142px, 16vw, 210px); }
+.basin-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); gap: 10px; padding-top: 9px; }
+.basin-options label { display: block; min-width: 0; color: var(--muted); font-size: .78rem; }
+.basin-options output { float: right; color: var(--cyan); }
+.basin-options input { display: block; width: 100%; margin: 3px 0 0; accent-color: var(--purple); }
+.design-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(135px, 100%), 1fr)); gap: 8px 14px; margin: 9px 0; }
+.design-metrics dt, .design-calculations p { color: var(--muted); font-size: .78rem; }
+.design-metrics dd { color: var(--cyan); font-weight: 750; margin: 3px 0 0; font-variant-numeric: tabular-nums; }
+.design-calculations p { margin: 0; }
 .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; }
 .metrics div { padding: 9px 11px; display: grid; align-content: start; gap: 3px; }
 .metrics span { color: var(--muted); font-size: .75rem; }

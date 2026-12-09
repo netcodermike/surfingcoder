@@ -111,7 +111,8 @@
     <section class="panel controls" aria-label="Controls">
       <label for="level">Puzzle<select id="level"><option value="0">First signal</option><option value="1">Around the corner</option></select></label>
            <p>Turn the mirrors to send the beam from the arrow to the beacon. Click a mirror or focus it and press Space.</p>
-           <button type="button" id="reset">Reset puzzle</button>
+           <div class="actions"><button type="button" id="reset">Reset puzzle</button><button type="button" id="hint">Hint</button></div>
+           <p id="hint-reading" role="status"></p>
     </section>
   </div>
 </main>

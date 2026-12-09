@@ -116,6 +116,7 @@
         <label>Rotate horizontally <output id="azimuth-value"></output><input id="azimuth" type="range" min="-180" max="180" value="35"></label>
         <label>Tilt <output id="tilt-value"></output><input id="tilt" type="range" min="12" max="85" value="44"></label>
         <label>Trace boundary <output id="trace-value"></output><input id="trace" type="range" min="0" max="100" value="29"></label>
+        <label>Boundary edge<select id="trace-edge"><option value="1">First edge</option><option value="-1">Second edge</option></select></label>
       <details><summary>How it works</summary><p>With an odd number of half twists, one trip around the center puts the tracer on the other edge. It takes two trips to return to its starting point.</p></details>
     </section>
   </div>

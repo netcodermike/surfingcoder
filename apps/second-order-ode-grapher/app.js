@@ -5,7 +5,12 @@ const num=(key,label,value,min,max,step=.1)=>({key,label,value,min,max,step,type
 const choose=(key,label,value,options)=>({key,label,value,options,type:'select',live:true});
 const TAU=2*Math.PI;
 export function rk4({a,b,c,force,frequency,x0,v0,duration},dt=.0125){
+  if (![a,b,c,force,frequency,x0,v0,duration,dt].every(Number.isFinite) || a <= 0 || duration < 0 || dt <= 0) {
+    throw new RangeError('Use finite parameters, positive inertia and time step, and a nonnegative duration.');
+  }
+  if (duration === 0) return [[0,x0,v0]];
   const n=Math.ceil(duration/dt), h=duration/n;
+  if (n > 200000) throw new RangeError('Use a larger time step or a shorter duration.');
   let x=x0,v=v0;
   const data=[[0,x,v]];
   const acceleration=(t,x,v)=>(force*Math.cos(frequency*t)-b*v-c*x)/a;
@@ -16,9 +21,14 @@ export function rk4({a,b,c,force,frequency,x0,v0,duration},dt=.0125){
     const v3=v+h*k2/2,k3=acceleration(t+h/2,x+h*v2/2,v3);
     const v4=v+h*k3,k4=acceleration(t+h,x+h*v3,v4);
     x+=h*(v1+2*v2+2*v3+v4)/6;v+=h*(k1+2*k2+2*k3+k4)/6;
+    if (!Number.isFinite(x) || !Number.isFinite(v)) throw new RangeError('The solution exceeded the numeric range. Try a smaller time step.');
     data.push([(i+1)*h,x,v]);
   }
   return data;
+}
+
+export function oscillatorEnergy(a, c, rows) {
+  return rows.map(([t,x,v]) => [t, a * v*v / 2, c * x*x / 2]);
 }
 
 const profiles={
@@ -55,7 +65,8 @@ export const app={
  title:'Second-Order ODE Grapher',description:'Graph displacement, velocity and phase for linear forced oscillators.',
  controls:[num('a','a · inertia',1,.2,10),num('b','b · damping',.38,0,10,.01),num('c','c · stiffness',2,.1,18),
   num('force','Forcing amplitude',.65,0,12,.01),num('frequency','Forcing angular frequency',1.35,0,9,.01),num('x0','Initial displacement',1,-12,12),
-  num('v0','Initial velocity',0,-12,12),num('duration','Time span',20,1,40,1)],
+  num('v0','Initial velocity',0,-12,12),num('duration','Time span',20,1,40,1),
+  choose('energy','Mechanical energy','show',[['show','Show energy'],['hide','Hide energy']])],
  method:'The equation is a·x″ + b·x′ + c·x = F·cos(ωt). The solver converts it to two coupled first-order equations and advances them with fourth-order Runge–Kutta. A phase portrait plots velocity against displacement.',
  check(){
    const trace=rk4({a:1,b:0,c:1,force:0,frequency:0,x0:1,v0:0,duration:TAU});
@@ -63,6 +74,7 @@ export const app={
  },
  render(parent,parameters){
    for(const control of this.controls){
+     if(control.type==='select') continue;
      const value=parameters[control.key];
      if(value<control.min||value>control.max)throw new RangeError(control.label+' must be in ['+control.min+', '+control.max+'].');
    }
@@ -74,5 +86,13 @@ export const app={
     {name:'Velocity x′',points:data.map(([t,,v])=>[t,v])}
    ],{xLabel:'Time',yLabel:'Value',height:235});
    chart(parent,'Phase portrait',[{name:'Solution path',points:data.map(([,x,v])=>[x,v])}],{xLabel:'Displacement',yLabel:'Velocity',height:235});
+   if (parameters.energy === 'show') {
+     const energy = oscillatorEnergy(a,c,data);
+     chart(parent,'Mechanical energy over time',[
+       {name:'Kinetic',points:energy.map(([t,k])=>[t,k])},
+       {name:'Potential',points:energy.map(([t,,p])=>[t,p])},
+       {name:'Total',points:energy.map(([t,k,p])=>[t,k+p])}
+     ],{xLabel:'Time',yLabel:'Energy',height:190});
+   }
  }
 };

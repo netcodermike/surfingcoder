@@ -31,7 +31,7 @@ export function surface(parent, label, height=360, width=760) {
   ctx.fillRect(0,0,width,height);
   return {canvas,ctx,width,height};
 }
-export function chart(parent, title, series, {xLabel='',yLabel='', height=290, yBounds, xBounds}={}) {
+export function chart(parent, title, series, {xLabel='',yLabel='', height=290, yBounds, xBounds, xTicks}={}) {
   element('h2', title, parent);
   const {canvas,ctx,width} = surface(parent,title,height);
   const points = series.flatMap(s=>s.points).filter(p=>p.every(Number.isFinite));
@@ -43,12 +43,18 @@ export function chart(parent, title, series, {xLabel='',yLabel='', height=290, y
   const x = v=>left+(v-xmin)/(xmax-xmin)*(right-left);
   const y = v=>bottom-(v-ymin)/(ymax-ymin)*(bottom-top);
   ctx.font='13px system-ui';
-  for (let i=0;i<=5;i++) {
-    const xx=left+(right-left)*i/5, yy=top+(bottom-top)*i/5;
-    ctx.strokeStyle='#34344b';ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();
-    ctx.fillStyle='#ccc9df';ctx.textAlign='right';ctx.fillText(fmt(ymax-(ymax-ymin)*i/5),left-8,yy+4);
-    ctx.textAlign='center';ctx.fillText(fmt(xmin+(xmax-xmin)*i/5),xx,bottom+18);
+  ctx.strokeStyle='#34344b';
+  for (const tick of xTicks ?? range(6).map(i => xmin+(xmax-xmin)*i/5)) {
+    const xx = x(tick);
+    ctx.beginPath();ctx.moveTo(xx,top);ctx.lineTo(xx,bottom);ctx.stroke();
+    ctx.fillStyle='#ccc9df';ctx.textAlign='center';ctx.fillText(fmt(tick),xx,bottom+18);
   }
+  for (let i=0;i<=5;i++) {
+    const yy=top+(bottom-top)*i/5;
+    ctx.beginPath();ctx.moveTo(left,yy);ctx.lineTo(right,yy);ctx.stroke();
+    ctx.fillStyle='#ccc9df';ctx.textAlign='right';ctx.fillText(fmt(ymax-(ymax-ymin)*i/5),left-8,yy+4);
+  }
+  ctx.textAlign='center';
   ctx.fillText(xLabel,(left+right)/2,height-9);
   ctx.save();ctx.translate(14,(bottom+top)/2);ctx.rotate(-Math.PI/2);ctx.fillText(yLabel,0,0);ctx.restore();
   ctx.save();ctx.beginPath();ctx.rect(left,top,right-left,bottom-top);ctx.clip();

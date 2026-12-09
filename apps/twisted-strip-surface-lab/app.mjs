@@ -39,12 +39,18 @@ export function stripPoint(halfTwists, angle, offset, radius = 2.5) {
 }
 
 export function topology(halfTwists) {
-  if (!Number.isInteger(halfTwists) || halfTwists < 0) throw new RangeError('Use a non-negative count of half twists.');
+  if (!Number.isSafeInteger(halfTwists) || halfTwists < 0) throw new RangeError('Use an exact non-negative count of half twists.');
   return halfTwists % 2 ? { edges: 1, laps: 2 } : { edges: 2, laps: 1 };
 }
 
-export function boundaryPoint(halfTwists, width, fraction) {
-  return stripPoint(halfTwists, turn * topology(halfTwists).laps * fraction, width / 2);
+export function boundaryPoint(halfTwists, width, fraction, side = 1) {
+  const { laps } = topology(halfTwists);
+  if (!Number.isFinite(width) || width <= 0 || !Number.isFinite(fraction) || fraction < 0 || fraction > 1 ||
+      (side !== 1 && side !== -1)) {
+    throw new RangeError('Use a positive width, a fraction from 0 to 1, and edge 1 or −1.');
+  }
+  // Finish at the exact starting coordinate rather than a trigonometric approximation.
+  return stripPoint(halfTwists, fraction === 1 ? 0 : turn * laps * fraction, side * width / 2);
 }
 
 if (typeof document !== 'undefined') {
@@ -60,6 +66,9 @@ if (typeof document !== 'undefined') {
       return value;
     });
     const { edges, laps } = topology(twists);
+    const edge = element('trace-edge');
+    edge.disabled = edges === 1;
+    const side = edges === 1 ? 1 : Number(edge.value);
     const halfWidth = width / 2;
     const ca = Math.cos(rad(azimuth));
     const sa = Math.sin(rad(azimuth));
@@ -93,7 +102,7 @@ if (typeof document !== 'undefined') {
         stroke: edges === 1 ? 'var(--accent)' : 'var(--secondary)', 'stroke-width': 2.1 });
     }
 
-    const [cx, cy] = project(boundaryPoint(twists, width, trace / 100));
+    const [cx, cy] = project(boundaryPoint(twists, width, trace / 100, side));
     svg(plot, 'circle', { cx, cy, r: 6.5, fill: 'var(--text)', stroke: 'var(--plot)', 'stroke-width': 2.5, class: 'tracer' });
     svg(plot, 'text', { x: 30, y: 331, 'font-size': 16 }, edges === 1 ? 'Both edges join at the seam' : 'Edges stay separate at the seam');
     stats([['Boundary loops', String(edges)], ['Laps to return', String(laps)], ['Trace', (trace * laps / 100).toFixed(2) + ' laps']]);
@@ -102,7 +111,7 @@ if (typeof document !== 'undefined') {
       'The marked point returns to the start after one lap on its own edge.';
   }
 
-  connect(update, ids);
+  connect(update, [...ids, 'trace-edge']);
   update();
   ready();
 }

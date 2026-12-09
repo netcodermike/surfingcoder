@@ -68,14 +68,20 @@ const corners = [[0, 0], [1, 0], [1, 1], [0, 1]];
 
 export function contourCell(heights, level) {
   if (heights.length !== 4 || ![...heights, level].every(Number.isFinite)) throw new RangeError('Enter four finite heights and a finite level.');
-  const values = heights.map(height => height - level);
+  const shifted = heights.map(height => height - level);
+  const absoluteScale = shifted.every(Number.isFinite) ? 1 : Math.max(Math.abs(level), ...heights.map(Math.abs));
+  const offsets = absoluteScale === 1 ? shifted : heights.map(height => height / absoluteScale - level / absoluteScale);
+  const maxOffset = Math.max(...offsets.map(Math.abs));
+  const relativeScale = maxOffset > 1e150 || (maxOffset > 0 && maxOffset < 1e-150) ? maxOffset : 1;
+  const values = offsets.map(value => value / relativeScale);
+  const restore = relativeScale * absoluteScale;
   const [a, b, c, d] = values;
-  const determinant = a*c - b*d;
+  const determinantSign = a*c - b*d;
   const mixed = a - b - d + c;
   const saddleX = (a - d) / mixed;
   const saddleY = (a - b) / mixed;
   const saddle = saddleX > 0 && saddleX < 1 && saddleY > 0 && saddleY < 1
-    ? { point: [saddleX, saddleY], level: level + a - (a-d)*(a-b)/mixed }
+    ? { point: [saddleX, saddleY], level: level + restore * (a - (a-d)*(a-b)/mixed) }
     : null;
   const crossings = new Map();
   const segments = [];
@@ -95,10 +101,10 @@ export function contourCell(heights, level) {
   };
   if (crossings.size === 4) {
     const tolerance = 8 * Number.EPSILON * Math.max(Math.abs(a*c), Math.abs(b*d));
-    if (saddle && Math.abs(determinant) <= tolerance) {
+    if (saddle && Math.abs(determinantSign) <= tolerance) {
       for (const crossing of crossings.values()) addSegment(crossing, saddle.point);
     } else {
-      const pairs = determinant > 0 ? [[0, 1], [2, 3]] : [[0, 3], [1, 2]];
+      const pairs = determinantSign > 0 ? [[0, 1], [2, 3]] : [[0, 3], [1, 2]];
       for (const [start, end] of pairs) addSegment(crossings.get(start), crossings.get(end));
     }
   } else if (crossings.size === 2) {
@@ -113,7 +119,7 @@ export function contourCell(heights, level) {
     const left = values[(index+3)%4];
     const right = values[(index+2)%4];
     segments.length = 0;
-    if (left*right < 0) {
+    if (left !== 0 && right !== 0 && Math.sign(left) !== Math.sign(right)) {
       const t = left / (left-right);
       const along = (first, second) => first.map((value, axis) => value + t*(second[axis]-value));
       addSegment(along(start, end), along(otherStart, otherEnd));
@@ -122,7 +128,7 @@ export function contourCell(heights, level) {
     segments.length = 0;
   }
   const cornerPoints = corners.filter((_, index) => values[index] === 0);
-  return { determinant, crossings, segments, exactEdges, saddle, hasCorner, cornerPoints, levelEverywhere: exactEdges.length === 4 };
+  return { determinant: determinantSign * restore * restore, crossings, segments, exactEdges, saddle, hasCorner, cornerPoints, levelEverywhere: exactEdges.length === 4 };
 }
 
 if (typeof document !== 'undefined') {
@@ -131,18 +137,23 @@ if (typeof document !== 'undefined') {
   };
   const ids = ['nw', 'ne', 'se', 'sw'];
   const plot = element('plot');
+  const useSaddle = element('saddle-level');
+  let currentSaddle = null;
   const x = value => 165 + 270*value;
   const y = value => 44 + 270*value;
   const format = value => Number(value.toFixed(3)).toString();
 
   function draw() {
     if (ids.some(id => !element(id).value || !element(id).validity.valid)) {
+      useSaddle.disabled = true;
       element('status').textContent = 'Enter a number between −50 and 50 in each corner.';
       return;
     }
     const heights = ids.map(id => element(id).valueAsNumber);
     const level = element('level').valueAsNumber;
     const result = contourCell(heights, level);
+    currentSaddle = result.saddle?.level ?? null;
+    useSaddle.disabled = currentSaddle === null;
     element('level-value').value = format(level);
     plot.replaceChildren();
     const [nw, ne, se, sw] = heights;
@@ -186,6 +197,12 @@ if (typeof document !== 'undefined') {
     draw();
   });
   connect(draw, [...ids, 'level']);
+  useSaddle.addEventListener('click', () => {
+    if (currentSaddle !== null) {
+      element('level').value = currentSaddle;
+      draw();
+    }
+  });
   draw();
   ready();
 }

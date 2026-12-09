@@ -70,7 +70,8 @@ export function normalMode(count, mode, stiffness, mass) {
   }
   const angle = mode * Math.PI / (count + 1);
   const displacements = [0, ...Array.from({ length: count }, (_, index) => Math.sin((index + 1) * angle)), 0];
-  const omega = 2 * Math.sqrt(stiffness / mass) * Math.sin(angle / 2);
+  const scale = Math.sqrt(stiffness) / Math.sqrt(mass);
+  const omega = (2 * Math.sin(angle / 2)) * scale;
   return { displacements, omega, frequency: omega / (2 * Math.PI) };
 }
 
@@ -145,6 +146,16 @@ if (typeof document !== 'undefined') {
       svg(plot, 'text', { x, y: 337, 'text-anchor': 'middle', class: 'muted', 'font-size': count > 12 ? 11 : 15 }, index);
     });
     stats([['Mode', `${mode} of ${count}`], ['Frequency', format(frequency, 'Hz')], ['Angular frequency', format(omega, 'rad/s')]]);
+    if (element('show-spectrum').checked) {
+      const rows = Array.from({ length: count }, (_, index) => {
+        const number = index + 1;
+        const { frequency: hz } = normalMode(count, number, stiffness, mass);
+        return [number === mode ? `Mode ${number} (selected)` : `Mode ${number}`, format(hz, 'Hz')];
+      });
+      table(['Fixed-end mode', 'Frequency'], rows);
+    } else {
+      element('results').replaceChildren();
+    }
     element('status').textContent = 'Node 0 and the last node are fixed. Positive and negative mode values move in opposite directions.';
     drawChain(chain, displacements, position, gap);
     if (animate.getAttribute('aria-pressed') === 'true') {
@@ -166,7 +177,7 @@ if (typeof document !== 'undefined') {
     if (running) cancelAnimationFrame(frame);
     else update();
   });
-  connect(update, ids);
+  connect(update, [...ids, 'show-spectrum']);
   update();
   ready();
 }

@@ -23,7 +23,7 @@ export function covers(beacon, tile) {
 }
 
 export function solve(board, selected, budget) {
-  if (selected.length > budget || new Set(selected).size !== selected.length) return null;
+  if (!Number.isInteger(budget) || budget < 0 || selected.length > budget || new Set(selected).size !== selected.length) return null;
   const tiles = board.tiles.filter(tile => !tile.blocked);
   const bits = tiles.map((_, i) => 1n << BigInt(i));
   const indices = new Map(tiles.map((tile, i) => [tile.key, i]));
@@ -58,6 +58,15 @@ export function solve(board, selected, budget) {
   return extra ? [...selected, ...extra] : null;
 }
 
+export function addedCoverage(board, position, selected) {
+  const open = board.tiles.filter(tile => !tile.blocked);
+  const candidate = open.find(tile => tile.key === position);
+  if (!candidate) return [];
+  const selectedKeys = new Set(selected);
+  const beacons = open.filter(tile => selectedKeys.has(tile.key));
+  return open.filter(tile => covers(candidate, tile) && !beacons.some(beacon => covers(beacon, tile))).map(tile => tile.key);
+}
+
 export function minimumBeacons(board) {
   for (let budget = 0; budget <= board.tiles.length; budget++) {
     const solution = solve(board, [], budget);
@@ -73,11 +82,16 @@ if (typeof document !== 'undefined') {
   const reading = byId('reading');
   const guidance = byId('guidance');
   const selected = new Set();
-  let board, budget, suggested;
+  let board, budget, suggested, preview;
 
   function repaint() {
     const beacons = board.tiles.filter(tile => selected.has(tile.key));
     const open = board.tiles.filter(tile => !tile.blocked);
+    const previewMode = byId('preview').checked;
+    const gain = new Set(previewMode && preview !== undefined ? addedCoverage(board, preview, selected) : []);
+    byId('preview-reading').textContent = !previewMode ? '' : preview === undefined
+      ? 'Select an open tile to preview its added coverage.'
+      : 'Tile ' + preview + ' adds ' + gain.size + (gain.size === 1 ? ' uncovered tile.' : ' uncovered tiles.');
     let covered = 0;
     for (const [i, tile] of board.tiles.entries()) {
       const control = stage.children[i];
@@ -87,8 +101,10 @@ if (typeof document !== 'undefined') {
       if (isCovered) covered++;
       control.dataset.state = state;
       control.dataset.hint = String(tile.key === suggested);
+      control.dataset.preview = String(gain.has(tile.key));
       control.textContent = isBeacon ? '✦' : tile.blocked ? '×' : tile.key === suggested ? '◇' : '';
-      control.setAttribute('aria-label', state + ' tile ' + tile.key + (tile.key === suggested ? ', hint' : ''));
+      control.setAttribute('aria-label', state + ' tile ' + tile.key + (tile.key === suggested ? ', hint' : '') +
+        (gain.has(tile.key) ? ', newly covered in preview' : ''));
       if (!tile.blocked) control.setAttribute('aria-pressed', String(isBeacon));
     }
     reading.textContent = 'Covered ' + covered + ' of ' + open.length + ' · Beacons left ' + (budget - selected.size);
@@ -96,6 +112,11 @@ if (typeof document !== 'undefined') {
   }
 
   function toggle(tile) {
+    if (byId('preview').checked) {
+      preview = tile.key;
+      repaint();
+      return;
+    }
     guidance.textContent = '';
     suggested = undefined;
     if (selected.has(tile.key)) selected.delete(tile.key);
@@ -112,6 +133,7 @@ if (typeof document !== 'undefined') {
     const rise = 1.5 * preset.radius + 1;
     selected.clear();
     suggested = undefined;
+    preview = undefined;
     guidance.textContent = '';
     stage.style.aspectRatio = String(Math.sqrt(3) / 2 * span / rise);
     stage.replaceChildren(...board.tiles.map(tile => {
@@ -133,6 +155,7 @@ if (typeof document !== 'undefined') {
   boards.forEach((board, index) => selector.append(new Option(board.name, index)));
   selector.onchange = () => load(Number(selector.value));
   byId('reset').onclick = () => load(Number(selector.value));
+  byId('preview').onchange = () => { preview = undefined; repaint(); };
   byId('hint').onclick = () => {
     const solution = solve(board, [...selected], budget);
     suggested = solution?.find(key => !selected.has(key));

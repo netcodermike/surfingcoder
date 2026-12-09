@@ -16,6 +16,35 @@ export function geometry(ring, gear, offset) {
 if (typeof document !== 'undefined') {
   const find = id => document.getElementById(id);
   const ctx = find('drawing').getContext('2d');
+  const progress = find('progress');
+  const play = find('play-trace');
+  let request = 0;
+
+  function syncGear() {
+    const gear = find('gear');
+    gear.max = Math.min(100, find('ring').valueAsNumber - 1);
+  }
+
+  function stop() {
+    cancelAnimationFrame(request);
+    request = 0;
+    play.textContent = 'Play trace';
+  }
+
+  play.addEventListener('click', () => {
+    if (request) { stop(); return; }
+    if (progress.valueAsNumber === 100) progress.value = 0;
+    const startPercent = progress.valueAsNumber;
+    const start = performance.now();
+    play.textContent = 'Pause trace';
+    const tick = now => {
+      progress.value = Math.min(100, Math.floor(startPercent + (now - start) / 60));
+      draw();
+      if (progress.valueAsNumber >= 100) stop();
+      else request = requestAnimationFrame(tick);
+    };
+    request = requestAnimationFrame(tick);
+  });
   function draw() {
     const ring = Number(find('ring').value), gear = Number(find('gear').value);
     const offset = Number(find('offset').value), pct = Number(find('progress').value);
@@ -55,10 +84,14 @@ if (typeof document !== 'undefined') {
     }
     find('reading').textContent = 'Closes after ' + model.turns + (model.turns === 1 ? ' orbit' : ' orbits') + ' of the gear center';
   }
-  for (const id of ['ring','gear','offset','progress','guide']) find(id).addEventListener('input',draw);
+  for (const id of ['gear','offset','guide']) find(id).addEventListener('input',draw);
+  find('ring').addEventListener('input', () => { syncGear(); draw(); });
+  progress.addEventListener('input', () => { stop(); draw(); });
   find('example').addEventListener('change', () => {
     const [ring, gear, offset] = find('example').value.split(',');
-    find('ring').value = ring; find('gear').value = gear; find('offset').value = offset; find('progress').value=100; draw();
+    stop();
+    find('ring').value = ring; syncGear(); find('gear').value = gear; find('offset').value = offset; progress.value=100; draw();
   });
+  syncGear();
   draw();
 }

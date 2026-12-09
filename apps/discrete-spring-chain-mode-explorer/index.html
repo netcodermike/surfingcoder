@@ -117,6 +117,7 @@
         <label>Spring constant <output id="stiffness-value"></output><input id="stiffness" type="range" min="1" max="60" value="20"></label>
         <label>Mass per node <output id="mass-value"></output><input id="mass" type="range" min="0.5" max="5" step="0.1" value="1"></label>
         <div class="actions"><button id="animate" type="button" aria-pressed="false">Animate mode</button></div>
+        <label class="check"><input id="show-spectrum" type="checkbox"> Show all mode frequencies</label>
       <details><summary>How it works</summary><p>Equal masses and springs produce sine-shaped normal modes. The mode index determines the spatial pattern and frequency, and the end nodes stay fixed. Display displacement is scaled to keep masses ordered.</p></details>
     </section>
   </div>

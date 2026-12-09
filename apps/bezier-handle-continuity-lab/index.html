@@ -112,7 +112,8 @@
     <section class="panel settings" aria-label="Experiment controls">
       <h2>Controls</h2>
       <label>Join preset<select id="preset"><option value="tangent">Same tangent, different curvature</option><option value="smooth">Match tangent and curvature</option><option value="corner">Corner</option><option value="gap">Open join</option><option value="custom" disabled>Custom</option></select></label><label>Outgoing angle<output id="angle-value"></output><input id="angle" type="range" min="-75" max="75" step="1"></label><label>Outgoing handle length<output id="length-value"></output><input id="length" type="range" min="0.3" max="2.6" step="0.1"></label><label>Second handle height<output id="turn-value"></output><input id="turn" type="range" min="-2.6" max="2.6" step="0.1"></label><label>Horizontal gap<output id="gap-value"></output><input id="gap" type="range" min="0" max="1.5" step="0.1"></label>
-      <details><summary>How it works</summary><p>G0 means the endpoints meet. G1 also requires aligned forward tangents. G2 additionally matches signed curvature. C1 requires the first derivatives to agree in both direction and magnitude.</p></details>
+      <label class="check"><input id="show-tangents" type="checkbox"> Show join tangent arrows</label>
+      <details><summary>How it works</summary><p>G0 means the endpoints meet. G1 also requires aligned forward tangents. G2 additionally matches signed curvature. C1 requires the first derivatives to agree in both direction and magnitude. The tangent arrows point along each first derivative.</p></details>
     </section>
   </div>
 </main>

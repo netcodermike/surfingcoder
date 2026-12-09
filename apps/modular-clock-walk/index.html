@@ -112,6 +112,7 @@
     <section class="panel settings" aria-label="Experiment controls">
       <h2>Controls</h2>
       <div class="fields"><label>Clock positions<input id="size" type="number" min="2" max="24" step="1" value="12"></label><label>Start position<input id="start" type="number" min="0" max="11" step="1" value="0"></label></div><label>Jump size<input id="jump" type="number" min="-24" max="24" step="1" value="4"></label><div class="buttons"><button type="button" id="back">Back</button><button type="button" id="next">Take a jump</button><button type="button" id="all">Finish cycle</button></div>
+      <label class="check"><input id="show-cycles" type="checkbox"> Show all cycles</label>
       <details><summary>How it works</summary><p>Each jump adds the same signed number and wraps into the range from zero to one less than the clock size. The difference between two reachable positions is a multiple of the greatest common divisor of the clock size and the jump. A cycle has clock size divided by that divisor steps.</p></details>
     </section>
   </div>

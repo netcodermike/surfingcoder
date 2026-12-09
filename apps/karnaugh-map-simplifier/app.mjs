@@ -11,14 +11,18 @@ for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) for (const c of [-1, 0, 
   cubes.push({ mask, literals, name });
 }
 
-export function simplify(enabled) {
-  const terms = cubes.filter(cube => (cube.mask & enabled) === cube.mask);
+export function simplify(enabled, optional = 0) {
+  if (![enabled, optional].every(mask => Number.isInteger(mask) && mask >= 0 && mask <= 255) || (enabled & optional)) {
+    throw new RangeError('Use two disjoint 8-bit masks for active and don’t-care cells.');
+  }
+  const allowed = enabled | optional;
+  const terms = cubes.filter(cube => (cube.mask & allowed) === cube.mask && (cube.mask & enabled));
   const best = Array(256);
   best[0] = { groups: [], cost: 0, key: '' };
   for (let mask = 0; mask <= enabled; mask++) {
     if (!best[mask] || mask === enabled) continue;
     for (const cube of terms) {
-      const covered = mask | cube.mask;
+      const covered = mask | (cube.mask & enabled);
       if (covered === mask) continue;
       const groups = [...best[mask].groups, cube].sort((a, b) => a.name < b.name ? -1 : Number(a.name > b.name));
       const cost = best[mask].cost + 32 + cube.literals;
@@ -36,7 +40,7 @@ export function simplify(enabled) {
 if (typeof document !== 'undefined') {
   const get = id => document.getElementById(id);
   const palette = ['#c997f5', '#ffbd96', '#9fe2cf', '#ffd987', '#ef9ecb', '#a6bdfa', '#ece7a3', '#d9bfd3'];
-  let mask = 0b11110011, active = null;
+  let mask = 0b11110011, optional = 0, active = null;
   const grid = get('map-body');
   const bits = i => i.toString(2).padStart(3, '0');
   const buttons = [];
@@ -57,7 +61,10 @@ if (typeof document !== 'undefined') {
       button.append(value, hint);
       button.addEventListener('click', () => {
         active = null;
-        mask ^= 1 << minterm;
+        const bit = 1 << minterm;
+        if (optional & bit) optional ^= bit;
+        else if (get('dont-care-mode').checked && (mask & bit)) { mask ^= bit; optional |= bit; }
+        else mask ^= bit;
         render();
       });
       buttons[minterm] = button;
@@ -65,16 +72,17 @@ if (typeof document !== 'undefined') {
     }
   }
   function render() {
-    const { groups, expression } = simplify(mask);
+    const { groups, expression } = simplify(mask, optional);
     get('reading').textContent = 'F = ' + expression;
-    get('summary').textContent = groups.length ? groups.length + (groups.length === 1 ? ' product term' : ' product terms') : 'All minterms are zero';
+    get('summary').textContent = groups.length ? groups.length + (groups.length === 1 ? ' product term' : ' product terms') : optional ? 'No required 1 cells' : 'All minterms are zero';
     buttons.forEach((button, i) => {
       const selected = Boolean(mask & (1 << i));
+      const omitted = Boolean(optional & (1 << i));
       const memberships = groups.flatMap((group, index) => group.mask & (1 << i) ? [index] : []);
-      button.setAttribute('aria-label', 'Minterm ' + bits(i));
-      button.setAttribute('aria-pressed', String(selected));
+      button.setAttribute('aria-label', 'Minterm ' + bits(i) + (omitted ? ': don’t care' : selected ? ': one' : ': zero'));
+      button.setAttribute('aria-pressed', omitted ? 'mixed' : String(selected));
       button.classList.toggle('highlighted', active !== null && memberships.includes(active));
-      button.firstElementChild.textContent = selected ? '1' : '0';
+      button.firstElementChild.textContent = omitted ? 'X' : selected ? '1' : '0';
       button.style.borderBottomColor = memberships.length ? palette[memberships[0]] : '';
     });
     get('terms').replaceChildren(...groups.map(({ name, mask: covered }, index) => {
@@ -91,7 +99,7 @@ if (typeof document !== 'undefined') {
       return button;
     }));
   }
-  get('clear').addEventListener('click', () => { mask = 0; active = null; render(); });
-  get('example').addEventListener('click', () => { mask = 0b11110011; active = null; render(); });
+  get('clear').addEventListener('click', () => { mask = 0; optional = 0; active = null; render(); });
+  get('example').addEventListener('click', () => { mask = 0b11110011; optional = 0; active = null; render(); });
   render();
 }

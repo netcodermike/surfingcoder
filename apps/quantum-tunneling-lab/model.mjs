@@ -13,24 +13,35 @@ export const presets = Object.freeze({
 
 // Transmission for a stationary wave incident on a rectangular barrier.
 // The E = V limit keeps the expression continuous as the interior wave number tends to zero.
-export function planeTransmission({ energy, height, width }) {
-  const excess = energy - height;
-  if (Math.abs(excess) < 1e-9) return 1 / (1 + energy * width * width / 2);
-  const argument = Math.sqrt(2 * Math.abs(excess)) * width;
-  const oscillation = excess > 0 ? Math.sin(argument) : Math.sinh(argument);
-  return 1 / (1 + (height * oscillation) ** 2 / (4 * energy * Math.abs(excess)));
-}
-
-export function createPacket({ energy, height, width }) {
+function validateSettings({ energy, height, width }) {
   if (![energy, height, width].every(Number.isFinite) || energy <= 0 || height < 0 || width <= 0) {
     throw new RangeError('Use positive energy and width with a nonnegative barrier height.');
   }
+}
 
+export function planeTransmission(settings) {
+  validateSettings(settings);
+  const { energy, height, width } = settings;
+  if (height === 0) return 1;
+  const excess = energy - height;
+  const argument = Math.sqrt(Math.abs(excess)) * Math.SQRT2 * width;
+  if (excess < 0 && argument > 710) return 0;
+  if (!Number.isFinite(argument)) throw new RangeError('Barrier phase exceeds the supported numeric range.');
+  const oscillation = argument === 0 ? 1 : (excess > 0 ? Math.sin(argument) : Math.sinh(argument)) / argument;
+  const scaled = height / Math.sqrt(energy) * (width * oscillation) / Math.SQRT2;
+  return 1 / (1 + scaled ** 2);
+}
+
+export function createPacket(settings) {
+  validateSettings(settings);
+  const { energy, height, width } = settings;
+  if (width > 2 * DOMAIN) throw new RangeError('The barrier must fit within the simulation domain.');
   const x0 = -DOMAIN + DX / 2;
   const barrierLeft = Math.ceil((-width / 2 - x0) / DX);
   const barrierRight = Math.ceil((width / 2 - x0) / DX);
-  const stepLimit = Math.ceil((Math.abs(PACKET_CENTER) + width / 2 + 17) / Math.sqrt(2 * energy) / DT);
-  const carrier = Math.sqrt(2 * energy);
+  const carrier = Math.sqrt(energy) * Math.SQRT2;
+  const stepLimit = Math.ceil((Math.abs(PACKET_CENTER) + width / 2 + 17) / carrier / DT);
+  if (!Number.isSafeInteger(stepLimit)) throw new RangeError('The packet energy is too small for the simulation clock.');
   let real = new Float64Array(COUNT);
   let imag = new Float64Array(COUNT);
   let nextReal = new Float64Array(COUNT);
@@ -114,6 +125,7 @@ export function createPacket({ energy, height, width }) {
     get duration() { return stepLimit * DT; },
     density, probabilities,
     advance(count = 1) {
+      if (!Number.isSafeInteger(count) || count < 0) throw new RangeError('Advance by a whole number of time steps.');
       const end = Math.min(stepLimit, steps + count);
       while (steps < end) step();
     },

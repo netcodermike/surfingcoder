@@ -124,8 +124,10 @@
       <label for="distance">True distance <output id="distance-label" for="distance"></output>
              <input id="distance" type="range" min="0.5" max="20" step="0.5" value="2.5">
            </label>
-           <p>The views are six months apart. Parallax is half the apparent shift.</p>
+           <p>At 2 AU the views are six months apart and the apparent shift is twice the annual parallax.</p>
+           <label for="baseline">Perpendicular baseline <output id="baseline-label" for="baseline"></output><input id="baseline" type="range" min="0.25" max="2" step="0.25" value="2"></label>
            <label for="shift">Enter an apparent shift (arcseconds)<input id="shift" type="number" min="0" step="any" value="0.8"></label>
+           <button id="use-shift" type="button">Use simulated shift</button>
            <p id="inference" role="status"></p>
     </section>
   </div>

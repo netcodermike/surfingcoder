@@ -116,12 +116,12 @@
         <select id="solid"><option value="cone">Cone</option><option value="sphere">Sphere</option><option value="paraboloid">Paraboloid</option></select>
       </label>
       <div class="fields">
-        <label>Radius<input id="radius" type="number" min="1" max="30" step=".5" value="4"></label>
-        <label>Height<input id="height" type="number" min="1" max="60" step=".5" value="12"></label>
+        <label>Radius<input id="radius" type="number" min="1" max="30" step="any" value="4"></label>
+        <label>Height<input id="height" type="number" min="1" max="60" step="any" value="12"></label>
       </div>
       <label>Slices <output id="slice-count">8</output><input id="slices" type="range" min="2" max="30" value="8"></label>
       <label>Sample rule
-        <select id="rule"><option value="middle">Midpoint</option><option value="left">Lower endpoint</option><option value="right">Upper endpoint</option></select>
+        <select id="rule"><option value="middle">Midpoint</option><option value="left">Lower endpoint</option><option value="right">Upper endpoint</option><option value="trapezoid">Trapezoid average</option></select>
       </label>
 
       <details><summary>How it works</summary><p>Each slice uses the sampled circle area times the slice thickness. Cone and paraboloid start at the tip and finish at the rim. A sphere’s height is always twice its radius. The comparison uses the exact closed-form volume of each solid.</p></details>

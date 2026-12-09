@@ -1,5 +1,11 @@
 export function point(xRate, yRate, phase, t) {
-  return { x: Math.sin(xRate*t+phase*Math.PI/180), y: Math.sin(yRate*t) };
+  return { x: Math.sin(xRate*t+(phase % 360)*Math.PI/180), y: Math.sin(yRate*t) };
+}
+
+export function repeatPeriod(xRate, yRate) {
+  if (![xRate,yRate].every(rate=>Number.isSafeInteger(rate) && rate>0)) throw new RangeError('Frequency multipliers must be positive integers.');
+  while (yRate) [xRate,yRate]=[yRate,xRate%yRate];
+  return 2*Math.PI/xRate;
 }
 
 function initialize() {
@@ -8,10 +14,14 @@ function initialize() {
   const {width,height}=canvas;
   function redraw() {
     const xRate=+get('x-rate').value, yRate=+get('y-rate').value, phase=+get('phase').value;
+    const progress=get('trace-progress').valueAsNumber;
+    const period=repeatPeriod(xRate,yRate);
+    const steps=Math.max(1,Math.round(980*progress/100));
     get('x-rate-value').value=xRate;
     get('y-rate-value').value=yRate;
     get('phase-value').value=phase+'°';
-    get('reading').textContent=xRate+' × '+yRate+' · '+phase+'° phase';
+    get('trace-value').value=progress+'%';
+    get('reading').textContent=xRate+' × '+yRate+' · '+phase+'° phase · repeats in '+period.toFixed(3)+' rad';
     const fill=ctx.createRadialGradient(width/2,height/2,15,width/2,height/2,width*.6);
     fill.addColorStop(0,'#221e3a');fill.addColorStop(1,'#11111e');
     ctx.fillStyle=fill;ctx.fillRect(0,0,width,height);
@@ -21,8 +31,8 @@ function initialize() {
     let previous=point(xRate,yRate,phase,0);
     ctx.lineWidth=3;
     ctx.lineCap='round';
-    for(let i=1;i<=980;i++){
-      const next=point(xRate,yRate,phase,i/980*2*Math.PI);
+    for(let i=1;i<=steps && progress>0;i++){
+      const next=point(xRate,yRate,phase,i/steps*period*progress/100);
       ctx.strokeStyle='hsl('+(178+145*i/980)+' 86% 73%)';
       ctx.beginPath();
       ctx.moveTo(width/2+previous.x*(width*.42),height/2-previous.y*(height*.39));
@@ -30,6 +40,10 @@ function initialize() {
       ctx.stroke();
       previous=next;
     }
+    ctx.fillStyle='#fff1b9';
+    ctx.beginPath();
+    ctx.arc(width/2+previous.x*(width*.42),height/2-previous.y*(height*.39),5,0,2*Math.PI);
+    ctx.fill();
   }
   get('settings').addEventListener('input',redraw);
   get('save').addEventListener('click',()=>{

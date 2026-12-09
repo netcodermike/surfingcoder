@@ -85,8 +85,13 @@ export function sphericalTriangle(coordinates) {
   const vectors = coordinates.map(unit);
   const [a, b, c] = vectors;
   const sides = [angle(b, c), angle(c, a), angle(a, b)];
-  const determinant = dot(a, cross(b, c));
-  if (sides.some(side => side < 1e-9 || Math.PI - side < 1e-9) || Math.abs(determinant) < 1e-10) {
+  const ab = b.map((value, axis) => value - a[axis]);
+  const ac = c.map((value, axis) => value - a[axis]);
+  // Use short chords for small triangles to avoid subtracting nearly equal products of unit vectors.
+  const determinant = Math.max(...sides) < .01 ? dot(a, cross(ab, ac)) : dot(a, cross(b, c));
+  const determinantScale = norm(ab) * norm(ac);
+  if (sides.some(side => side < 1e-9 || Math.PI - side < 1e-9) ||
+      Math.abs(determinant) <= 16 * Number.EPSILON * determinantScale) {
     return { vectors, sides, angles: null, area: null };
   }
   const angles = vectors.map((vertex, index) => {
@@ -96,6 +101,13 @@ export function sphericalTriangle(coordinates) {
   });
   const area = 2 * Math.atan2(Math.abs(determinant), 1 + dot(a, b) + dot(b, c) + dot(c, a));
   return { vectors, sides, angles, area };
+}
+
+export function areaAtRadius(unitArea, radius) {
+  if (!Number.isFinite(unitArea) || unitArea < 0 || !Number.isFinite(radius) || radius <= 0) {
+    throw new RangeError('Use a valid unit area and positive radius.');
+  }
+  return (unitArea * radius) * radius;
 }
 
 function arc(a, b) {
@@ -186,10 +198,12 @@ if (typeof document !== 'undefined') {
     });
     if (model.angles) {
       const sum = model.angles.reduce((total, next) => total + next, 0);
-      stats([['Angle sum', formatAngle(sum)], ['Excess', formatAngle(model.area)], ['Unit-sphere area', model.area.toFixed(4)]]);
+      const radius = element('sphere-radius').valueAsNumber;
+      stats([['Angle sum', formatAngle(sum)], ['Excess', formatAngle(model.area)], ['Unit-sphere area', model.area.toFixed(4)],
+        ['Area at chosen radius', element('sphere-radius').validity.valid && radius > 0 ? areaAtRadius(model.area, radius).toFixed(4) + ' units²' : '—']]);
       element('status').textContent = 'Angles exceed 180° by ' + formatAngle(model.area) + ' on this sphere.';
     } else {
-      stats([['Angle sum', '—'], ['Excess', '—'], ['Unit-sphere area', '—']]);
+      stats([['Angle sum', '—'], ['Excess', '—'], ['Unit-sphere area', '—'], ['Area at chosen radius', '—']]);
       element('status').textContent = 'Degenerate triangle. Separate its vertices and move one away from the common great circle.';
     }
     table(['Vertex', 'Interior angle', 'Opposite arc'], labels.map((label, index) =>
@@ -203,6 +217,7 @@ if (typeof document !== 'undefined') {
     render();
   }
   connect(preset, ['preset']);
+  connect(render, ['sphere-radius']);
   preset();
   ready();
 }

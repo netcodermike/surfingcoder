@@ -1,7 +1,15 @@
-export const mix = (a, b, t) => a.map((value, index) => value + (b[index] - value) * t);
+export const mix = (a, b, t) => a.map((value, index) => {
+  const difference = b[index] - value;
+  return Number.isFinite(difference) ? value + difference * t : (1-t)*value + t*b[index];
+});
 export function construction([a, b, c], t) {
   const left = mix(a, b, t), right = mix(b, c, t);
   return { left, right, point: mix(left, right, t) };
+}
+
+export function splitQuadratic(controls, t) {
+  const {left, right, point} = construction(controls,t);
+  return [[controls[0],left,point],[point,right,controls[2]]];
 }
 
 if (typeof document !== 'undefined') {
@@ -9,6 +17,7 @@ if (typeof document !== 'undefined') {
   const context = plot.getContext('2d');
   const progress = document.querySelector('#progress');
   const handle = document.querySelector('#handle');
+  const split = document.querySelector('#split-curve');
   const output = document.querySelector('#reading');
   const defaults = [[125, 324], [390, 52], [634, 294]];
   let controls = structuredClone(defaults);
@@ -37,7 +46,12 @@ if (typeof document !== 'undefined') {
     for (let y = 20; y < height; y += 35) line([[0, y], [width, y]], '#2e2541', 1);
     line(controls, '#817294', 2, [8, 7]);
     const curve = Array.from({ length: 101 }, (_, i) => construction(controls, i / 100).point);
-    line(curve, '#efccff', 4);
+    if (split.checked) {
+      for (const [segment, color] of splitQuadratic(controls,t).map((segment,i)=>[segment,['#86e8d2','#efccff'][i]])) {
+        line(Array.from({length:61},(_,i)=>construction(segment,i/60).point),color,4);
+        line(segment,color,1,[4,6]);
+      }
+    } else line(curve, '#efccff', 4);
     line([left, right], '#feb88f', 3);
     for (const midpoint of [left, right]) dot(midpoint, '#feb88f', 6);
     controls.forEach((p, i) => {
@@ -47,7 +61,8 @@ if (typeof document !== 'undefined') {
       context.fillText(['Start', 'Control', 'End'][i], Math.min(p[0] + 14, width - 62), p[1] + 6);
     });
     dot(point, '#ffdfad', 9);
-    output.textContent = 't = ' + t.toFixed(2) + ' · Point (' + point.map(n => n.toFixed(1)).join(', ') + ')';
+    output.textContent = 't = ' + t.toFixed(2) + ' · Point (' + point.map(n => n.toFixed(1)).join(', ') + ')' +
+      (split.checked ? ' · Left and right subcurves' : '');
   }
   function pointerPosition(event) {
     const screen = plot.getBoundingClientRect();
@@ -75,6 +90,7 @@ if (typeof document !== 'undefined') {
     move(controls[Number(handle.value)].map((value, index) => value + shift[index]));
   });
   progress.addEventListener('input', redraw);
+  split.addEventListener('change', redraw);
   handle.addEventListener('change', redraw);
   document.querySelector('#reset').addEventListener('click', () => {
     controls = structuredClone(defaults);

@@ -66,21 +66,38 @@ function watchControls(draw) {
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('input', draw);
   draw();
+  document.documentElement.dataset.ready = 'true';
+}
+
+const axis = angle => ((angle % 180) + 180) % 180;
+
+export function optimalMiddle(first, last) {
+  if (![first, last].every(Number.isFinite)) throw RangeError('Choose finite polarizer angles.');
+  const start = axis(first);
+  const delta = ((axis(last) - start + 270) % 180) - 90;
+  const angle = axis(start + delta / 2);
+  return { angle, intensity: filterIntensity([first, angle, last]).at(-1) };
 }
 
 export function filterIntensity(angles) {
-  if (!Array.isArray(angles) || !angles.length || !angles.every(Number.isFinite)) {
+  if (!Array.isArray(angles) || !angles.length || !Array.from(angles).every(Number.isFinite)) {
     throw RangeError('Choose at least one finite polarizer angle.');
   }
   const intensity = [1, 0.5];
   for (let i = 1; i < angles.length; i++) {
-    const delta = ((angles[i] - angles[i - 1]) % 180) * Math.PI / 180;
+    const delta = (axis(angles[i]) - axis(angles[i - 1])) * Math.PI / 180;
     intensity.push(intensity.at(-1) * Math.cos(delta) ** 2);
   }
   return intensity;
 }
 
-if (typeof document !== 'undefined') watchControls(() => {
+if (typeof document !== 'undefined') {
+  get('optimize-middle').addEventListener('click', () => {
+    get('middle').value = optimalMiddle(get('first').valueAsNumber, get('last').valueAsNumber).angle;
+    get('middle-enabled').checked = true;
+    get('middle').dispatchEvent(new Event('input', { bubbles: true }));
+  });
+  watchControls(() => {
   const [first, middle, last] = ['first', 'middle', 'last'].map(id => get(id).valueAsNumber);
   const enabled = get('middle-enabled').checked;
   get('middle').disabled = !enabled;
@@ -104,4 +121,7 @@ if (typeof document !== 'undefined') watchControls(() => {
     ['After last', percent(readings.at(-1))]]);
   get('reading').textContent = 'Final intensity ' + percent(readings.at(-1)) +
     (enabled ? '. Bypassing the middle filter gives ' : '. Inserting the middle filter gives ') + percent(other) + '.';
-});
+  const optimum = optimalMiddle(first, last);
+  get('middle-optimum').textContent = 'Best middle angle: ' + optimum.angle + '° · ' + percent(optimum.intensity) + ' transmitted.';
+  });
+}
