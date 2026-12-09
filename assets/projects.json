@@ -53,6 +53,39 @@
     "downloadUrl": "https://github.com/netcodermike/SvdStudio/releases/download/v1.0.3/SvdStudio-win-x64.exe"
   },
   {
+    "name": "wave-pool-lab",
+    "title": "Wave Pool Lab",
+    "description": "Shape a wave pool, rotate the 3D basin, and estimate water volume, wavelength, and wave power alongside live gauge plots.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Browser",
+    "url": "https://github.com/netcodermike/wave-pool-lab",
+    "category": "Mathematics",
+    "featured": false,
+    "order": 2,
+    "image": "assets/screenshots/wave-pool-lab.webp",
+    "capture": {
+      "name": "wave-pool-lab",
+      "capture_date": "2026-12-09T02:23:27.074183+00:00",
+      "demo_data": true,
+      "validation_passed": true,
+      "source_commit": "62f7734780ca96029a8ac8fce5360905f5228c96",
+      "validation_commands": [
+        "node --check app.mjs",
+        "node --check basin-view.mjs",
+        "node --test model.test.mjs"
+      ],
+      "kind": "runtime",
+      "caption": "A wave set in the rotatable 3D basin alongside design calculations and gauge history.",
+      "capture_method": "Headless Chrome running the published app interface without the shared site navigation"
+    },
+    "ci": "https://github.com/netcodermike/wave-pool-lab/actions",
+    "applicationUrl": "/apps/wave-pool-lab/",
+    "gameMenuLabel": "Wave Pool Lab",
+    "gamesListed": false
+  },
+  {
     "name": "spacetime-lab",
     "title": "Spacetime Lab",
     "description": "Explore relativity by flying a round trip and seeing who ages less on return. Drag events to test simultaneity, compare GPS clock effects, and try the 100-year challenge. Built with JavaScript and SVG.",
@@ -202,39 +235,6 @@
     },
     "applicationUrl": "/apps/bell-test-challenge/",
     "ci": "https://github.com/netcodermike/bell-test-challenge/actions/workflows/verify.yml"
-  },
-  {
-    "name": "wave-pool-lab",
-    "title": "Wave Pool Lab",
-    "description": "Shape a wave pool, rotate the 3D basin, and estimate water volume, wavelength, and wave power alongside live gauge plots.",
-    "languages": [
-      "JavaScript"
-    ],
-    "platform": "Browser",
-    "url": "https://github.com/netcodermike/wave-pool-lab",
-    "category": "Mathematics",
-    "featured": false,
-    "order": 2,
-    "image": "assets/screenshots/wave-pool-lab.webp",
-    "capture": {
-      "name": "wave-pool-lab",
-      "capture_date": "2026-12-09T02:23:27.074183+00:00",
-      "demo_data": true,
-      "validation_passed": true,
-      "source_commit": "62f7734780ca96029a8ac8fce5360905f5228c96",
-      "validation_commands": [
-        "node --check app.mjs",
-        "node --check basin-view.mjs",
-        "node --test model.test.mjs"
-      ],
-      "kind": "runtime",
-      "caption": "A wave set in the rotatable 3D basin alongside design calculations and gauge history.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation"
-    },
-    "ci": "https://github.com/netcodermike/wave-pool-lab/actions",
-    "applicationUrl": "/apps/wave-pool-lab/",
-    "gameMenuLabel": "Wave Pool Lab",
-    "gamesListed": false
   },
   {
     "name": "pde-wave-and-heat-explorer",
