@@ -5,6 +5,11 @@ export const puzzles = [
 ];
 
 export function evaluate(puzzle, selected) {
+  if (!Number.isSafeInteger(puzzle?.target) || puzzle.target < 0 || !Array.isArray(puzzle.weights) ||
+      Array.from(puzzle.weights).some(weight => !Number.isSafeInteger(weight) || weight < 1) ||
+      !Number.isSafeInteger(puzzle.weights.reduce((sum, weight) => sum + weight, 0))) {
+    throw new RangeError('Use whole positive weights and a nonnegative whole target within the safe integer range.');
+  }
   const indices = [...selected];
   if (new Set(indices).size !== indices.length ||
       indices.some(index => !Number.isInteger(index) || index < 0 || index >= puzzle.weights.length)) {
@@ -13,6 +18,31 @@ export function evaluate(puzzle, selected) {
   const terms = indices.sort((a, b) => a - b).map(index => puzzle.weights[index]);
   const right = terms.reduce((sum, value) => sum + value, 0);
   return { left: puzzle.target, right, difference: right - puzzle.target, terms };
+}
+
+export function nearestBalance(puzzle, selected) {
+  const current = new Set(selected);
+  evaluate(puzzle, current);
+  if (puzzle.weights.length > 18) throw new RangeError('Hints support up to 18 available weights.');
+  const choices = [];
+  let solution = null;
+  let distance = Infinity;
+  function search(index, total, moves) {
+    if (moves >= distance || total > puzzle.target) return;
+    if (index === puzzle.weights.length) {
+      if (total === puzzle.target) {
+        solution = [...choices];
+        distance = moves;
+      }
+      return;
+    }
+    choices.push(index);
+    search(index + 1, total + puzzle.weights[index], moves + Number(!current.has(index)));
+    choices.pop();
+    search(index + 1, total, moves + Number(current.has(index)));
+  }
+  search(0, 0, 0);
+  return solution;
 }
 
 if (typeof document !== 'undefined') {
@@ -41,6 +71,7 @@ if (typeof document !== 'undefined') {
     svg('text', { x, y: y + 136, 'text-anchor': 'middle', 'font-size': 16, class: 'muted' }, name);
   }
   function draw() {
+    get('hint-detail').textContent = '';
     const puzzle = puzzles[Number(get('puzzle').value)];
     const state = evaluate(puzzle, selected);
     const tilt = Math.max(-40, Math.min(40, state.difference * 6));
@@ -80,6 +111,18 @@ if (typeof document !== 'undefined') {
   }
   get('puzzle').addEventListener('input', load);
   get('clear').addEventListener('click', () => { selected.clear(); draw(); });
+  get('hint').addEventListener('click', () => {
+    const puzzle = puzzles[Number(get('puzzle').value)];
+    const result = nearestBalance(puzzle, selected);
+    if (!result) {
+      get('hint-detail').textContent = 'This target cannot be reached with these weights.';
+      return;
+    }
+    const solution = new Set(result);
+    const index = puzzle.weights.findIndex((_, index) => solution.has(index) !== selected.has(index));
+    get('hint-detail').textContent = index === -1 ? 'The pans are already balanced.' :
+      `${solution.has(index) ? 'Add' : 'Remove'} weight ${index + 1} (${puzzle.weights[index]} units).`;
+  });
   load();
   document.documentElement.dataset.ready = 'true';
 }

@@ -115,7 +115,8 @@
         <label>Starting pattern<select id="pattern"><option value="loops">Checker loops</option><option value="mixed" selected>Mixed arcs</option><option value="parallel">Parallel bends</option></select></label>
         <label>Highlight path<select id="path"></select></label>
         <label class="check"><input id="loop-focus" type="checkbox"> Fade open chains</label>
-        <div class="actions"><button id="reset" type="button">Reset pattern</button></div>
+        <div class="actions"><button id="reset" type="button">Reset pattern</button>
+          <button id="undo" type="button">Undo</button><button id="redo" type="button">Redo</button></div>
       <details><summary>How it works</summary><p>Each square pairs its four edge midpoints. A path can cross into a neighbor at a shared midpoint. Closed loops stay inside the board. Open chains connect two boundary ends.</p></details>
     </section>
   </div>

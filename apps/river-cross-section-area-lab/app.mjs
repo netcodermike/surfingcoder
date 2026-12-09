@@ -37,14 +37,31 @@ export function sectionAreas(points) {
   }
   let left = 0;
   let right = 0;
+  let trapezoid = 0;
   for (let index = 1; index < points.length; index++) {
     const [offset, depth] = points[index];
     const [previousOffset, previousDepth] = points[index - 1];
     const width = offset - previousOffset;
     left += width * previousDepth;
     right += width * depth;
+    trapezoid += width * (previousDepth + (depth - previousDepth) / 2);
   }
-  return { left, right, trapezoid: (left + right) / 2 };
+  return { left, right, trapezoid };
+}
+
+export function wettedGeometry(points) {
+  const { trapezoid } = sectionAreas(points);
+  let surfaceWidth = 0;
+  let perimeter = 0;
+  for (let index = 1; index < points.length; index++) {
+    const [offset, depth] = points[index];
+    const [previousOffset, previousDepth] = points[index - 1];
+    if (depth === 0 && previousDepth === 0) continue;
+    const width = offset - previousOffset;
+    surfaceWidth += width;
+    perimeter += Math.hypot(width, depth - previousDepth);
+  }
+  return { surfaceWidth, perimeter, radius: perimeter > 0 ? trapezoid / perimeter : null };
 }
 
 if (typeof document !== 'undefined') {
@@ -121,6 +138,9 @@ if (typeof document !== 'undefined') {
     }
     const units = value => number.format(value) + ' m²';
     stats([['Trapezoids', units(areas.trapezoid)], ['Left rectangles', units(areas.left)], ['Right rectangles', units(areas.right)]]);
+    const { surfaceWidth, perimeter, radius } = wettedGeometry(points);
+    const meters = value => number.format(value) + ' m';
+    element('geometry').textContent = `Wet width ${meters(surfaceWidth)} · Wetted perimeter ${meters(perimeter)} · Hydraulic radius ${radius === null ? '—' : meters(radius)}`;
     element('status').textContent = `${points.length - 2} measured stations between the two banks.`;
   }
 

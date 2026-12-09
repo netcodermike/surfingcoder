@@ -114,6 +114,7 @@
         <label>Input period <output id="period-value"></output><input id="period" type="range" min=".6" max="2" step=".05" value="1.1"></label>
         <label>Sample interval <output id="interval-value"></output><input id="interval" type="range" min=".05" max=".50" step=".05" value=".20"></label>
         <label>Filter time constant <output id="time-value"></output><input id="time" type="range" min=".02" max=".55" step=".01" value=".16"></label>
+        <label>Input duty cycle <output id="duty-value"></output><input id="duty" type="range" min="10" max="90" step="5" value="50"></label>
         <label class="check"><input id="source" type="checkbox" checked> Show continuous input</label>
         <label class="check"><input id="samples" type="checkbox" checked> Show sampled hold</label>
       <details><summary>How it works</summary><p>Each sample is held until the next one. The filter moves exponentially toward the held level. Time to 95% is measured for one isolated step.</p></details>

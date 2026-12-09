@@ -34,18 +34,39 @@ export function rationalQuadratic(points, t) {
       !points.every(([x, y, w]) => Number.isFinite(x) && Number.isFinite(y) && Number.isFinite(w) && w > 0)) {
     throw new RangeError('Use three finite points, positive weights, and a parameter from 0 to 1.');
   }
+  if (t === 0 || t === 1) return points[t === 0 ? 0 : 2].slice(0, 2);
+  const basis = [(1 - t) ** 2, 2 * t * (1 - t), t ** 2];
+  const maxWeight = Math.max(...points.map(point => point[2]));
+  let masses = points.map((point, index) => basis[index] * (point[2] / maxWeight));
+  let total = masses.reduce((sum, mass) => sum + mass, 0);
+  if (total < Number.MIN_VALUE / Number.EPSILON) {
+    const x = Math.log(t);
+    const y = Math.log1p(-t);
+    const logs = [2 * y, Math.log(2) + x + y, 2 * x].map((basisLog, index) =>
+      basisLog + Math.log(points[index][2]));
+    const peak = Math.max(...logs);
+    masses = logs.map(log => Math.exp(log - peak));
+    total = masses.reduce((sum, mass) => sum + mass, 0);
+  }
+  return [0, 1].map(axis => {
+    const scale = Math.max(...points.map(point => Math.abs(point[axis])));
+    if (!scale) return 0;
+    const average = points.reduce((sum, point, index) =>
+      sum + (masses[index] / total) * (point[axis] / scale), 0);
+    return Math.max(-1, Math.min(1, average)) * scale;
+  });
+}
+
+export function rationalQuadraticTangent(points, t) {
+  const point = rationalQuadratic(points, t);
   const s = 1 - t;
   const basis = [s * s, 2 * t * s, t * t];
-  let denominator = 0;
-  let weightedX = 0;
-  let weightedY = 0;
-  points.forEach(([x, y, w], index) => {
-    const mass = basis[index] * w;
-    denominator += mass;
-    weightedX += mass * x;
-    weightedY += mass * y;
-  });
-  return [weightedX / denominator, weightedY / denominator];
+  const derivatives = [-2 * s, 2 - 4 * t, 2 * t];
+  const maxWeight = Math.max(...points.map(control => control[2]));
+  const weights = points.map(control => control[2] / maxWeight);
+  const total = weights.reduce((sum, weight, index) => sum + weight * basis[index], 0);
+  return [0, 1].map(axis => points.reduce((sum, control, index) =>
+    sum + derivatives[index] * weights[index] * (control[axis] - point[axis]), 0) / total);
 }
 
 if (typeof document !== 'undefined') {
@@ -105,6 +126,24 @@ if (typeof document !== 'undefined') {
       svg(plot, 'text', { x: cx + 12, y: cy - 9, 'font-size': 16, 'font-weight': 700, 'pointer-events': 'none' }, 'P' + index);
     });
     const point = rationalQuadratic(points, t);
+    const tangentReadout = element('tangent-readout');
+    tangentReadout.hidden = !element('tangent').checked;
+    if (!tangentReadout.hidden) {
+      const vector = rationalQuadraticTangent(points, t);
+      const magnitude = Math.hypot(...vector);
+      tangentReadout.textContent = magnitude < 1e-10 ? 'Stationary point · no tangent arrow' :
+        `Tangent vector (${vector.map(component => component.toFixed(3)).join(', ')})`;
+      if (magnitude >= 1e-10) {
+        const delta = vector.map(component => 1.35 * component / magnitude);
+        const tip = [point[0] + delta[0], point[1] + delta[1]];
+        const back = [point[0] - delta[0], point[1] - delta[1]];
+        const arrowBase = [tip[0] - .28 * delta[0], tip[1] - .28 * delta[1]];
+        const wing = [-.16 * delta[1], .16 * delta[0]];
+        polyline([back, tip], 'var(--warm)', 2.5, 'none', 'tangent-line');
+        polyline([[arrowBase[0] + wing[0], arrowBase[1] + wing[1]], tip,
+          [arrowBase[0] - wing[0], arrowBase[1] - wing[1]]], 'var(--warm)', 2.5, 'none', 'tangent-arrow');
+      }
+    }
     const [cx, cy] = toPixels(point);
     svg(plot, 'circle', { cx, cy, r: 6, fill: 'var(--text)', stroke: 'var(--plot)', 'stroke-width': 2,
       class: 'sample-point', 'pointer-events': 'none' });
@@ -181,7 +220,7 @@ if (typeof document !== 'undefined') {
   plot.addEventListener('lostpointercapture', () => { grabbed = null; });
   element('arc').addEventListener('click', () => load(arc));
   element('reset').addEventListener('click', () => load(initial));
-  connect(draw, ['parameter', 'reference']);
+  connect(draw, ['parameter', 'reference', 'tangent']);
   buildFields();
   draw();
   ready();

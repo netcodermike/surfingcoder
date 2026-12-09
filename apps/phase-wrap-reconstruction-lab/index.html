@@ -114,6 +114,9 @@
         <label>Phase slope <output id="slope-value"></output><input id="slope" type="range" min="-240" max="240" step="5" value="105"></label>
         <label>Sample spacing <output id="spacing-value"></output><input id="spacing" type="range" min="0.5" max="2.5" step="0.25" value="1.25"></label>
         <label class="check"><input id="original" type="checkbox" checked> Show original phase</label>
+        <label>Compare equivalent slope <output id="alias-value"></output><select id="alias-turns">
+          <option value="0">Off</option><option value="-1">−1 turn per sample</option><option value="1">+1 turn per sample</option>
+        </select></label>
         <div class="actions"><button id="reliable" type="button">Recoverable example</button><button id="alias" type="button">Aliased example</button></div>
       <details><summary>How it works</summary><p>Each sample shows an angle modulo 360°. Nearest-step reconstruction chooses the next phase within −180° to 180° of its previous estimate. Actual changes at or beyond a half turn are ambiguous from these samples alone.</p></details>
     </section>

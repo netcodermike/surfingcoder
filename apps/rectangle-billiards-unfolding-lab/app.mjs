@@ -30,9 +30,8 @@ function ready() {
 }
 
 export function foldCoordinate(coordinate, side) {
-  const period = 2 * side;
-  const local = ((coordinate % period) + period) % period;
-  return local <= side ? local : period - local;
+  const local = Math.abs(coordinate % (2 * side));
+  return local <= side ? local : side - (local - side);
 }
 
 export function traceRoute(width, height, heading, travel) {
@@ -44,7 +43,7 @@ export function traceRoute(width, height, heading, travel) {
   const sides = [width, height];
   const start = sides.map(side => side / 4);
   const contacts = [];
-  const tolerance = 1e-10 * Math.max(1, travel);
+  const tolerance = 32 * Number.EPSILON * travel;
   for (const [axis, side] of sides.entries()) {
     if (direction[axis] < Number.EPSILON) continue;
     for (let wall = 1; ; wall++) {
@@ -75,7 +74,7 @@ if (typeof document !== 'undefined') {
   const ids = ['width', 'height', 'heading', 'travel'];
   const format = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
 
-  function render(plot, width, height, route, unfolded) {
+  function render(plot, width, height, route, unfolded, selected) {
     const key = unfolded ? 'unfolded' : 'folded';
     const endpoint = route.end.unfolded;
     const columns = unfolded ? Math.max(1, Math.ceil(endpoint[0] / width - 1e-10)) : 1;
@@ -99,7 +98,10 @@ if (typeof document !== 'undefined') {
       fill: 'none', stroke: 'var(--accent)', 'stroke-width': 3, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' });
     for (const [index, contact] of route.contacts.entries()) {
       const [px, py] = [x(contact[key][0]), y(contact[key][1])];
-      const marker = svg(plot, 'circle', { cx: px, cy: py, r: 4.3, fill: 'var(--accent)', stroke: 'var(--plot)', 'stroke-width': 1.6, class: 'contact' });
+      const highlighted = index === selected;
+      const marker = svg(plot, 'circle', { cx: px, cy: py, r: highlighted ? 7 : 4.3,
+        fill: highlighted ? 'var(--warm)' : 'var(--accent)', stroke: 'var(--plot)', 'stroke-width': 1.6,
+        class: highlighted ? 'contact contact-selected' : 'contact' });
       svg(marker, 'title', {}, `Contact ${index + 1} after ${format.format(contact.distance)} units${contact.walls.length === 2 ? ' · corner' : ''}`);
       if (route.contacts.length <= 12) {
         svg(plot, 'text', { x: px + (px > 270 ? -7 : 7), y: py + (py > 247 ? -7 : 14), 'font-size': 12,
@@ -117,16 +119,28 @@ if (typeof document !== 'undefined') {
       return value;
     });
     const route = traceRoute(width, height, heading, travel);
-    render(element('folded'), width, height, route, false);
-    render(element('unfolded'), width, height, route, true);
+    const picker = element('contact');
+    const previous = picker.value;
+    const wall = contact => contact.walls.length === 2 ? 'corner' : contact.walls[0] === 0 ? 'vertical wall' : 'horizontal wall';
+    picker.replaceChildren(new Option('All contacts', ''), ...route.contacts.map((contact, index) =>
+      new Option(`${index + 1} · ${wall(contact)} · ${format.format(contact.distance)} units`, String(index))));
+    if (route.contacts[Number(previous)] && previous !== '') picker.value = previous;
+    picker.disabled = route.contacts.length === 0;
+    const selected = picker.value === '' ? null : Number(picker.value);
+    render(element('folded'), width, height, route, false, selected);
+    render(element('unfolded'), width, height, route, true, selected);
     const corners = route.contacts.filter(event => event.walls.length === 2).length;
     stats([['Wall contacts', route.contacts.length], ['Corner contacts', corners],
       ['Final position', '(' + route.end.folded.map(value => format.format(value)).join(', ') + ')']]);
-    element('status').textContent = 'The smaller dot marks the start. The larger outlined dot marks the endpoint.';
+    const contact = route.contacts[selected];
+    element('status').textContent = contact ?
+      `Contact ${selected + 1} · ${wall(contact)} at (${contact.folded.map(value => format.format(value)).join(', ')}).` :
+      'The smaller dot marks the start. The larger outlined dot marks the endpoint.';
   }
 
-  connect(update, ids);
+  connect(update, [...ids, 'contact']);
   element('corner').addEventListener('click', () => {
+    element('contact').value = '';
     [element('width').value, element('height').value, element('heading').value, element('travel').value] = [5, 5, 45, 14];
     update();
   });

@@ -1587,7 +1587,7 @@
       "name": "weighted-center-coordinate-board",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-06T02:36:41.113596+00:00",
+      "capture_date": "2026-12-09T01:44:38.835887+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/weighted-center-coordinate-board/actions/workflows/verify.yml",
@@ -1678,7 +1678,7 @@
       "name": "rational-bezier-weight-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-07T05:21:34.715653+00:00",
+      "capture_date": "2026-12-09T01:43:42.997068+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/rational-bezier-weight-lab/actions/workflows/verify.yml",
@@ -1724,7 +1724,7 @@
       "name": "river-cross-section-area-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-08T02:43:36.540718+00:00",
+      "capture_date": "2026-12-09T01:39:12.538783+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/river-cross-section-area-lab/actions/workflows/verify.yml",
@@ -1747,7 +1747,7 @@
       "name": "phase-wrap-reconstruction-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-08T02:43:37.072340+00:00",
+      "capture_date": "2026-12-09T01:39:13.062710+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/phase-wrap-reconstruction-lab/actions/workflows/verify.yml",
@@ -1770,7 +1770,7 @@
       "name": "rectangle-billiards-unfolding-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-08T02:43:37.259135+00:00",
+      "capture_date": "2026-12-09T01:39:13.265057+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/rectangle-billiards-unfolding-lab/actions/workflows/verify.yml",
@@ -3594,7 +3594,7 @@
       "name": "pictogram-legend-scale-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-04T02:36:40.233477+00:00",
+      "capture_date": "2026-12-09T01:43:43.812986+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/pictogram-legend-scale-lab/actions/workflows/verify.yml",
@@ -3705,7 +3705,7 @@
       "name": "fixture-slot-geometry-check",
       "kind": "terminal",
       "caption": "Excerpt from an actual sample run using synthetic inputs.",
-      "capture_date": "2026-12-07T05:19:31.861198+00:00",
+      "capture_date": "2026-12-09T01:41:34.902297+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/fixture-slot-geometry-check/actions/workflows/verify.yml"
@@ -8032,7 +8032,7 @@
       "name": "truchet-tile-flow-studio",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-08T02:43:36.817705+00:00",
+      "capture_date": "2026-12-09T01:39:12.778520+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/truchet-tile-flow-studio/actions/workflows/verify.yml",
@@ -8055,7 +8055,7 @@
       "name": "rehearsal-cue-frame-index",
       "kind": "terminal",
       "caption": "Excerpt from an actual sample run using synthetic inputs.",
-      "capture_date": "2026-12-08T02:41:41.995245+00:00",
+      "capture_date": "2026-12-09T01:41:13.148109+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/rehearsal-cue-frame-index/actions/workflows/verify.yml"
@@ -9579,7 +9579,7 @@
       "name": "sample-and-hold-filter-step-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-07T05:21:34.988465+00:00",
+      "capture_date": "2026-12-09T01:43:43.271919+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/sample-and-hold-filter-step-lab/actions/workflows/verify.yml",
@@ -11043,7 +11043,7 @@
       "name": "lending-return-grace-calendar",
       "kind": "terminal",
       "caption": "Excerpt from an actual sample run using synthetic inputs.",
-      "capture_date": "2026-12-08T02:41:42.043851+00:00",
+      "capture_date": "2026-12-09T01:41:13.729991+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/lending-return-grace-calendar/actions/workflows/verify.yml"
@@ -12186,7 +12186,7 @@
       "name": "balanced-scale-integer-puzzle",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-04T02:36:39.627360+00:00",
+      "capture_date": "2026-12-09T01:43:43.540595+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/balanced-scale-integer-puzzle/actions/workflows/verify.yml",
@@ -12276,7 +12276,7 @@
       "name": "rolling-scorecard-handicap",
       "kind": "terminal",
       "caption": "Excerpt from an actual sample run using synthetic inputs.",
-      "capture_date": "2026-12-07T05:19:11.148389+00:00",
+      "capture_date": "2026-12-09T01:41:13.520340+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/rolling-scorecard-handicap/actions/workflows/verify.yml"

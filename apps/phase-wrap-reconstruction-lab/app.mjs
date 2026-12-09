@@ -30,7 +30,14 @@ function ready() {
 }
 
 export function wrapDegrees(angle) {
-  return ((angle + 180) % 360 + 360) % 360 - 180;
+  const remainder = angle % 360;
+  if (remainder >= 180) return remainder - 360;
+  if (remainder < -180) return remainder + 360;
+  return remainder === 0 ? 0 : remainder;
+}
+
+export function equivalentSlope(slope, spacing, turns) {
+  return (wrapDegrees(slope * spacing) + turns * 360) / spacing;
 }
 
 export function unwrapDegrees(samples) {
@@ -73,7 +80,11 @@ if (typeof document !== 'undefined') {
     const step = wrapDegrees(actualStep);
     const showOriginal = element('original').checked;
     const points = sampleRamp(slope, spacing);
-    const bounds = points.flatMap(point => showOriginal ? [point.estimate, point.original] : [point.estimate]);
+    const turns = Number(element('alias-turns').value);
+    const alias = equivalentSlope(slope, spacing, turns);
+    element('alias-value').value = turns ? degrees.format(alias) + '°/unit' : '';
+    const bounds = points.flatMap(point => [showOriginal ? point.original : 0, point.estimate,
+      turns ? alias * point.position : 0]);
     const peak = Math.max(180, ...bounds.map(Math.abs));
     const limit = Math.ceil(peak / 180) * 180;
     const y = phase => 129 - phase / limit * 74;
@@ -89,6 +100,7 @@ if (typeof document !== 'undefined') {
     };
     if (showOriginal) legend('Original phase', 74, 'var(--secondary)', '6 4');
     legend('Unwrapped estimate', showOriginal ? 286 : 74, 'var(--accent)', 'none');
+    if (turns) legend('Alias', 490, 'var(--warm)', '3 5');
     for (const phase of [-limit, 0, limit]) {
       line(position(0), y(phase), maximum, y(phase), { class: phase === 0 ? 'axis' : 'grid' });
       svg(plot, 'text', { x: 65, y: y(phase) + 5, 'text-anchor': 'end', 'font-size': 14, class: 'muted' }, degrees.format(phase) + '°');
@@ -113,13 +125,17 @@ if (typeof document !== 'undefined') {
     });
     series('estimate', 'var(--accent)', 'none');
     if (showOriginal) series('original', 'var(--secondary)', '6 6');
+    if (turns) svg(plot, 'polyline', {
+      points: points.map((point, index) => `${position(index)},${y(alias * point.position)}`).join(' '),
+      class: 'alias-curve', fill: 'none', stroke: 'var(--warm)', 'stroke-width': 3, 'stroke-dasharray': '3 5',
+    });
     stats([['True step', degrees.format(actualStep) + '°'], ['Inferred step', degrees.format(step) + '°'],
       ['End error', degrees.format(points.at(-1).estimate - points.at(-1).original) + '°']]);
     element('status').textContent = Math.abs(actualStep) < 180 ? 'The nearest-step estimate recovers the synthetic phase.' :
       'This spacing makes the phase ambiguous. A different phase slope fits the same wrapped observations.';
   }
 
-  connect(update, [...ids, 'original']);
+  connect(update, [...ids, 'original', 'alias-turns']);
   for (const [button, slope, spacing] of [['reliable', 105, 1.25], ['alias', 185, 1.75]]) {
     element(button).addEventListener('click', () => {
       element('slope').value = slope;

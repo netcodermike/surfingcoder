@@ -107,6 +107,7 @@
       <svg id="plot" class="plot" viewBox="0 0 600 360" role="img" aria-label="Cross-section with depth stations and filled water area below the surface"></svg>
       <dl id="stats" class="stats"></dl>
       <p id="status" aria-live="polite"></p>
+      <p id="geometry"></p>
     </section>
     <section class="panel settings" aria-label="Experiment controls">
       <h2>Controls</h2>
@@ -119,7 +120,7 @@
           <div class="actions"><button type="submit">Save sample</button><button id="add" type="button">New sample</button><button id="remove" type="button">Remove sample</button></div>
         </form>
         <p id="edit-note" aria-live="polite"></p>
-      <details><summary>How it works</summary><p>The banks are fixed at zero depth. Between samples, rectangles use either endpoint’s depth and trapezoids use their mean. None of the estimates accounts for detail that was missed between samples.</p></details>
+      <details><summary>How it works</summary><p>The banks are fixed at zero depth. Between samples, rectangles use either endpoint’s depth and trapezoids use their mean. Wet width excludes completely dry segments. Wetted perimeter follows the submerged bed, and hydraulic radius divides the trapezoid area by that perimeter.</p></details>
     </section>
   </div>
 </main>

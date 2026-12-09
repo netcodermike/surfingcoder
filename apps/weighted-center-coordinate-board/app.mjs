@@ -65,16 +65,52 @@ function ready() {
 }
 
 export function weightedCenter(points) {
+  const rows = Array.from(points);
   let total = 0;
   let momentX = 0;
   let momentY = 0;
-  for (const { x, y, weight } of points) {
+  let largestWeight = 0;
+  let rescaleX = false;
+  let rescaleY = false;
+  for (const { x, y, weight } of rows) {
     if (![x, y, weight].every(Number.isFinite) || weight < 0) throw new RangeError('Coordinates must be finite and weights nonnegative.');
+    if (weight === 0) continue;
     total += weight;
-    momentX += x * weight;
-    momentY += y * weight;
+    largestWeight = Math.max(largestWeight, weight);
+    const contributionX = x * weight;
+    const contributionY = y * weight;
+    rescaleX ||= x !== 0 && Math.abs(contributionX) < 2 ** -1022;
+    rescaleY ||= y !== 0 && Math.abs(contributionY) < 2 ** -1022;
+    momentX += contributionX;
+    momentY += contributionY;
   }
-  return { total, momentX, momentY, center: total > 0 ? { x: momentX / total, y: momentY / total } : null };
+  if (!largestWeight) return { total: 0, momentX: 0, momentY: 0, center: null };
+  if (Number.isFinite(total) && Number.isFinite(momentX) && Number.isFinite(momentY) && !rescaleX && !rescaleY) {
+    return { total, momentX, momentY, center: { x: momentX / total, y: momentY / total } };
+  }
+
+  const scaledTotal = rows.reduce((sum, point) => sum + point.weight / largestWeight, 0);
+  function recover(axis, rawMoment, rescale) {
+    if (Number.isFinite(rawMoment) && !rescale) {
+      const center = Number.isFinite(total) ? rawMoment / total : (rawMoment / largestWeight) / scaledTotal;
+      return { moment: rawMoment, center };
+    }
+    const scale = rows.reduce((max, point) => point.weight ? Math.max(max, Math.abs(point[axis])) : max, 0);
+    const scaledMoment = rows.reduce((sum, point) => {
+      if (!point.weight) return sum;
+      const product = point[axis] * point.weight;
+      const ratio = Math.abs(product) >= 2 ** -1022 && Number.isFinite(product)
+        ? product / Math.max(scale, largestWeight) / Math.min(scale, largestWeight)
+        : (point[axis] / scale) * (point.weight / largestWeight);
+      return sum + ratio;
+    }, 0);
+    const factors = [scale, largestWeight, Math.abs(scaledMoment)].sort((a, b) => a - b);
+    const moment = scaledMoment === 0 ? 0 : Math.sign(scaledMoment) * (factors[0] * factors[2]) * factors[1];
+    return { moment, center: clamp(scaledMoment / scaledTotal, -1, 1) * scale };
+  }
+  const x = recover('x', momentX, rescaleX);
+  const y = recover('y', momentY, rescaleY);
+  return { total, momentX: x.moment, momentY: y.moment, center: { x: x.center, y: y.center } };
 }
 
 if (typeof document !== 'undefined') {
@@ -89,6 +125,7 @@ if (typeof document !== 'undefined') {
 
   function draw() {
     const { total, momentX, momentY, center } = weightedCenter(points);
+    const equalCenter = element('equal-weights').checked ? weightedCenter(points.map(point => ({ ...point, weight: 1 }))).center : null;
     plot.replaceChildren();
     for (let coordinate = -10; coordinate <= 10; coordinate += 2) {
       const px = projectX(coordinate);
@@ -114,7 +151,16 @@ if (typeof document !== 'undefined') {
       svg(plot, 'path', { d: `M ${x-12} ${y} h24 M ${x} ${y-12} v24`, stroke: 'var(--accent)', 'stroke-width': 3, class: 'center-mark' });
       svg(plot, 'circle', { cx: x, cy: y, r: 7, stroke: 'var(--accent)', fill: 'none', 'stroke-width': 2 });
     }
-    stats([['Weighted center', center ? `(${format(center.x)}, ${format(center.y)})` : '—'], ['Total weight', format(total)], ['Σ(w·x), Σ(w·y)', `${format(momentX)}, ${format(momentY)}`]]);
+    if (equalCenter) {
+      const x = projectX(equalCenter.x);
+      const y = projectY(equalCenter.y);
+      svg(plot, 'path', { d: `M ${x} ${y-9} l9 9 -9 9 -9 -9 z`, stroke: 'var(--secondary)',
+        fill: 'none', 'stroke-width': 2, class: 'equal-center-mark' });
+    }
+    const summary = [['Weighted center', center ? `(${format(center.x)}, ${format(center.y)})` : '—'],
+      ['Total weight', format(total)], ['Σ(w·x), Σ(w·y)', `${format(momentX)}, ${format(momentY)}`]];
+    if (equalCenter) summary.push(['Equal-weight center', `(${format(equalCenter.x)}, ${format(equalCenter.y)})`]);
+    stats(summary);
     table(['Point', 'w·x', 'w·y', 'Share'], points.map(({ weight, x, y }, index) => [pointName(index), format(weight*x), format(weight*y), total ? `${format(100*weight/total)}%` : '—']));
     element('status').textContent = center ? 'The crosshair marks the weighted center.' : 'Add a positive weight to locate the center.';
   }
@@ -184,6 +230,7 @@ if (typeof document !== 'undefined') {
   });
   element('add').addEventListener('click', () => add());
   element('reset').addEventListener('click', reset);
+  element('equal-weights').addEventListener('change', draw);
   reset();
   ready();
 }

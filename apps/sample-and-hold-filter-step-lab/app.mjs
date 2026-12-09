@@ -29,8 +29,16 @@ function ready() {
   document.documentElement.dataset.ready = 'true';
 }
 
-export function squareLevel(time, period) {
-  return Math.floor(time / (period / 2) + 1e-10) % 2 === 0 ? 1 : 0;
+function nearInteger(value) {
+  return Math.abs(value - Math.round(value)) <= 4 * Number.EPSILON * Math.max(1, Math.abs(value));
+}
+
+export function squareLevel(time, period, duty = .5) {
+  const cycles = time / period;
+  if (nearInteger(cycles)) return 1;
+  const phase = cycles - Math.floor(cycles);
+  const tolerance = 4 * Number.EPSILON * Math.max(1, Math.abs(cycles));
+  return phase < duty - tolerance ? 1 : 0;
 }
 
 export function settlingTime(timeConstant, fraction = .95) {
@@ -41,14 +49,16 @@ export function filterValue(input, start, elapsed, timeConstant) {
   return start + (input - start) * -Math.expm1(-elapsed / timeConstant);
 }
 
-export function responseSteps(period, interval, timeConstant, duration = 3) {
+export function responseSteps(period, interval, timeConstant, duration = 3, duty = .5) {
+  const ratio = duration / interval;
+  const count = Math.max(1, nearInteger(ratio) ? Math.round(ratio) : Math.ceil(ratio));
   if (![period, interval, timeConstant, duration].every(value => Number.isFinite(value) && value > 0) ||
-      Math.ceil(duration / interval) > 10000) throw new RangeError('Use positive times and at most 10,000 samples.');
+      count > 10000 || !(duty > 0 && duty < 1)) throw new RangeError('Use positive times, at most 10,000 samples, and a duty cycle between 0 and 1.');
   let value = 0;
-  return Array.from({ length: Math.ceil(duration / interval) }, (_, index) => {
+  return Array.from({ length: count }, (_, index) => {
     const time = interval * index;
-    const end = Math.min(interval * (index + 1), duration);
-    const input = squareLevel(time, period);
+    const end = index === count - 1 ? duration : interval * (index + 1);
+    const input = squareLevel(time, period, duty);
     const initial = value;
     value = filterValue(input, initial, end - time, timeConstant);
     return { time, end, input, initial, final: value };
@@ -83,8 +93,9 @@ if (typeof document !== 'undefined') {
       element(id + '-value').value = milliseconds(value);
       return value;
     });
-    const steps = responseSteps(period, interval, timeConstant, duration);
-    const halfPeriod = period / 2;
+    const duty = element('duty').valueAsNumber / 100;
+    element('duty-value').value = Math.round(duty * 100) + '%';
+    const steps = responseSteps(period, interval, timeConstant, duration, duty);
     const showSource = element('source').checked;
     const showSamples = element('samples').checked;
     plot.replaceChildren();
@@ -102,9 +113,11 @@ if (typeof document !== 'undefined') {
     }
     svg(plot, 'text', { x: 309, y: 337, 'text-anchor': 'middle', 'font-size': 15 }, 'Time (s)');
     if (showSource) {
-      const source = Array.from({ length: Math.ceil(duration / halfPeriod) }, (_, index) => {
-        const level = index % 2 === 0 ? 1 : 0;
-        return [[index * halfPeriod, level], [Math.min((index + 1) * halfPeriod, duration), level]];
+      const source = Array.from({ length: Math.ceil(duration / period) }, (_, index) => {
+        const start = index * period;
+        const fall = Math.min(start + period * duty, duration);
+        const end = Math.min((index + 1) * period, duration);
+        return fall < end ? [[start, 1], [fall, 1], [fall, 0], [end, 0]] : [[start, 1], [end, 1]];
       });
       path(source.flat(), 'var(--muted)', 2, '4 4', 'input-curve');
     }
@@ -123,12 +136,13 @@ if (typeof document !== 'undefined') {
     const settle = settlingTime(timeConstant);
     stats([['Samples shown', String(steps.length)], ['Sample rate', (1 / interval).toFixed(1) + ' Hz'],
       ['Time to 95%', milliseconds(settle)]]);
-    element('status').textContent = settle > halfPeriod ?
-      'The nominal high or low interval is shorter than the time to reach 95% of an isolated step.' :
-      'The nominal high or low interval is long enough for the response to reach 95% of an isolated step.';
+    const shorterInterval = period * Math.min(duty, 1 - duty);
+    element('status').textContent = settle > shorterInterval ?
+      'The shorter input interval (' + milliseconds(shorterInterval) + ') is below the time to reach 95% of an isolated step.' :
+      'Both input intervals are long enough for the response to reach 95% of an isolated step.';
   }
 
-  connect(update, [...ids, 'source', 'samples']);
+  connect(update, [...ids, 'duty', 'source', 'samples']);
   update();
   ready();
 }

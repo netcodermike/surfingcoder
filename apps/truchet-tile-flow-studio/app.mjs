@@ -32,7 +32,7 @@ function ready() {
 const connections = [[[0, 1], [2, 3]], [[1, 2], [3, 0]]];
 
 export function tracePaths(size, orientations) {
-  if (!Number.isInteger(size) || size < 1 || size > 64 || orientations.length !== size * size ||
+  if (!Number.isInteger(size) || size < 1 || size > 64 || orientations?.length !== size * size ||
       Array.from(orientations).some(turn => turn !== 0 && turn !== 1)) {
     throw new RangeError('Supply one of two tile orientations per square.');
   }
@@ -79,9 +79,15 @@ if (typeof document !== 'undefined') {
   const selector = element('path');
   const endpoints = [[50, 0], [100, 50], [50, 100], [0, 50]];
   let size, orientations;
+  let activeTile = 0;
+  const undo = [];
+  const redo = [];
 
   function reset() {
     selector.value = '';
+    activeTile = 0;
+    undo.length = 0;
+    redo.length = 0;
     size = Number(element('size').value);
     const pattern = element('pattern').value;
     orientations = Array.from({ length: size * size }, (_, index) => {
@@ -106,7 +112,9 @@ if (typeof document !== 'undefined') {
     fadeControl.disabled = highlighted !== null;
     const fade = fadeControl.checked;
     board.style.setProperty('--columns', size);
-    const focus = board.contains(document.activeElement) ? document.activeElement.dataset.tile : null;
+    const restoreFocus = board.contains(document.activeElement);
+    element('undo').disabled = undo.length === 0;
+    element('redo').disabled = redo.length === 0;
     board.replaceChildren(...orientations.map((orientation, index) => {
       const row = Math.floor(index / size);
       const column = index % size;
@@ -114,6 +122,7 @@ if (typeof document !== 'undefined') {
       button.type = 'button';
       button.className = 'tile';
       button.dataset.tile = index;
+      button.tabIndex = index === activeTile ? 0 : -1;
       const labels = arcs.slice(2 * index, 2 * index + 2).map(id => byId.get(id).ends ? 'open chain' : 'closed loop');
       button.setAttribute('aria-label', `Rotate row ${row + 1}, column ${column + 1}. ${labels.join(' and ')}.`);
       const image = svg(button, 'svg', { viewBox: '0 0 100 100', 'aria-hidden': 'true' });
@@ -125,21 +134,37 @@ if (typeof document !== 'undefined') {
       }
       return button;
     }));
-    if (focus != null) board.children[Number(focus)]?.focus({ preventScroll: true });
+    if (restoreFocus) board.children[activeTile].focus({ preventScroll: true });
     const loops = paths.filter(path => path.ends === 0).length;
     const longest = Math.max(...paths.map(path => path.arcs));
     stats([['Closed loops', loops], ['Open chains', paths.length - loops], ['Longest path', `${longest} arcs`]]);
     element('status').textContent = `${size} × ${size} tiles · ${4 * size} ends at the board edge`;
   }
 
+  function rotate(index) {
+    activeTile = index;
+    orientations[index] = 1 - orientations[index];
+    selector.value = '';
+    draw();
+  }
+
   board.addEventListener('click', event => {
     const tile = event.target.closest('.tile');
     if (!tile) return;
     const index = Number(tile.dataset.tile);
-    orientations[index] = 1 - orientations[index];
-    selector.value = '';
-    draw();
+    undo.push(index);
+    redo.length = 0;
+    rotate(index);
   });
+  for (const [button, from, to] of [['undo', undo, redo], ['redo', redo, undo]]) {
+    element(button).addEventListener('click', () => {
+      const index = from.pop();
+      if (index === undefined) return;
+      to.push(index);
+      rotate(index);
+      if (element(button).disabled) element(to === undo ? 'undo' : 'redo').focus();
+    });
+  }
   board.addEventListener('keydown', event => {
     const index = Number(event.target.dataset.tile);
     if (!Number.isFinite(index)) return;
@@ -149,7 +174,10 @@ if (typeof document !== 'undefined') {
     };
     if (!Object.hasOwn(offsets, event.key)) return;
     event.preventDefault();
-    board.children[index + offsets[event.key]].focus();
+    board.children[activeTile].tabIndex = -1;
+    activeTile = index + offsets[event.key];
+    board.children[activeTile].tabIndex = 0;
+    board.children[activeTile].focus();
   });
   connect(reset, ['size', 'pattern']);
   connect(draw, ['loop-focus', 'path']);

@@ -117,7 +117,8 @@
           <option value="1">15 units · repeated weights</option><option value="2">23 units · larger numbers</option></select>
       </label>
       <fieldset><legend>Weights for the right pan</legend><div class="weights" id="weights"></div></fieldset>
-      <button type="button" id="clear">Clear right pan</button>
+      <div class="actions"><button type="button" id="clear">Clear right pan</button><button type="button" id="hint">Show a hint</button></div>
+      <p id="hint-detail" aria-live="polite"></p>
 
       <details><summary>How it works</summary><p>Select any subset of the available weights. Each token can be used once. Balance means the sum of the selected integers equals the fixed left pan. Some puzzles have multiple solutions.</p></details>
     </section>

@@ -13,7 +13,8 @@ export function parseCounts(text) {
 }
 
 export function pictogram(rows, units, mode) {
-  if (!Number.isInteger(units) || units < 1 || units > 10000 || !['partial', 'whole'].includes(mode)) {
+  validateRows(rows, mode);
+  if (!Number.isInteger(units) || units < 1 || units > 10000) {
     throw new RangeError('Count per symbol must be a whole number from 1 to 10000.');
   }
   return rows.map(({ label, count }) => {
@@ -24,6 +25,20 @@ export function pictogram(rows, units, mode) {
     return { label, count, full, fraction, shown: mode === 'partial' ? count : count - remainder,
       hidden: mode === 'whole' ? remainder : 0 };
   });
+}
+
+function validateRows(rows, mode) {
+  if (!['partial', 'whole'].includes(mode)) throw new RangeError('Choose partial or whole symbols.');
+  if (!Array.isArray(rows) || rows.length < 1 || rows.length > 6 || Array.from(rows).some(row =>
+    typeof row?.label !== 'string' || !row.label.trim() || !Number.isInteger(row.count) || row.count < 0 || row.count > 10000)) {
+    throw new RangeError('Use one to six labeled rows with whole counts from 0 to 10000.');
+  }
+}
+
+export function fittingScale(rows, mode) {
+  validateRows(rows, mode);
+  const maximum = Math.max(...rows.map(row => row.count));
+  return mode === 'whole' ? Math.floor(maximum / 25) + 1 : Math.max(1, Math.ceil(maximum / 24));
 }
 
 if (typeof document !== 'undefined') {
@@ -91,6 +106,15 @@ if (typeof document !== 'undefined') {
       'The pictogram represents all ' + total + ' observations.';
   }
   for (const field of ['counts', 'unit', 'mode']) get(field).addEventListener('input', draw);
+  get('fit-scale').addEventListener('click', () => {
+    try {
+      get('unit').value = fittingScale(parseCounts(get('counts').value), get('mode').value);
+    } catch (error) {
+      get('status').textContent = error.message;
+      return;
+    }
+    draw();
+  });
   draw();
   document.documentElement.dataset.ready = 'true';
 }

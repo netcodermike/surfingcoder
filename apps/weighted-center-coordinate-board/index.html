@@ -113,8 +113,9 @@
       <h2>Controls</h2>
       <div id="points"></div>
         <div class="actions"><button id="add" type="button">Add point</button><button id="reset" type="button">Reset points</button></div>
+        <label class="check"><input id="equal-weights" type="checkbox"> Show equal-weight center (diamond)</label>
         <p>Click the plane to add a point, or enter coordinates below each point label.</p>
-      <details><summary>How it works</summary><p>Each point contributes weight times x and weight times y. Divide each sum by total weight to locate the center. The marker area scales with weight, with a minimum marker size for visibility.</p></details>
+      <details><summary>How it works</summary><p>Each point contributes weight times x and weight times y. Divide each sum by total weight to locate the center. The marker area scales with weight, with a minimum marker size for visibility. The reference diamond treats every point as having a weight of 1.</p></details>
     </section>
   </div>
 </main>
