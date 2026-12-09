@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+<script src="/site-theme.js?v=a59f6f0e32de"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore a series R, RC, RL or RLC circuit with interactive frequency response, AC waveforms and DC step plots.">
+  <meta name="theme-color" content="#17141e">
+  <title>Circuit Response Lab</title>
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.mjs"></script>
+<link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
+<link rel="stylesheet" href="/app-themes.css?v=f29445a49e78">
+<link rel="icon" type="image/png" sizes="64x64" href="/assets/surfingcoder-favicon.png?v=20261118-clear">
+</head>
+<body data-layout="circuit-response-lab">
+<!-- SITE NAVIGATION START -->
+<div class="sc-site-header" role="banner">
+  <div class="sc-nav-wrap">
+    <a class="sc-brand" href="/" aria-label="SurfingCoder home"><img class="sc-brand-mark" src="/assets/surfingcoder-mark-nav.png" alt="" width="96" height="75"><span class="sc-wordmark">Surfing<span>Coder</span></span></a>
+    <nav class="sc-nav-links" aria-label="Main navigation">
+      <a href="/#projects">Projects</a>
+      <details class="sc-dropdown sc-games" name="surfingcoder-menu">
+        <summary>Games</summary>
+        <ul class="sc-dropdown-links sc-games-links">
+          <li><a href="/20-questions/">20 Questions</a></li>
+          <li><a href="/arcade/">Arcade</a></li>
+          <li><a href="/apps/balanced-scale-integer-puzzle/">Balanced Scale Integer Puzzle</a></li>
+          <li><a href="/board-games/">Board Games</a></li>
+          <li><a href="/cards/">Cards</a></li>
+          <li><a href="/apps/carry-bit-adder-lab/">Carry Bit Adder Lab</a></li>
+          <li><a href="/apps/chess-tactics-trainer/">Chess Tactics Trainer</a></li>
+          <li><a href="/apps/fractions-on-a-number-axis/">Fractions on a Number Axis</a></li>
+          <li><a href="/apps/hex-dominance-puzzle/">Hex Dominance Puzzle</a></li>
+          <li><a href="/apps/interval-ear-gym/">Interval Ear Gym</a></li>
+          <li><a href="/apps/island-flood-puzzle/">Island Flood Puzzle</a></li>
+          <li><a href="/apps/karnaugh-map-simplifier/">Karnaugh Map Simplifier</a></li>
+          <li><a href="/apps/mancala-seed-path-lab/">Mancala Seed Path Lab</a></li>
+          <li><a href="/apps/maze-forge/">Maze Forge</a></li>
+          <li><a href="/apps/mirror-beacon-grid/">Mirror Beacon Grid</a></li>
+          <li><a href="/apps/modular-arithmetic-arcade/">Modular Arithmetic Arcade</a></li>
+          <li><a href="/apps/modular-clock-walk/">Modular Clock Walk</a></li>
+          <li><a href="/apps/nonogram-line-enumerator/">Nonogram Line Puzzle</a></li>
+          <li><a href="/number-swell/">Number Swell</a></li>
+          <li><a href="/apps/pathfinding-playground/">Pathfinding Playground</a></li>
+          <li><a href="/pinball/">Pinball</a></li>
+          <li><a href="/apps/procedural-planet-explorer/">Procedural Planet Explorer</a></li>
+          <li><a href="/apps/spaced-repetition-adventure/">Recall Quest</a></li>
+          <li><a href="/apps/robot-grid-command-replay/">Robot Grid Challenge</a></li>
+          <li><a href="/apps/sixteen-card-square/">Sixteen Card Square</a></li>
+          <li><a href="/slots/">Slots</a></li>
+          <li><a href="/apps/sudoku-studio-desktop/">Sudoku Studio</a></li>
+          <li><a href="/apps/multiplayer-escape-room/">The Last Door (Solo)</a></li>
+          <li><a href="/apps/transversal-hunt/">Transversal Hunt</a></li>
+          <li><a href="/apps/wave-pool-lab/">Wave Pool Lab</a></li>
+          <li><a href="/apps/word-ladder-generator/">Word Ladder</a></li>
+        </ul>
+      </details>
+      <details class="sc-dropdown sc-guitar" name="surfingcoder-menu">
+        <summary>Guitar</summary>
+        <ul class="sc-dropdown-links sc-guitar-links">
+          <li><a href="/apps/blues-progression-atlas/">Blues Progression Atlas</a></li>
+          <li><a href="/apps/chord-voicing-lab/">Chord Voicing Lab</a></li>
+          <li><a href="/guitar-chords/">Guitar Chord Workshop</a></li>
+          <li><a href="/guitar-tuner/">Guitar Tuner</a></li>
+        </ul>
+      </details>
+      <details class="sc-dropdown sc-surf-cams" name="surfingcoder-menu">
+        <summary>Surf Cams</summary>
+        <ul class="sc-dropdown-links sc-surf-cams-links">
+          <li><a href="https://atlanticparksurf.com/aps-live-cam" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/atlantic-park-surf.png" alt="" width="22" height="22" loading="lazy">Atlantic Park Surf · Virginia Beach</a></li>
+          <li><a href="https://www.ncaquariums.com/current-conditions" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/nc-aquariums.png" alt="" width="22" height="22" loading="lazy">Jennette’s Pier · NC Aquariums</a></li>
+          <li><a href="https://surfchex.com/cams/nags-head-web-cam/" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/surfchex.png" alt="" width="22" height="22" loading="lazy">Jennette’s Pier · SurfChex</a></li>
+          <li><a href="https://www.ablivesurf.com/livecams/" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/live-surf.png" alt="" width="22" height="22" loading="lazy">Atlantic Beach · ABLiveSurf</a></li>
+          <li><a href="https://atlantislodge.com/webcam/" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/atlantis-lodge.png" alt="" width="22" height="22" loading="lazy">Pine Knoll Shores · Atlantis Lodge</a></li>
+          <li><a href="https://www.emeraldisle-nc.org/268/Eastern-Ocean-Regional-Access-Beach-Came" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/emerald-isle.png" alt="" width="22" height="22" loading="lazy">Emerald Isle · Eastern Beach Access</a></li>
+          <li><a href="https://www.ebmcdn.net/webcast/flash/bogue-inlet/live-iframe-jsobf.html" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/bogue-inlet-pier.png" alt="" width="22" height="22" loading="lazy">Bogue Inlet Pier · Pier Cam</a></li>
+          <li><a href="https://www.eilivesurf.com/livecams/" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/live-surf.png" alt="" width="22" height="22" loading="lazy">Bogue Inlet Pier · EILiveSurf</a></li>
+          <li><a href="https://www.emeraldisle-nc.org/275/Western-Ocean-Regional-Access-Beach-Came" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/emerald-isle.png" alt="" width="22" height="22" loading="lazy">Emerald Isle · Western Beach Access</a></li>
+          <li><a href="https://surfchex.com/cams/north-topsail-island-web-cam/" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/surfchex.png" alt="" width="22" height="22" loading="lazy">North Topsail Beach</a></li>
+          <li><a href="https://surfchex.com/cams/surf-city-pier-north/" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/surfchex.png" alt="" width="22" height="22" loading="lazy">Surf City Pier · North</a></li>
+          <li><a href="https://surfchex.com/cams/surf-city-pier-south/" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/surfchex.png" alt="" width="22" height="22" loading="lazy">Surf City Pier · South</a></li>
+          <li><a href="https://surfchex.com/cams/wrightsville-beach/" target="_blank" rel="noopener noreferrer"><img class="sc-cam-icon" src="/assets/surf-cam-icons/surfchex.png" alt="" width="22" height="22" loading="lazy">Wrightsville Beach</a></li>
+        </ul>
+      </details>
+      <a href="/surfreport/">Surf Data</a>
+      <a href="/about.html">About</a>
+    </nav>
+    <label class="sc-theme-control" hidden>
+      <span>Theme</span>
+      <select id="sc-theme-picker">
+        <option value="dark">Dark</option>
+        <option value="light">Light</option>
+        <option value="dusk">Dusk</option>
+      </select>
+    </label>
+  </div>
+</div>
+<script defer src="/navigation.js?v=07e2a726d1de"></script>
+<script defer src="/surf-cams.js?v=fb479f63e9da"></script>
+<!-- SITE NAVIGATION END -->
+
+  <main>
+    <header role="group" aria-label="Page controls" class="page-intro">
+      <div>
+        <h1>Circuit <span>Response Lab</span></h1>
+        <p>See how resistors, capacitors, and inductors shape a signal. Change a component and follow the result from the schematic to the plots.</p>
+      </div>
+      <a class="source-link" href="https://github.com/netcodermike/circuit-response-lab">Project source <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <noscript><p class="noscript-note">Enable JavaScript to change the circuit and see its response.</p></noscript>
+
+    <div class="workspace">
+      <aside class="settings" aria-label="Circuit settings">
+        <div class="settings-heading">
+          <h2>Circuit setup</h2>
+          <a class="mobile-plot-link" href="#response-plots">View plots ↓</a>
+        </div>
+        <div class="control select-control">
+          <label for="circuit">Circuit</label>
+          <select id="circuit">
+            <option value="R">R · Resistor</option>
+            <option value="RC">RC · Resistor + capacitor</option>
+            <option value="RL">RL · Resistor + inductor</option>
+            <option value="RLC" selected>RLC · Resistor + inductor + capacitor</option>
+          </select>
+        </div>
+        <div class="control select-control">
+          <label for="measure">Measure output across</label>
+          <select id="measure">
+            <option value="R" selected>Resistor</option>
+            <option value="L">Inductor</option>
+            <option value="C">Capacitor</option>
+          </select>
+        </div>
+
+        <fieldset>
+          <legend>Components</legend>
+          <div class="control range-control">
+            <div><label for="r-slider">Resistance</label><output id="r-value" for="r-slider">10 Ω</output></div>
+            <input id="r-slider" type="range" min="0" max="5" step="0.01" value="1">
+          </div>
+          <div class="control range-control">
+            <div><label for="l-slider">Inductance</label><output id="l-value" for="l-slider">100 mH</output></div>
+            <input id="l-slider" type="range" min="-1" max="4" step="0.01" value="2">
+          </div>
+          <div class="control range-control">
+            <div><label for="c-slider">Capacitance</label><output id="c-value" for="c-slider">10 µF</output></div>
+            <input id="c-slider" type="range" min="-2" max="4" step="0.01" value="1">
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Input signal</legend>
+          <div class="control range-control">
+            <div><label for="source-slider">Source amplitude</label><output id="source-value" for="source-slider">5 V</output></div>
+            <input id="source-slider" type="range" min="0.5" max="24" step="0.1" value="5">
+          </div>
+          <div class="control range-control">
+            <div><label for="frequency-slider">Frequency</label><output id="frequency-value" for="frequency-slider">159.15 Hz</output></div>
+            <input id="frequency-slider" type="range" min="-1" max="6" step="0.001" value="2.202">
+          </div>
+          <div class="command-row">
+            <button type="button" id="match-frequency">Tune to resonance</button>
+            <button type="button" id="reset">Reset</button>
+          </div>
+        </fieldset>
+
+        <section class="measurements" aria-label="Calculated values">
+          <h3>Calculated values</h3>
+          <dl id="metrics"></dl>
+        </section>
+      </aside>
+
+      <section class="experiment" aria-label="Circuit diagrams and response plots">
+        <figure class="schematic-panel">
+          <figcaption>
+            <h2>Series circuit</h2>
+            <p id="circuit-note">Measure the output across the selected component.</p>
+          </figcaption>
+          <canvas id="schematic" width="720" height="160" role="img" aria-label="Series circuit schematic"></canvas>
+        </figure>
+
+        <section class="plots" id="response-plots" tabindex="-1" aria-label="Circuit response">
+          <div class="plots-header">
+            <h2>Response</h2>
+            <div class="mode-switch" role="group" aria-label="Response mode">
+              <button type="button" data-mode="sweep" aria-pressed="true">AC sweep</button>
+              <button type="button" data-mode="waveform" aria-pressed="false">AC waveform</button>
+              <button type="button" data-mode="step" aria-pressed="false">DC step</button>
+            </div>
+          </div>
+          <figure class="plot">
+            <figcaption>
+              <h3 id="primary-title">Gain</h3>
+              <div id="primary-key" class="plot-key"></div>
+            </figcaption>
+            <canvas id="chart-primary" width="720" height="300" tabindex="0" role="img" aria-labelledby="primary-title" aria-describedby="probe-help"></canvas>
+          </figure>
+          <figure class="plot">
+            <figcaption>
+              <h3 id="secondary-title">Phase</h3>
+              <div id="secondary-key" class="plot-key"></div>
+            </figcaption>
+            <canvas id="chart-secondary" width="720" height="235" tabindex="0" role="img" aria-labelledby="secondary-title" aria-describedby="probe-help"></canvas>
+          </figure>
+          <div class="probe">
+            <p id="probe-help">Move over either plot or use its arrow keys to inspect a point.</p>
+            <p id="chart-reading" aria-live="polite" aria-atomic="true"></p>
+          </div>
+        </section>
+      </section>
+    </div>
+  </main>
+
+<!-- SITE FOOTER START -->
+<footer class="sc-site-footer">
+  <div class="sc-footer-wrap">
+    <a href="/">SurfingCoder / Stay curious. Build something.</a>
+    <span>© 2026</span>
+  </div>
+</footer>
+<!-- SITE FOOTER END -->
+</body>
+</html>
