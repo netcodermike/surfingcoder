@@ -7,6 +7,7 @@ let tiles;
 let selected = null;
 let operator = null;
 const moves = [];
+const undoneMoves = [];
 
 function render(message) {
   const finished = tiles.length === 1;
@@ -31,6 +32,7 @@ function render(message) {
     button.setAttribute('aria-pressed', String(button.dataset.operator === operator));
   }
   $('undo').disabled = !moves.length;
+  $('redo').disabled = !undoneMoves.length;
   $('reset').disabled = !moves.length && !selected;
   $('hint').disabled = finished;
   $('empty-log').hidden = moves.length > 0;
@@ -58,7 +60,8 @@ function chooseTile(tile) {
       return;
     }
     const result = next.at(-1);
-    moves.push({ previous: tiles, label: `${selected.value} ${operator} ${tile.value} = ${result.value}` });
+    undoneMoves.length = 0;
+    moves.push({ previous: tiles, next, label: `${selected.value} ${operator} ${tile.value} = ${result.value}` });
     tiles = next;
     selected = null;
     operator = null;
@@ -76,6 +79,7 @@ function chooseTile(tile) {
 
 function reset() {
   moves.length = 0;
+  undoneMoves.length = 0;
   tiles = makeTiles(puzzle.numbers);
   selected = null;
   operator = null;
@@ -91,11 +95,25 @@ for (const button of operatorButtons) {
   });
 }
 $('undo').addEventListener('click', () => {
-  tiles = moves.pop().previous;
+  const move = moves.pop();
+  undoneMoves.push(move);
+  tiles = move.previous;
   selected = null;
   operator = null;
   render('Move undone. Select a number tile.');
   if ($('undo').disabled) $('tiles').firstElementChild.focus();
+});
+$('redo').addEventListener('click', () => {
+  const move = undoneMoves.pop();
+  moves.push(move);
+  tiles = move.next;
+  selected = null;
+  operator = null;
+  render(tiles.length > 1 ? 'Move restored. Select a number tile.' : undefined);
+  if ($('redo').disabled) {
+    if (tiles.length > 1) $('tiles').firstElementChild.focus();
+    else $(tiles[0].value === puzzle.target ? 'next' : 'undo').focus();
+  }
 });
 $('reset').addEventListener('click', () => {
   reset();

@@ -1,6 +1,11 @@
 export const operators = ['+', '−', '×', '÷'];
 
+const positiveInteger = value => Number.isSafeInteger(value) && value > 0;
+const validTile = tile => tile && positiveInteger(tile.value)
+  && Number.isInteger(tile.id) && tile.id > 0 && tile.id <= 0x7fffffff;
+
 export function combine(left, operator, right) {
+  if (!validTile(left) || !validTile(right) || (left.id & right.id) !== 0) return null;
   let value;
   switch (operator) {
     case '+': value = left.value + right.value; break;
@@ -18,6 +23,10 @@ export function combine(left, operator, right) {
 }
 
 export function makeTiles(numbers) {
+  if (!Array.isArray(numbers) || numbers.length < 1 || numbers.length > 31
+      || !Array.from(numbers).every(positiveInteger)) {
+    throw new RangeError('Use 1 to 31 positive safe integers.');
+  }
   return numbers.map((value, index) => ({ id: 1 << index, value, expression: String(value) }));
 }
 

@@ -126,6 +126,7 @@ export function mount(app) {
   }
   element('button',app.action??'Update',form,'primary').type='submit';
   form.addEventListener('submit',event=>{event.preventDefault();render();});
+  app.setupControls?.(form, inputs, render);
   const notes=document.querySelector('#method');
   element('h2','How it works',notes);
   element('p',app.method,notes);

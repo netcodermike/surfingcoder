@@ -1,7 +1,7 @@
-const EPSILON = 2e-8;
+const rootTolerance = 32 * Number.EPSILON;
 const maxDegree = 10;
 const separators = { '=':'=', '<':'<', '<=':'≤', '>':'>', '>=':'≥' };
-const approximate = (a,b) => Math.abs(a-b) <= EPSILON*Math.max(1,Math.abs(a),Math.abs(b));
+const approximate = (a,b) => a===b || Math.abs(a-b) <= rootTolerance*Math.max(Math.abs(a),Math.abs(b));
 const simplify = values => {
   const start = values.findIndex(x=>x!==0);
   return start<0 ? [0] : values.slice(start);
@@ -50,7 +50,7 @@ function errorScale(coefficients,x) {
   return coefficients.reduce((value,coefficient)=>value*Math.abs(x)+Math.abs(coefficient),0);
 }
 const nearZero = (coefficients,x) => Math.abs(evaluatePolynomial(coefficients,x)) <=
-  Math.max(Number.MIN_VALUE,errorScale(coefficients,x))*4e-12;
+  errorScale(coefficients,x)*4*coefficients.length*Number.EPSILON;
 
 function unique(a) {
   return a.slice().sort((a,b)=>a-b).filter((value,i,values)=>i===0||!approximate(value,values[i-1]));
@@ -150,10 +150,25 @@ export function analyzeRelation(numerator, denominator, operator, target=0) {
 
 const format = value => Number.isFinite(value) ? Number(value.toPrecision(7)).toString().replace('-','−') :
   value<0?'−∞':'∞';
+const formatBoundary = value => Number.isFinite(value)
+  ? Number(value.toPrecision(15)).toString().replace('-', '−')
+  : format(value);
+
+export function inspectRelation(numerator, denominator, report, x) {
+  const boundary=report.breakpoints.find(point=>approximate(point.x,x));
+  if (boundary && boundary.kind!=='root') return {kind:boundary.kind,value:null,chosen:false};
+  const value=evaluatePolynomial(numerator,x)/evaluatePolynomial(denominator,x);
+  if (!Number.isFinite(value)) return {kind:'undefined',value:null,chosen:false};
+  const compareAt=boundary?.x??x;
+  const chosen=report.solution.some(({left,right,leftClosed,rightClosed})=>
+    (compareAt>left||leftClosed&&compareAt===left)&&(compareAt<right||rightClosed&&compareAt===right));
+  return {kind:'defined',value,chosen};
+}
+
 export function formatSolution(solution) {
   if (!solution.length) return '∅';
-  return solution.map(({left,right,leftClosed,rightClosed})=>left===right ? '{'+format(left)+'}' :
-    (leftClosed?'[':'(')+format(left)+', '+format(right)+(rightClosed?']':')')).join(' ∪ ');
+  return solution.map(({left,right,leftClosed,rightClosed})=>left===right ? '{'+formatBoundary(left)+'}' :
+    (leftClosed?'[':'(')+formatBoundary(left)+', '+formatBoundary(right)+(rightClosed?']':')')).join(' ∪ ');
 }
 
 const examples = {
@@ -175,7 +190,10 @@ function initialize() {
     ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);
     ctx.strokeStyle=color;ctx.lineWidth=width;ctx.stroke();
   };
-  function paint(A,B,result,bounds,target) {
+  let model;
+  const probe=$('probe-x'), probeResult=$('probe-result');
+
+  function paint(A,B,result,bounds,target,inspection) {
     const [xmin,xmax,ymin,ymax]=bounds;
     const left=67,right=width-26,bottom=height-55,top=32;
     const X=x=>left+(x-xmin)*(right-left)/(xmax-xmin);
@@ -220,8 +238,35 @@ function initialize() {
       ctx.fillStyle=p.kind==='hole'?'#161121':'#83ead6';ctx.fill();
       ctx.strokeStyle=p.kind==='hole'?'#ffd3ed':'#102820';ctx.lineWidth=2;ctx.stroke();
     }
+    if (inspection && inspection.x>=xmin && inspection.x<=xmax) {
+      const px=X(inspection.x);
+      line(px,top,px,bottom,'#fbefdc',1.5);
+      if (inspection.value!==null) {
+        ctx.beginPath();
+        ctx.arc(px,Y(inspection.value),6,0,2*Math.PI);
+        ctx.fillStyle='#fbefdc';
+        ctx.fill();
+      }
+    }
     ctx.restore();
     label('x',right+8,bottom+15);label('y',left-14,top-8);
+  }
+
+  function updateProbe(){
+    if (!model) return;
+    const {A,B,report,bounds,target}=model;
+    const x=probe.valueAsNumber;
+    if (!Number.isFinite(x) || !probe.validity.valid) {
+      probeResult.textContent='Enter an x value within ±1,000,000.';
+      paint(A,B,report,bounds,target);
+      return;
+    }
+    const {kind,value,chosen}=inspectRelation(A,B,report,x);
+    const location='At x = '+formatBoundary(x)+', ';
+    probeResult.textContent=value===null
+      ? location+'P(x) / Q(x) is undefined'+(kind==='undefined'?'.':' at a '+kind+'.')
+      : location+'P(x) / Q(x) = '+formatBoundary(value)+' · '+(chosen?'In solution':'Outside solution')+'.';
+    paint(A,B,report,bounds,target,{x,value});
   }
 
   function refresh(){
@@ -233,21 +278,22 @@ function initialize() {
       if (!bounds.every(value=>Number.isFinite(value)&&Math.abs(value)<=1e6)||
           !(bounds[0]<bounds[1]&&bounds[2]<bounds[3])) throw Error('Use increasing finite plot bounds within ±1,000,000.');
       const report=analyzeRelation(A,B,comparison,target);
-      paint(A,B,report,bounds,target);
+      model={A,B,report,bounds,target};
+      updateProbe();
       $('reading').textContent='Solution  '+formatSolution(report.solution);
       $('error').textContent='';
       const points=report.breakpoints.map(point=>{
         const item=document.createElement('li');
         const detail=point.kind==='hole'?'hole, excluded':point.kind==='pole'?'pole, excluded':
           'solution boundary'+(point.multiplicity>1?', multiplicity '+point.multiplicity:'');
-        item.textContent='x = '+format(point.x)+' · '+detail;
+        item.textContent='x = '+formatBoundary(point.x)+' · '+detail;
         return item;
       });
       $('breakpoints').replaceChildren(...points);
       $('no-breakpoints').hidden=points.length>0;
       $('sign-rows').replaceChildren(...report.intervals.map(({left,right,sign,chosen})=>{
         const row=document.createElement('tr');
-        for(const value of ['('+format(left)+', '+format(right)+')',sign>0?'+':sign<0?'−':'0',chosen?'Yes':'No']) {
+        for(const value of ['('+formatBoundary(left)+', '+formatBoundary(right)+')',sign>0?'+':sign<0?'−':'0',chosen?'Yes':'No']) {
           const cell=row.insertCell();cell.textContent=value;
         }
         return row;
@@ -258,6 +304,7 @@ function initialize() {
     controls.forEach((id,i)=>{ $(id).value=examples[name][i]; });
     refresh();
   }
+  probe.addEventListener('input',updateProbe);
   $('example').onchange=()=>preset($('example').value);
   $('controls').onsubmit=event=>{event.preventDefault();refresh();};
   preset('holes');

@@ -142,6 +142,9 @@ body[data-layout="qubit-workbench"] #workbench {
 #sphere .axis-line { stroke: currentColor; stroke-width: 1.5; opacity: .8; }
 #sphere .axis-line.negative { opacity: .39; stroke-dasharray: 4 5; }
 #sphere .axis-tick { fill: currentColor; }
+#sphere .measurement-axis .axis-line { stroke-width: 3.5; opacity: 1; }
+#sphere .measurement-axis .axis-line.negative { opacity: .65; }
+#sphere .measurement-axis .axis-tick { r: 4px; }
 #sphere .axis-label { fill: currentColor; font-family: "Segoe UI", system-ui, sans-serif; font-size: 15px; font-weight: 700; }
 #sphere .state-trace { stroke: var(--pointer); opacity: .29; stroke-width: 1.1; stroke-dasharray: 4 6; fill: none; }
 #sphere .state-line { stroke: var(--pointer); stroke-width: 3.5; marker-end: url(#arrowhead); filter: drop-shadow(0 0 5px color-mix(in srgb, var(--pointer) 49%, transparent)); }

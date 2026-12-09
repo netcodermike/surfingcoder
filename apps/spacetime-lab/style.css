@@ -176,6 +176,8 @@ body[data-layout="spacetime-lab"] {
 .lab [data-tone="earth"] { --tone: var(--earth); }
 .lab [data-tone="ship"] { --tone: var(--ship); }
 .lab [data-tone="warm"] { --tone: var(--warm); }
+.lab [data-tone="signal"] { --tone: var(--signal); }
+.lab { --signal: #c08b53; }
 
 .lab .diagram {
   display: block;
@@ -198,6 +200,8 @@ body[data-layout="spacetime-lab"] {
 .lab .earth-path { stroke: var(--earth); stroke-width: 3; }
 .lab .ship-path { stroke: var(--ship); stroke-width: 3.5; stroke-linejoin: round; }
 .lab .light-path { stroke: var(--warm); stroke-width: 1.5; stroke-dasharray: 5 6; opacity: .86; }
+.lab .signal-path { stroke: var(--signal); stroke-width: 2.5; stroke-dasharray: 2 5; stroke-linecap: round; }
+.lab .signal-dot { fill: var(--signal); stroke: var(--canvas-bg); stroke-width: 2; }
 .lab .now-path { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 4 6; opacity: .72; }
 .lab .frame-path { stroke: var(--ship); stroke-width: 2; stroke-dasharray: 7 5; }
 .lab .turn-dot, .lab .ship-dot { fill: var(--ship); stroke: var(--canvas-bg); stroke-width: 2; }

@@ -27,6 +27,12 @@ const profiles={
  mix:{name:'Mixed modes',fixed:x=>.75*Math.sin(Math.PI*x)+.26*Math.sin(4*Math.PI*x),periodic:x=>.75*Math.sin(TAU*x)+.26*Math.sin(3*TAU*x)}
 };
 export function solvePde({equation,boundary,profile,rate,duration},n=80){
+  if (!['wave', 'heat'].includes(equation) || !['fixed', 'periodic'].includes(boundary)
+      || !Object.hasOwn(profiles, profile)) throw new RangeError('Choose an equation, boundary and initial profile.');
+  if (!Number.isFinite(rate) || rate < .02 || rate > 1 || !Number.isFinite(duration) || duration < .2 || duration > 4) {
+    throw new RangeError('Use a coefficient of 0.02–1 and time span of 0.2–4.');
+  }
+  if (!Number.isInteger(n) || n < 4 || n > 160) throw new RangeError('Use 4–160 spatial intervals.');
   const periodic=boundary==='periodic', count=n+Number(!periodic), dx=1/n;
   const heat=equation==='heat', cap=heat?.44*dx*dx/rate:.85*dx/rate;
   const frameCount=100, substeps=Math.ceil(duration/(frameCount*cap)), dt=duration/(frameCount*substeps);
@@ -69,7 +75,6 @@ export const app={
    }
  },
  render(parent,opts,state){
-   if(opts.rate<.02||opts.rate>1||opts.duration<.2||opts.duration>4)throw new RangeError('Use a coefficient of 0.02–1 and time span of 0.2–4.');
    const {frames,dx,dt,alpha}=solvePde(opts);
    const peak=Math.max(1,...frames.map(u=>Math.max(...u.map(Math.abs))));
    badge(parent,(opts.equation==='heat'?'Diffusion ratio ':'Courant number ')+fmt(opts.equation==='heat'?alpha:Math.sqrt(alpha))+' · Time step '+fmt(dt));
@@ -78,12 +83,24 @@ export const app={
    const label=element('label','Time',toolbar), seek=element('input',null,label);
    seek.type='range';seek.min=0;seek.max=100;seek.value=state.frame??32;
    const clock=element('output','',label);
+   const overlayLabel=element('label',null,toolbar,'profile-overlay');
+   const overlay=element('input',null,overlayLabel);
+   overlay.type='checkbox';
+   overlay.checked=state.initialOverlay??true;
+   overlayLabel.append(' Show initial profile');
+   const pointSeries=frame=>{
+     const values=Array.from(frame);
+     if(opts.boundary==='periodic')values.push(values[0]);
+     return values.map((value,index)=>[index*dx,value]);
+   };
+   const initial={name:'Initial profile',points:pointSeries(frames[0]),color:'#ddacff'};
    const plot=element('div',null,parent);
    const display=()=>{
      const i=+seek.value;state.frame=i;clock.value='t = '+fmt(i/100*opts.duration);
      plot.replaceChildren();
-     const u=Array.from(frames[i]);if(opts.boundary==='periodic')u.push(u[0]);
-     chart(plot,'Spatial profile',[{name:'u(x, t)',points:u.map((v,j)=>[j*dx,v])}],{xLabel:'Position',yLabel:'u',height:215,yBounds:[-peak,peak]});
+     const current={name:'Current profile u(x, t)',points:pointSeries(frames[i])};
+     chart(plot,'Spatial profile',overlay.checked?[initial,{...current,color:'#54e5cf'}]:[current],
+       {xLabel:'Position',yLabel:'u',height:215,yBounds:[-peak,peak]});
    };
    display();
    element('h2','Space–time heatmap',parent);
@@ -99,6 +116,7 @@ export const app={
    let timer;
    const stop=()=>{clearInterval(timer);timer=null;play.textContent='Play';};
    seek.oninput=display;
+   overlay.onchange=()=>{state.initialOverlay=overlay.checked;display();};
    play.onclick=()=>{
      if(timer){stop();return;}
      if(+seek.value>=100)seek.value=0;

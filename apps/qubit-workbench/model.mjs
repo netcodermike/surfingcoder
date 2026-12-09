@@ -18,8 +18,13 @@ const polar = (radians, radius = 1) => [radius * Math.cos(radians), radius * Mat
 const normSquared = ([real, imaginary]) => real ** 2 + imaginary ** 2;
 
 export function fromAngles(theta, phi) {
+  if (!Number.isFinite(theta) || !Number.isFinite(phi) || theta < 0 || theta > 180) {
+    throw new RangeError('Use a polar angle from 0° to 180° and a finite azimuth.');
+  }
+  if (theta === 0) return [[1, 0], [0, 0]];
+  if (theta === 180) return [[0, 0], [1, 0]];
   const halfPolar = theta * radiansPerDegree / 2;
-  return [[Math.cos(halfPolar), 0], polar(phi * radiansPerDegree, Math.sin(halfPolar))];
+  return [[Math.cos(halfPolar), 0], polar((phi % 360) * radiansPerDegree, Math.sin(halfPolar))];
 }
 
 export function applyGate([a, b], gate) {
@@ -54,18 +59,29 @@ export function canonicalState([a, b]) {
   return [multiply(a, rotation), multiply(b, rotation)];
 }
 
-const basisIndexes = { X: 0, Y: 1, Z: 2 };
+export function probabilities([a, b], basis) {
+  // Compute both projections directly to retain small probabilities near an eigenstate.
+  const relative = basis === 'Y' ? multiply([0, -1], b) : b;
+  let weights;
+  switch (basis) {
+    case 'Z': weights = [normSquared(a), normSquared(b)]; break;
+    case 'X':
+    case 'Y': weights = [normSquared(add(a, relative)), normSquared(add(a, scale(relative, -1)))]; break;
+    default: throw new RangeError('Unknown measurement basis ' + basis);
+  }
+  const total = weights[0] + weights[1];
+  if (!Number.isFinite(total) || total <= 0) throw new RangeError('Invalid qubit amplitudes');
+  return weights.map(weight => weight / total);
+}
 
 export function probability(state, basis) {
-  if (!Object.hasOwn(basisIndexes, basis)) throw new RangeError('Unknown measurement basis ' + basis);
-  const component = bloch(state)[basisIndexes[basis]];
-  const chance = Math.max(0, Math.min(1, (1 + component) / 2));
-  if (chance < 1e-12) return 0;
-  if (chance > 1 - 1e-12) return 1;
-  return chance;
+  return probabilities(state, basis)[0];
 }
 
 export function sample(state, basis, shots, random = Math.random) {
+  if (!Number.isInteger(shots) || shots < 0 || shots > 1_000_000) {
+    throw new RangeError('Use a whole shot count from 0 to 1,000,000.');
+  }
   const chance = probability(state, basis);
   let positive = 0;
   for (let index = 0; index < shots; index++) {

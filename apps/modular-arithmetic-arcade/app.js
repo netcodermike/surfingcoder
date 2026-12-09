@@ -112,30 +112,97 @@ function nearest(sites,x,y){
   const distances=sites.map(([a,b])=>Math.hypot(a-x,b-y));
   return {index:distances.indexOf(Math.min(...distances)),distances};
 }
+export function arcadePuzzle(kind, modulus, round) {
+  const factor = 2+(3*round+3)%(modulus-1);
+  const advance = 5+(7*round+6)%(2*modulus);
+  const start = mod(factor,modulus);
+  if (kind === 'clock') {
+    const result = mod(start+advance,modulus);
+    return {
+      start, result,
+      prompt: 'Start at '+start+'. Advance '+advance+' steps. Where do you land?',
+      hint: 'Count clockwise from '+start+', jumping to 0 after '+(modulus-1)+'.',
+      solution: start+' + '+advance+' = '+(start+advance)+', with remainder '+result+' modulo '+modulus+'.',
+    };
+  }
+  if (kind === 'remainder') {
+    const result = mod(-advance,modulus);
+    return {
+      result,
+      prompt: 'Find the least residue of '+(-advance)+' modulo '+modulus+'.',
+      hint: 'Add multiples of '+modulus+' until the value lies from 0 to '+(modulus-1)+'.',
+      solution: (-advance)+' + '+Math.ceil(advance/modulus)+' × '+modulus+' = '+result+'.',
+    };
+  }
+  const result = inverse(factor,modulus);
+  return {
+    result,
+    prompt: 'Find x such that '+factor+' × x ≡ 1 (mod '+modulus+').',
+    hint: 'Start the Euclidean algorithm: '+modulus+' = '+Math.floor(modulus/factor)
+      +' × '+factor+' + '+modulus%factor+'. If the gcd is above 1, enter none.',
+    solution: result === null ? factor+' and '+modulus+' share a common factor, so no inverse exists.'
+      : factor+' × '+result+' = '+factor*result+', with remainder 1 modulo '+modulus+'.',
+  };
+}
+
 export const app={
- title:'Modular Arithmetic Arcade',description:'Practice remainders, clock arithmetic and modular inverses.',
- controls:[select('kind','Puzzle type','inverse',[['clock','Clock arithmetic'],['remainder','Least residue'],['inverse','Modular inverse']]),slider('m','Modulus',13,3,30)],
- method:'The least residue lies between zero and m−1. An inverse exists when the gcd of a and m is 1. The hints expose a Euclidean or remainder step.',
- check(){expect(inverse(5,13)===8&&inverse(6,15)===null&&mod(-8,7)===6,'Modular arithmetic');},
- render(p,{kind,m},state,redraw){
-   state.round??=0;
-   const a=2+(3*state.round+3)%(m-1), b=5+(7*state.round+6)%(2*m);
-   const result=kind==='clock'?mod(a+b,m):kind==='remainder'?mod(-b,m):inverse(a,m);
-   const prompt=kind==='clock'?'Start at '+a+'. Advance '+b+' steps. Where do you land?':kind==='remainder'?'Find the least residue of '+(-b)+' modulo '+m+'.':'Find x such that '+a+' × x ≡ 1 (mod '+m+').';
-   badge(p,prompt);
-   const {ctx,width,height}=surface(p,'Modular clock with '+m+' residues',340);
-   for(const i of range(m)){
-     const angle=2*Math.PI*i/m-Math.PI/2,x=width/2+133*Math.cos(angle),y=height/2+133*Math.sin(angle);
-     ctx.beginPath();ctx.arc(x,y,12,0,Math.PI*2);ctx.fillStyle=i===0?colors[1]:'#33374e';ctx.fill();
-     ctx.textAlign='center';ctx.fillStyle='#fff';ctx.font='12px system-ui';ctx.fillText(i,x,y+4);
-   }
-   const panel=element('div',null,p,'answer');
-   const input=element('input',null,panel);input.setAttribute('aria-label','Answer');input.placeholder=result===null?'Enter a residue or none':'Enter a residue';
-   const message=element('p','',p);message.setAttribute('aria-live','polite');
-   const verify=()=>{const guess=input.value.trim().toLowerCase();const correct=result===null?guess==='none':/^\d+$/.test(guess)&&+guess===result;message.textContent=correct?'Correct!':'Try again or ask for a hint.';};
-   input.onkeydown=event=>{if(event.key==='Enter')verify();};
-   element('button','Check answer',panel).onclick=verify;
-   element('button','Hint',panel).onclick=()=>{message.textContent=kind==='inverse'?'Start the Euclidean algorithm: '+m+' = '+Math.floor(m/a)+' × '+a+' + '+m%a+'. If the gcd is above 1, enter none.':'Add or subtract multiples of '+m+' until the value lies from 0 to '+(m-1)+'.';};
-   element('button','Next puzzle',panel).onclick=()=>{state.round++;redraw();};
- }
+  title:'Modular Arithmetic Arcade',description:'Practice remainders, clock arithmetic and modular inverses.',
+  controls:[select('kind','Puzzle type','inverse',[['clock','Clock arithmetic'],['remainder','Least residue'],['inverse','Modular inverse']]),slider('m','Modulus',13,3,30)],
+  method:'The least residue lies between zero and m−1. An inverse exists when the gcd of a and m is 1. The hints expose a Euclidean or remainder step.',
+  check(){expect(inverse(5,13)===8&&inverse(6,15)===null&&mod(-8,7)===6,'Modular arithmetic');},
+  render(p,{kind,m},state,redraw){
+    state.round ??= 0;
+    const {start,result,prompt,hint,solution} = arcadePuzzle(kind,m,state.round);
+    badge(p,prompt);
+    const {ctx,width,height} = surface(p,'Modular clock with '+m+' residues',340,360);
+    function drawClock(revealed) {
+      ctx.fillStyle = '#111222';
+      ctx.fillRect(0,0,width,height);
+      for (const residue of range(m)) {
+        const angle = 2*Math.PI*residue/m-Math.PI/2;
+        const x = width/2+133*Math.cos(angle), y = height/2+133*Math.sin(angle);
+        const isStart = residue === start;
+        const isAnswer = revealed && residue === result;
+        ctx.beginPath();
+        ctx.arc(x,y,12,0,Math.PI*2);
+        ctx.fillStyle = isAnswer ? colors[0] : isStart ? colors[1] : '#33374e';
+        ctx.fill();
+        if (isStart && isAnswer) {
+          ctx.strokeStyle = colors[1];
+          ctx.lineWidth = 3;
+          ctx.stroke();
+        }
+        ctx.textAlign = 'center';
+        ctx.fillStyle = isStart || isAnswer ? '#181421' : '#fff';
+        ctx.font = 'bold 12px system-ui';
+        ctx.fillText(residue,x,y+4);
+      }
+    }
+    drawClock(false);
+    const panel = element('div',null,p,'answer');
+    const input = element('input',null,panel);
+    input.setAttribute('aria-label','Answer');
+    input.placeholder = result===null ? 'Enter a residue or none' : 'Enter a residue';
+    if(result!==null) input.inputMode = 'numeric';
+    const message = element('p','',p);
+    message.setAttribute('role','status');
+    const verify = () => {
+      const guess = input.value.trim().toLowerCase();
+      const correct = result===null ? guess==='none' : /^\d+$/.test(guess) && Number(guess)===result;
+      if(correct) drawClock(true);
+      message.textContent = correct ? 'Correct! '+solution : 'Try again or ask for a hint.';
+    };
+    input.onkeydown = event => { if(event.key==='Enter') verify(); };
+    element('button','Check answer',panel).onclick = verify;
+    element('button','Hint',panel).onclick = () => { message.textContent=hint; };
+    element('button','Show solution',panel).onclick = () => {
+      message.textContent=solution;
+      drawClock(true);
+    };
+    element('button','Next puzzle',panel).onclick = () => {
+      state.round++;
+      redraw();
+      p.querySelector('input[aria-label="Answer"]').focus({preventScroll:true});
+    };
+  }
 };

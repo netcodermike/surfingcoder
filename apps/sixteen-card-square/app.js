@@ -85,21 +85,80 @@ export const app={
   render(parent,options,state,redraw){
     const solved=cardSolution();
     state.cards??=range(16).map(i=>solved[(5*i+3)%16]);
-    badge(parent,cardScore(state.cards)+' of 8 rows and columns valid');
-    const grid=board(parent,4);
-    const swap=(i,j)=>{[state.cards[i],state.cards[j]]=[state.cards[j],state.cards[i]];state.chosen=null;redraw();};
-    state.cards.forEach((card,i)=>{
-      const rank=['A','K','Q','J'][card>>2], suit=['♠','♥','♦','♣'][card%4];
-      const tile=element('button',rank+' '+suit,grid,'card'+([1,2].includes(card%4)?' red':''));
-      tile.setAttribute('aria-pressed',String(state.chosen===i));tile.draggable=true;
-      tile.ondragstart=event=>event.dataTransfer.setData('text/plain',String(i));
-      tile.ondragover=event=>event.preventDefault();
-      tile.ondrop=event=>{event.preventDefault();const raw=event.dataTransfer.getData('text/plain');if(/^(?:[0-9]|1[0-5])$/.test(raw))swap(+raw,i);};
-      tile.onclick=()=>{if(state.chosen==null){state.chosen=i;redraw();grid.querySelectorAll('button')[i]?.focus();}else swap(state.chosen,i);};
+    state.history ??= [];
+    const score = cardScore(state.cards);
+    badge(parent, score === 8 ? 'Puzzle solved · all 8 rows and columns valid' : score+' of 8 rows and columns valid');
+    const grid = board(parent, 4);
+    const focusCard = i => parent.querySelectorAll('.card')[i]?.focus({preventScroll:true});
+    const swap = (i, j) => {
+      if (i !== j) {
+        state.history.push(state.cards.slice());
+        [state.cards[i], state.cards[j]] = [state.cards[j], state.cards[i]];
+      }
+      state.chosen = null;
+      redraw();
+      focusCard(j);
+    };
+
+    state.cards.forEach((card, i) => {
+      const rank = ['A','K','Q','J'][card>>2], suit = ['♠','♥','♦','♣'][card%4];
+      const tile = element('button', rank+' '+suit, grid, 'card'+([1,2].includes(card%4)?' red':''));
+      tile.setAttribute('aria-pressed', String(state.chosen === i));
+      tile.draggable = true;
+      const cardType = 'application/x-sixteen-card-square';
+      tile.ondragstart = event => {
+        state.dragged = i;
+        event.dataTransfer.setData(cardType, String(i));
+      };
+      tile.ondragend = () => { state.dragged = null; };
+      tile.ondragover = event => {
+        if (state.dragged != null && event.dataTransfer.types.includes(cardType)) event.preventDefault();
+      };
+      tile.ondrop = event => {
+        if (state.dragged == null || event.dataTransfer.getData(cardType) !== String(state.dragged)) return;
+        event.preventDefault();
+        const from = state.dragged;
+        state.dragged = null;
+        swap(from, i);
+      };
+      tile.onclick = () => {
+        if (state.chosen != null) {
+          swap(state.chosen, i);
+        } else {
+          state.chosen = i;
+          redraw();
+          focusCard(i);
+        }
+      };
     });
-    element('p','Drag cards, or select two cards to swap them.',parent);
-    element('button','Show a solution',parent).onclick=()=>{state.cards=solved;state.chosen=null;redraw();};
-    element('button','Reset puzzle',parent).onclick=()=>{state.cards=null;state.chosen=null;redraw();};
+    element('p', 'Drag cards, or select two cards to swap them.', parent);
+    const actions = element('div', null, parent, 'answer');
+    const undo = element('button', 'Undo swap', actions);
+    undo.disabled = state.history.length === 0;
+    undo.onclick = () => {
+      state.cards = state.history.pop();
+      state.chosen = null;
+      redraw();
+      const previousUndo = parent.querySelector('.answer button');
+      if (previousUndo.disabled) focusCard(0);
+      else previousUndo.focus({preventScroll:true});
+    };
+    element('button', 'Show a solution', actions).onclick = () => {
+      if (score !== 8) {
+        state.cards = solved;
+        state.history = [];
+      }
+      state.chosen = null;
+      redraw();
+      parent.querySelectorAll('.answer button')[1].focus({preventScroll:true});
+    };
+    element('button', 'Reset puzzle', actions).onclick = () => {
+      state.cards = null;
+      state.chosen = null;
+      state.history = [];
+      redraw();
+      parent.querySelectorAll('.answer button')[2].focus({preventScroll:true});
+    };
   }
 };
 

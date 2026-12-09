@@ -1,4 +1,4 @@
-import { trip, tripAt } from './physics.js?v=1';
+import { trip, tripAt } from './physics.js?v=2';
 import { makePlot, svgNode } from './plot.js?v=1';
 import { initEvents } from './events.js?v=1';
 import { initGravity } from './gravity.js?v=1';
@@ -11,6 +11,7 @@ function initTrip() {
   const distance = byId('trip-distance'), speed = byId('trip-speed'), preset = byId('trip-preset');
   const slider = byId('trip-time'), chart = byId('trip-chart'), play = byId('trip-play');
   const shipFrame = byId('show-ship-frame'), frameText = byId('trip-frame-text');
+  const showSignal = byId('show-trip-signal'), signalText = byId('trip-signal-text');
   let route = trip(4, .8), fraction = 1, plot, markers, frame, previous;
 
   function line(className, x1, y1, x2, y2) {
@@ -18,7 +19,7 @@ function initTrip() {
   }
 
   function draw() {
-    const { distance, legYears, earthYears } = route;
+    const { distance, legYears, earthYears, signalArrivalYears } = route;
     plot = makePlot(chart, { xMin: -distance * .4, xMax: distance * 1.4, yMin: -.06 * earthYears,
       yMax: 1.1 * earthYears, xLabel: 'Position (light-years)', yLabel: 'Earth-frame time (years)', equalUnits: true });
     const lightEnd = plot.yMax;
@@ -34,6 +35,8 @@ function initTrip() {
         'text-anchor': labelOnLeft ? 'end' : 'start' }, 'Turnaround'),
     ];
     markers = {
+      signal: line('signal-path', distance, legYears, 0, signalArrivalYears),
+      arrival: svgNode('circle', { class: 'signal-dot', cx: plot.x(0), cy: plot.y(signalArrivalYears), r: 5 }),
       now: line('now-path', plot.xMin, 0, plot.xMax, 0),
       simultaneous: line('frame-path', plot.xMin, 0, plot.xMax, 0),
       remoteClock: svgNode('circle', { class: 'frame-dot', r: 4 }),
@@ -62,6 +65,16 @@ function initTrip() {
     markers.earth.setAttribute('cy', currentY);
     markers.ship.setAttribute('cx', plot.x(position));
     markers.ship.setAttribute('cy', currentY);
+    const signalVisibility = showSignal.checked ? 'visible' : 'hidden';
+    markers.signal.setAttribute('visibility', signalVisibility);
+    markers.arrival.setAttribute('visibility', signalVisibility);
+    signalText.hidden = !showSignal.checked;
+    byId('signal-key').hidden = !showSignal.checked;
+    if (showSignal.checked) {
+      const arrival = route.signalArrivalYears;
+      const state = earthTime < route.legYears ? 'Awaiting turnaround.' : earthTime < arrival ? 'Signal traveling.' : 'Signal received.';
+      signalText.textContent = `The turnaround occurs at ${years(route.legYears)} and Earth sees it at ${years(arrival)}. ${state}`;
+    }
     const frameVisibility = shipFrame.checked ? 'visible' : 'hidden';
     markers.simultaneous.setAttribute('visibility', frameVisibility);
     markers.remoteClock.setAttribute('visibility', frameVisibility);
@@ -129,6 +142,7 @@ function initTrip() {
     updateTime();
   });
   shipFrame.addEventListener('change', updateTime);
+  showSignal.addEventListener('change', updateTime);
   play.addEventListener('click', () => {
     if (frame !== undefined) {
       stop();

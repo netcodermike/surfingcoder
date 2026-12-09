@@ -1,28 +1,14 @@
 
-import {range,sum,fmt,element,badge,table,surface,chart,colors,board} from './ui.js';
+import {range,sum,fmt,element,badge,table,surface,chart,colors} from './ui.js';
 
 const number=(key,label,value,min,max,step=1)=>({key,label,value,min,max,step,type:'number'});
 const slider=(key,label,value,min,max,step=1)=>({...number(key,label,value,min,max,step),type:'range'});
 const select=(key,label,value,options)=>({key,label,value,options,type:'select',live:true});
 const pct=x=>fmt(x*100)+'%';
 const near=(a,b,t=1e-8)=>Math.abs(a-b)<t;
-const bounds=(x,min,max)=>Math.min(max,Math.max(min,x));
-function expect(ok,label){if(!ok)throw Error(label);}
 function random(seed) {
   return ()=>{seed=(Math.imul(1664525,seed)+1013904223)>>>0;return seed/4294967296;};
 }
-function binomialData(base,sens,spec){
-  return [base*sens,(1-base)*(1-spec),base*(1-sens),(1-base)*spec];
-}
-function bayesData(base,sens,spec,size){
-  const model=binomialData(base,sens,spec), counts=[0,0,0,0], next=random(4804);
-  for(let i=0;i<size;i++){
-    const condition=next()<base, positive=next()<(condition?sens:1-spec);
-    counts[positive?(condition?0:1):(condition?2:3)]++;
-  }
-  return {model,counts};
-}
-const harmonics=(weights,x)=>sum(weights.map((w,i)=>w*Math.sin((i+1)*x)));
 const distribution=(p,matrix)=>range(p.length).map(j=>sum(p.map((x,i)=>x*matrix[i][j])));
 function transitionGraph(parent,matrix) {
   const {ctx,width,height}=surface(parent,'Directed state transition graph. Probabilities appear in the table below.',230);
@@ -48,10 +34,17 @@ function transitionGraph(parent,matrix) {
     ctx.fillStyle='#141322';ctx.font='bold 14px system-ui';ctx.textAlign='center';ctx.fillText(i+1,x,y+5);
   });
 }
-function markov(raw,start,steps,walks) {
-  const m=JSON.parse(raw);
-  if(!Array.isArray(m)||m.length<2||m.length>5||m.some(row=>!Array.isArray(row)||row.length!==m.length||row.some(x=>typeof x!=='number'||x<0||x>1)||!near(sum(row),1)))throw new RangeError('Use a 2–5 state square matrix. Each row must sum to one.');
-  if(start>=m.length)throw new RangeError('The start state is outside the matrix.');
+export function markov(raw,start,steps,walks) {
+  const rows=JSON.parse(raw);
+  if(!Array.isArray(rows)||rows.length<2||rows.length>5||rows.some(row=>!Array.isArray(row)
+    ||row.length!==rows.length||row.some(x=>!Number.isFinite(x)||x<0||x>1)||!near(sum(row),1))){
+    throw new RangeError('Use a 2–5 state square matrix. Each row must sum to one.');
+  }
+  if(!Number.isInteger(start)||start<0||start>=rows.length)throw new RangeError('The start state is outside the matrix.');
+  if(!Number.isInteger(steps)||steps<1||steps>50)throw new RangeError('Use 1–50 steps.');
+  if(!Number.isInteger(walks)||walks<50||walks>10000)throw new RangeError('Use 50–10,000 walks.');
+  // Redistribute accepted decimal roundoff proportionally before exact and sampled calculations.
+  const m=rows.map(row=>{const total=sum(row);return row.map(value=>value/total);});
   let p=range(m.length).map(i=>Number(i===start));
   const history=[p], rng=random(9041), counts=p.map(()=>0);
   for(let t=0;t<steps;t++){p=distribution(p,m);history.push(p);}
@@ -64,63 +57,17 @@ function markov(raw,start,steps,walks) {
     }
     counts[state]++;
   }
-  return {m,p,history,counts};
-}
-const fractals={
-  line:{name:'Diagonal line',base:2,positions:[[0,0],[1,1]]},
-  carpet:{name:'Sierpiński carpet',base:3,positions:range(9).filter(i=>i!==4).map(i=>[i%3,Math.floor(i/3)])},
-  cantor:{name:'Cantor dust',base:3,positions:[[0,0],[0,2],[2,0],[2,2]]}
-};
-function fractalData(kind,depth){
-  const {base,positions}=fractals[kind], counts=[[1,1]];
-  let points=[[0,0]];
-  for(let d=1;d<=depth;d++){
-    points=points.flatMap(([x,y])=>positions.map(([i,j])=>[x*base+i,y*base+j]));
-    counts.push([base**d,points.length]);
-  }
-  return {points,counts,dimension:Math.log(positions.length)/Math.log(base)};
-}
-const integrands={
-  cubic:{name:'x³',fn:x=>x*x*x,integral:0.25},
-  sine:{name:'sin(πx)',fn:x=>Math.sin(Math.PI*x),integral:2/Math.PI},
-  gaussian:{name:'eˣ',fn:Math.exp,integral:Math.E-1}
-};
-function quadrature(f,n){
-  const h=1/n;
-  const middle=sum(range(n).map(i=>f((i+.5)*h)))*h;
-  const inner=range(n-1).map(i=>f((i+1)*h));
-  const edges=f(0)+f(1);
-  return [middle,(edges/2+sum(inner))*h,(edges+sum(inner.map((v,i)=>v*(i%2?2:4))))*h/3];
-}
-const mod=(a,m)=>((a%m)+m)%m;
-function inverse(a,m){
-  let r=m, q=mod(a,m), s=0, t=1;
-  while(q){const k=Math.floor(r/q);[r,q]=[q,r-k*q];[s,t]=[t,s-k*t];}
-  return r===1?mod(s,m):null;
-}
-function sieve(n,limit=n){
-  const prime=Array(n+1).fill(true);
-  prime[0]=prime[1]=false;
-  const pivots=[];
-  for(let p=2;p*p<=n&&p<=limit;p++)if(prime[p]){
-    pivots.push(p);
-    for(let k=p*p;k<=n;k+=p)prime[k]=false;
-  }
-  return {remaining:range(n+1).filter(i=>prime[i]),pivots};
-}
-function nearest(sites,x,y){
-  const distances=sites.map(([a,b])=>Math.hypot(a-x,b-y));
-  return {index:distances.indexOf(Math.min(...distances)),distances};
+  const totalVariation=sum(p.map((value,index)=>Math.abs(value-counts[index]/walks)))/2;
+  return {m,p,history,counts,totalVariation};
 }
 export const app={
  title:'Markov Chain Playground',description:'Edit transition probabilities and compare exact state probabilities with simulated walks.',
  controls:[{key:'matrix',label:'Transition matrix JSON',type:'textarea',value:'[[0.7,0.2,0.1],[0.3,0.5,0.2],[0.1,0.3,0.6]]'},select('start','Start state','0',range(5).map(i=>[String(i),'State '+(i+1)])),slider('steps','Steps',16,1,50),number('walks','Simulated walks',2500,50,10000,50)],
- method:'Each row specifies where the chain can go from its current state. Multiplication by the transition matrix advances the distribution one step. Simulated walks use a reproducible random seed.',
- check(){const d=markov('[[0,1],[1,0]]',0,3,100);expect(d.p[1]===1&&d.counts[1]===100,'Deterministic chain');},
+ method:'Each row specifies where the chain can go from its current state. Multiplication by the transition matrix advances the distribution one step. Simulated walks use a reproducible random seed. Total variation distance is half the sum of the absolute differences between the exact and simulated final state probabilities.',
  render(p,{matrix,start,steps,walks}){
-   if(!Number.isInteger(walks)||walks<50||walks>10000)throw new RangeError('Use 50–10,000 walks.');
-   const {m,p:result,history,counts}=markov(matrix,+start,steps,walks);
+   const {m,p:result,history,counts,totalVariation}=markov(matrix,+start,steps,walks);
    chart(p,'State probabilities over time',result.map((_,j)=>({name:'State '+(j+1),points:history.map((r,i)=>[i,r[j]])})),{xLabel:'Step',yLabel:'Probability',yBounds:[0,1]});
+   badge(p,'Final total variation distance · '+pct(totalVariation));
    table(p,['State','Exact final','Simulated final'],result.map((x,i)=>[i+1,pct(x),pct(counts[i]/walks)]));
    const rows=m.flatMap((r,i)=>r.map((v,j)=>[i+1,j+1,pct(v)]).filter((_,j)=>r[j]>0));
    element('h2','Transitions',p);transitionGraph(p,m);table(p,['From','To','Probability'],rows);

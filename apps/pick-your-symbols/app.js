@@ -78,11 +78,48 @@ function showGrid(parent,grid,picks=[],invalid=new Set(),onSymbol) {
   }));
   return panel;
 }
+export function feasibleTargets(grid) {
+  const {best,proved}=search(grid);
+  return {
+    symbols:best.length===grid.length ? best.map(([, , symbol])=>symbol).sort((a,b)=>a-b) : null,
+    proved,
+  };
+}
+
 export const app={
   title:'Pick Your Symbols',description:'Find a full transversal using exactly the symbols you request.',
-  controls:[select('n','Board order','5',['2','3','4','5','6','7']),select('r','Symbols per cell','2',['1','2','3']),{key:'targets',label:'Required symbols, comma separated',value:'0, 1, 2, 3, 4'}],
+  controls:[select('n','Board order','5',['2','3','4','5','6','7'],false),select('r','Symbols per cell','2',['1','2','3'],false),{key:'targets',label:'Required symbols, comma separated',value:'0, 1, 2, 3, 4'}],
   method:'The search assigns at most one cell per row, with unique columns and symbols. A full witness proves feasibility. Exhausting the search proves infeasibility for that board and target set.',
   check(){if(search(square(2,2),new Set([0,1])).best.length!==1||search(square(5,2),new Set([0,1,2,3,4])).best.length!==5||search(square(5),null,1).proved)throw Error('Search outcomes');},
+  setupControls(form,{n,r,targets},redraw){
+    let custom=false;
+    const button=element('button','Find feasible set',form);
+    button.type='button';
+    const message=element('output','',form);
+    message.setAttribute('role','status');
+    const syncTargets=()=>{
+      if(!custom) targets.value=range(Number(n.value)).join(', ');
+      message.textContent='';
+      redraw();
+    };
+    n.addEventListener('change',syncTargets);
+    r.addEventListener('change',syncTargets);
+    targets.addEventListener('input',()=>{
+      custom=true;
+      message.textContent='';
+    });
+    button.onclick=()=>{
+      const {symbols,proved}=feasibleTargets(square(Number(n.value),Number(r.value)));
+      if(symbols) {
+        targets.value=symbols.join(', ');
+        custom=false;
+        message.textContent='Loaded a feasible target set.';
+        redraw();
+      } else {
+        message.textContent=proved?'This board has no full transversal.':'Search limit reached before finding a full set.';
+      }
+    };
+  },
   render(parent,{n,r,targets}){
     n=+n;r=+r;
     const entries=targets.split(',').map(s=>s.trim());
@@ -90,7 +127,12 @@ export const app={
     if(entries.length!==n||allowed.size!==n||entries.some(s=>!/^\d+$/.test(s)||+s>=n*r))throw new RangeError('Enter '+n+' distinct integers from 0 to '+(n*r-1)+'.');
     const grid=square(n,r),{best,proved,nodes}=search(grid,allowed);
     badge(parent,best.length===n?'Full transversal found':proved?'Exhaustive search · no full transversal':'Search limit reached · feasibility unknown');
-    showGrid(parent,grid,best);element('p','Best selection '+best.length+' of '+n+' · '+nodes+' search nodes',parent);
+    showGrid(parent,grid,best);
+    element('p','Best selection '+best.length+' of '+n+' · '+nodes+' search nodes',parent);
+    if (best.length<n) {
+      const used=new Set(best.map(([, , symbol])=>symbol));
+      element('p','Symbols outside the highlighted selection: '+[...allowed].filter(symbol=>!used.has(symbol)).join(', '),parent);
+    }
   }
 };
 

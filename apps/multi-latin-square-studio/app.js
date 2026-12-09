@@ -11,22 +11,29 @@ export function square(n, r=1, seed=0) {
 }
 export function validate(grid) {
   if (!Array.isArray(grid)||grid.length<1||grid.length>10) throw new RangeError('Use a square of order 1 to 10.');
-  const n=grid.length, r=grid[0]?.[0]?.length;
-  if (!Number.isInteger(r)||r<1||r>8||!grid.every(row=>Array.isArray(row)&&row.length===n&&row.every(cell=>Array.isArray(cell)&&cell.length===r&&cell.every(x=>Number.isSafeInteger(x)&&x>=0)))) {
+  const n = grid.length, r = grid[0]?.[0]?.length;
+  const validCell = cell => Array.isArray(cell) && cell.length === r
+    && Array.from(cell).every(symbol => Number.isSafeInteger(symbol) && symbol >= 0);
+  const validRow = row => Array.isArray(row) && row.length === n && Array.from(row).every(validCell);
+  if (!Number.isInteger(r) || r < 1 || r > 8 || !Array.from(grid).every(validRow)) {
     throw new RangeError('Use an n by n JSON array of cells with the same 1 to 8 nonnegative integer symbols per cell.');
   }
-  const all=new Set(grid.flat(2)), conflicts=new Set();
-  for (const transpose of [false,true]) for (const i of range(n)) {
-    const seen=new Map();
-    for (const j of range(n)) {
-      const [row,col]=transpose?[j,i]:[i,j], pos=row*n+col;
-      for(const sym of grid[row][col]) {
-        if (seen.has(sym)) {conflicts.add(pos);conflicts.add(seen.get(sym));}
-        else seen.set(sym,pos);
+  const all = new Set(grid.flat(2)), conflicts = new Set(), repeats = [];
+  for (const transpose of [false, true]) for (const index of range(n)) {
+    const seen = new Map();
+    for (const offset of range(n)) {
+      const [row, col] = transpose ? [offset, index] : [index, offset];
+      for (const symbol of grid[row][col]) {
+        if (!seen.has(symbol)) seen.set(symbol, []);
+        seen.get(symbol).push(row*n + col);
       }
     }
+    for (const [symbol, positions] of seen) if (positions.length > 1) {
+      for (const pos of positions) conflicts.add(pos);
+      repeats.push({ axis: transpose ? 'Column' : 'Row', index, symbol, positions });
+    }
   }
-  return {n,r,valid:all.size===n*r&&conflicts.size===0,conflicts};
+  return {n, r, valid: all.size === n*r && conflicts.size === 0, conflicts, repeats};
 }
 export function search(grid, allowed=null, limit=150000) {
   const n=grid.length, columns=new Set(), symbols=new Set(), trail=[];
@@ -88,6 +95,14 @@ export const app={
     const grid=json.trim()?JSON.parse(json):square(n,r), v=validate(grid);
     badge(parent,v.n+' × '+v.n+' · '+v.r+' per cell · '+(v.valid?'Valid board':'Repeated or missing symbols'));
     showGrid(parent,grid,[],v.conflicts);
+    if (v.repeats.length) {
+      const details=element('details',null,parent);
+      details.open=true;
+      element('summary',v.repeats.length+' repeated symbols by row or column',details);
+      const displayCell=pos=>'R'+(Math.floor(pos/v.n)+1)+' C'+(pos%v.n+1);
+      table(details,['Line','Symbol','Conflicting cells'],v.repeats.map(({axis,index,symbol,positions})=>
+        [axis+' '+(index+1),symbol,positions.map(displayCell).join(', ')]));
+    }
     element('button','Export board JSON',parent).onclick=()=>download('multi-latin-square.json',grid);
   }
 };

@@ -69,11 +69,12 @@
       "name": "spacetime-lab",
       "kind": "runtime",
       "caption": "The Twin Trip diagram shows 10 Earth years and 6 ship years after a round trip of 4 light-years each way at 0.8c.",
-      "capture_date": "2026-11-27T10:17:53.893187+00:00",
+      "capture_date": "2026-12-09T02:38:23.900841+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
-    "applicationUrl": "/apps/spacetime-lab/"
+    "applicationUrl": "/apps/spacetime-lab/",
+    "ci": "https://github.com/netcodermike/spacetime-lab/actions/workflows/verify.yml"
   },
   {
     "name": "quantum-interference-lab",
@@ -140,11 +141,12 @@
       "name": "qubit-workbench",
       "kind": "runtime",
       "caption": "An interactive Bloch sphere displays a qubit state alongside gates, measurement settings, and sampled outcomes.",
-      "capture_date": "2026-11-28T01:50:12.055584+00:00",
+      "capture_date": "2026-12-09T02:35:35.504814+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
-    "applicationUrl": "/apps/qubit-workbench/"
+    "applicationUrl": "/apps/qubit-workbench/",
+    "ci": "https://github.com/netcodermike/qubit-workbench/actions/workflows/verify.yml"
   },
   {
     "name": "bell-test-challenge",
@@ -163,11 +165,12 @@
       "name": "bell-test-challenge",
       "kind": "runtime",
       "caption": "Alice and Bob’s analyzers use the optimal CHSH angles and compare a thousand simulated entangled and classical trials.",
-      "capture_date": "2026-11-28T01:50:12.456212+00:00",
+      "capture_date": "2026-12-09T02:35:35.913714+00:00",
       "demo_data": true,
       "capture_method": "Chrome workspace capture at 2x device scale"
     },
-    "applicationUrl": "/apps/bell-test-challenge/"
+    "applicationUrl": "/apps/bell-test-challenge/",
+    "ci": "https://github.com/netcodermike/bell-test-challenge/actions/workflows/verify.yml"
   },
   {
     "name": "wave-pool-lab",
@@ -219,7 +222,7 @@
       "name": "pde-wave-and-heat-explorer",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:46.399966+00:00",
+      "capture_date": "2026-12-09T02:38:24.338007+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/pde-wave-and-heat-explorer/",
@@ -311,7 +314,7 @@
       "name": "polynomial-rational-explorer",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-23T02:43:01.004549+00:00",
+      "capture_date": "2026-12-09T02:42:35.987983+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/polynomial-rational-explorer/actions/workflows/verify.yml",
@@ -380,7 +383,7 @@
       "name": "latin-square-graph-explorer",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:44.006826+00:00",
+      "capture_date": "2026-12-09T02:36:54.081161+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/latin-square-graph-explorer/",
@@ -403,7 +406,7 @@
       "name": "sixteen-card-square",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:43.834359+00:00",
+      "capture_date": "2026-12-09T02:36:54.395934+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/sixteen-card-square/",
@@ -427,7 +430,7 @@
       "name": "transversal-hunt",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:43.635982+00:00",
+      "capture_date": "2026-12-09T02:40:11.306556+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/transversal-hunt/",
@@ -451,7 +454,7 @@
       "name": "modular-arithmetic-arcade",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:45.680790+00:00",
+      "capture_date": "2026-12-09T02:40:11.730668+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/modular-arithmetic-arcade/",
@@ -475,7 +478,7 @@
       "name": "surfingcoder-number-swell",
       "kind": "runtime",
       "caption": "An arithmetic puzzle in progress showing a hint and the move log.",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-09T02:36:54.760040+00:00",
       "demo_data": true,
       "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
       "validation_passed": true
@@ -501,7 +504,7 @@
       "name": "multi-latin-square-studio",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:44.185477+00:00",
+      "capture_date": "2026-12-09T02:40:12.052617+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/multi-latin-square-studio/",
@@ -524,7 +527,7 @@
       "name": "orthogonal-mate-workshop",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:44.516364+00:00",
+      "capture_date": "2026-12-09T02:40:12.417766+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/orthogonal-mate-workshop/",
@@ -547,7 +550,7 @@
       "name": "prime-sieve-observatory",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:45.870341+00:00",
+      "capture_date": "2026-12-09T02:40:53.200220+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/prime-sieve-observatory/",
@@ -570,7 +573,7 @@
       "name": "markov-chain-playground",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:45.167099+00:00",
+      "capture_date": "2026-12-09T02:40:36.077888+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/markov-chain-playground/",
@@ -616,7 +619,7 @@
       "name": "bayes-lab",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:44.845693+00:00",
+      "capture_date": "2026-12-09T02:40:36.361896+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/bayes-lab/",
@@ -639,7 +642,7 @@
       "name": "pick-your-symbols",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:44.349220+00:00",
+      "capture_date": "2026-12-09T02:40:12.722722+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/pick-your-symbols/",
@@ -662,7 +665,7 @@
       "name": "transversal-search-bench",
       "kind": "runtime",
       "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:44.684748+00:00",
+      "capture_date": "2026-12-09T02:41:46.637244+00:00",
       "demo_data": true
     },
     "applicationUrl": "/apps/transversal-search-bench/",
@@ -974,7 +977,7 @@
       "name": "flow-network-cut-lab",
       "kind": "runtime",
       "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-18T14:59:19.849616+00:00",
+      "capture_date": "2026-12-09T02:42:36.293809+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/flow-network-cut-lab/actions/workflows/verify.yml",

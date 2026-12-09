@@ -1,4 +1,4 @@
-import { emptyRun, prediction, PRESETS, sampleRound } from './model.mjs?v=1';
+import { emptyRun, observedScore, prediction, PRESETS, sampleRound } from './model.mjs?v=2';
 
 const get = id => document.getElementById(id);
 const inputs = ['a0', 'a1', 'b0', 'b1'].map(get);
@@ -72,6 +72,11 @@ function draw() {
   });
   get('prediction').textContent = percent(model.win);
   get('chsh-score').textContent = model.score.toFixed(3);
+  const measured = observedScore(run);
+  get('observed-score').textContent = measured === null ? '—' : measured.toFixed(3);
+  get('score-note').textContent = measured === null
+    ? 'Observed CHSH S needs samples from all four question pairs.'
+    : 'Observed CHSH S gives each question pair equal weight.';
   analyzer(tables[0], angles.slice(0, 2), run.latest?.x);
   analyzer(tables[1], angles.slice(2), run.latest?.y);
   get('latest-round').textContent = run.latest

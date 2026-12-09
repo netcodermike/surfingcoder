@@ -7,7 +7,7 @@
   <meta name="description" content="Tune four measurement angles and test how entangled qubits score in the CHSH game.">
   <title>Bell Test Challenge · SurfingCoder</title>
   <link rel="stylesheet" href="./style.css?v=1">
-  <script type="module" src="./app.mjs?v=1"></script>
+  <script type="module" src="./app.mjs?v=2"></script>
 <link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
 <link rel="stylesheet" href="/app-themes.css?v=f29445a49e78">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/surfingcoder-favicon.png?v=20261118-clear">
@@ -111,7 +111,7 @@
       <div class="readout">
         <div><span>Expected quantum</span><strong id="prediction">—</strong></div>
         <div><span>Classical ceiling</span><strong>75.0%</strong></div>
-        <div><span>CHSH S</span><strong id="chsh-score">—</strong></div>
+        <div><span>Expected CHSH S</span><strong id="chsh-score">—</strong></div>
       </div>
       <div class="analyzers" aria-label="Measurement settings">
         <div class="analyzer alice"><h2>Alice</h2><svg id="alice-dial" viewBox="0 0 150 150" aria-hidden="true"></svg></div>
@@ -130,6 +130,9 @@
           <meter id="classical-bar" min="0" max="1" value="0"></meter>
         </div>
       </div>
+      <p class="observed-score"><strong>Observed CHSH S <output id="observed-score">—</output></strong>
+        <span id="score-note">Observed CHSH S needs samples from all four question pairs.</span>
+      </p>
       <div class="pair-table-wrap">
         <table class="pair-table">
           <caption>By question pair</caption>

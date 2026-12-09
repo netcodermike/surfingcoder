@@ -78,27 +78,50 @@ function showGrid(parent,grid,picks=[],invalid=new Set(),onSymbol) {
   }));
   return panel;
 }
+export function focusedEdges(grid, matching, focus, sameSymbol) {
+  if (!focus || !grid[focus[0]]?.[focus[1]]?.includes(focus[2])) return matching;
+  if (!sameSymbol) return [focus];
+  const symbol = focus[2];
+  return grid.flatMap((row, i) => row.flatMap((cell, j) =>
+    cell.includes(symbol) ? [[i, j, symbol]] : []));
+}
+
 export const app={
   title:'Latin Square Graph Explorer',description:'Trace grid symbols as colored edges between rows and columns.',
-  controls:[select('n','Board order','5',['3','4','5']),select('r','Symbols per cell','2',['1','2','3'])],
+  controls:[select('n','Board order','5',['3','4','5']),select('r','Symbols per cell','2',['1','2','3']),
+    select('scope','Edge focus','edge',[['edge','Selected edge'],['symbol','All edges of selected symbol']])],
   method:'Each symbol in cell (i,j) is an edge from row i to column j. A transversal becomes a matching with distinct edge colors. Parallel edges represent several symbols in one cell.',
   check(){const grid=square(5,3);if(!validate(grid).valid||grid.flat(2).length!==75||search(grid).best.length!==5)throw Error('Graph mapping');},
-  render(parent,{n,r},state,redraw){
+  render(parent,{n,r,scope},state,redraw){
     n=+n;r=+r;
     const grid=square(n,r), picks=search(grid).best;
-    const focus=state.focus?.[0]<n&&state.focus?.[1]<n&&state.focus?.[2]<n*r?state.focus:null;
-    badge(parent,focus?'Focused edge · R'+(focus[0]+1)+' to C'+(focus[1]+1)+' · symbol '+focus[2]:picks.length+' edges in the highlighted matching');
+    const edges=focusedEdges(grid,picks,state.focus,scope==='symbol');
+    if (edges===picks) state.focus=null;
+    const focus=state.focus;
+    badge(parent,focus
+      ? scope==='symbol' ? edges.length+' edges for symbol '+focus[2]
+        : 'Focused edge · R'+(focus[0]+1)+' to C'+(focus[1]+1)+' · symbol '+focus[2]
+      : picks.length+' edges in the highlighted matching');
     const {ctx,width,height}=surface(parent,'Bipartite graph of Latin square rows and columns',300);
     const y=i=>35+(height-70)*i/(n-1);
     for(const [i,row] of grid.entries())for(const [j,cell] of row.entries())for(const [k,s] of cell.entries()){
-      const active=(focus?[focus]:picks).some(([a,b,v])=>a===i&&b===j&&v===s);
+      const active=edges.some(([a,b,v])=>a===i&&b===j&&v===s);
       ctx.globalAlpha=active?1:.14;ctx.strokeStyle=colors[s%colors.length];ctx.lineWidth=active?4:1;
       ctx.beginPath();ctx.moveTo(91,y(i));ctx.quadraticCurveTo(width/2,(y(i)+y(j))/2+(k-(r-1)/2)*55,width-91,y(j));ctx.stroke();
     }
     ctx.globalAlpha=1;ctx.fillStyle='#e6defe';ctx.font='16px system-ui';
     for(const i of range(n)){ctx.fillText('R'+(i+1),52,y(i)+5);ctx.fillText('C'+(i+1),width-80,y(i)+5);}
-    showGrid(parent,grid,focus?[focus]:picks,new Set(),(i,j,s)=>{state.focus=[i,j,s];redraw();});
-    element('button','Show matching',parent).onclick=()=>{state.focus=null;redraw();};
+    showGrid(parent,grid,edges,new Set(),(i,j,s)=>{
+      state.focus=[i,j,s];
+      redraw();
+      parent.querySelector('[aria-label="Row '+(i+1)+', column '+(j+1)+', symbol '+s+'"]')?.focus({preventScroll:true});
+    });
+    const matchingButton=element('button','Show matching',parent);
+    matchingButton.onclick=()=>{
+      state.focus=null;
+      redraw();
+      parent.lastElementChild.focus({preventScroll:true});
+    };
   }
 };
 

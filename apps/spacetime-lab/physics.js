@@ -14,7 +14,8 @@ export function trip(distance, speed) {
   const legYears = distance / speed;
   const earthYears = 2 * legYears;
   if (!Number.isFinite(earthYears)) throw new RangeError('Trip duration is too large.');
-  return { distance, speed, legYears, earthYears, shipYears: earthYears / gamma, gamma };
+  return { distance, speed, legYears, earthYears, shipYears: earthYears / gamma,
+    signalArrivalYears: legYears + distance, gamma };
 }
 
 export function tripAt(distance, speed, earthTime) {
@@ -24,7 +25,7 @@ export function tripAt(distance, speed, earthTime) {
   // At the instant turnaround, use the inbound inertial frame.
   const returning = time >= legYears;
   const legTime = returning ? earthYears - time : time;
-  const position = Math.min(distance, speed * legTime);
+  const position = time === legYears ? distance : Math.min(distance, speed * legTime);
   const clockRateSquared = (1 - speed) * (1 + speed);
   const scaledLegTime = legTime * clockRateSquared;
   // The ship-frame simultaneity line through (position, time) meets Earth

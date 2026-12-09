@@ -53,3 +53,8 @@ label.check input { width: auto; margin: 0; accent-color: #d8a6f7; }
 .term-list button { text-align: left; }
 .term-list button[aria-pressed="true"] { background: #5e4380; }
 @media (max-width: 730px) { main { width: calc(100% - 24px); } .workspace { grid-template-columns: 1fr; } }
+
+.flow-trace { margin-top: 14px; border-top: 1px solid #594866; padding-top: 10px; }
+.flow-trace summary { cursor: pointer; color: #e9c4ff; font-weight: 650; }
+.flow-trace ol { margin-block: 8px; padding-inline-start: 22px; }
+.flow-trace li { padding-block: .2em; font-variant-numeric: tabular-nums; }

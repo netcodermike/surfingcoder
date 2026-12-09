@@ -1,6 +1,12 @@
 const edges = [[0, 1], [0, 2], [1, 2], [1, 3], [2, 3]];
 
 export function maxFlow(capacities) {
+  if (!Array.isArray(capacities) || capacities.length !== edges.length
+      || edges.some((_,index) => !Number.isSafeInteger(capacities[index]) || capacities[index] < 0)
+      || !Number.isSafeInteger(capacities[0] + capacities[1])) {
+    throw new RangeError('Use five nonnegative whole capacities and a safe total source capacity.');
+  }
+  const augmentations = [];
   const residual = Array.from({ length: 4 }, () => Array(4).fill(0));
   edges.forEach(([from, to], index) => { residual[from][to] = capacities[index]; });
   let total = 0;
@@ -20,15 +26,22 @@ export function maxFlow(capacities) {
     if (parent[3] === -1) {
       const flows = edges.map(([from, to], index) => capacities[index] - residual[from][to]);
       const cut = edges.flatMap(([from, to], index) => parent[from] !== -1 && parent[to] === -1 ? [index] : []);
-      return { total, flows, cut, sourceSide: queue };
+      return { total, flows, cut, sourceSide: queue, augmentations };
     }
+    const path = [3];
+    for (let to = 3; to !== 0; to = parent[to]) path.push(parent[to]);
+    path.reverse();
     let increment = Infinity;
-    for (let to = 3; to !== 0; to = parent[to]) increment = Math.min(increment, residual[parent[to]][to]);
-    for (let to = 3; to !== 0; to = parent[to]) {
-      residual[parent[to]][to] -= increment;
-      residual[to][parent[to]] += increment;
+    for (let index = 1; index < path.length; index++) {
+      increment = Math.min(increment, residual[path[index-1]][path[index]]);
+    }
+    for (let index = 1; index < path.length; index++) {
+      const from = path[index-1], to = path[index];
+      residual[from][to] -= increment;
+      residual[to][from] += increment;
     }
     total += increment;
+    augmentations.push({ path, increment, total });
   }
 }
 
@@ -40,7 +53,7 @@ if (typeof document !== 'undefined') {
 
   function render() {
     const capacities = inputs.map(input => Number(input.value));
-    const { total, flows, cut, sourceSide } = maxFlow(capacities);
+    const { total, flows, cut, sourceSide, augmentations } = maxFlow(capacities);
     context.clearRect(0, 0, context.canvas.width, context.canvas.height);
     context.font = 'bold 20px system-ui';
     context.textAlign = 'center';
@@ -73,6 +86,13 @@ if (typeof document !== 'undefined') {
     document.querySelector('#cut').textContent = cut.length
       ? `Cut edges ${cut.map(index => edges[index].map(node => labels[node]).join(' → ')).join(', ')}`
       : 'The cut has no outgoing edges.';
+    const steps = augmentations.map(({ path, increment, total }) => {
+      const item = document.createElement('li');
+      item.textContent = path.map(node => labels[node]).join(' → ') + ' · +' + increment + ' · total ' + total;
+      return item;
+    });
+    document.querySelector('#flow-steps').replaceChildren(...steps);
+    document.querySelector('#flow-empty').hidden = Boolean(steps.length);
   }
   document.querySelector('#settings').addEventListener('input', render);
   render();

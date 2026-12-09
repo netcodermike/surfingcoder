@@ -94,6 +94,7 @@ export function mount(app) {
   const render=()=>{
     dispose?.();dispose=undefined;error.textContent='';main.replaceChildren();
     try {
+      app.syncControls?.(inputs);
       const options=values();
       if (Object.values(options).some(v=>typeof v==='number'&&!Number.isFinite(v))) throw new Error('Enter a number in each numeric field.');
       dispose=app.render(main, options, state, render);

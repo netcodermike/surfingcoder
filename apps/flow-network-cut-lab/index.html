@@ -108,6 +108,11 @@
     <section class="panel stage" aria-label="Project workspace">
       <canvas width="760" height="414" aria-label="Directed flow network with flow over capacity and highlighted minimum cut edges"></canvas><p id="cut" class="extra"></p>
       <p id="reading" role="status"></p>
+      <details class="flow-trace">
+        <summary>Show augmenting paths</summary>
+        <ol id="flow-steps"></ol>
+        <p id="flow-empty" hidden>No path has available capacity from source to sink.</p>
+      </details>
     </section>
     <section class="panel controls" aria-label="Controls">
       <form id="settings"><label for="source-a">Source → A<output id="source-a-value" for="source-a"></output><input id="source-a" type="range" min="0" max="20" step="1" value="7"></label><label for="source-b">Source → B<output id="source-b-value" for="source-b"></output><input id="source-b" type="range" min="0" max="20" step="1" value="4"></label><label for="a-b">A → B<output id="a-b-value" for="a-b"></output><input id="a-b" type="range" min="0" max="20" step="1" value="3"></label><label for="a-sink">A → sink<output id="a-sink-value" for="a-sink"></output><input id="a-sink" type="range" min="0" max="20" step="1" value="4"></label><label for="b-sink">B → sink<output id="b-sink-value" for="b-sink"></output><input id="b-sink" type="range" min="0" max="20" step="1" value="5"></label><p>Gold edges cross the minimum cut. Green nodes are reachable from the source through unused residual capacity.</p></form>

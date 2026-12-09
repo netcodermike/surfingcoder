@@ -95,6 +95,9 @@ body[data-layout="bell-test-challenge"] {
 .score-column meter::-webkit-meter-bar { border: none; background: var(--surface); border-radius: 5px; }
 .score-column meter::-webkit-meter-optimum-value { background: var(--bar); border-radius: 5px; }
 .score-column meter::-moz-meter-bar { background: var(--bar); border-radius: 5px; }
+.observed-score { display: grid; gap: 2px; margin-block: .8rem; color: var(--muted); font-size: .83rem; }
+.observed-score strong { color: var(--ink); font-size: .9rem; }
+.observed-score output { color: var(--violet); margin-inline-start: .3em; font-variant-numeric: tabular-nums; }
 .pair-table { width: 100%; border-collapse: collapse; font-size: .84rem; font-variant-numeric: tabular-nums; }
 .pair-table caption { color: var(--ink); text-align: left; font-weight: 700; padding-block: 3px 5px; }
 .pair-table th, .pair-table td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); }

@@ -28,22 +28,33 @@ export function validate(grid) {
   }
   return {n,r,valid:all.size===n*r&&conflicts.size===0,conflicts};
 }
-export function search(grid, allowed=null, limit=150000) {
-  const n=grid.length, columns=new Set(), symbols=new Set(), trail=[];
-  let best=[], nodes=0, cut=false;
-  function visit(i) {
-    if (best.length===n||trail.length+n-i<=best.length||cut) return;
+export function search(grid, allowed=null, limit=150000, fixed=[]) {
+  const n=grid.length, rows=new Set(), columns=new Set(), symbols=new Set(), trail=[];
+  for (const [row, col, symbol] of fixed) {
+    if (!grid[row]?.[col]?.includes(symbol) || rows.has(row) || columns.has(col)
+        || symbols.has(symbol) || (allowed && !allowed.has(symbol))) {
+      throw new RangeError('Fixed picks need distinct rows, columns and allowed symbols from the board.');
+    }
+    rows.add(row);
+    columns.add(col);
+    symbols.add(symbol);
+    trail.push([row, col, symbol]);
+  }
+  const remainingRows = range(n).filter(row => !rows.has(row));
+  let best=trail.slice(), nodes=0, cut=false;
+  function visit(index) {
+    if (best.length===n||trail.length+remainingRows.length-index<=best.length||cut) return;
     if (++nodes>limit) {cut=true;return;}
-    if (i===n) return;
+    const i = remainingRows[index];
     for (const j of range(n)) if (!columns.has(j)) {
       for (const s of grid[i][j]) if ((!allowed||allowed.has(s))&&!symbols.has(s)) {
         columns.add(j);symbols.add(s);trail.push([i,j,s]);
         if (trail.length>best.length) best=trail.slice();
-        visit(i+1);
+        visit(index+1);
         trail.pop();symbols.delete(s);columns.delete(j);
       }
     }
-    visit(i+1);
+    visit(index+1);
   }
   visit(0);
   return {best,nodes:Math.min(nodes,limit),proved:best.length===n||!cut};
@@ -86,17 +97,41 @@ export const app={
   render(parent,{level},state,redraw){
     if(state.level!==level){state.level=level;state.picks=[];state.notice='';}
     const n=level==='partial'?4:5, target=level==='partial'?3:5, grid=square(n,level==='multi'?2:1);
-    badge(parent,state.picks.length+' of '+target+' selected'+(state.picks.length===target?' · Challenge solved':''));
-    const hint=element('p',state.notice||'Select a colored symbol to begin.',parent);hint.setAttribute('aria-live','polite');
+    const solved = state.picks.length === target;
+    badge(parent,state.picks.length+' of '+target+' selected'+(solved?' · Challenge solved':''));
+    const hint=element('p',state.notice||'Select a colored symbol to begin.',parent);
+    hint.setAttribute('role','status');
     showGrid(parent,grid,state.picks,new Set(),(i,j,s)=>{
       const index=state.picks.findIndex(([a,b,v])=>a===i&&b===j&&v===s);
       state.notice='';
       if(index>=0)state.picks.splice(index,1);
       else if(state.picks.some(([a,b,v])=>a===i||b===j||v===s))state.notice='That row, column or symbol is already used.';
-      else state.picks.push([i,j,s]);
+      else if (!solved) state.picks.push([i,j,s]);
       redraw();
+      parent.querySelector('[aria-label="Row '+(i+1)+', column '+(j+1)+', symbol '+s+'"]')?.focus({preventScroll:true});
     });
-    element('button','Clear selections',parent).onclick=()=>{state.picks=[];state.notice='';redraw();};
+    const actions=element('div',null,parent,'answer');
+    const suggest=element('button','Suggest next pick',actions);
+    suggest.disabled=solved;
+    suggest.onclick=()=>{
+      const {best,proved}=search(grid,null,150000,state.picks);
+      if (best.length===target) {
+        const [row,col,symbol]=best[state.picks.length];
+        state.notice='Try row '+(row+1)+', column '+(col+1)+', symbol '+symbol+'.';
+        hint.textContent=state.notice;
+        parent.querySelector('[aria-label="Row '+(row+1)+', column '+(col+1)+', symbol '+symbol+'"]')?.focus({preventScroll:true});
+      } else {
+        state.notice=proved?'These picks cannot reach the goal. Remove one and try again.'
+          :'Search limit reached before finding a completion.';
+        hint.textContent=state.notice;
+      }
+    };
+    element('button','Clear selections',actions).onclick=()=>{
+      state.picks=[];
+      state.notice='';
+      redraw();
+      parent.querySelector('.answer button:last-child').focus({preventScroll:true});
+    };
   }
 };
 

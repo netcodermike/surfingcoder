@@ -30,7 +30,8 @@ export function validate(grid) {
 }
 export function search(grid, allowed=null, limit=150000) {
   const n=grid.length, columns=new Set(), symbols=new Set(), trail=[];
-  let best=[], nodes=0, cut=false;
+  if (!Number.isSafeInteger(limit) || limit < 1) throw new RangeError('The node budget must be a positive integer.');
+  let best=greedy(grid,allowed), nodes=0, cut=false;
   function visit(i) {
     if (best.length===n||trail.length+n-i<=best.length||cut) return;
     if (++nodes>limit) {cut=true;return;}
@@ -48,15 +49,30 @@ export function search(grid, allowed=null, limit=150000) {
   visit(0);
   return {best,nodes:Math.min(nodes,limit),proved:best.length===n||!cut};
 }
-export function greedy(grid) {
+export function greedy(grid, allowed=null) {
   const takenCols=new Set(), takenSymbols=new Set(), picks=[];
   grid.forEach((row,i)=>{
-    const j=row.findIndex((cell,col)=>!takenCols.has(col)&&cell.some(s=>!takenSymbols.has(s)));
+    const j=row.findIndex((cell,col)=>!takenCols.has(col)&&cell.some(s=>(!allowed||allowed.has(s))&&!takenSymbols.has(s)));
     if(j<0) return;
-    const s=row[j].find(x=>!takenSymbols.has(x));
+    const s=row[j].find(x=>(!allowed||allowed.has(x))&&!takenSymbols.has(x));
     takenCols.add(j);takenSymbols.add(s);picks.push([i,j,s]);
   });
   return picks;
+}
+export function benchmarkBoard(n, r, seed) {
+  let generator = seed+1;
+  const permute = () => {
+    const order = range(n);
+    for (let i = n-1; i > 0; i--) {
+      generator = (Math.imul(1664525,generator)+1013904223) >>> 0;
+      const j = Math.floor(generator / 2**32 * (i+1));
+      [order[i],order[j]] = [order[j],order[i]];
+    }
+    return order;
+  };
+  const layers = range(r).map(() => ({ rows:permute(), columns:permute() }));
+  return range(n).map(row => range(n).map(col => layers.map(({rows,columns}, layer) =>
+    layer*n + (rows[row]+columns[col])%n)));
 }
 const select=(key,label,value,options,live=true)=>({key,label,value,options,type:'select',live});
 const num=(key,label,value,min,max)=>({key,label,value,min,max,step:1,type:'number'});
@@ -80,18 +96,28 @@ function showGrid(parent,grid,picks=[],invalid=new Set(),onSymbol) {
 }
 export const app={
   title:'Transversal Search Bench',description:'Compare greedy and exact transversal searches on generated multi-Latin squares.',
-  controls:[num('n','Order',6,2,9),num('r','Symbols per cell',2,1,5),num('runs','Boards',6,1,15)],
-  method:'Greedy keeps the first available pick in each row. The exact search branches over choices and skipped rows, prunes by an upper bound, and stops after 40,000 nodes per board. A full solution or a completed search proves the optimum.',
+  controls:[num('n','Order',6,2,9),num('r','Symbols per cell',2,1,5),num('runs','Boards',6,1,15),num('budget','Nodes per board',40000,1,150000)],
+  method:'Every board uses repeatable row and column shuffles for each symbol layer. Greedy keeps the first available pick in each row. The exact search starts from that witness, prunes branches by an upper bound and respects the node budget. A full solution or a completed search proves the optimum.',
   check(){const grid=square(6);const exact=search(grid);if(exact.best.length!==5||!exact.proved||greedy(grid).length>exact.best.length)throw Error('Benchmark correctness');},
-  render(parent,{n,r,runs}){
-    if(!Number.isInteger(n)||n<2||n>9||!Number.isInteger(r)||r<1||r>5||!Number.isInteger(runs)||runs<1||runs>15)throw new RangeError('Use order 2–9, symbols 1–5 and boards 1–15.');
+  render(parent,{n,r,runs,budget}){
+    if(!Number.isInteger(n)||n<2||n>9||!Number.isInteger(r)||r<1||r>5||!Number.isInteger(runs)||runs<1||runs>15
+      ||!Number.isInteger(budget)||budget<1||budget>150000) {
+      throw new RangeError('Use order 2–9, symbols 1–5, boards 1–15 and a node budget of 1–150,000.');
+    }
     const results=range(runs).map(seed=>{
-      const grid=square(n,r,seed%n).map((row,i)=>range(n).map(j=>row[(j+(seed*3)%n)%n]));
-      const result=search(grid,null,40000);
-      return [seed+1,greedy(grid).length,result.best.length,result.nodes,result.proved?'Proved':'Search limit'];
+      const grid=benchmarkBoard(n,r,seed);
+      const result=search(grid,null,budget);
+      return {
+        board:seed+1,seed,greedyLength:greedy(grid).length,bestWitnessed:result.best.length,
+        nodes:result.nodes,proved:result.proved,witness:result.best,
+      };
     });
-    badge(parent,results.filter(row=>row[4]==='Proved').length+' of '+runs+' optima proved');
-    table(parent,['Board','Greedy length','Exact best','Search nodes','Status'],results);
+    badge(parent,results.filter(row=>row.proved).length+' of '+runs+' optima proved');
+    table(parent,['Board','Greedy length','Best witnessed','Search nodes','Status'],results.map(row=>
+      [row.board,row.greedyLength,row.bestWitnessed,row.nodes,row.proved?'Proved':'Search limit']));
+    element('button','Export benchmark JSON',parent).onclick=()=>download('transversal-benchmark.json',{
+      order:n,symbolsPerCell:r,nodeBudget:budget,results,
+    });
   }
 };
 

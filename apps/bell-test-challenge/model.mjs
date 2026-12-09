@@ -7,7 +7,11 @@ export const PRESETS = {
   inverted: [0, 45, -22.5, 22.5],
 };
 
-export function prediction([a0, a1, b0, b1]) {
+export function prediction(angles) {
+  if (angles.length !== 4 || !angles.every(Number.isFinite)) {
+    throw new RangeError('Use four finite measurement angles.');
+  }
+  const [a0, a1, b0, b1] = angles.map(angle => angle % 180);
   const alice = [a0, a1], bob = [b0, b1];
   const pairs = SETTINGS.map(([x, y]) => {
     const target = x & y;
@@ -24,6 +28,12 @@ export function emptyRun() {
     rounds: 0, quantumWins: 0, classicalWins: 0, latest: null,
     pairs: SETTINGS.map(() => ({ rounds: 0, quantumWins: 0, classicalWins: 0 })),
   };
+}
+
+export function observedScore(run) {
+  if (run.pairs.some(pair => !pair.rounds)) return null;
+  // A win contributes +1 to the signed correlation, including the different-answer pair.
+  return run.pairs.reduce((sum, pair) => sum + 2 * pair.quantumWins / pair.rounds - 1, 0);
 }
 
 export function sampleRound(run, pairs, random = Math.random) {

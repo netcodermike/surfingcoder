@@ -78,14 +78,37 @@ function showGrid(parent,grid,picks=[],invalid=new Set(),onSymbol) {
   }));
   return panel;
 }
+export function coefficientSummary(n) {
+  return range(n-1).map(index => {
+    const coefficient = index+1;
+    const uniquePairs = overlap(n, coefficient).pairs.size;
+    return { coefficient, uniquePairs, orthogonal: uniquePairs === n*n };
+  });
+}
+
 export const app={
   title:'Orthogonal Mate Workshop',description:'Overlay two Latin squares and see how distinct pairs create disjoint transversals.',
   controls:[select('n','Prime board order','5',['3','5','7']),select('m','Mate coefficient','2',['1','2','3','4','5','6']),select('focus','Highlight mate symbol','0',['0','1','2','3','4','5','6'])],
   method:'The first square uses (row + column) mod n. The mate uses (row + m × column) mod n. Each mate symbol identifies one disjoint transversal when every ordered pair is unique.',
   check(){if(overlap(5,2).pairs.size!==25||overlap(5,1).pairs.size!==5)throw Error('Pair counts');},
+  syncControls({n,m,focus}){
+    const order=Number(n.value);
+    for (const [field, below, fallback] of [[m,1,2],[focus,0,0]]) {
+      const old=Number(field.value);
+      if (field.options.length===order-below) continue;
+      field.replaceChildren(...range(order-below).map(offset=>{
+        const value=String(offset+below);
+        return new Option(value,value);
+      }));
+      field.value=String(old>=below && old<order ? old : fallback);
+    }
+  },
   render(parent,{n,m,focus}){
     n=+n;m=+m;focus=+focus;
-    if(m>=n||focus>=n)throw new RangeError('Choose a coefficient and highlight symbol below '+n+'.');
+    if(![3,5,7].includes(n)||!Number.isInteger(m)||m<1||m>=n
+        ||!Number.isInteger(focus)||focus<0||focus>=n) {
+      throw new RangeError('Choose a prime order and valid coefficient and mate symbol.');
+    }
     const {pairs,grid}=overlap(n,m);
     badge(parent,pairs.size+' / '+n*n+' unique pairs · '+(pairs.size===n*n?'Orthogonal':'Pairs repeat'));
     const panel=board(parent,n);
@@ -94,6 +117,9 @@ export const app={
       cell.classList.toggle('invalid',pairs.get(a+','+b)>1);
       cell.classList.toggle('highlight',b===focus);
     }
+    element('h2','Compare mate coefficients',parent);
+    table(parent,['Coefficient','Unique pairs','Result'],coefficientSummary(n).map(({coefficient,uniquePairs,orthogonal})=>
+      [coefficient===m ? coefficient+' (selected)' : coefficient,uniquePairs+' / '+n*n,orthogonal?'Orthogonal':'Pairs repeat']));
   }
 };
 

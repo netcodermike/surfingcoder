@@ -1,4 +1,4 @@
-import { applyGate, bloch, canonicalState, fromAngles, presetAngles, probability, sample, stateAngles } from './model.mjs?v=1';
+import { applyGate, bloch, canonicalState, fromAngles, presetAngles, probabilities, sample, stateAngles } from './model.mjs?v=2';
 
 const byId = id => document.getElementById(id);
 const sphere = byId('sphere');
@@ -122,7 +122,10 @@ function drawSphere() {
     const edge = project(direction, radius * 1.09);
     const far = project(opposite, radius * 1.04);
     const label = project(direction, radius * 1.21);
-    const group = svg('g', { class: axis.toLowerCase() + '-axis' });
+    const group = svg('g', {
+      class: axis.toLowerCase() + '-axis' + (axis === basis.value ? ' measurement-axis' : ''),
+      'data-basis': axis,
+    });
     const text = axis === 'Z' ? '+Z  |0⟩' : '+' + axis;
     group.append(
       line(origin, far, 'axis-line negative'),
@@ -159,10 +162,9 @@ function displayAmplitude([real, imaginary]) {
 }
 
 function paintHistogram() {
-  const chance = probability(state, basis.value);
-  const probabilities = [chance, 1 - chance];
+  const predictions = probabilities(state, basis.value);
   const total = tally[0] + tally[1];
-  probabilities.forEach((prediction, index) => {
+  predictions.forEach((prediction, index) => {
     const observed = total > 0 ? tally[index] / total : 0;
     const summary = total > 0
       ? formats.number.format(tally[index]) + ' observed (' + formats.percent.format(observed) + ')'
@@ -172,6 +174,10 @@ function paintHistogram() {
     byId('observed-' + index).style.width = observed * 100 + '%';
     byId('prediction-' + index).style.left = prediction * 100 + '%';
   });
+  for (const axis of axes.children) {
+    axis.classList.toggle('measurement-axis', axis.dataset.basis === basis.value);
+  }
+  byId('basis-axis').textContent = basis.value + ' measurement axis highlighted on the sphere.';
   clear.disabled = total === 0;
   byId('shot-status').textContent = total ? formats.number.format(total) + ' shots in the current tally.' : 'No shots yet.';
 }

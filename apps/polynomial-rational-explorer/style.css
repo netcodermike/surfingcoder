@@ -67,3 +67,7 @@ label.check input { width: auto; margin: 0; accent-color: #d8a6f7; }
 .summary th, .summary td { padding: 6px 5px; border-bottom: 1px solid #5d4969; overflow-wrap: anywhere; }
 #reading { overflow-wrap: anywhere; }
 @media (max-width: 420px) { .panel { padding: 11px; } .summary { overflow-x: auto; } }
+
+.probe{display:flex;align-items:end;gap:6px 12px;flex-wrap:wrap;margin-block:10px 14px}
+.probe input{width:min(11rem,100%)}
+.probe output{color:#fbefdc;line-height:1.55;overflow-wrap:anywhere}
