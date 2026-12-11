@@ -65,7 +65,9 @@ function ready() {
 }
 
 export function swingBar(tempo, ratio, hits = Array(8).fill(true)) {
-  if (!Number.isFinite(tempo) || tempo <= 0 || !Number.isFinite(ratio) || ratio < .5 || ratio > .75 || hits.length !== 8) {
+  if (!Number.isFinite(tempo) || tempo <= 0 || !Number.isFinite(240 / tempo) ||
+      !Number.isFinite(ratio) || ratio < .5 || ratio > .75 || !Array.isArray(hits) ||
+      hits.length !== 8 || [...hits].some(hit => typeof hit !== 'boolean')) {
     throw new RangeError('Use a positive tempo, a swing share of 50–75%, and eight hits.');
   }
   const beat = 60 / tempo;
@@ -78,7 +80,8 @@ export function swingBar(tempo, ratio, hits = Array(8).fill(true)) {
 }
 
 if (typeof document !== 'undefined') {
-  const hits = [true, true, true, false, true, true, false, true];
+  const presets = { backbeat: '11101101', eighths: '11111111', offbeats: '01010101', quarters: '10101010' };
+  const hits = Array.from(presets.backbeat, hit => hit === '1');
   const buttons = hits.map((on, index) => {
     const button = document.createElement('button');
     button.type = 'button';
@@ -86,6 +89,7 @@ if (typeof document !== 'undefined') {
     button.setAttribute('aria-label', `Eighth note ${index + 1}`);
     button.addEventListener('click', () => {
       hits[index] = !hits[index];
+      element('preset').value = '';
       update();
     });
     element('pattern').append(button);
@@ -186,6 +190,12 @@ if (typeof document !== 'undefined') {
     update();
   }
   connect(change, ['tempo', 'swing']);
+  element('preset').addEventListener('change', event => {
+    const pattern = presets[event.target.value];
+    if (!pattern) return;
+    for (let index = 0; index < hits.length; index++) hits[index] = pattern[index] === '1';
+    change();
+  });
   element('pattern').addEventListener('click', stop);
   element('straight').addEventListener('click', () => play('straight'));
   element('swung').addEventListener('click', () => play('swung'));

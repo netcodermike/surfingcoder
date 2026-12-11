@@ -114,7 +114,8 @@
 
         <label>Tempo <output id="tempo-value"></output><input id="tempo" type="range" min="40" max="220" value="100"></label>
         <label>Swing <output id="swing-value"></output><input id="swing" type="range" min="50" max="75" value="66"></label>
-        <fieldset><legend>Pattern hits</legend><div id="pattern" class="pattern"></div></fieldset>
+        <fieldset><legend>Pattern hits</legend><label for="preset">Pattern preset<select id="preset"><option value="">Custom</option><option value="backbeat" selected>Example groove</option><option value="eighths">All eighths</option><option value="offbeats">Offbeats only</option><option value="quarters">Quarter notes</option></select></label>
+        <div id="pattern" class="pattern"></div></fieldset>
         <div class="actions"><button id="straight" type="button">Play straight</button><button id="swung" type="button">Play swung</button><button id="stop" type="button">Stop</button></div>
       <details><summary>How it works</summary><p>Swing shifts every second eighth note. The first and second intervals still add up to one quarter-note beat at the chosen tempo.</p></details>
     </section>

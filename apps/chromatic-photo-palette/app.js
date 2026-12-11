@@ -1,4 +1,3 @@
-import { browser } from '../../assets/browser-studio-export.js'
 import { mount } from './tool.js'
 import { project } from './project.js'
 
@@ -81,6 +80,7 @@ function color(label, value, callback) {
 }
 
 function photo(callback) {
+  let loadRevision = 0
   const input = document.createElement('input')
   Object.assign(input, { type: 'file', accept: 'image/png,image/jpeg,image/webp,image/gif,image/avif' })
   input.hidden = true
@@ -90,6 +90,7 @@ function photo(callback) {
     const file = input.files[0]
     input.value = ''
     if (!file) return
+    const revision = ++loadRevision
     if (file.size > 25 * 1024 * 1024) return status('Choose an image smaller than 25 MB.')
     try {
       const bitmap = await createImageBitmap(file)
@@ -97,12 +98,12 @@ function photo(callback) {
         const scale = Math.min(1, 2400 / Math.max(bitmap.width, bitmap.height))
         const image = surface(Math.max(1, Math.round(bitmap.width * scale)), Math.max(1, Math.round(bitmap.height * scale)))
         image.getContext('2d').drawImage(bitmap, 0, 0, image.width, image.height)
-        callback(image, file.name)
+        if (revision === loadRevision) callback(image, file.name)
       } finally {
         bitmap.close()
       }
     } catch {
-      status('Could not open that image.')
+      if (revision === loadRevision) status('Could not open that image.')
     }
   })
 }
@@ -160,13 +161,31 @@ function readExport() {
   })
 }
 
+async function saveArtwork(filename, bytes) {
+  if (window.desktop) return window.desktop.save(filename, bytes)
+  const mime = format === 'css' ? 'text/css;charset=utf-8' : 'image/png'
+  const url = URL.createObjectURL(new Blob([bytes], { type: mime }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return true
+}
+
+async function copyColor(hex) {
+  if (window.desktop) return window.desktop.copyColor(hex)
+  if (!navigator.clipboard) throw new Error('Clipboard access requires HTTPS or localhost.')
+  return navigator.clipboard.writeText(hex)
+}
+
 const save = button('Export PNG', async () => {
   const exported = await readExport()
-  if (await browser.save(`${project.slug}.${format}`, exported)) status('Export saved.')
+  if (await saveArtwork(`${project.slug}.${format}`, exported)) status(window.desktop ? 'Export saved.' : 'Download started.')
 }, select('actions'), true)
 exportAs(() => canvas)
 const test = mount({ canvas, context, controls, button, group, range, choice, color, photo, pointer, status, detail,
-  surface, clamp, exportAs })
+  surface, clamp, exportAs, copyColor })
 save.textContent = `Export ${format.toUpperCase()}`
 
 function checksum() {
@@ -199,6 +218,6 @@ window.verifyDesktop = async () => {
   assert(checksum() !== before, 'Artwork did not change')
   const bytes = await readExport()
   assert(bytes.length > 15 && (format !== 'png' || bytes[0] === 137 && bytes[1] === 80), 'Invalid export data')
-  assert(await browser.save(`${project.slug}.${format}`, bytes), 'Native export bridge failed')
+  assert(await window.desktop.save(`${project.slug}.${format}`, bytes), 'Native export bridge failed')
   return 'editing interaction and export verified'
 }

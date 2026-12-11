@@ -1,7 +1,10 @@
 {
   "name": "embroidery-hoop-layout",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-11-18T14:59:19.312175+00:00",
-  "demo_data": true
+  "caption": "Offset the design and see the minimum hoop diameter.",
+  "capture_date": "2026-12-11T03:14:53.208436+00:00",
+  "demo_data": true,
+  "source_commit": "bfa9ffe95bf65d57406818bce8d2cd6c2c2d1f1d",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

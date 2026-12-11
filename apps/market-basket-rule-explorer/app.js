@@ -31,6 +31,7 @@ const sampleData=(()=>{
 const sampleCsv=()=>[sourceColumns.join(','),...sampleData.map(row=>sourceColumns.map(k=>row[k]).join(','))].join('\n');
 
 export function parseCsv(text){
+ text=text.replace(/^\uFEFF/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false;
  function push(){row.push(field);field='';closed=false;}
  function line(){push();if(row.some(x=>x.trim()))rows.push(row);row=[];}
@@ -55,7 +56,7 @@ export function parseCsv(text){
    return Object.fromEntries(columns.map((k,j)=>[k,values[j].trim()]));
  });
 }
-function normalize(raw){
+export function normalize(raw){
  const data=[],issues=[];
  raw.forEach((r,i)=>{
    const state=r.state.toUpperCase(), division=states.get(state);
@@ -73,18 +74,31 @@ function normalize(raw){
 function upload(parent,state,redraw){
  const row=element('div',null,parent,'answer'), label=element('label','Upload CSV',row);
  const input=element('input',null,label);input.type='file';input.accept='.csv,text/csv';
- const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent);
+ const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent,'import-source');
+ const errorNote=element('p','',parent,'import-error');
+ errorNote.setAttribute('role','status');
  input.onchange=async()=>{
+   const file=input.files[0];
+   if(!file)return;
+   const revision=(state.importRevision??0)+1;
+   state.importRevision=revision;
    try{
-     const file=input.files[0];if(!file)return;
      if(file.size>1500000)throw new RangeError('Choose a CSV below 1.5 MB.');
-     const text=await file.text();parseCsv(text);
-     state.csv=text;state.file=file.name;redraw();
-   }catch(error){note.textContent=error.message;}
+     const data=normalize(parseCsv(await file.text()));
+     if(state.importRevision!==revision)return;
+     state.csv=data;state.file=file.name;redraw();
+   }catch(error){
+     if(state.importRevision===revision)errorNote.textContent=error.message;
+   }
  };
- element('button','Use synthetic sample',row).onclick=()=>{delete state.csv;delete state.file;redraw();};
- element('a','Download sample CSV',row).href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
- return normalize(parseCsv(state.csv??sampleCsv()));
+ element('button','Use synthetic sample',row).onclick=()=>{
+   state.importRevision=(state.importRevision??0)+1;
+   delete state.csv;delete state.file;redraw();
+ };
+ const sample=element('a','Download sample CSV',row);
+ sample.href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
+ sample.download='market-sample.csv';
+ return state.csv??(state.sample??=normalize(parseCsv(sampleCsv())));
 }
 const percent=(n,d)=>d?fmt(100*n/d)+'%':'—';
 const select=(key,label,value,options)=>({key,label,value,options,type:'select',live:true});
@@ -103,7 +117,7 @@ function counts(data,key,flag){
  }
  return [...map.entries()];
 }
-function rules(data,minSupport,minConfidence){
+export function rules(data,minSupport,minConfidence){
  const result=[];
  for(let mask=1;mask<(1<<fields.length);mask++){
    const before=fields.filter((_,i)=>mask&(1<<i));
@@ -111,9 +125,10 @@ function rules(data,minSupport,minConfidence){
      const eligible=data.filter(row=>[...before,target].every(k=>row[k]!=='?'));
      const matched=eligible.filter(row=>before.every(k=>row[k]==='Y'));
      const joint=matched.filter(row=>row[target]==='Y').length;
+     if(!joint)continue;
      const baseline=eligible.filter(row=>row[target]==='Y').length/eligible.length;
      const support=joint/eligible.length, confidence=joint/matched.length;
-     if(joint&&support>=minSupport&&confidence>=minConfidence)result.push({before,target,support,confidence,lift:confidence/baseline,n:eligible.length,joint});
+     if(joint&&support>=minSupport&&confidence>=minConfidence)result.push({before,target,support,confidence,lift:confidence/baseline,n:eligible.length,matched:matched.length,joint});
    }
  }
  return result.sort((a,b)=>b.lift-a.lift||b.support-a.support);
@@ -153,15 +168,37 @@ function treeRows(node,path='All training records'){
 function check(ok,label){if(!ok)throw Error(label);}
 export const app={
   title:'Market Basket Rule Explorer',description:'Mine co-occurring market offerings and filter rules by support and confidence.',
-  controls:[slider('support','Minimum support (%)',8,1,100),slider('confidence','Minimum confidence (%)',55,1,100)],
+  controls:[
+   slider('support','Minimum support (%)',8,1,100),slider('confidence','Minimum confidence (%)',55,1,100),
+   select('consequent','Then it offers','All',['All',...fields]),
+   select('sort','Sort by','lift',[['lift','Lift'],['support','Support'],['confidence','Confidence'],['joint','Joint count']]),
+  ],
   method:'The app enumerates single-consequent rules over four offering flags. Support measures the joint share of eligible records. Confidence measures the joint share among antecedent matches. Lift divides confidence by the consequent’s baseline rate. Records with unknown participating flags are excluded per rule.',
   check(){
    const d=[{Food:'Y',Plants:'Y'},{Food:'Y',Plants:'Y'},{Food:'N',Plants:'N'},{Food:'N',Plants:'N'}].map(r=>({...r,Nutrition:'?',Crafts:'?'}));
    check(rules(d,.5,1).length===2&&rules(d,.5,1).every(r=>r.lift===2),'Rule metrics');
   },
-  render(p,{support,confidence},state,redraw){
-   const found=rules(records(p,state,redraw),support/100,confidence/100);
-   badge(p,found.length+' rules meet both thresholds');
-   table(p,['If a market offers','Then it also offers','Support','Confidence','Lift','Eligible records'],found.map(r=>[r.before.join(' + '),r.target,percent(r.support,1),percent(r.confidence,1),fmt(r.lift),r.n]));
+  render(p,{support,confidence,consequent,sort},state,redraw){
+   const found=rules(records(p,state,redraw),support/100,confidence/100)
+     .filter(rule=>consequent==='All'||rule.target===consequent)
+     .sort((a,b)=>b[sort]-a[sort]);
+   badge(p,found.length+' matching rules');
+   if(!found.length){
+     element('p','No rules match these thresholds and offering filters.',p);
+     return;
+   }
+   const ranked=element('section',null,p,'basket-ranked');
+   element('h2','Top '+Math.min(5,found.length)+' rules',ranked);
+   const bars=element('div',null,ranked,'bar-list');
+   const upper=found[0][sort];
+   for(const rule of found.slice(0,5)){
+     const value=sort==='support'||sort==='confidence'?percent(rule[sort],1):fmt(rule[sort]);
+     const label=rule.before.join(' + ')+' → '+rule.target+' · '+value;
+     const bar=element('div',label,bars,'bar');
+     bar.style.setProperty('--size',100*rule[sort]/upper+'%');
+     bar.style.setProperty('--swatch',colors[fields.indexOf(rule.target)]);
+   }
+   table(p,['If a market offers','Then it also offers','Support','Confidence','Lift','Joint / antecedent','Eligible'],found.map(r=>
+     [r.before.join(' + '),r.target,percent(r.support,1),percent(r.confidence,1),fmt(r.lift),r.joint+' / '+r.matched,r.n]));
   }
  };

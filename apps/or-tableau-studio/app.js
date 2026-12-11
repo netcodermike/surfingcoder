@@ -1,7 +1,7 @@
-import {solve} from './src/simplex.js';
+import {rhsScenario,solve} from './src/simplex.js';
 import {defaults,scenarios,farmModel,compareWeather,expected,examples,worth} from './src/farm.js';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const num=x=>!Number.isFinite(x)?(x<0?'−∞':'∞'):Math.abs(x)<1e-8?'0':x.toLocaleString('en-US',{maximumFractionDigits:3});
+const num=x=>!Number.isFinite(x)?(x<0?'−∞':'∞'):x===0?'0':Math.abs(x)<.001?x.toExponential(4):x.toLocaleString('en-US',{maximumFractionDigits:3});
 const money=x=>x.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
 let weather=structuredClone(scenarios),settings={...defaults},model,result,isFarm=true,step=0,fractions=false,active='overview';
 const rowNames=['New cows','New hens','Soybeans · acres','Corn · acres','Wheat · acres','Neighbor work · winter/spring h','Neighbor work · summer/fall h'];
@@ -57,6 +57,46 @@ function renderWeather(){
 function renderSensitivity(){
  if(result.status!=='optimal'){$('view-sensitivity').innerHTML='<div class="panel">Sensitivity analysis requires an optimal basis.</div>';return;}
  $('view-sensitivity').innerHTML=`<div class="panel"><h2>The marginal value of a resource</h2><p class="small">Shadow price is the local objective change per +1 unit of the original constraint RHS, holding objective coefficients and constant fixed. Equality rows show signed residual, not unused capacity.</p>${constraintTable()}${isFarm?'<p class="notice">Changing the farm investment fund also changes retained cash in the objective constant. Its total marginal effect is $1 plus the purchase-budget shadow price, while the basis remains valid.</p>':''}</div><div class="panel decisions"><h2>Objective coefficient ranges</h2><p class="small">One coefficient at a time. The current basis remains optimal inside each interval. These are coefficient values, not deltas; ±∞ means no finite bound in that direction.</p><div class="scroll"><table><thead><tr><th>Variable</th><th>Current</th><th>Lower limit</th><th>Upper limit</th></tr></thead><tbody>${result.sensitivity.map(r=>`<tr><td>${esc(r.name)}</td><td>${num(r.coefficient)}</td><td>${num(r.low)}</td><td>${num(r.high)}</td></tr>`).join('')}</tbody></table></div></div><div class="panel decisions"><h2>Constraint RHS ranges</h2><p class="small">One RHS at a time. Bounds refer to the algebraic model after accounting for existing livestock. For example, farm acreage RHS is total land minus the existing 60 grazing acres.</p><div class="scroll"><table><thead><tr><th>Constraint</th><th>Current RHS</th><th>Lower limit</th><th>Upper limit</th></tr></thead><tbody>${result.rhsRanges.map((r,i)=>`<tr><td>${esc(r.name)}</td><td>${num(model.constraints[i].b)}</td><td>${num(r.low)}</td><td>${num(r.high)}</td></tr>`).join('')}</tbody></table></div><p class="notice">Ranges do not certify simultaneous changes. Re-optimize when several estimates change. Floating-point tolerances and degeneracy can affect which optimal basis is reported.</p></div>`;
+ renderRhsWhatIf();
+}
+
+function renderRhsWhatIf() {
+ const section = document.createElement('section');
+ section.className = 'panel decisions rhs-what-if';
+ section.innerHTML = `<h2>Try a constraint change</h2>
+  <p class="small">Change one algebraic right-hand side and solve that alternative without changing this model.</p>
+  <form id="rhs-form" class="rhs-form">
+    <label>Constraint <select id="rhs-choice">${result.residuals.map(({name},index)=>
+      `<option value="${index}">${esc(name)}</option>`).join('')}</select></label>
+    <label>New RHS <input id="rhs-proposal" type="number" step="any" min="-100000000" max="100000000" required></label>
+    <button id="rhs-evaluate" type="submit">Solve alternative</button>
+  </form>
+  <p id="rhs-reading" class="notice" role="status"></p>`;
+ $('view-sensitivity').append(section);
+ const choice = $('rhs-choice'), input = $('rhs-proposal'), reading = $('rhs-reading');
+ function reset() {
+   const index = Number(choice.value);
+   const current = model.constraints[index].b;
+   const { low, high } = result.rhsRanges[index];
+   input.value = current;
+   reading.textContent = 'Current RHS ' + num(current) + ' · Same-basis range ' + num(low) + ' to ' + num(high);
+ }
+ choice.addEventListener('change',reset);
+ $('rhs-form').addEventListener('submit',event=>{
+   event.preventDefault();
+   try {
+     const tested = rhsScenario(model,result,Number(choice.value),input.valueAsNumber);
+     if(tested.status!=='optimal') {
+       reading.textContent = 'Alternative solver status · ' + tested.status.replaceAll('_',' ');
+       return;
+     }
+     const approximation = tested.estimate===null ? 'Outside the current-basis range' : 'Shadow-price estimate '+num(tested.estimate);
+     reading.textContent = 'Alternative objective '+num(tested.objective)+' · Actual change '+num(tested.change)+' · '+approximation;
+   } catch (error) {
+     reading.textContent = error.message;
+   }
+ });
+ reset();
 }
 function download(name,value){const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(value,(_,v)=>typeof v==='number'&&!Number.isFinite(v)?String(v):v,2)],{type:'application/json'}));a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
 $('farm-form').onsubmit=e=>{e.preventDefault();try{optimize(readFarm(),true);}catch(e){err(e);}};

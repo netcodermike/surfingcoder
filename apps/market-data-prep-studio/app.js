@@ -31,6 +31,7 @@ const sampleData=(()=>{
 const sampleCsv=()=>[sourceColumns.join(','),...sampleData.map(row=>sourceColumns.map(k=>row[k]).join(','))].join('\n');
 
 export function parseCsv(text){
+ text=text.replace(/^\uFEFF/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false;
  function push(){row.push(field);field='';closed=false;}
  function line(){push();if(row.some(x=>x.trim()))rows.push(row);row=[];}
@@ -55,7 +56,7 @@ export function parseCsv(text){
    return Object.fromEntries(columns.map((k,j)=>[k,values[j].trim()]));
  });
 }
-function normalize(raw){
+export function normalize(raw){
  const data=[],issues=[];
  raw.forEach((r,i)=>{
    const state=r.state.toUpperCase(), division=states.get(state);
@@ -73,18 +74,31 @@ function normalize(raw){
 function upload(parent,state,redraw){
  const row=element('div',null,parent,'answer'), label=element('label','Upload CSV',row);
  const input=element('input',null,label);input.type='file';input.accept='.csv,text/csv';
- const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent);
+ const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent,'import-source');
+ const errorNote=element('p','',parent,'import-error');
+ errorNote.setAttribute('role','status');
  input.onchange=async()=>{
+   const file=input.files[0];
+   if(!file)return;
+   const revision=(state.importRevision??0)+1;
+   state.importRevision=revision;
    try{
-     const file=input.files[0];if(!file)return;
      if(file.size>1500000)throw new RangeError('Choose a CSV below 1.5 MB.');
-     const text=await file.text();parseCsv(text);
-     state.csv=text;state.file=file.name;redraw();
-   }catch(error){note.textContent=error.message;}
+     const data=normalize(parseCsv(await file.text()));
+     if(state.importRevision!==revision)return;
+     state.csv=data;state.file=file.name;redraw();
+   }catch(error){
+     if(state.importRevision===revision)errorNote.textContent=error.message;
+   }
  };
- element('button','Use synthetic sample',row).onclick=()=>{delete state.csv;delete state.file;redraw();};
- element('a','Download sample CSV',row).href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
- return normalize(parseCsv(state.csv??sampleCsv()));
+ element('button','Use synthetic sample',row).onclick=()=>{
+   state.importRevision=(state.importRevision??0)+1;
+   delete state.csv;delete state.file;redraw();
+ };
+ const sample=element('a','Download sample CSV',row);
+ sample.href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
+ sample.download='market-sample.csv';
+ return state.csv??(state.sample??=normalize(parseCsv(sampleCsv())));
 }
 const percent=(n,d)=>d?fmt(100*n/d)+'%':'—';
 const select=(key,label,value,options)=>({key,label,value,options,type:'select',live:true});
@@ -151,6 +165,13 @@ function treeRows(node,path='All training records'){
  return details.concat(node.children?.flatMap(({value,node:next})=>treeRows(next,path+' / '+node.feature+' = '+value))??[]);
 }
 function check(ok,label){if(!ok)throw Error(label);}
+export function cleanedCsv(rows){
+ const columns=['State','Division',...fields];
+ const quote=value=>'"'+String(value).replaceAll('"','""')+'"';
+ return [columns,...rows.map(row=>columns.map(column=>row[column]))]
+   .map(values=>values.map(quote).join(',')).join('\r\n')+'\r\n';
+}
+
 export const app={
   title:'Market Data Prep Studio',description:'Convert farmers market CSV fields into a smaller analytical dataset and audit missing values.',
   controls:[select('policy','Rows with no confirmed offerings','keep',[['keep','Keep and flag'],['drop','Exclude from export']])],
@@ -160,8 +181,26 @@ export const app={
    const {data,issues}=upload(p,state,redraw);
    const cleaned=policy==='drop'?data.filter(r=>['Food','Plants','Crafts'].some(k=>r[k]==='Y')):data;
    badge(p,cleaned.length+' exportable records · '+(data.length-cleaned.length)+' filtered · '+issues.length+' notices');
+   const commands=element('div',null,p,'answer');
+   const csv=element('a','Download cleaned CSV',commands);
+   csv.download='market-records.csv';
+   const url=URL.createObjectURL(new Blob([cleanedCsv(cleaned)],{type:'text/csv;charset=utf-8'}));
+   csv.href=url;
+   element('button','Download cleaned JSON',commands).onclick=()=>download('market-records.json',cleaned);
+   const audit=element('section',null,p,'prep-audit');
+   element('h2','Known status by offering group',audit);
+   const bars=element('div',null,audit,'bar-list');
+   for(const [index,field] of fields.entries()){
+     const known=cleaned.filter(record=>record[field]!=='?').length;
+     const coverage=cleaned.length?known/cleaned.length:0;
+     const description=field+' · '+known+' of '+cleaned.length+' known';
+     const bar=element('div',description,bars,'bar');
+     bar.style.setProperty('--size',coverage*100+'%');
+     bar.style.setProperty('--swatch',colors[index]);
+   }
+   element('h2','Preview · first 12 exportable records',p);
    table(p,['State','Division',...fields],cleaned.slice(0,12).map(r=>[r.State,r.Division,...fields.map(k=>r[k])]));
    if(issues.length)table(p,['CSV row','Issue'],issues.slice(0,15));
-   element('button','Download cleaned JSON',p).onclick=()=>download('market-records.json',cleaned);
+   return ()=>URL.revokeObjectURL(url);
   }
  };

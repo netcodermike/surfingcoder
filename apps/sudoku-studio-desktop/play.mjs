@@ -1,23 +1,21 @@
 import { get, make, setStatus, shuffled } from '../../assets/game-editions.mjs';
+import { candidates, col, digits, empty, moveSelection, peers, row } from './rules.mjs';
 
-const digits = [1, 2, 3, 4, 5, 6, 7, 8, 9];
-const empty = Array.from({ length: 81 }, (_, i) => i);
-const row = i => Math.floor(i / 9);
-const col = i => i % 9;
-const box = i => 3 * Math.floor(row(i) / 3) + Math.floor(col(i) / 3);
-const peers = empty.map(i => empty.filter(j => i !== j && (row(i) === row(j) || col(i) === col(j) || box(i) === box(j))));
-let entries, givens, solution, selected, marked;
+let entries, givens, solution, selected, marked, history;
+const undo = make('button', 'Undo entry', { id:'undo-entry', type:'button' });
+get('reveal').before(undo);
+const possibilities = make('p', '', { id:'candidates', class:'mini-details' });
+get('status').before(possibilities);
 
 function countSolutions(grid, limit = 2) {
   let best = -1, options;
   for (let i = 0; i < grid.length; i++) {
     if (grid[i]) continue;
-    const used = new Set(peers[i].map(j => grid[j]));
-    const candidates = digits.filter(value => !used.has(value));
-    if (!candidates.length) return 0;
-    if (!options || candidates.length < options.length) {
+    const choices = candidates(grid,i);
+    if (!choices.length) return 0;
+    if (!options || choices.length < options.length) {
       best = i;
-      options = candidates;
+      options = choices;
       if (options.length === 1) break;
     }
   }
@@ -46,6 +44,7 @@ function start() {
   }
   entries = [...givens];
   selected = givens.indexOf(0);
+  history = [];
   marked = [];
   setStatus(remaining + ' clues. This puzzle has one solution.');
   draw();
@@ -59,16 +58,22 @@ function draw(focus = false) {
     ].filter(Boolean).join(' ');
     const button = make('button', value || '', {
       class: classes, tabindex: selected === i ? 0 : -1, 'aria-pressed': selected === i,
-      'aria-label': 'Row ' + (row(i) + 1) + ', column ' + (col(i) + 1) + ', ' + (value || 'empty') + (givens[i] ? ', given' : ''),
+      'aria-label': 'Row ' + (row(i) + 1) + ', column ' + (col(i) + 1) + ', ' + (value || 'empty') + (givens[i] ? ', given' : '') + (marked.includes(i) ? ', conflict' : ''),
     });
     button.onclick = () => { selected = i; draw(true); };
     return button;
   }));
-  if (focus) get('board').children[selected].focus();
+  const choices = givens[selected] ? [] : candidates(entries,selected);
+  possibilities.textContent = givens[selected] ? 'Row '+(row(selected)+1)+', column '+(col(selected)+1)+' is a fixed clue.'
+    : 'Candidates at row '+(row(selected)+1)+', column '+(col(selected)+1)+' · '+(choices.join(', ') || 'none');
+  undo.disabled = !history.length;
+  if (focus) get('board').children[selected].focus({ preventScroll:true });
 }
 
 function enter(value, focus = false) {
   if (givens[selected]) { setStatus('Choose a square without a given clue.'); return; }
+  if (entries[selected] === value) return;
+  history.push({ cell:selected, previous:entries[selected] });
   entries[selected] = value;
   marked = [];
   setStatus(entries.every((entry, i) => entry === solution[i]) ? 'Puzzle solved!' : '');
@@ -81,13 +86,13 @@ for (const value of [...digits, 0]) {
   get('numbers').append(key);
 }
 get('board').onkeydown = event => {
-  const offset = { ArrowUp: -9, ArrowDown: 9, ArrowLeft: -1, ArrowRight: 1 }[event.key];
+  const direction = { ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0] }[event.key];
   if (/^[1-9]$/.test(event.key) || ['Delete', 'Backspace', '0'].includes(event.key)) {
     event.preventDefault();
     enter(Number(event.key) || 0, true);
-  } else if (offset) {
+  } else if (direction) {
     event.preventDefault();
-    selected = Math.max(0, Math.min(80, selected + offset));
+    selected = moveSelection(selected,direction);
     draw(true);
   }
 };
@@ -105,5 +110,21 @@ get('hint').onclick = () => {
   enter(solution[selected]);
   if (entries.includes(0)) setStatus('Filled row ' + (row(selected) + 1) + ', column ' + (col(selected) + 1) + '.');
 };
-get('reveal').onclick = () => { entries = [...solution]; marked = []; setStatus('Solution revealed.'); draw(); };
+undo.onclick = () => {
+  if (!history.length) return;
+  const { cell, previous } = history.pop();
+  selected = cell;
+  entries[cell] = previous;
+  marked = [];
+  setStatus('Previous entry restored.');
+  draw();
+  if (undo.disabled) get('board').children[selected].focus({ preventScroll:true });
+};
+get('reveal').onclick = () => {
+  entries = [...solution];
+  history = [];
+  marked = [];
+  setStatus('Solution revealed.');
+  draw();
+};
 start();

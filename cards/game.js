@@ -16,6 +16,12 @@ const games = {
   },
 }
 const hands = { golf:newGolf(), eights:newEights() }
+const golfHistory = []
+const undoGolf = document.createElement('button')
+undoGolf.type = 'button'
+undoGolf.id = 'undo-golf'
+undoGolf.textContent = 'Undo'
+get('deal').before(undoGolf)
 let mode = 'eights'
 let chosen = 'clubs'
 
@@ -63,9 +69,12 @@ function drawButton(label, allowed, callback) {
 }
 
 function change(action) {
+  const previous = mode === 'golf' ? structuredClone(hands.golf) : null
   if (!action()) return
+  if (previous) golfHistory.push(previous)
   render()
-  ;(board.querySelector('button.playable, button:not(:disabled)') || get('deal')).focus({preventScroll:true})
+  const next = board.querySelector('button.playable') ?? board.querySelector('button:not(:disabled)') ?? get('deal')
+  next.focus({preventScroll:true})
 }
 
 function golfBoard(game) {
@@ -122,6 +131,8 @@ function eightsBoard(game) {
 
 function render() {
   board.replaceChildren()
+  undoGolf.hidden = mode !== 'golf'
+  undoGolf.disabled = !golfHistory.length
   for (const key of Object.keys(games)) get(key).setAttribute('aria-pressed',String(key === mode))
   get('mode-title').textContent = games[mode].title
   get('rules').textContent = games[mode].help
@@ -129,5 +140,16 @@ function render() {
 }
 
 for (const key of Object.keys(games)) get(key).addEventListener('click', () => { mode = key; render() })
-get('deal').addEventListener('click', () => { hands[mode] = games[mode].create(); render() })
+undoGolf.addEventListener('click', () => {
+  if (!golfHistory.length) return
+  hands.golf = golfHistory.pop()
+  render()
+  get('status').textContent = 'Previous table restored.'
+  if (undoGolf.disabled) get('deal').focus({preventScroll:true})
+})
+get('deal').addEventListener('click', () => {
+  if (mode === 'golf') golfHistory.length = 0
+  hands[mode] = games[mode].create()
+  render()
+})
 render()

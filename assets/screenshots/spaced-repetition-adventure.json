@@ -1,9 +1,10 @@
 {
   "name": "spaced-repetition-adventure",
   "kind": "runtime",
-  "capture_date": "2026-11-17T04:42:34.973004+00:00",
+  "capture_date": "2026-12-11T03:15:29.394308+00:00",
   "demo_data": true,
-  "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-  "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-  "validation_passed": true
+  "caption": "Show next due time and accept comments in browser TSV decks.",
+  "capture_method": "Headless Chrome exercising the application with demo data",
+  "validation_passed": true,
+  "source_commit": "8ebd44d17e56bc6e790e9de627076d0e80b34386"
 }

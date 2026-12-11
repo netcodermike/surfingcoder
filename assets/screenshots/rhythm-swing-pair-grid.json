@@ -1,7 +1,10 @@
 {
   "name": "rhythm-swing-pair-grid",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-12-06T02:36:40.656954+00:00",
-  "demo_data": true
+  "caption": "Choose quarter-note, offbeat and other pattern presets.",
+  "capture_date": "2026-12-11T03:11:45.463205+00:00",
+  "demo_data": true,
+  "source_commit": "d753779afdd6f18c4c6e6ae996881d8a13060505",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

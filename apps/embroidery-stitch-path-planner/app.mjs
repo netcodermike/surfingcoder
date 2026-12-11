@@ -9,11 +9,16 @@ export const example = [
 
 const distance = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
 
-export function stitchRoutes(stitches, pitch) {
+export function stitchRoutes(stitches, pitch, order = 'placement') {
   if (!Number.isFinite(pitch) || pitch < 1 || pitch > 10) throw new RangeError('Stitch pitch must be from 1 to 10 mm.');
+  if (!Array.isArray(stitches) || stitches.length > columns * rows || !['placement', 'nearest'].includes(order)) {
+    throw new RangeError('Use a valid stitch list and route order.');
+  }
   const unique = new Set();
   const grouped = Object.fromEntries(colors.map(color => [color, []]));
-  for (const [x, y, color] of stitches) {
+  for (const stitch of stitches) {
+    if (!Array.isArray(stitch) || stitch.length !== 3) throw new RangeError('Invalid stitch entry.');
+    const [x, y, color] = stitch;
     if (!Number.isInteger(x) || !Number.isInteger(y) || x < 0 || x >= columns || y < 0 || y >= rows ||
         !colors.includes(color) || unique.has(y * columns + x)) throw new RangeError('Invalid or repeated stitch cell.');
     unique.add(y * columns + x);
@@ -22,7 +27,15 @@ export function stitchRoutes(stitches, pitch) {
   return Object.fromEntries(colors.map(color => {
     const front = [], back = [];
     let previous;
-    for (const [x, y] of grouped[color]) {
+    const cells = grouped[color];
+    while (cells.length) {
+      let next = 0;
+      if (previous && order === 'nearest') {
+        for (let index = 1; index < cells.length; index++) {
+          if (distance(previous, cells[index]) < distance(previous, cells[next])) next = index;
+        }
+      }
+      const [[x, y]] = cells.splice(next, 1);
       const a = [x, y], b = [x + 1, y + 1];
       const c = [x, y + 1], d = [x + 1, y];
       front.push([a, b], [c, d]);
@@ -82,7 +95,7 @@ if (typeof document !== 'undefined') {
       }
     }
     let routes;
-    try { routes = stitchRoutes(stitches, get('pitch').valueAsNumber); }
+    try { routes = stitchRoutes(stitches, get('pitch').valueAsNumber, get('route-order').value); }
     catch (error) { get('status').textContent = error.message; get('stats').replaceChildren(); return; }
     const face = get('face').value;
     for (const color of colors) {
@@ -100,6 +113,7 @@ if (typeof document !== 'undefined') {
     }).join('');
   }
   get('face').addEventListener('input', draw);
+  get('route-order').addEventListener('input', draw);
   get('pitch').addEventListener('input', draw);
   get('example').addEventListener('click', () => { stitches = [...example]; draw(); });
   get('clear').addEventListener('click', () => { stitches = []; draw(); });

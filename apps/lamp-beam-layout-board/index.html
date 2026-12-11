@@ -116,6 +116,7 @@
         <label>Tilt from vertical <output id="tilt-value"></output><input id="tilt" type="range" min="0" max="65" step="1"></label>
         <label>Bearing <output id="bearing-value"></output><input id="bearing" type="range" min="0" max="359" step="1"></label>
         </div>
+        <label class="check"><input id="highlight-overlap" type="checkbox"> Highlight overlap</label>
         <div class="actions"><button id="reset" type="button">Reset lights</button></div>
 
       <details><summary>How it works</summary><p>Each beam is an ideal cone with a sharp edge. Tilting the cone produces an ellipse where it strikes the plane. A highly tilted cone can produce an open footprint. Area percentages use a regular sampling grid across the work surface.</p></details>

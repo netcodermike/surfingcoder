@@ -1,7 +1,10 @@
 {
   "name": "photo-tone-lab",
   "kind": "runtime",
-  "caption": "Actual Electron app showing sample landscape with an original and edited split, RGB histogram, and tone controls.",
-  "capture_date": "2026-11-12T01:28:16.947441+00:00",
-  "demo_data": true
+  "caption": "Adjust the fraction of the before view.",
+  "capture_date": "2026-12-11T03:11:48.811684+00:00",
+  "demo_data": true,
+  "source_commit": "81ef9a7b2728a58708e1b709630f95ef189139c5",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

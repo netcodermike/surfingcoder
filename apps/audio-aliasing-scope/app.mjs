@@ -1,5 +1,11 @@
 export function foldedFrequency(tone, rate) {
-  return tone - rate * Math.round(tone / rate);
+  if (!Number.isFinite(tone) || !Number.isFinite(rate) || rate <= 0) {
+    throw new RangeError('Use a finite tone and positive sample rate.');
+  }
+  const remainder = tone % rate;
+  if (remainder >= rate / 2 && remainder > 0) return remainder - rate;
+  if (remainder < -rate / 2) return remainder + rate;
+  return remainder || 0;
 }
 
 if (typeof document !== 'undefined') {
@@ -7,7 +13,10 @@ if (typeof document !== 'undefined') {
   const tone = document.querySelector('#tone');
   const rate = document.querySelector('#rate');
   const listen = document.querySelector('#listen');
+  const original = document.querySelector('#listen-original');
+  const audioStatus = document.querySelector('#audio-status');
   let audio;
+  let playing = false;
 
   function render() {
     const frequency = Number(tone.value), samplesPerSecond = Number(rate.value);
@@ -48,26 +57,43 @@ if (typeof document !== 'undefined') {
     document.querySelector('#rate-value').textContent = `${samplesPerSecond} Hz`;
     document.querySelector('#reading').textContent = `Apparent tone ${Math.abs(alias)} Hz · Nyquist limit ${samplesPerSecond / 2} Hz`;
     document.querySelector('#trace-key').textContent = 'Purple · input tone   |   Mint · reconstruction   |   Gold · samples';
-    listen.disabled = !alias || !window.AudioContext;
+    listen.disabled = playing || !alias || !window.AudioContext;
+    original.disabled = playing || !window.AudioContext;
     listen.title = alias ? '' : 'Zero-frequency reconstruction has no audible pitch';
   }
 
-  listen.addEventListener('click', async () => {
-    audio ??= new AudioContext();
-    await audio.resume();
-    const frequency = Math.abs(foldedFrequency(Number(tone.value), Number(rate.value)));
-    if (!frequency) return;
-    const oscillator = audio.createOscillator();
-    const envelope = audio.createGain();
-    const now = audio.currentTime;
-    oscillator.frequency.value = frequency;
-    envelope.gain.setValueAtTime(0, now);
-    envelope.gain.linearRampToValueAtTime(.1, now + .03);
-    envelope.gain.linearRampToValueAtTime(0, now + .45);
-    oscillator.connect(envelope).connect(audio.destination);
-    oscillator.start(now);
-    oscillator.stop(now + .46);
-  });
+  async function audition(mode) {
+    const frequency = mode === 'Source' ? Number(tone.value) :
+      Math.abs(foldedFrequency(Number(tone.value), Number(rate.value)));
+    if (!frequency || playing) return;
+    playing = true;
+    render();
+    try {
+      audio ??= new AudioContext();
+      await audio.resume();
+      const oscillator = audio.createOscillator(), envelope = audio.createGain(), now = audio.currentTime;
+      oscillator.frequency.value = frequency;
+      envelope.gain.setValueAtTime(0, now);
+      envelope.gain.linearRampToValueAtTime(.1, now + .03);
+      envelope.gain.linearRampToValueAtTime(0, now + .45);
+      oscillator.connect(envelope).connect(audio.destination);
+      oscillator.onended = () => {
+        oscillator.disconnect(); envelope.disconnect();
+        playing = false;
+        audioStatus.textContent = '';
+        render();
+      };
+      oscillator.start(now);
+      oscillator.stop(now + .46);
+      audioStatus.textContent = mode + ' tone · ' + frequency + ' Hz';
+    } catch {
+      playing = false;
+      audioStatus.textContent = 'Audio could not start.';
+      render();
+    }
+  }
+  listen.addEventListener('click', () => audition('Reconstructed'));
+  original.addEventListener('click', () => audition('Source'));
   document.querySelector('#settings').addEventListener('input', render);
   render();
 }

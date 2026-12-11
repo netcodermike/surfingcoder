@@ -1,7 +1,10 @@
 {
   "name": "lamp-beam-layout-board",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-11-30T07:38:08.725074+00:00",
-  "demo_data": true
+  "caption": "Highlight beam overlap and report the unlit area.",
+  "capture_date": "2026-12-11T03:11:45.807350+00:00",
+  "demo_data": true,
+  "source_commit": "c8797d59b5be705d24db4d2dd59ad3ae217b895f",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

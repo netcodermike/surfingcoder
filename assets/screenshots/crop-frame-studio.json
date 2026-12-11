@@ -1,7 +1,10 @@
 {
   "name": "crop-frame-studio",
   "kind": "runtime",
-  "caption": "Actual Electron app showing sample landscape with a square crop, warm border, and thirds guides.",
-  "capture_date": "2026-11-12T01:28:16.900192+00:00",
-  "demo_data": true
+  "caption": "Show or hide centering guides and center a crop.",
+  "capture_date": "2026-12-11T03:11:49.250355+00:00",
+  "demo_data": true,
+  "source_commit": "b75ad81e0cbcc153b2a39a99b7aefcbea2068255",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

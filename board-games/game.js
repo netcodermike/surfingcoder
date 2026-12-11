@@ -27,6 +27,13 @@ const games = {
 const sessions = new Map()
 let active, selected = null, last = [], legal = [], timer, ticket = 0, awaitingPromotion
 let moveNotice = ''
+const historyPanel = document.createElement('details')
+historyPanel.id = 'move-history'
+const historySummary = document.createElement('summary')
+const historyList = document.createElement('ol')
+historyList.reversed = true
+historyPanel.append(historySummary, historyList)
+get('score').after(historyPanel)
 const checkersCoordinate = id => 'abcdefgh'[id % 8] + (8 - Math.floor(id / 8))
 
 function cancelTurn() {
@@ -52,7 +59,7 @@ function gameId() {
 function reset(opponent) {
   cancelTurn()
   moveNotice = ''
-  sessions.set(active,{state:games[active].create(),opponent,last:[]})
+  sessions.set(active,{state:games[active].create(),opponent,last:[],history:[]})
   selected = null
   last = []
   render()
@@ -63,7 +70,7 @@ function selectGame() {
   cancelTurn()
   moveNotice = ''
   active = next
-  if (!sessions.has(active)) sessions.set(active,{state:games[active].create(),opponent:'computer',last:[]})
+  if (!sessions.has(active)) sessions.set(active,{state:games[active].create(),opponent:'computer',last:[],history:[]})
   selected = session().state.forced ?? null
   last = session().last
   get('opponent').value = session().opponent
@@ -78,8 +85,17 @@ function selectGame() {
 function apply(move, focus = move?.to) {
   moveNotice = ''
   const current = session(), rules = games[active]
+  const player = colors[current.state.turn]
   current.state = rules.play(current.state,move)
   current.last = last = move?.path ?? [move?.from,move?.to].filter(id => id !== undefined)
+  let action = 'Pass'
+  if (move) {
+    if (active === 'chess') action = current.state.notation
+    else if (active === 'four-in-a-row') action = 'Column '+(move.col+1)
+    else if (active === 'chinese-checkers') action = last.map(id => 'Hole '+(id+1)).join(' → ')
+    else action = last.map(checkersCoordinate).join(' → ')
+  }
+  current.history.push(player+' · '+action)
   selected = current.state.forced ?? null
   render(focus)
 }
@@ -103,12 +119,18 @@ function cellLabel(id, piece, state, cols, rows) {
   let occupant = 'empty'
   if (piece) {
     const side = active === 'chess' ? (piece.color === 'w' ? 1 : -1) : Math.sign(piece)
-    occupant = colors[side]+' '+(active === 'chess' ? chessNames[piece.type] : Math.abs(piece) === 2 ? 'king' : 'piece')
+    const kind = active === 'chess' ? chessNames[piece.type]
+      : active === 'checkers' ? Math.abs(piece) === 2 ? 'king' : 'piece'
+      : active === 'chinese-checkers' ? 'marble' : 'disc'
+    occupant = colors[side]+' '+kind
   }
   const choice = !state.result && !isComputer() && legal.some(move =>
     active === 'four-in-a-row' ? move.col === id % cols : move.to === id && move.from === (selected ?? undefined))
   const required = active === 'checkers' && !isComputer() && legal.some(move => move.from === id && move.capture !== undefined)
-  return coordinate+', '+occupant+(choice ? ', legal destination' : '')+(required ? ', required capture piece' : '')
+  const landing = active === 'four-in-a-row' && legal.some(move => move.to === id)
+  const description = choice ? landing ? ', drop lands here'
+    : active === 'four-in-a-row' ? ', drop in this column' : ', legal destination' : ''
+  return coordinate+', '+occupant+description+(required ? ', required capture piece' : '')
 }
 
 function addStar() {
@@ -230,6 +252,14 @@ function render(focus) {
     counts = (active === 'othello' ? 'Discs' : 'Pieces left')+' · '+remaining(1)+' : '+remaining(-1)
   } else if (state.notation) counts = 'Last move · '+state.notation
   get('score').textContent = counts
+  const recorded = session().history
+  historySummary.textContent = 'Move history · '+recorded.length
+  historyPanel.hidden = !recorded.length
+  historyList.replaceChildren(...recorded.slice().reverse().map(text => {
+    const item = document.createElement('li')
+    item.textContent = text
+    return item
+  }))
   if (focus != null) board.querySelector('[data-cell="'+focus+'"]')?.focus({preventScroll:true})
   queueTurn()
 }

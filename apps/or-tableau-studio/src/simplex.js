@@ -43,7 +43,13 @@ export function solve(input,{limit=1000,trace=true}={}) {
       const col=obj.findIndex((v,j)=>j<cols.length&&v < -EPS);
       if(col<0){snapshot('No improving reduced costs remain in this phase.');return 'optimal';}
       let row=-1, ratio=Infinity;
-      table.forEach((r,i)=>{if(r[col]>EPS){const t=Math.max(0,r.at(-1))/r[col];if(t<ratio-EPS||(Math.abs(t-ratio)<=EPS&&(row<0||basis[i]<basis[row]))){row=i;ratio=t;}}});
+      table.forEach((r,i)=>{
+        if(r[col]<=EPS)return;
+        const t=Math.max(0,r.at(-1))/r[col];
+        // An absolute epsilon can swap genuinely different small ratios and violate feasibility.
+        const tied=row>=0&&Math.abs(t-ratio)<=8*Number.EPSILON*Math.max(t,ratio);
+        if(row<0||(!tied&&t<ratio)||(tied&&basis[i]<basis[row])){row=i;ratio=t;}
+      });
       if(row<0){snapshot('An improving column has no positive pivot entry: unbounded direction.');return 'unbounded';}
       if(pivots>=limit){snapshot('Iteration limit reached.');return 'iteration_limit';}
       const next={row,col,ratio,entering:cols[col].name,leaving:cols[basis[row]].name,ratios:table.map(r=>r[col]>EPS?Math.max(0,r.at(-1))/r[col]:null)};
@@ -54,7 +60,7 @@ export function solve(input,{limit=1000,trace=true}={}) {
   if(artificial.size) {
     objective(cols.map((_,i)=>artificial.has(i)?-1:0));
     const status=run();if(status!=='optimal')return {status:status==='unbounded'?'numerical_issue':status,history};
-    if(obj.at(-1)<-1e-7)return {status:'infeasible',history,phaseOneResidual:-obj.at(-1)};
+    if(obj.at(-1)<-EPS)return {status:'infeasible',history,phaseOneResidual:-obj.at(-1)};
     // Pivot zero artificial basics out, or discard an equation redundant in the remaining columns.
     for(let i=table.length-1;i>=0;i--)if(artificial.has(basis[i])) {
       const j=table[i].findIndex((v,j)=>j<cols.length&&!artificial.has(j)&&Math.abs(v)>EPS);
@@ -85,4 +91,19 @@ export function solve(input,{limit=1000,trace=true}={}) {
     return {name:r.name??'Constraint '+(j+1),low:r.b+range[0],high:r.b+range[1]};
   });
   return {status,value,x,names,history,pivots,residuals,sensitivity,rhsRanges,dual};
+}
+
+export function rhsScenario(model, baseline, index, rhs) {
+  if (baseline.status!=='optimal' || !Number.isInteger(index) || !model.constraints[index]) {
+    throw new RangeError('Choose a constraint from an optimal model.');
+  }
+  if (!Number.isFinite(rhs) || Math.abs(rhs)>1e8) throw new RangeError('Use a finite RHS from −100 million to 100 million.');
+  const alternative=copy(model);
+  const previous=alternative.constraints[index].b;
+  alternative.constraints[index].b=rhs;
+  const result=solve(alternative,{trace:false});
+  if (result.status!=='optimal') return {status:result.status,objective:null,change:null,estimate:null};
+  const {low,high}=baseline.rhsRanges[index];
+  const estimate=rhs>=low&&rhs<=high?baseline.dual[index]*(rhs-previous):null;
+  return {status:result.status,objective:result.value,change:result.value-baseline.value,estimate};
 }

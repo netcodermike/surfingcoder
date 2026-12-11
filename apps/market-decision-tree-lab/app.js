@@ -31,6 +31,7 @@ const sampleData=(()=>{
 const sampleCsv=()=>[sourceColumns.join(','),...sampleData.map(row=>sourceColumns.map(k=>row[k]).join(','))].join('\n');
 
 export function parseCsv(text){
+ text=text.replace(/^\uFEFF/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false;
  function push(){row.push(field);field='';closed=false;}
  function line(){push();if(row.some(x=>x.trim()))rows.push(row);row=[];}
@@ -55,7 +56,7 @@ export function parseCsv(text){
    return Object.fromEntries(columns.map((k,j)=>[k,values[j].trim()]));
  });
 }
-function normalize(raw){
+export function normalize(raw){
  const data=[],issues=[];
  raw.forEach((r,i)=>{
    const state=r.state.toUpperCase(), division=states.get(state);
@@ -73,18 +74,31 @@ function normalize(raw){
 function upload(parent,state,redraw){
  const row=element('div',null,parent,'answer'), label=element('label','Upload CSV',row);
  const input=element('input',null,label);input.type='file';input.accept='.csv,text/csv';
- const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent);
+ const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent,'import-source');
+ const errorNote=element('p','',parent,'import-error');
+ errorNote.setAttribute('role','status');
  input.onchange=async()=>{
+   const file=input.files[0];
+   if(!file)return;
+   const revision=(state.importRevision??0)+1;
+   state.importRevision=revision;
    try{
-     const file=input.files[0];if(!file)return;
      if(file.size>1500000)throw new RangeError('Choose a CSV below 1.5 MB.');
-     const text=await file.text();parseCsv(text);
-     state.csv=text;state.file=file.name;redraw();
-   }catch(error){note.textContent=error.message;}
+     const data=normalize(parseCsv(await file.text()));
+     if(state.importRevision!==revision)return;
+     state.csv=data;state.file=file.name;redraw();
+   }catch(error){
+     if(state.importRevision===revision)errorNote.textContent=error.message;
+   }
  };
- element('button','Use synthetic sample',row).onclick=()=>{delete state.csv;delete state.file;redraw();};
- element('a','Download sample CSV',row).href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
- return normalize(parseCsv(state.csv??sampleCsv()));
+ element('button','Use synthetic sample',row).onclick=()=>{
+   state.importRevision=(state.importRevision??0)+1;
+   delete state.csv;delete state.file;redraw();
+ };
+ const sample=element('a','Download sample CSV',row);
+ sample.href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
+ sample.download='market-sample.csv';
+ return state.csv??(state.sample??=normalize(parseCsv(sampleCsv())));
 }
 const percent=(n,d)=>d?fmt(100*n/d)+'%':'—';
 const select=(key,label,value,options)=>({key,label,value,options,type:'select',live:true});
@@ -127,7 +141,8 @@ function partition(data,feature){
  for(const row of data){const value=row[feature];if(!groups.has(value))groups.set(value,[]);groups.get(value).push(row);}
  return groups;
 }
-function ranked(data,target,features){
+export function ranked(data,target,features){
+ if(!data.length)return [];
  const base=entropy(data.filter(r=>r[target]==='Y').length,data.length);
  return features.map(feature=>{
    const groups=partition(data,feature);
@@ -135,11 +150,14 @@ function ranked(data,target,features){
    return {feature,groups,gain:Math.max(0,base-remaining)};
  }).sort((a,b)=>b.gain-a.gain);
 }
-function tree(data,target,features,depth,min){
+export function canSplit(candidate,min){
+ return candidate.gain>1e-10&&candidate.groups.size>1&&[...candidate.groups.values()].every(group=>group.length>=min);
+}
+export function tree(data,target,features,depth,min){
  const positive=data.filter(r=>r[target]==='Y').length;
- const node={n:data.length,positive,label:positive*2>=data.length?'Y':'N'};
+ const node={n:data.length,positive,label:data.length?(positive*2>=data.length?'Y':'N'):null};
  if(!depth||!features.length||positive===0||positive===data.length||data.length<2*min)return node;
- const winner=ranked(data,target,features).find(x=>x.gain>1e-10&&[...x.groups.values()].every(g=>g.length>=min));
+ const winner=ranked(data,target,features).find(candidate=>canSplit(candidate,min));
  if(winner){
    node.feature=winner.feature;node.gain=winner.gain;
    node.children=[...winner.groups].sort(([a],[b])=>a.localeCompare(b)).map(([value,group])=>({value,node:tree(group,target,features.filter(k=>k!==winner.feature),depth-1,min)}));
@@ -165,9 +183,24 @@ export const app={
    const features=['Division',...fields.filter(k=>k!==target)];
    const model=tree(data,target,features,depth,min);
    badge(p,data.length+' training records · Target '+target+' · '+(all.length-data.length)+' unknown targets excluded');
-   if(!data.length)return;
+   if(!data.length){
+     element('p','No known targets are available to train a tree.',p);
+     return;
+   }
    element('h2','Candidate root splits',p);
-   table(p,['Feature','Information gain (bits)','Groups'],ranked(data,target,features).map(r=>[r.feature,fmt(r.gain),r.groups.size]));
+   const candidates=ranked(data,target,features);
+   const bars=element('div',null,p,'bar-list tree-gains');
+   const largest=candidates[0]?.gain||1;
+   for(const candidate of candidates){
+     const selected=candidate.feature===model.feature;
+     const allowed=canSplit(candidate,min);
+     const status=selected?'Used at root':allowed?'Eligible':candidate.gain<=1e-10?'No gain':'Small child';
+     const bar=element('div',candidate.feature+' · '+fmt(candidate.gain)+' bits · '+status,bars,'bar');
+     bar.style.setProperty('--size',candidate.gain/largest*100+'%');
+     bar.style.setProperty('--swatch',selected?colors[0]:allowed?colors[1]:'#a2a8b2');
+   }
+   table(p,['Feature','Information gain (bits)','Groups','Smallest group'],candidates.map(candidate=>
+     [candidate.feature,fmt(candidate.gain),candidate.groups.size,Math.min(...[...candidate.groups.values()].map(group=>group.length))]));
    element('h2','Decision paths',p);
    table(p,['Path','Records','Positive share','Split or leaf prediction'],treeRows(model));
   }

@@ -1,5 +1,9 @@
 export function grid(tempo, swing, beats) {
   const length = 60/tempo;
+  if (!Number.isFinite(tempo) || tempo <= 0 || !Number.isFinite(swing) || swing < 50 || swing > 75 ||
+      !Number.isInteger(beats) || beats < 1 || beats > 128 || !Number.isFinite(length * beats)) {
+    throw new RangeError('Use a positive finite tempo, 50–75% swing, and 1–128 beats.');
+  }
   return Array.from({length:beats*2}, (_,i) => (Math.floor(i/2) + (i%2 ? swing/100 : 0))*length);
 }
 
@@ -45,18 +49,25 @@ if (typeof document !== 'undefined') {
       const tempo = +by('tempo').value, swing = +by('swing').value;
       const start = audio.currentTime + .05;
       const section = 8*60/tempo;
-      [swing,50].forEach((amount, part) => grid(tempo,amount,8).forEach((offset,i) => {
+      const mode = by('playback-mode').value;
+      const parts = mode === 'straight' ? [50] : mode === 'swung' ? [swing] : [50, swing];
+      by('playback-status').textContent = mode === 'compare' ? 'Playing straight, then swung.' : 'Playing ' + mode + '.';
+      parts.forEach((amount, part) => grid(tempo,amount,8).forEach((offset,i) => {
         const when = start + part*section + offset;
         const click = audio.createOscillator(), gain = audio.createGain();
         click.frequency.value = i%8===0 ? 1050 : i%2 ? 590 : 810;
         gain.gain.setValueAtTime(i%2 ? .07 : .12, when);
         gain.gain.exponentialRampToValueAtTime(.001,when+.055);
         click.connect(gain).connect(audio.destination);
+        click.onended = () => { click.disconnect(); gain.disconnect(); };
         click.start(when); click.stop(when+.06);
       }));
-      setTimeout(() => { playback = false; button.disabled = false; }, 1000*(2*section+.13));
+      setTimeout(() => {
+        playback = false; button.disabled = false;
+        by('playback-status').textContent = '';
+      }, 1000*(parts.length*section+.13));
     } catch (error) {
-      by('reading').textContent = 'Could not start audio: ' + error.message;
+      by('playback-status').textContent = 'Could not start audio: ' + error.message;
       playback = false;
       button.disabled = false;
     }

@@ -1,5 +1,21 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<script src="/site-theme.js?v=a59f6f0e32de"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tabletop Map Workshop</title><style>body{background:#142336;color:#f1f4ee;font:17px system-ui;max-width:1100px;margin:30px auto;padding:20px}h1{font-size:42px}button,input,select,textarea{font:inherit;padding:9px;margin:5px;border-radius:5px}button{background:#9fe0bc;cursor:pointer;border:0}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #496076;text-align:left}canvas{background:white;max-width:100%;touch-action:none}textarea{width:90%;min-height:110px}#status{min-height:24px}a{color:#9fe0bc}@media print{body{background:white;color:black}button,input,select{display:none}}</style><link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
+<script src="/site-theme.js?v=a59f6f0e32de"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tabletop Map Workshop</title><style>
+* { box-sizing: border-box; }
+    body { background: #142336; color: #f1f4ee; font: 16px system-ui; max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    h1 { font-size: clamp(24px,6vw,42px); margin: 0 0 12px; }
+    .tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: 10px 0; }
+    .tools label { min-width: 0; max-width: 100%; }
+    label[hidden] { display: none; }
+    input, select, button { min-width: 0; max-width: 100%; font: inherit; padding: 7px; border-radius: 5px; }
+    input[type=file] { width: min(230px,100%); }
+    #token-label { width: min(160px,100%); }
+    button { background: #9fe0bc; color: #142336; cursor: pointer; border: 0; }
+    button:disabled { opacity: .55; cursor: default; }
+    canvas { display: block; background: white; width: 100%; height: auto; touch-action: none; cursor: crosshair; border-radius: 8px; }
+    #status { color: #c5d9e7; min-height: 24px; }
+    :focus-visible { outline: 2px solid #ffcd96; outline-offset: 3px; }
+    @media(max-width:480px) { body { margin: 12px auto; padding: 0 12px; } }
+</style><link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/surfingcoder-favicon.png?v=20261118-clear">
 <link rel="stylesheet" href="/app-themes.css?v=f29445a49e78">
 </head><body data-layout="tabletop-map-workshop">
@@ -88,8 +104,170 @@
 <script defer src="/navigation.js?v=07e2a726d1de"></script>
 <script defer src="/surf-cams.js?v=fb479f63e9da"></script>
 <!-- SITE NAVIGATION END -->
-<h1>Tabletop Map Workshop</h1><label>Terrain <select id="brush"><option value="0">Grass</option><option value="1">Wall</option><option value="2">Water</option><option value="3">Floor</option></select></label><select id="tool"><option>Paint</option><option>Flood fill</option><option>Token</option><option>Remove token</option></select><button id="undo">Undo</button><button id="save">Save browser</button><button id="export">Export JSON</button><input id="import" type="file" accept=".json"><button id="png">Export PNG</button><canvas id="map" width="1200" height="800" aria-label="Editable tile map"></canvas><p id="status" role="status"></p><script type="module">
-import{fresh,fill,validate}from'./core.js';const el=id=>document.getElementById(id),canvas=el('map'),c=canvas.getContext('2d');let map=fresh(),history=[],painting=false;try{map=validate(JSON.parse(localStorage.getItem('tabletop-map')||JSON.stringify(map)));}catch(e){el('status').textContent=e.message;}function draw(){const colors=['#87b97c','#5b6473','#79b6d2','#d8c5a5'];for(let y=0;y<20;y++)for(let x=0;x<30;x++){c.fillStyle=colors[map.tiles[y][x]];c.fillRect(x*40,y*40,40,40);c.strokeStyle='#ffffff55';c.strokeRect(x*40,y*40,40,40);}c.font='14px sans-serif';for(const t of map.tokens){c.fillStyle='#b33d58';c.beginPath();c.arc(t.x*40+20,t.y*40+20,15,0,Math.PI*2);c.fill();c.fillStyle='black';c.fillText(t.label,t.x*40+2,t.y*40+38);}}function remember(){history.push(structuredClone(map));if(history.length>30)history.shift();}function edit(e,first){const r=canvas.getBoundingClientRect(),x=Math.max(0,Math.min(29,Math.floor((e.clientX-r.left)/r.width*30))),y=Math.max(0,Math.min(19,Math.floor((e.clientY-r.top)/r.height*20))),tool=el('tool').value;if(tool==='Paint')map.tiles[y][x]=+el('brush').value;else if(first&&tool==='Flood fill')map=fill(map,x,y,+el('brush').value);else if(first&&tool==='Token'){const label=prompt('Token label (max 20 characters)');if(label!==null&&map.tokens.length<100)map.tokens.push({x,y,label:label.slice(0,20)});}else if(first&&tool==='Remove token')map.tokens=map.tokens.filter(t=>t.x!==x||t.y!==y);draw();}canvas.onpointerdown=e=>{remember();painting=true;canvas.setPointerCapture(e.pointerId);edit(e,true);};canvas.onpointermove=e=>{if(painting&&el('tool').value==='Paint')edit(e,false);};canvas.onpointerup=canvas.onpointercancel=()=>painting=false;el('undo').onclick=()=>{if(history.length){map=history.pop();draw();}};el('save').onclick=()=>{try{localStorage.setItem('tabletop-map',JSON.stringify(map));el('status').textContent='Saved locally.';}catch(e){el('status').textContent=e.message;}};function download(name,blob){const u=URL.createObjectURL(blob),a=document.createElement('a');a.href=u;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(u),1000);}el('export').onclick=()=>download('map.json',new Blob([JSON.stringify(map,null,2)],{type:'application/json'}));el('import').onchange=async()=>{try{const f=el('import').files[0];if(f.size>1000000)throw Error('Import limit 1 MiB');const next=validate(JSON.parse(await f.text()));remember();map=next;draw();}catch(e){el('status').textContent=e.message;}};el('png').onclick=()=>canvas.toBlob(b=>{if(b)download('map.png',b);});draw();
+<main>
+  <h1>Tabletop Map Workshop</h1>
+  <div class="tools">
+    <label>Terrain <select id="brush"><option value="0">Grass</option><option value="1">Wall</option><option value="2">Water</option><option value="3">Floor</option></select></label>
+    <label>Tool <select id="tool"><option>Paint</option><option>Flood fill</option><option>Token</option><option>Remove token</option></select></label>
+    <label id="token-setting" hidden>Token label <input id="token-label" maxlength="20" value="Token"></label>
+    <button id="undo">Undo</button><button id="redo">Redo</button>
+    <label><input id="grid" type="checkbox" checked> Tile grid</label>
+  </div>
+  <div class="tools">
+    <button id="save">Save browser</button>
+    <button id="export">Export JSON</button><button id="png">Export PNG</button>
+    <label>Import JSON <input id="import" type="file" accept=".json,application/json"></label>
+  </div>
+  <p id="status" role="status">Choose a tool and edit the map.</p>
+  <canvas id="map" width="1200" height="800" aria-label="Editable 30 by 20 tile map"></canvas>
+</main>
+<script type="module">
+  import { fresh, fill, validate, traceTiles } from './core.js';
+  const el = id => document.getElementById(id);
+  const canvas = el('map'), context = canvas.getContext('2d');
+  const colors = ['#87b97c','#5b6473','#79b6d2','#d8c5a5'];
+  const undo = [], redo = [];
+  const report = value => { el('status').textContent = value instanceof Error ? value.message : String(value); };
+  let map = fresh(), stroke = null;
+  try {
+    const saved = localStorage.getItem('tabletop-map');
+    if (saved) map = validate(JSON.parse(saved));
+  } catch (error) { report(error); }
+
+  function draw() {
+    const grid = el('grid').checked;
+    context.strokeStyle = '#ffffff55';
+    for (let y = 0; y < 20; y++) {
+      for (let x = 0; x < 30; x++) {
+        context.fillStyle = colors[map.tiles[y][x]];
+        context.fillRect(x * 40, y * 40, 40, 40);
+        if (grid) context.strokeRect(x * 40, y * 40, 40, 40);
+      }
+    }
+    context.font = '14px sans-serif';
+    for (const { x, y, label } of map.tokens) {
+      context.fillStyle = '#b33d58';
+      context.beginPath();
+      context.arc(x * 40 + 20, y * 40 + 20, 15, 0, 2 * Math.PI);
+      context.fill();
+      const width = Math.min(1200, context.measureText(label).width + 8);
+      const left = Math.min(x * 40 + 2, 1200 - width), top = Math.min(y * 40 + 28, 784);
+      context.fillStyle = '#202739';
+      context.fillRect(left, top, width, 16);
+      context.fillStyle = '#ffffff';
+      context.fillText(label, left + 4, top + 12);
+    }
+    el('undo').disabled = undo.length === 0;
+    el('redo').disabled = redo.length === 0;
+  }
+
+  function remember(previous) {
+    undo.push(previous);
+    if (undo.length > 30) undo.shift();
+    redo.length = 0;
+  }
+
+  function change(next) {
+    remember(map);
+    map = next;
+    draw();
+  }
+
+  function cell(event) {
+    const bounds = canvas.getBoundingClientRect();
+    return [
+      Math.max(0, Math.min(29, Math.floor((event.clientX - bounds.left) * 30 / bounds.width))),
+      Math.max(0, Math.min(19, Math.floor((event.clientY - bounds.top) * 20 / bounds.height))),
+    ];
+  }
+
+  function paint(destination) {
+    for (const [x,y] of traceTiles(stroke.point, destination)) {
+      if (map.tiles[y][x] === stroke.terrain) continue;
+      map.tiles[y][x] = stroke.terrain;
+      stroke.changed = true;
+    }
+    stroke.point = destination;
+  }
+
+  function endStroke(cancel = false) {
+    if (!stroke) return;
+    if (cancel) map = stroke.original;
+    else if (stroke.changed) remember(stroke.original);
+    stroke = null;
+    draw();
+  }
+
+  canvas.onpointerdown = event => {
+    if (event.button !== 0 || stroke) return;
+    const [x, y] = cell(event), terrain = Number(el('brush').value);
+    const tool = el('tool').value;
+    if (tool === 'Paint') {
+      const original = map;
+      map = structuredClone(map);
+      stroke = { id: event.pointerId, original, terrain, point: [x, y], changed: false };
+      canvas.setPointerCapture(event.pointerId);
+      paint([x, y]);
+      draw();
+    } else if (tool === 'Flood fill' && map.tiles[y][x] !== terrain) {
+      change(fill(map, x, y, terrain));
+    } else if (tool === 'Token') {
+      if (map.tokens.length >= 100) return report('The map already has 100 tokens.');
+      const label = el('token-label').value.trim() || 'Token';
+      change({ ...map, tokens: [...map.tokens, { x, y, label }] });
+    } else if (tool === 'Remove token') {
+      const tokens = map.tokens.filter(token => token.x !== x || token.y !== y);
+      if (tokens.length !== map.tokens.length) change({ ...map, tokens });
+    }
+  };
+  canvas.onpointermove = event => {
+    if (stroke?.id !== event.pointerId) return;
+    paint(cell(event));
+    draw();
+  };
+  canvas.onpointerup = event => {
+    if (stroke?.id !== event.pointerId) return;
+    paint(cell(event));
+    endStroke();
+  };
+  canvas.onpointercancel = canvas.onlostpointercapture = event => {
+    if (stroke?.id === event.pointerId) endStroke(true);
+  };
+  el('tool').onchange = () => { endStroke(true); el('token-setting').hidden = el('tool').value !== 'Token'; };
+  el('grid').onchange = draw;
+  el('undo').onclick = () => {
+    endStroke(true);
+    if (undo.length) { redo.push(map); map = undo.pop(); draw(); }
+  };
+  el('redo').onclick = () => {
+    endStroke(true);
+    if (redo.length) { undo.push(map); map = redo.pop(); draw(); }
+  };
+  el('save').onclick = () => {
+    try { localStorage.setItem('tabletop-map', JSON.stringify(map)); report('Saved locally.'); }
+    catch (error) { report(error); }
+  };
+  function download(name, blob) {
+    const url = URL.createObjectURL(blob), anchor = document.createElement('a');
+    anchor.href = url; anchor.download = name; anchor.click();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  el('export').onclick = () => download('map.json', new Blob([JSON.stringify(map, null, 2)], { type: 'application/json' }));
+  el('import').onchange = async event => {
+    const input = event.currentTarget, file = input.files[0];
+    if (!file) return;
+    try {
+      if (file.size > 1024 * 1024) throw Error('Import limit 1 MiB');
+      const next = validate(JSON.parse(await file.text()));
+      endStroke(true);
+      change(next);
+      report('Map imported.');
+    } catch (error) { report(error); }
+    finally { input.value = ''; }
+  };
+  el('png').onclick = () => canvas.toBlob(blob => { if (blob) download('map.png', blob); });
+  draw();
+  document.documentElement.dataset.ready = 'true';
 </script>
 <!-- SITE FOOTER START -->
 <footer class="sc-site-footer">

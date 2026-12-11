@@ -8,6 +8,16 @@ const palettes = {
 
 export function mount({ context, choice, range, button, detail }) {
   let seed = 184, particles = 950, curve = 65, palette = 'Night bloom'
+  let field = 'Ribbons'
+  function angleAt(x, y) {
+    if (field === 'Eddy') {
+      const cx = 500 + 130 * Math.sin(seed * .05), cy = 320 + 90 * Math.cos(seed * .04)
+      return Math.atan2(y - cy, x - cx) + Math.PI / 2 + (curve - 50) / 100
+    }
+    if (field === 'Tidal drift')
+      return Math.sin(y / 78 + seed * .025) * curve / 65 + Math.cos(x / 185) * .35
+    return Math.sin(x / 160 + y / 200) * curve / 20 + Math.cos(y / 97 - x / 270) * 1.6 + seed * .034
+  }
   function draw() {
     const rand = random(seed)
     const backdrop = context.createLinearGradient(0,0,1000,640)
@@ -24,18 +34,19 @@ export function mount({ context, choice, range, button, detail }) {
       context.beginPath()
       context.moveTo(x,y)
       for (let j = 0; j < steps; j++) {
-        const angle = Math.sin(x / 160 + y / 200) * curve / 20 + Math.cos(y / 97 - x / 270) * 1.6 + seed * .034
+        const angle = angleAt(x, y)
         x += Math.cos(angle) * 3.5
         y += Math.sin(angle) * 3.5
         context.lineTo(x,y)
       }
       context.stroke()
     }
-    detail(`Seed ${seed} · ${particles} paths`)
+    detail(`Seed ${seed} · ${particles} paths · ${field}`)
   }
   const seeds = range('Seed',1,999,seed,value => { seed = value; draw() })
   range('Path count',150,1600,particles,value => { particles = value; draw() }, 50)
   range('Curvature',0,100,curve,value => { curve = value; draw() })
+  const fields = choice('Flow pattern',['Ribbons','Eddy','Tidal drift'],field,value => { field = value; draw() })
   choice('Palette',Object.keys(palettes),palette,value => { palette = value; draw() })
   button('Next seed', () => {
     seeds.value = seed % 999 + 1
@@ -45,5 +56,7 @@ export function mount({ context, choice, range, button, detail }) {
   return ({ update, assert }) => {
     update(seeds, 435)
     assert(seed === 435, 'Seed was not updated')
+    update(fields, 'Eddy')
+    assert(field === 'Eddy', 'Flow pattern was not updated')
   }
 }

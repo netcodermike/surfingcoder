@@ -13,7 +13,7 @@ function beamSource(lamp) {
     throw new RangeError('Use a finite lamp position, positive height, full angle between 0° and 180°, and tilt below 90°.');
   const half = radians(lamp.angle / 2);
   const tilt = radians(lamp.tilt);
-  const bearing = radians(lamp.bearing);
+  const bearing = radians(lamp.bearing % 360);
   return { cosHalf: Math.cos(half), sinHalf: Math.sin(half), sin: Math.sin(tilt), cos: Math.cos(tilt),
     east: Math.cos(bearing), north: Math.sin(bearing) };
 }
@@ -38,7 +38,7 @@ function beamContains(lamp, beam, x, y) {
 export function scanCoverage(lamps, columns = 90, rows = 54) {
   if (!Array.isArray(lamps) || lamps.length > 8 || !Number.isInteger(columns) || !Number.isInteger(rows) ||
       columns < 1 || rows < 1 || columns > 250 || rows > 250) throw new RangeError('Choose a supported sampling grid.');
-  const beams = lamps.map(beamSource);
+  const beams = Array.from(lamps, beamSource);
   const masks = new Uint8Array(columns * rows);
   let covered = 0;
   let overlap = 0;
@@ -133,11 +133,21 @@ function init() {
       node('circle', { cx: px(lamp.x), cy: py(lamp.y), r: 7, fill: color[index], stroke: 'var(--surface)', 'stroke-width': 2 });
       node('text', { x: px(lamp.x) + 12, y: py(lamp.y) - 9, 'font-size': 16 }, legends[index]);
     });
+    if (byId('highlight-overlap').checked) {
+      const cells = [];
+      const w = 600 / scan.columns, h = 360 / scan.rows;
+      for (const [index, mask] of scan.masks.entries()) {
+        if (!(mask & (mask - 1))) continue;
+        const x = index % scan.columns, y = Math.floor(index / scan.columns);
+        cells.push('M' + (60 + x * w) + ',' + (380 - (y + 1) * h) + 'h' + (w + .1) + 'v' + (h + .1) + 'h-' + (w + .1) + 'Z');
+      }
+      node('path', { class: 'overlap-overlay', d: cells.join(''), fill: 'var(--gold)', 'fill-opacity': .53 }, undefined, shapes);
+    }
     node('rect', { x: 60, y: 20, width: 600, height: 360, rx: 8, fill: 'none', class: 'outline' });
     const stats = byId('stats');
     stats.replaceChildren();
     for (const [label, value] of [['Surface', '21.6 m²'], ['Any beam', (scan.covered * 100).toFixed(1) + '%'],
-      ['Beam overlap', (scan.overlap * 100).toFixed(1) + '%']]) {
+      ['Beam overlap', (scan.overlap * 100).toFixed(1) + '%'], ['Unlit', ((1 - scan.covered) * 100).toFixed(1) + '%']]) {
       const entry = document.createElement('div');
       const term = document.createElement('dt');
       const detail = document.createElement('dd');
@@ -153,6 +163,7 @@ function init() {
   }
 
   byId('lamp').addEventListener('change', () => { updateValues(); draw(); });
+  byId('highlight-overlap').addEventListener('change', draw);
   for (const key of options) {
     byId(key).addEventListener('input', event => {
       lamps[Number(byId('lamp').value)][key] = event.target.valueAsNumber;

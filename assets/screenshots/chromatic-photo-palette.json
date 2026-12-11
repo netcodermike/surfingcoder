@@ -1,7 +1,10 @@
 {
   "name": "chromatic-photo-palette",
   "kind": "runtime",
-  "caption": "Actual Electron app showing illustrated landscape and six extracted color swatches.",
-  "capture_date": "2026-11-12T01:28:16.898446+00:00",
-  "demo_data": true
+  "caption": "Report each swatch’s share of sampled pixels.",
+  "capture_date": "2026-12-11T03:11:49.570690+00:00",
+  "demo_data": true,
+  "source_commit": "b5d957e6ce8483d0b72cbbd23ee887b20621c745",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

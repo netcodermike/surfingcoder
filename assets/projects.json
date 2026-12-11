@@ -2224,11 +2224,12 @@
     "capture": {
       "name": "or-tableau-studio",
       "kind": "runtime",
-      "caption": "Actual OR Tableau Studio interface showing the academic farm-management example, recomputed with the stated $30,000 existing-cow value.",
-      "capture_date": "2026-11-09",
-      "capture_method": "Local browser screenshot after solver and UI checks",
+      "caption": "Compare exact and shadow-price estimates for a right-hand-side change.",
+      "capture_date": "2026-12-11T03:13:36.091254+00:00",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "demo_data": true,
-      "validation_passed": true
+      "validation_passed": true,
+      "source_commit": "06885a2b45ead3fac61d47b36abc8ee317f10d75"
     },
     "ci": "https://github.com/netcodermike/or-tableau-studio/actions",
     "applicationUrl": "/apps/or-tableau-studio/",
@@ -2432,9 +2433,12 @@
     "capture": {
       "name": "market-data-prep-studio",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:46.579391+00:00",
-      "demo_data": true
+      "caption": "Export cleaned CSV and visualize known offer status.",
+      "capture_date": "2026-12-11T03:09:27.177305+00:00",
+      "demo_data": true,
+      "source_commit": "f14283ab2e9d21a4cebf6cd5a0992dce9e11bfda",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "applicationUrl": "/apps/market-data-prep-studio/",
     "ci": "https://github.com/netcodermike/market-data-prep-studio/actions/workflows/verify.yml"
@@ -2507,9 +2511,12 @@
     "capture": {
       "name": "market-basket-rule-explorer",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:47.100795+00:00",
-      "demo_data": true
+      "caption": "Filter consequents and compare rules with counts and ranking bars.",
+      "capture_date": "2026-12-11T03:09:27.694206+00:00",
+      "demo_data": true,
+      "source_commit": "2333edb7630e5a96a8d35115cd1800daa8279a4e",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "applicationUrl": "/apps/market-basket-rule-explorer/",
     "ci": "https://github.com/netcodermike/market-basket-rule-explorer/actions/workflows/verify.yml"
@@ -2530,9 +2537,12 @@
     "capture": {
       "name": "market-decision-tree-lab",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:47.267267+00:00",
-      "demo_data": true
+      "caption": "Visualize root split gains and insufficient samples.",
+      "capture_date": "2026-12-11T03:09:28.147367+00:00",
+      "demo_data": true,
+      "source_commit": "60ccee8878f55b920a9db828ec39e60aa36b055c",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "applicationUrl": "/apps/market-decision-tree-lab/",
     "ci": "https://github.com/netcodermike/market-decision-tree-lab/actions/workflows/verify.yml"
@@ -3992,17 +4002,17 @@
     "image": "assets/screenshots/color-accessibility-studio.webp",
     "capture": {
       "name": "color-accessibility-studio",
-      "capture_date": "2026-11-06T12:33:35.711627+00:00",
+      "capture_date": "2026-12-11T03:13:36.399384+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "2cafc185bac7720d67dd1768ee0f49ece72af79e",
+      "source_commit": "d3c5789bba3a403b93666a0962d1894cf05f1bfa",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner"
+      "caption": "Suggest a passing foreground tint or shade and show luminance meters.",
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/color-accessibility-studio/actions",
     "applicationUrl": "/apps/color-accessibility-studio/"
@@ -5351,9 +5361,12 @@
     "capture": {
       "name": "interpretive-panel-draft",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-27T03:46:39.792342+00:00",
-      "demo_data": true
+      "caption": "Set a reading pace and track word-budget progress and section counts.",
+      "capture_date": "2026-12-11T03:13:36.694956+00:00",
+      "demo_data": true,
+      "source_commit": "1b80570526b9c6df8b723d6520728beecfd810b9",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/interpretive-panel-draft/actions/workflows/verify.yml",
     "applicationUrl": "/apps/interpretive-panel-draft/"
@@ -6030,9 +6043,12 @@
     "capture": {
       "name": "flow-field-atelier",
       "kind": "runtime",
-      "caption": "Actual Electron app showing multicolored paths flowing through the Night bloom vector field.",
-      "capture_date": "2026-11-12T01:28:18.781810+00:00",
-      "demo_data": true
+      "caption": "Choose deterministic Ribbons, Eddy, or Tidal drift fields.",
+      "capture_date": "2026-12-11T03:11:48.180252+00:00",
+      "demo_data": true,
+      "source_commit": "027c649923ae8faf5a67aade7f2c67a0d21cba34",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/flow-field-atelier/actions/workflows/verify.yml",
     "applicationUrl": "/apps/flow-field-atelier/"
@@ -6053,9 +6069,12 @@
     "capture": {
       "name": "photo-tone-lab",
       "kind": "runtime",
-      "caption": "Actual Electron app showing sample landscape with an original and edited split, RGB histogram, and tone controls.",
-      "capture_date": "2026-11-12T01:28:16.947441+00:00",
-      "demo_data": true
+      "caption": "Adjust the fraction of the before view.",
+      "capture_date": "2026-12-11T03:11:48.811684+00:00",
+      "demo_data": true,
+      "source_commit": "81ef9a7b2728a58708e1b709630f95ef189139c5",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/photo-tone-lab/actions/workflows/verify.yml",
     "applicationUrl": "/apps/photo-tone-lab/"
@@ -6102,9 +6121,12 @@
     "capture": {
       "name": "crop-frame-studio",
       "kind": "runtime",
-      "caption": "Actual Electron app showing sample landscape with a square crop, warm border, and thirds guides.",
-      "capture_date": "2026-11-12T01:28:16.900192+00:00",
-      "demo_data": true
+      "caption": "Show or hide centering guides and center a crop.",
+      "capture_date": "2026-12-11T03:11:49.250355+00:00",
+      "demo_data": true,
+      "source_commit": "b75ad81e0cbcc153b2a39a99b7aefcbea2068255",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/crop-frame-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/crop-frame-studio/"
@@ -6125,9 +6147,12 @@
     "capture": {
       "name": "chromatic-photo-palette",
       "kind": "runtime",
-      "caption": "Actual Electron app showing illustrated landscape and six extracted color swatches.",
-      "capture_date": "2026-11-12T01:28:16.898446+00:00",
-      "demo_data": true
+      "caption": "Report each swatch’s share of sampled pixels.",
+      "capture_date": "2026-12-11T03:11:49.570690+00:00",
+      "demo_data": true,
+      "source_commit": "b5d957e6ce8483d0b72cbbd23ee887b20621c745",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/chromatic-photo-palette/actions/workflows/verify.yml",
     "applicationUrl": "/apps/chromatic-photo-palette/"
@@ -6198,9 +6223,12 @@
     "capture": {
       "name": "tabletop-map-workshop",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:29:34.348286+00:00",
-      "demo_data": true
+      "caption": "Undo and redo whole edits, toggle the grid, and label tokens inline.",
+      "capture_date": "2026-12-11T03:14:52.897418+00:00",
+      "demo_data": true,
+      "source_commit": "7a212380a4f58117d17d20af58d1058ffa9f8503",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/tabletop-map-workshop/actions/runs/42206821206",
     "applicationUrl": "/apps/tabletop-map-workshop/"
@@ -6635,9 +6663,12 @@
     "capture": {
       "name": "embroidery-hoop-layout",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-18T14:59:19.312175+00:00",
-      "demo_data": true
+      "caption": "Offset the design and see the minimum hoop diameter.",
+      "capture_date": "2026-12-11T03:14:53.208436+00:00",
+      "demo_data": true,
+      "source_commit": "bfa9ffe95bf65d57406818bce8d2cd6c2c2d1f1d",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/embroidery-hoop-layout/actions/workflows/verify.yml",
     "applicationUrl": "/apps/embroidery-hoop-layout/"
@@ -7501,9 +7532,12 @@
     "capture": {
       "name": "lamp-beam-layout-board",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-30T07:38:08.725074+00:00",
-      "demo_data": true
+      "caption": "Highlight beam overlap and report the unlit area.",
+      "capture_date": "2026-12-11T03:11:45.807350+00:00",
+      "demo_data": true,
+      "source_commit": "c8797d59b5be705d24db4d2dd59ad3ae217b895f",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/lamp-beam-layout-board/actions/workflows/verify.yml",
     "applicationUrl": "/apps/lamp-beam-layout-board/"
@@ -7723,9 +7757,12 @@
     "capture": {
       "name": "embroidery-stitch-path-planner",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-04T02:36:39.938900+00:00",
-      "demo_data": true
+      "caption": "Compare placement order with a nearest-next-cross route.",
+      "capture_date": "2026-12-11T03:11:46.490552+00:00",
+      "demo_data": true,
+      "source_commit": "317c726cb984309b8caa2308abbe84d2d6edcfa5",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/embroidery-stitch-path-planner/actions/workflows/verify.yml",
     "applicationUrl": "/apps/embroidery-stitch-path-planner/"
@@ -7835,9 +7872,12 @@
     "capture": {
       "name": "two-color-print-registration-lab",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-05T02:36:36.180848+00:00",
-      "demo_data": true
+      "caption": "Show displacement vectors between corresponding registration marks.",
+      "capture_date": "2026-12-11T03:11:46.063257+00:00",
+      "demo_data": true,
+      "source_commit": "740e7e7d6a3ae26d7b381b58dbad0d1baaef29db",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/two-color-print-registration-lab/actions/workflows/verify.yml",
     "applicationUrl": "/apps/two-color-print-registration-lab/"
@@ -9070,9 +9110,12 @@
     "capture": {
       "name": "audio-aliasing-scope",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-18T14:59:19.672227+00:00",
-      "demo_data": true
+      "caption": "Audition both source and reconstructed pitches.",
+      "capture_date": "2026-12-11T03:11:44.500331+00:00",
+      "demo_data": true,
+      "source_commit": "25af7e3808fab7cf6c06ff7eb5571e3d433fac2d",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/audio-aliasing-scope/actions/workflows/verify.yml",
     "applicationUrl": "/apps/audio-aliasing-scope/"
@@ -9137,9 +9180,12 @@
     "capture": {
       "name": "swing-grid-listener",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-20T02:41:02.801896+00:00",
-      "demo_data": true
+      "caption": "Play straight, swung, or both.",
+      "capture_date": "2026-12-11T03:11:44.879693+00:00",
+      "demo_data": true,
+      "source_commit": "d4e16456991e7ea43803ef0cd9cd2f802fe9605a",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/swing-grid-listener/actions/workflows/verify.yml",
     "applicationUrl": "/apps/swing-grid-listener/"
@@ -9160,9 +9206,12 @@
     "capture": {
       "name": "tape-delay-feedback-lab",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-21T02:33:18.381318+00:00",
-      "demo_data": true
+      "caption": "Adjust echo level independently of feedback and mute echoes for a dry comparison.",
+      "capture_date": "2026-12-11T03:11:45.166504+00:00",
+      "demo_data": true,
+      "source_commit": "a517835b6e1446a96810ce9c10d7bc81a2249167",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/tape-delay-feedback-lab/actions/workflows/verify.yml",
     "applicationUrl": "/apps/tape-delay-feedback-lab/"
@@ -9609,9 +9658,12 @@
     "capture": {
       "name": "rhythm-swing-pair-grid",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-06T02:36:40.656954+00:00",
-      "demo_data": true
+      "caption": "Choose quarter-note, offbeat and other pattern presets.",
+      "capture_date": "2026-12-11T03:11:45.463205+00:00",
+      "demo_data": true,
+      "source_commit": "d753779afdd6f18c4c6e6ae996881d8a13060505",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/rhythm-swing-pair-grid/actions/workflows/verify.yml",
     "applicationUrl": "/apps/rhythm-swing-pair-grid/"
@@ -11261,11 +11313,12 @@
     "capture": {
       "name": "surfingcoder-board-games",
       "kind": "runtime",
-      "caption": "Chinese Checkers during a demo round on the amethyst star board.",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "caption": "Show per-game move history in the browser.",
+      "capture_date": "2026-12-11T03:12:35.651565+00:00",
       "demo_data": true,
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "bcd936ee08a6ef9b998552a4ea324e6d976d135a"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-board-games/actions/workflows/verify.yml",
     "applicationUrl": "/board-games/",
@@ -11287,11 +11340,12 @@
     "capture": {
       "name": "surfingcoder-cards",
       "kind": "runtime",
-      "caption": "Surf Solitaire with illustrated wave, fin, surfboard and sunset cards.",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "caption": "Undo Solitaire moves and stock draws.",
+      "capture_date": "2026-12-11T03:10:17.592757+00:00",
       "demo_data": true,
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "5bc7837ebb53505accc6ab7338fc87d2b282b024"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-cards/actions/workflows/verify.yml",
     "applicationUrl": "/cards/",
@@ -11337,9 +11391,12 @@
     "capture": {
       "name": "surfingcoder-slots",
       "kind": "runtime",
-      "caption": "Actual browser game showing the illustrated surf reels and paytable.",
-      "capture_date": "2026-11-12T03:22:07.861486+00:00",
-      "demo_data": true
+      "caption": "Show a five-spin net-credit history.",
+      "capture_date": "2026-12-11T03:10:17.996293+00:00",
+      "demo_data": true,
+      "source_commit": "65030c4fe48a53b5b34362b4292d15837d60dc03",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-slots/actions/workflows/verify.yml",
     "applicationUrl": "/slots/",
@@ -11468,11 +11525,12 @@
     "capture": {
       "name": "maze-forge",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T03:12:36.049475+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Undo a browser maze move and see the shortest remaining route.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "2d3fb3a9d7538976817d78fc9dbf8290347346d5"
     },
     "ci": "https://github.com/netcodermike/maze-forge/actions/runs/42198904194",
     "gameMenuLabel": "Maze Forge",
@@ -11494,11 +11552,12 @@
     "capture": {
       "name": "sudoku-studio-desktop",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T03:15:29.082819+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Show candidate digits and add undo in the browser. Add Clear entries in the desktop app.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "b60c4a519f961e98c6be266e9499bb4198814c67"
     },
     "ci": "https://github.com/netcodermike/sudoku-studio-desktop/actions/runs/42205416920",
     "gameMenuLabel": "Sudoku Studio",
@@ -11548,11 +11607,12 @@
     "capture": {
       "name": "spaced-repetition-adventure",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T03:15:29.394308+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Show next due time and accept comments in browser TSV decks.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "8ebd44d17e56bc6e790e9de627076d0e80b34386"
     },
     "ci": "https://github.com/netcodermike/spaced-repetition-adventure/actions",
     "gameMenuLabel": "Recall Quest",

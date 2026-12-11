@@ -1,4 +1,5 @@
 import { get, make, setStatus } from '../../assets/game-editions.mjs';
+import { nextDue, parseDeck } from './rules.mjs';
 
 const day = 86_400_000;
 const storageKey = 'surfingcoder-recall-quest-v1';
@@ -14,10 +15,18 @@ const equipment = ['wooden wand', 'trail boots', 'silver compass', 'runic staff'
 let progress = { xp: 0, review: {}, imported: [] };
 try {
   const saved = JSON.parse(localStorage.getItem(storageKey));
-  if (saved && Number.isFinite(saved.xp) && saved.review && Array.isArray(saved.imported)) progress = saved;
+  if (saved && Number.isSafeInteger(saved.xp) && saved.xp >= 0 && saved.review
+      && typeof saved.review === 'object' && !Array.isArray(saved.review) && Array.isArray(saved.imported)) {
+    progress = {
+      ...saved,
+      imported:saved.imported.filter(card => Array.isArray(card) && card.length === 2
+        && card.every(field => typeof field === 'string' && field.trim())),
+    };
+  }
 } catch { /* Play can continue while storage is unavailable. */ }
 
-let deck, pending, revealed, card;
+let deck, pending, revealed, card, importVersion = 0;
+const dateFormat = new Intl.DateTimeFormat(undefined, { dateStyle:'medium', timeStyle:'short' });
 const keyFor = card => JSON.stringify(card);
 const persist = () => {
   try { localStorage.setItem(storageKey, JSON.stringify(progress)); return true; } catch { return false; }
@@ -35,7 +44,9 @@ function showNext() {
   get('back').textContent = card?.[1] ?? '';
   const level = progress.xp >= 100 ? 3 : progress.xp >= 50 ? 2 : progress.xp >= 20 ? 1 : 0;
   get('progress').textContent = progress.xp + ' XP · ' + locations[level] + ' · ' + equipment[level];
-  setStatus(card ? (pending.length + 1) + ' cards due.' : 'Come back when more cards are due, or import another deck.');
+  const due = card ? null : nextDue(deck, progress.review, Date.now());
+  setStatus(card ? (pending.length + 1) + ' cards due.' : due ? 'Next review due '+dateFormat.format(due)+'.'
+    : 'Choose a deck or import a TSV file to review more cards.');
   updateControls();
 }
 
@@ -69,20 +80,21 @@ get('deck').onchange = begin;
 get('import').onchange = async event => {
   const file = event.currentTarget.files[0];
   if (!file) return;
+  event.currentTarget.value = '';
+  const request = ++importVersion;
   if (file.size > 150_000) { setStatus('Choose a TSV file under 150 KB.'); return; }
   try {
-    const lines = (await file.text()).split(/\r?\n/).filter(line => line.trim());
-    const cards = lines.map(line => line.split('\t').map(field => field.trim()));
-    if (!cards.length || cards.some(fields => fields.length !== 2 || fields.some(field => !field))) {
-      setStatus('Each line needs a question and answer separated by one tab.');
-      return;
-    }
-    progress.imported = [...new Map(cards.map(item => [keyFor(item), item])).values()];
+    const source = await file.text();
+    if (request !== importVersion) return;
+    progress.imported = parseDeck(source);
     const saved = persist();
     get('deck').value = 'custom';
     begin();
     if (!saved) setStatus('Deck imported for this session. Browser storage is unavailable.');
-  } catch { setStatus('This file could not be read.'); }
+  } catch (error) {
+    if (request !== importVersion) return;
+    setStatus(error instanceof RangeError ? error.message : 'This file could not be read.');
+  }
 };
 get('reveal').onclick = () => { revealed = true; updateControls(); };
 get('remember').onclick = () => rate(true);

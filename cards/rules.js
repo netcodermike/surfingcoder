@@ -147,6 +147,9 @@ export function drawEights(game, random = Math.random) {
   game.passes = 0
   game.drawn = true
   if (canEights(game,card)) game.message = `You drew ${describe(card)}. Play it.`
-  else computerTurn(game,random)
+  else {
+    computerTurn(game,random)
+    game.message = 'You drew ' + describe(card) + ' and could not play it. ' + game.message
+  }
   return true
 }

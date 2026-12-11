@@ -68,8 +68,10 @@ const origin = [300, 180];
 const guides = [[129, 78], [471, 78], [129, 282], [471, 282]];
 
 export function platePoint(point, x, y, rotation) {
-  if (![...point, x, y, rotation].every(Number.isFinite)) throw new RangeError('Use a finite plate transform.');
-  const cosine = Math.cos(rad(rotation)), sine = Math.sin(rad(rotation));
+  if (!Array.isArray(point) || point.length !== 2 || ![...point, x, y, rotation].every(Number.isFinite))
+    throw new RangeError('Use a finite plate point and transform.');
+  const angle = rad(rotation % 360);
+  const cosine = Math.cos(angle), sine = Math.sin(angle);
   const a = point[0] - origin[0], b = point[1] - origin[1];
   return [origin[0] + x + cosine * a - sine * b, origin[1] + y + sine * a + cosine * b];
 }
@@ -80,8 +82,9 @@ export function measureRegistration(x, y, rotation) {
     const error = Math.hypot(moved[0] - point[0], moved[1] - point[1]);
     return { point, moved, error };
   });
-  const mean = points.reduce((sum, next) => sum + next.error, 0) / points.length;
-  const rms = Math.sqrt(points.reduce((sum, next) => sum + next.error ** 2, 0) / points.length);
+  if (points.some(mark => !Number.isFinite(mark.error))) throw new RangeError('The displacement exceeds the numeric range.');
+  const mean = points.reduce((sum, next) => sum + next.error / points.length, 0);
+  const rms = Math.hypot(...points.map(mark => mark.error / Math.sqrt(points.length)));
   return { points, mean, rms, largest: Math.max(...points.map(mark => mark.error)) };
 }
 
@@ -127,6 +130,12 @@ if (typeof document !== 'undefined') {
     svg(plot, 'rect', { x: 97, y: 52, width: 406, height: 256, rx: 1, fill: 'none', stroke: '#a49191', 'stroke-dasharray': '5 4' });
     if (view !== 'two') plate(colors[0], null, showMarks);
     if (view !== 'one') plate(colors[1], 'translate(' + x + ' ' + y + ') rotate(' + rotation + ' 300 180)', showMarks);
+    if (view === 'both' && element('vectors').checked) {
+      for (const { point: [x1, y1], moved: [x2, y2] } of report.points) {
+        svg(plot, 'line', { class: 'error-vector', x1, y1, x2, y2, stroke: '#48324d', 'stroke-width': 2.4, 'stroke-dasharray': '4 2' });
+        svg(plot, 'circle', { cx: x2, cy: y2, r: 3.5, fill: '#48324d' });
+      }
+    }
     const shown = [['Cyan', colors[0], 'one'], ['Magenta', colors[1], 'two']];
     shown.forEach(([name, color, key], index) => {
       if (view !== 'both' && view !== key) return;
@@ -139,7 +148,7 @@ if (typeof document !== 'undefined') {
     element('status').textContent = report.largest < 1e-9 ? 'Both plates aligned.' : 'The offset is measured between corresponding crosshairs.';
   }
 
-  connect(render, [...ids, 'view', 'marks']);
+  connect(render, [...ids, 'view', 'marks', 'vectors']);
   element('reset').addEventListener('click', () => {
     ids.forEach(id => { element(id).value = 0; });
     render();

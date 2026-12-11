@@ -110,7 +110,7 @@
       <p id="reading" role="status"></p>
     </section>
     <section class="panel controls" aria-label="Controls">
-      <form id="settings"><label for="tempo">Tempo (BPM)<output id="tempo-value" for="tempo"></output><input id="tempo" type="range" min="45" max="180" step="1" value="100"></label><label for="swing">First eighth share (%)<output id="swing-value" for="swing"></output><input id="swing" type="range" min="50" max="75" step="1" value="62"></label><button id="listen" type="button">Play swung and straight</button><p>Hear two bars with swing, followed by two bars with straight eighths at the same tempo.</p></form>
+      <form id="settings"><label for="tempo">Tempo (BPM)<output id="tempo-value" for="tempo"></output><input id="tempo" type="range" min="45" max="180" step="1" value="100"></label><label for="swing">First eighth share (%)<output id="swing-value" for="swing"></output><input id="swing" type="range" min="50" max="75" step="1" value="62"></label><label for="playback-mode">Playback<select id="playback-mode"><option value="compare">Straight, then swung</option><option value="straight">Straight only</option><option value="swung">Swung only</option></select></label><button id="listen" type="button">Play timing</button><p id="playback-status" role="status"></p></form>
     </section>
   </div>
 </main>

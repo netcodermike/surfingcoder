@@ -13,7 +13,9 @@ export const SHELL_PAIR = 2
 export const symbol = id => SYMBOLS.find(item => item.id === id)
 
 function draw(random) {
-  let roll = random() * WEIGHT
+  const value = random()
+  if (!Number.isFinite(value) || value < 0 || value >= 1) throw new RangeError('Random values must be between zero and one')
+  let roll = value * WEIGHT
   for (const item of SYMBOLS) {
     if (roll < item.weight) return item.id
     roll -= item.weight
@@ -22,6 +24,9 @@ function draw(random) {
 }
 
 export function evaluate(reels) {
+  if (!Array.isArray(reels) || reels.length !== 3 || !Array.from(reels).every(symbol)) {
+    throw new RangeError('Use exactly three known reel symbols')
+  }
   if (reels.every(id => id === reels[0])) {
     const item = symbol(reels[0])
     return { multiplier: item.payout, match: [0, 1, 2], label: `Three ${item.name.toLowerCase()} symbols` }
@@ -36,5 +41,7 @@ export function spin(balance, stake, random = Math.random) {
   const reels = Array.from({ length: 3 }, () => draw(random))
   const outcome = evaluate(reels)
   const payout = stake * outcome.multiplier
-  return { ...outcome, reels, payout, balance: balance - stake + payout }
+  const nextBalance = balance - stake + payout
+  if (!Number.isSafeInteger(nextBalance)) return null
+  return { ...outcome, reels, payout, balance: nextBalance }
 }

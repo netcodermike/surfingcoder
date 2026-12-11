@@ -144,3 +144,7 @@ button.mirror-tile:focus-visible { outline: 3px solid #f6cf8d; outline-offset: 2
   .demo-table th, .demo-table td { padding-inline: 5px; }
   .draft-panel .preview-body { font-size: .95rem; }
 }
+
+#budget-progress{width:100%;accent-color:#a9d8c6}
+#budget-progress[data-over="true"]{accent-color:#f098b8}
+#word-breakdown{font-size:.88rem;margin:8px 0 0}

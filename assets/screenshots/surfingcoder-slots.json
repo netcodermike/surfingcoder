@@ -1,7 +1,10 @@
 {
   "name": "surfingcoder-slots",
   "kind": "runtime",
-  "caption": "Actual browser game showing the illustrated surf reels and paytable.",
-  "capture_date": "2026-11-12T03:22:07.861486+00:00",
-  "demo_data": true
+  "caption": "Show a five-spin net-credit history.",
+  "capture_date": "2026-12-11T03:10:17.996293+00:00",
+  "demo_data": true,
+  "source_commit": "65030c4fe48a53b5b34362b4292d15837d60dc03",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

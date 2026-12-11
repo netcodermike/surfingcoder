@@ -1,7 +1,9 @@
-export function echoes(delay, feedback) {
+export function echoes(delay, feedback, wet = 1) {
+  if (!Number.isFinite(delay * 13) || delay <= 0 || !Number.isFinite(feedback) || feedback < 0 || feedback > 1 ||
+      !Number.isFinite(wet) || wet < 0 || wet > 1) throw new RangeError('Use positive delay and feedback and echo level from 0 to 1.');
   const result = [];
   for (let index = 0; index < 14; index++) {
-    const gain = feedback ** index;
+    const gain = index ? wet * feedback ** index : 1;
     if (gain < .02) break;
     result.push({time:index*delay, gain});
   }
@@ -14,8 +16,9 @@ function initialize() {
   const {width,height} = canvas;
   const delay = document.getElementById('delay');
   const feedback = document.getElementById('feedback');
+  const wet = document.getElementById('wet');
   const play = document.getElementById('listen');
-  const values = () => echoes(+delay.value/1000, +feedback.value/100);
+  const values = () => echoes(+delay.value/1000, +feedback.value/100, +wet.value/100);
   function redraw() {
     const marks=values();
     ctx.fillStyle='#241a30'; ctx.fillRect(0,0,width,height);
@@ -35,6 +38,7 @@ function initialize() {
     });
     document.getElementById('delay-value').value=delay.value+' ms';
     document.getElementById('feedback-value').value=feedback.value+'%';
+    document.getElementById('wet-value').value=wet.value+'%';
     document.getElementById('reading').textContent=(marks.length-1)+' audible echoes';
   }
   let audio;
@@ -52,6 +56,7 @@ function initialize() {
         envelope.gain.setValueAtTime(gain*.24,when);
         envelope.gain.exponentialRampToValueAtTime(.001,when+.07);
         sample.connect(envelope).connect(audio.destination);
+        sample.onended = () => { sample.disconnect(); envelope.disconnect(); };
         sample.start(when);
         sample.stop(when+.08);
       }

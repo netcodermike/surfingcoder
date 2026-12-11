@@ -109,6 +109,8 @@
       <article class="draft-panel" id="draft-panel" aria-label="Interpretive panel preview">
              <h2 id="preview-title"></h2><div class="preview-body" id="preview-body"></div><footer id="preview-caption"></footer>
            </article><p id="reading" role="status"></p>
+            <progress id="budget-progress" aria-label="Word budget used"></progress>
+            <p id="word-breakdown"></p>
     </section>
     <section class="panel controls" aria-label="Controls">
       <form id="panel-form">
@@ -119,6 +121,7 @@ Look for the small notch below the dial. It shows where the old handle wore away
              <label for="annotation">Caption<input id="annotation" name="note" maxlength="180" value="Sample label for an imagined harbor exhibit."></label>
              <div class="pair"><label for="budget">Word budget<input id="budget" name="budget" type="number" min="20" max="500" value="90"></label>
                <label for="layout">Panel width<select id="layout" name="layout"><option value="wide">Wide</option><option value="narrow">Narrow</option></select></label></div>
+             <label for="pace">Reading pace (words per minute)<input id="pace" name="pace" type="number" min="1" max="600" value="150"></label>
            </form>
     </section>
   </div>

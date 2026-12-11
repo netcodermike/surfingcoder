@@ -110,7 +110,7 @@
       <p id="reading" role="status"></p>
     </section>
     <section class="panel controls" aria-label="Controls">
-      <form id="settings"><label for="tone">Source frequency<output id="tone-value" for="tone"></output><input id="tone" type="range" min="40" max="960" step="5" value="210"></label><label for="rate">Sample rate<output id="rate-value" for="rate"></output><input id="rate" type="range" min="80" max="760" step="5" value="280"></label><button id="listen" type="button">Hear reconstructed tone</button><p>Lower the sample rate and watch the reconstruction diverge from the input. Playback is a short synthesized tone.</p></form>
+      <form id="settings"><label for="tone">Source frequency<output id="tone-value" for="tone"></output><input id="tone" type="range" min="40" max="960" step="5" value="210"></label><label for="rate">Sample rate<output id="rate-value" for="rate"></output><input id="rate" type="range" min="80" max="760" step="5" value="280"></label><div class="actions"><button id="listen-original" type="button">Hear source tone</button><button id="listen" type="button">Hear reconstructed tone</button></div><p id="audio-status" role="status"></p><p>Lower the sample rate and watch the reconstruction diverge from the input. Playback is a short synthesized tone.</p></form>
     </section>
   </div>
 </main>

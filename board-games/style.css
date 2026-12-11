@@ -136,3 +136,8 @@ dialog h2 { margin: 0 0 14px; font-size: 1.05rem; }
   .game-picker { margin-bottom: 12px; }
   .game-picker a { padding: 6px 9px; font-size: .82rem; }
 }
+
+#move-history { margin-top: .65rem; }
+#move-history summary { cursor: pointer; }
+#move-history ol { max-height: 9rem; overflow: auto; margin-block: .4rem 0; padding-inline-start: 1.75rem; }
+#move-history li + li { margin-top: .22rem; }

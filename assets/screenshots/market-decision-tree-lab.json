@@ -1,7 +1,10 @@
 {
   "name": "market-decision-tree-lab",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-11-12T05:49:47.267267+00:00",
-  "demo_data": true
+  "caption": "Visualize root split gains and insufficient samples.",
+  "capture_date": "2026-12-11T03:09:28.147367+00:00",
+  "demo_data": true,
+  "source_commit": "60ccee8878f55b920a9db828ec39e60aa36b055c",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }
