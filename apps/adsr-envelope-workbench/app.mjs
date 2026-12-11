@@ -7,6 +7,19 @@ export function envelope(attack, decay, sustain, hold, release) {
   return [[0, 0], [attack, 1], [turn, sustain], [turn + hold, sustain], [turn + hold + release, 0]];
 }
 
+export function stopWithFade(tone, level, time) {
+  if (typeof level.cancelAndHoldAtTime === 'function') {
+    level.cancelAndHoldAtTime(time);
+  } else {
+    const current = level.value;
+    level.cancelScheduledValues(time);
+    level.setValueAtTime(current, time);
+  }
+  const end = time + .02;
+  level.linearRampToValueAtTime(0, end);
+  tone.stop(end);
+}
+
 if (typeof document !== 'undefined') {
   const get = id => document.getElementById(id);
   const display = document.querySelector('canvas');
@@ -71,12 +84,7 @@ if (typeof document !== 'undefined') {
     if (ids.includes(event.target.id)) get('preset').value = '';
   });
   get('stop').addEventListener('click', () => {
-    if (active) {
-      const now = audio.currentTime;
-      active.gain.gain.cancelAndHoldAtTime(now);
-      active.gain.gain.linearRampToValueAtTime(0, now + .02);
-      active.tone.stop(now + .02);
-    }
+    if (active) stopWithFade(active.tone, active.gain.gain, audio.currentTime);
     active = null;
     get('stop').disabled = true;
   });
