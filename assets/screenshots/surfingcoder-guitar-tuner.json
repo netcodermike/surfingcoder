@@ -1,9 +1,10 @@
 {
   "name": "surfingcoder-guitar-tuner",
   "kind": "runtime",
-  "caption": "The twelve-string tuner showing the first course in tune with a synthetic E2 input.",
-  "capture_date": "2026-11-17T04:42:34.973004+00:00",
+  "caption": "Demonstrate flat, in-tune and sharp using the actual estimator and a synthetic signal.",
+  "capture_date": "2026-12-11T04:19:11.342588+00:00",
   "demo_data": true,
-  "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-  "validation_passed": true
+  "capture_method": "Headless Chrome exercising the application with demo data",
+  "validation_passed": true,
+  "source_commit": "db94303872059796af8414597f31f465e7d798de"
 }

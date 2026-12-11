@@ -1,4 +1,4 @@
-import {createGame, stageName, update} from './patrol.js?v=20261120-single-surfer'
+import {createGame, stageName, stageObjective, update} from './patrol.js?v=20261120-single-surfer'
 import {drawPatrol} from './patrol-art.js?v=20261120-single-surfer'
 
 const $ = id => document.getElementById(id)
@@ -34,7 +34,7 @@ function format() {
   text('lives', game.lives)
   text('stage-title', stageName(game.wave))
   $('stage-line').classList.toggle('bonus', game.stage === 'bonus')
-  text('stage-objective', game.stage === 'bonus' ? game.shells + ' / 21 shells' : 'Reef break')
+  text('stage-objective', stageObjective(game))
 }
 
 function clearInput() {

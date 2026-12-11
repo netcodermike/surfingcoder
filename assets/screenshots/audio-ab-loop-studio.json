@@ -1,15 +1,15 @@
 {
   "name": "audio-ab-loop-studio",
-  "capture_date": "2026-11-06T12:08:58.649656+00:00",
+  "capture_date": "2026-12-11T04:17:42.214737+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "a02ee7f631ca3cf580847c7cf6e5bd2190bc43c9",
+  "source_commit": "0ef912e3cf4c3676a45f71f64e5cdeaadf08ecad",
   "validation_commands": [
     "npm install --ignore-scripts",
     "npm test"
   ],
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-  "capture_method": "Playwright Chromium on disposable CI runner",
+  "caption": "Seek on an interactive timeline with loop markers and playback position.",
+  "capture_method": "Headless Chrome exercising the application with demo data",
   "visible_status": "Loop active"
 }

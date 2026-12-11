@@ -1,7 +1,10 @@
 {
   "name": "paper-fold-panel-designer",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-11-30T07:38:08.403629+00:00",
-  "demo_data": true
+  "caption": "Choose the tuck edge to mirror the roll fold.",
+  "capture_date": "2026-12-11T04:16:14.485418+00:00",
+  "demo_data": true,
+  "source_commit": "89c25987d58c5305e628e3ab508e9fc15e9f287e",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

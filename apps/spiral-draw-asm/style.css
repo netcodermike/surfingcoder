@@ -159,3 +159,10 @@ button:disabled {
   main { width: calc(100% - 24px); }
   .spiral-workspace { grid-template-columns: minmax(0, 1fr); }
 }
+
+.spiral-timeline {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) 6ch; gap: .5rem;
+  align-items: center; margin-top: .65rem; font-size: .88rem;
+}
+.spiral-timeline input { width: 100%; margin: 0; accent-color: #ca9ff6; }
+.spiral-timeline output { text-align: right; font-variant-numeric: tabular-nums; }

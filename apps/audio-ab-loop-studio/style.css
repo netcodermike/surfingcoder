@@ -1,1 +1,4 @@
 @import url('../../app.css');
+
+#seek{padding-inline:0}
+#result-title{overflow-wrap:anywhere}

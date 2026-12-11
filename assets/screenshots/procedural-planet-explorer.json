@@ -1,9 +1,10 @@
 {
   "name": "procedural-planet-explorer",
   "kind": "runtime",
-  "capture_date": "2026-11-17T04:42:34.973004+00:00",
+  "capture_date": "2026-12-11T04:21:03.402558+00:00",
   "demo_data": true,
-  "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-  "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-  "validation_passed": true
+  "caption": "Explore an elevation map and numeric sector index and export the selected layer as SVG.",
+  "capture_method": "Headless Chrome exercising the application with demo data",
+  "validation_passed": true,
+  "source_commit": "4d5ba3c6936de9e9eb288b334fe3df21095643c2"
 }

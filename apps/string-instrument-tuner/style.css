@@ -1,1 +1,6 @@
 @import url('../../app.css');
+
+.tuning-scale{margin-block:22px}
+.tuning-track{position:relative;height:12px;border-radius:7px;background:linear-gradient(to right,#98a8cf,#edc688 44%,#9fe0bc 45% 55%,#edc688 56%,#98a8cf)}
+.tuning-track i{position:absolute;width:5px;height:24px;top:-6px;background:#242036;outline:2px solid #fff9e7;border-radius:4px;transform:translateX(-50%)}
+.tuning-labels{display:flex;justify-content:space-between;gap:4px;margin-top:10px;font-size:.8rem}

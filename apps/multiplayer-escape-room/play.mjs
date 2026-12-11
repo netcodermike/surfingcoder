@@ -3,6 +3,8 @@ import { defaultRooms, solve, validateRooms } from './rules.mjs';
 
 let rooms = defaultRooms;
 let state;
+const restore = make('button', 'Restore starter puzzles', { id:'restore-rooms', type:'button' });
+get('load').after(restore);
 
 function render() {
   get('progress').textContent = 'Locks opened: ' + state.stage + ' / ' + rooms.length + ' · Attempts: ' + state.moves;
@@ -23,12 +25,19 @@ get('solve').onsubmit = event => {
   const answer = get('answer');
   if (!answer.value.trim() || state.won) return;
   const opened = solve(state, answer.value, rooms);
-  setStatus(state.won ? 'Escaped in ' + state.moves + ' attempts!' : opened ? 'Lock opened. You found a ' + state.inventory.at(-1) + '.' : 'The lock stays closed. Try again.');
+  setStatus(state.won ? 'Escaped in ' + state.moves + (state.moves === 1 ? ' attempt!' : ' attempts!')
+    : opened ? 'Lock opened. You found a ' + state.inventory.at(-1) + '.' : 'The lock stays closed. Try again.');
   answer.value = '';
   render();
   if (!state.won) answer.focus();
 };
 get('reset').onclick = reset;
+restore.onclick = () => {
+  rooms = defaultRooms;
+  get('editor').value = JSON.stringify(rooms,null,2);
+  reset();
+  setStatus('Starter puzzles restored.');
+};
 get('editor').value = JSON.stringify(rooms, null, 2);
 get('load').onclick = () => {
   try {

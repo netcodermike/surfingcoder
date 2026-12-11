@@ -1,12 +1,15 @@
+
+
 export const defaultRooms         = [
   {clue:'The clock stopped at 7:42. Enter its three digits.',code:'742',item:'brass key'},
   {clue:'A note reads: reverse the word drawer.',code:'reward',item:'star chart'},
   {clue:'The chart shows 3 rows of 4 stars. How many stars?',code:'12',item:'exit pass'}
 ];
 export function solve(state       , answer        , rooms        )          {
-  if (state.won) return false;
+  const guess=answer.trim().toLowerCase();
+  if (state.won || !guess) return false;
   state.moves++;
-  if(answer.trim().toLowerCase() !== rooms[state.stage].code.toLowerCase()) return false;
+  if(guess !== rooms[state.stage].code.trim().toLowerCase()) return false;
   state.inventory.push(rooms[state.stage].item); state.stage++;
   state.won=state.stage===rooms.length; return true;
 }

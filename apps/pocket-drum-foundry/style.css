@@ -1,1 +1,6 @@
 @import url('../../app.css');
+.voice-label { color:#b9cbd6; font-size:.85rem; margin:1rem 0 .4rem; }
+.cells button { min-height:2.4rem; }
+.cells button.current-step { outline:2px solid #f4ba72; outline-offset:-2px; }
+#controls input[type="range"] { min-height:2rem; accent-color:#a5e4cc; }
+@media(max-width:540px) { .cells { grid-template-columns:repeat(8,minmax(0,1fr)); } }

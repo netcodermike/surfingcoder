@@ -1,1 +1,6 @@
 @import url('../../app.css');
+
+.interval-pads{grid-template-columns:repeat(auto-fit,minmax(min(107px,100%),1fr))}
+.interval-pads button{padding:8px 6px}
+.interval-pads button.correct{outline:2px solid #74ccaa;opacity:1}
+.interval-pads button.wrong{outline:2px solid #ed9aad;opacity:1}

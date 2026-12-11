@@ -1,7 +1,10 @@
 {
   "name": "rhythm-practice-lab",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:29:32.076958+00:00",
-  "demo_data": true
+  "caption": "Signed timing chart to distinguish early and late taps.",
+  "capture_date": "2026-12-11T04:21:20.253441+00:00",
+  "demo_data": true,
+  "source_commit": "f5e7bd179216e52e4c8df0c7ed000c27b90d99a0",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

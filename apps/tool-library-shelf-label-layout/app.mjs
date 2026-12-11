@@ -9,19 +9,22 @@ export function readLabels(source) {
   return labels;
 }
 
-export function packLabels(paper, { width, height, margin, gap }, labels) {
-  const bounds = papers[paper];
-  if (!bounds || ![width, height, margin, gap].every(Number.isFinite) ||
+export function packLabels(paper, { width, height, margin, gap, skip = 0 }, labels) {
+  if (!Object.hasOwn(papers, paper) || ![width, height, margin, gap].every(Number.isFinite) ||
       width < 18 || height < 15 || margin < 3 || gap < 0) throw new RangeError('Use positive label sizes and margins.');
-  const [w, h] = bounds;
+  const [w, h] = papers[paper];
   const columns = Math.floor((w - 2 * margin + gap + 1e-8) / (width + gap));
   const rows = Math.floor((h - 2 * margin + gap + 1e-8) / (height + gap));
   if (columns < 1 || rows < 1) throw new RangeError('A label does not fit inside the paper margins.');
   const capacity = columns * rows;
-  const pages = Array.from({ length: Math.max(1, Math.ceil(labels.length / capacity)) }, () => []);
+  if (!Number.isInteger(skip) || skip < 0 || skip >= capacity) {
+    throw new RangeError('Skip fewer than ' + capacity + ' positions on the first sheet.');
+  }
+  const pages = Array.from({ length: Math.max(1, Math.ceil((labels.length + skip) / capacity)) }, () => []);
   labels.forEach((lines, index) => {
-    const position = index % capacity;
-    pages[Math.floor(index / capacity)].push({
+    const slot = index + skip;
+    const position = slot % capacity;
+    pages[Math.floor(slot / capacity)].push({
       lines,
       x: margin + (position % columns) * (width + gap),
       y: margin + Math.floor(position / columns) * (height + gap),
@@ -68,7 +71,7 @@ if (typeof document !== 'undefined') {
   }
   function draw() {
     try {
-      const dimensions = Object.fromEntries(['width', 'height', 'margin', 'gap'].map(key => [key, get(key).valueAsNumber]));
+      const dimensions = Object.fromEntries(['width', 'height', 'margin', 'gap', 'skip'].map(key => [key, get(key).valueAsNumber]));
       const { width, height, margin } = dimensions;
       const labels = readLabels(get('labels').value);
       const data = packLabels(get('paper').value, dimensions, labels);
@@ -126,7 +129,7 @@ if (typeof document !== 'undefined') {
       save.disabled = true;
     }
   }
-  for (const key of ['paper', 'width', 'height', 'margin', 'gap', 'align', 'labels', 'sheet']) {
+  for (const key of ['paper', 'width', 'height', 'margin', 'gap', 'skip', 'align', 'labels', 'sheet']) {
     get(key).addEventListener('input', draw);
   }
   save.addEventListener('click', () => {

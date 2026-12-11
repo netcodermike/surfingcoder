@@ -1,9 +1,10 @@
 {
   "name": "surfingcoder-guitar-chord-workshop",
   "kind": "runtime",
-  "caption": "An open C major shape with its recipe and chord tones.",
-  "capture_date": "2026-11-17T04:42:34.973004+00:00",
+  "caption": "Reorder saved progressions and keep the new order after reload.",
+  "capture_date": "2026-12-11T04:19:10.908108+00:00",
   "demo_data": true,
-  "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-  "validation_passed": true
+  "capture_method": "Headless Chrome exercising the application with demo data",
+  "validation_passed": true,
+  "source_commit": "716398dd60bb4ab81a1ffdda434c52c01a83e336"
 }

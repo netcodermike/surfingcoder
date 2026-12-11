@@ -110,7 +110,7 @@
       <p id="reading" role="status"></p>
     </section>
     <section class="panel controls" aria-label="Controls">
-      <form id="settings"><label for="points">Anchor points<output id="points-value" for="points"></output><input id="points" type="range" min="40" max="360" step="1" value="180"></label><label for="factor">Multiplier<output id="factor-value" for="factor"></output><input id="factor" type="range" min="2" max="80" step="1" value="37"></label><button id="png" type="button">Download PNG</button><p>Each thread joins anchor i to (i × multiplier) mod the number of anchors.</p></form>
+      <form id="settings"><label for="points">Anchor points<output id="points-value" for="points"></output><input id="points" type="range" min="40" max="360" step="1" value="180"></label><label for="factor">Multiplier<output id="factor-value" for="factor"></output><input id="factor" type="range" min="2" max="80" step="1" value="37"></label><label>Endpoint offset<output id="phase-value" for="phase"></output><input type="range" id="phase" min="0" max="179" value="0"></label><button id="png" type="button">Download PNG</button><p>Each thread joins anchor i to (i × multiplier) mod the number of anchors.</p></form>
     </section>
   </div>
 </main>

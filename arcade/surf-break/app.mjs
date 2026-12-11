@@ -219,16 +219,22 @@ function sync(){
     if(action)playButton.textContent=action;
   }
 }
+function resetRide(){
+  game=createGame();reef=makeReef();renderLevel=1;announcementUntil=0;
+  $('status').textContent='Choose a direction to catch your wave.';
+  sync();
+}
 function play(){
-  if(game.state==='over')game=createGame();
+  if(game.state==='over')resetRide();
   const resuming=game.state==='paused';
   if(resuming)pause(game);else start(game,3);
   audio.wake().then(()=>{if(!resuming&&game.state==='countdown')audio.play('countdown');});accumulator=0;sync();canvas.focus({preventScroll:true});
 }
 function togglePause(){const was=game.state;pause(game);if(game.state==='paused')audio.hush();else if(was==='paused')audio.wake();accumulator=0;sync();}
 function fresh(){
-  if(['ready','over'].includes(game.state)){game=createGame();reef=makeReef();renderLevel=1;sync();return;}
+  if(['ready','over'].includes(game.state)){resetRide();return;}
   restartWasPlaying=['playing','countdown'].includes(game.state);if(restartWasPlaying)togglePause();
+  $('restart-dialog').returnValue='';
   $('restart-dialog').showModal();
 }
 function frame(now){
@@ -260,8 +266,13 @@ document.addEventListener('keydown',e=>{
   if((e.code==='Enter'||e.code==='Space')&&!e.repeat&&!e.target.closest('button,a')){e.preventDefault();if(['ready','over','paused'].includes(game.state))play();}
 });
 $('play').addEventListener('click',play);$('pause').addEventListener('click',togglePause);$('sound').addEventListener('click',toggleSound);$('restart').addEventListener('click',fresh);
-$('confirm-restart').addEventListener('click',()=>{ $('restart-dialog').close();game=createGame();reef=makeReef();renderLevel=1;announcementUntil=0;sync(); });
-$('cancel-restart').addEventListener('click',()=>{ $('restart-dialog').close();if(restartWasPlaying&&game.state==='paused')togglePause();restartWasPlaying=false; });
+$('confirm-restart').addEventListener('click',()=>$('restart-dialog').close('restart'));
+$('cancel-restart').addEventListener('click',()=>$('restart-dialog').close());
+$('restart-dialog').addEventListener('close',()=>{
+  if($('restart-dialog').returnValue==='restart')resetRide();
+  else if(restartWasPlaying&&game.state==='paused')togglePause();
+  restartWasPlaying=false;
+});
 let wasPlayingBeforeHelp=false;
 $('help').addEventListener('click',()=>{wasPlayingBeforeHelp=['playing','countdown'].includes(game.state);if(wasPlayingBeforeHelp)togglePause();$('help-dialog').showModal();});
 function closeHelp(){ $('help-dialog').close(); }
@@ -276,9 +287,22 @@ for(const b of document.querySelectorAll('[data-dir]')){
   b.addEventListener('click',turn);
 }
 let touchStart=null;
-canvas.addEventListener('pointerdown',e=>{touchStart={x:e.clientX,y:e.clientY};canvas.setPointerCapture(e.pointerId);});
-canvas.addEventListener('pointermove',e=>{if(!touchStart)return;const dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;if(Math.hypot(dx,dy)<12)return;steer(game,Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up');touchStart={x:e.clientX,y:e.clientY};});
-canvas.addEventListener('pointerup',()=>{touchStart=null;});canvas.addEventListener('pointercancel',()=>{touchStart=null;});
+canvas.addEventListener('pointerdown',event=>{
+  if(touchStart||!event.isPrimary||event.button!==0)return;
+  touchStart={id:event.pointerId,x:event.clientX,y:event.clientY};
+  canvas.setPointerCapture(event.pointerId);
+});
+canvas.addEventListener('pointermove',event=>{
+  if(!touchStart||touchStart.id!==event.pointerId)return;
+  const dx=event.clientX-touchStart.x,dy=event.clientY-touchStart.y;
+  if(Math.hypot(dx,dy)<12)return;
+  steer(game,Math.abs(dx)>Math.abs(dy)?dx>0?'right':'left':dy>0?'down':'up');
+  touchStart.x=event.clientX;
+  touchStart.y=event.clientY;
+});
+for(const type of ['pointerup','pointercancel','lostpointercapture']){
+  canvas.addEventListener(type,event=>{if(touchStart?.id===event.pointerId)touchStart=null;});
+}
 for(const p of document.querySelectorAll('.portrait'))enemy(p.getContext('2d'),Number(p.dataset.kind),36,30,0,false,2);
 function resize(){const ratio=Math.min(2,devicePixelRatio||1);canvas.width=W*ratio;canvas.height=H*ratio;ctx.setTransform(ratio,0,0,ratio,0,0);draw(performance.now());}
 window.addEventListener('resize',resize);resize();syncSound();sync();requestAnimationFrame(frame);

@@ -1,5 +1,5 @@
 import { noteName, pitchClass, pitchName } from './music.mjs';
-import { chordTones, findVoicings, guitar, identifyChord, playedNotes, progressionInKey, progressions, qualities, symbol } from './chords.mjs';
+import { chordTones, findVoicings, guitar, identifyChord, moveChord, playedNotes, progressionInKey, progressions, qualities, symbol } from './chords.mjs';
 import { playSound, stopSound } from './synth.mjs';
 
 const $ = id => document.getElementById(id);
@@ -152,7 +152,13 @@ function renderLibrary() {
   }));
 }
 
-function renderProgression() {
+function renderReorder() {
+  const index = $('move-chord').selectedIndex;
+  $('move-earlier').disabled = index <= 0;
+  $('move-later').disabled = index < 0 || index >= sequence.length - 1;
+}
+
+function renderProgression(selection = $('move-chord').selectedIndex) {
   $('progression-list').replaceChildren(...sequence.map((entry, index) => {
     const row = document.createElement('li');
     const shape = document.createElement('button');
@@ -184,6 +190,11 @@ function renderProgression() {
   }));
   $('empty-progression').hidden = Boolean(sequence.length);
   $('play-progression').disabled = $('clear-progression').disabled = !sequence.length;
+  const chooser = $('move-chord');
+  chooser.replaceChildren(...sequence.map((entry, index) => new Option(`${index + 1} · ${entry.label}`, index)));
+  chooser.selectedIndex = Math.min(Math.max(selection, 0), sequence.length - 1);
+  chooser.disabled = !sequence.length;
+  renderReorder();
 }
 
 const chosenPattern = () => progressions[Number($('pattern').value)];
@@ -270,6 +281,20 @@ $('clear-progression').addEventListener('click', () => {
   renderProgression();
   $('load-pattern').focus();
 });
+$('move-chord').addEventListener('change', renderReorder);
+for (const [id, direction] of [['move-earlier', -1], ['move-later', 1]]) {
+  $(id).addEventListener('click', () => {
+    const index = $('move-chord').selectedIndex;
+    const updated = moveChord(sequence, index, direction);
+    if (updated === sequence) return;
+    stopPlayback();
+    sequence = updated;
+    status(`Moved ${sequence[index + direction].label} to chord ${index + direction + 1}.`);
+    saveProgression();
+    renderProgression(index + direction);
+    if ($(id).disabled) $('move-chord').focus();
+  });
+}
 window.addEventListener('pagehide', stopPlayback);
 loadRecipe();
 renderPreview();

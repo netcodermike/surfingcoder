@@ -4,8 +4,21 @@ const bodies = {
   'Offset': 'M 426 252 C 363 259 331 164 272 169 C 216 173 223 250 235 286 C 245 320 177 333 135 361 C 88 393 83 474 130 513 C 183 558 307 558 374 505 C 421 467 402 427 430 403 C 472 367 495 399 484 364 C 477 345 449 333 426 343 Z',
 }
 
+export function fretLayout(frets) {
+  const marked = new Set([3,5,7,9,12,15,17,19,21,24])
+  let previous = 748
+  return Array.from({ length: frets }, (_, index) => {
+    const fret = index + 1
+    const x = 748 - (1 - 2 ** (-fret / 12)) * 410
+    const center = (x + previous) / 2
+    previous = x
+    return { fret, x, center, dots: fret % 12 === 0 ? 2 : Number(marked.has(fret)) }
+  })
+}
+
 export function mount({ context: ctx, choice, color, range, detail }) {
   let body = 'Double cut', finish = '#d36973', guard = '#ece0b9', hardware = 'Chrome', pickups = 'Two humbuckers', frets = 22
+  let orientation = 'Right-handed'
   function rect(x,y,w,h,fill,r=4) {
     ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fill()
   }
@@ -28,6 +41,10 @@ export function mount({ context: ctx, choice, color, range, detail }) {
       ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(1000,y); ctx.stroke()
     }
     ctx.save()
+    if (orientation === 'Left-handed') {
+      ctx.translate(1000, 0)
+      ctx.scale(-1, 1)
+    }
     ctx.translate(-15,125)
     ctx.rotate(-.25)
     const silhouette = new Path2D(bodies[body])
@@ -49,13 +66,10 @@ export function mount({ context: ctx, choice, color, range, detail }) {
     rect(420,275,340,65,'#2c2028')
     const head = new Path2D('M 747 271 L 782 264 L 822 245 Q 859 237 911 258 Q 930 272 905 288 L 806 342 L 748 344 Z')
     ctx.fillStyle = '#a57050'; ctx.fill(head)
-    const positions = Array.from({length:frets},(_,i)=>748-(1-2**(-(i+1)/12))*410)
-    for (const [index,x] of positions.entries()) {
+    for (const { x, center, dots } of fretLayout(frets)) {
       rect(x,276,2,63,metal,1)
-      if ([2,4,6,8,11,14,16,18,20].includes(index)) {
-        dot(x+6,308,3.5,'#dbc6b4')
-        if (index === 11) dot(x+6,322,3.5,'#dbc6b4')
-      }
+      if (dots === 1) dot(center,308,3.5,'#dbc6b4')
+      if (dots === 2) for (const y of [296,320]) dot(center,y,3.5,'#dbc6b4')
     }
     const pickupPositions = pickups === 'Two humbuckers' ? [308,375] : [304,345,385]
     for (const x of pickupPositions) {
@@ -73,7 +87,7 @@ export function mount({ context: ctx, choice, color, range, detail }) {
       dot(x,y,11,'#3f283c'); dot(x,y,8,metal)
     }
     ctx.restore()
-    detail(`${body} · ${frets} frets`)
+    detail(`${body} · ${frets} frets · ${orientation}`)
   }
   const shape = choice('Body shape',Object.keys(bodies),body,value => { body = value; draw() })
   color('Body finish',finish,value => { finish = value; draw() })
@@ -81,9 +95,12 @@ export function mount({ context: ctx, choice, color, range, detail }) {
   choice('Hardware',['Chrome','Gold','Black'],hardware,value => { hardware = value; draw() })
   choice('Pickups',['Two humbuckers','Three single coils'],pickups,value => { pickups = value; draw() })
   range('Fret count',19,24,frets,value => { frets = value; draw() })
+  const handed = choice('Orientation',['Right-handed','Left-handed'],orientation,value => { orientation = value; draw() })
   draw()
   return ({ update, assert }) => {
     update(shape,'Single cut')
     assert(body === 'Single cut','Body shape did not change')
+    update(handed,'Left-handed')
+    assert(orientation === 'Left-handed','Orientation did not change')
   }
 }

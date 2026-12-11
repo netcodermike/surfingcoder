@@ -1,7 +1,8 @@
-import { canvasCell, get, make, random, setStatus } from '../../assets/game-editions.mjs';
+import { canvasCell, get, make, setStatus } from '../../assets/game-editions.mjs';
+import { elevationColor, generatePlanet, HEIGHT as height, WIDTH as width } from './rules.mjs';
 
 const board = get('board'), ctx = board.getContext('2d');
-const width = 72, height = 36, side = 10;
+const side=10;
 const biomes = {
   Ocean: ['#30699d', 'Glowing plankton', 'Sea fog'],
   Ice: ['#d4cfff', 'Crystal lichens', 'Snowfall'],
@@ -11,41 +12,50 @@ const biomes = {
 };
 let sectors, cursor = [36, 18], seed;
 
+const layer = make('select','',{id:'map-layer'});
+layer.append(make('option','Biomes',{value:'biomes'}),make('option','Elevation',{value:'elevation'}));
+const mapView=make('label','Map layer');
+mapView.htmlFor=layer.id;
+mapView.append(layer);
+get('sector').before(mapView);
+const readout = make('p','',{id:'map-key',class:'mini-details'});
+get('sector').before(readout);
+
 function generate() {
-  seed = Number(get('seed').value) >>> 0;
-  const next = random(seed);
-  const [a, b, c] = [next(), next(), next()].map(value => value * Math.PI * 2);
-  sectors = Array.from({ length: width * height }, (_, i) => {
-    const lon = (i % width) * Math.PI / 36;
-    const lat = (Math.floor(i / width) - 18) * Math.PI / 36;
-    const elevation = Math.sin(lon * 3 + a) * Math.cos(lat * 4 + b) * .30 +
-      Math.cos(lon * 7 + c) * Math.cos(lat * 6) * .12 + Math.sin(lat * 9 + a) * .12;
-    const warmth = Math.cos(lat) - Math.max(elevation, 0) * .6;
-    let kind = 'Forest';
-    if (elevation < -.08) kind = 'Ocean';
-    else if (warmth < .35) kind = 'Ice';
-    else if (elevation > .3) kind = 'Mountain';
-    else if (warmth > .8 && Math.sin(lon + a) > .3) kind = 'Desert';
-    return kind;
-  });
+  const value = get('seed').valueAsNumber;
+  if (!Number.isInteger(value) || value < 0 || value > 4294967295) {
+    setStatus('Use a whole seed between 0 and 4,294,967,295.');
+    return;
+  }
+  seed = value;
+  sectors = generatePlanet(seed);
   render();
   setStatus('Planet ' + seed + ' generated. Select a sector to explore.');
 }
 
+function color(tile) {
+  return layer.value==='elevation' ? elevationColor(tile.elevation) : biomes[tile.kind][0];
+}
+layer.onchange=()=>{render();setStatus(layer.value==='elevation'?'Showing elevation.':'Showing biomes.');};
+
 function render() {
-  sectors.forEach((kind, i) => {
-    ctx.fillStyle = biomes[kind][0];
+  sectors.forEach((tile, i) => {
+    ctx.fillStyle = color(tile);
     ctx.fillRect(i % width * side, Math.floor(i / width) * side, side, side);
   });
   const [x, y] = cursor;
   ctx.strokeStyle = '#fff';
   ctx.lineWidth = 2;
   ctx.strokeRect(x * side + .5, y * side + .5, side - 1, side - 1);
-  const kind = sectors[y * width + x];
+  const {kind,elevation} = sectors[y * width + x];
   const [, life, weather] = biomes[kind];
   get('sector').replaceChildren(...[
-    ['Sector', (x + 1) + ' · ' + (y + 1)], ['Biome', kind], ['Life', life], ['Weather', weather],
+    ['Sector', (x + 1) + ' · ' + (y + 1)], ['Biome', kind], ['Elevation index', elevation.toFixed(2)],
+    ['Life', life], ['Weather', weather],
   ].flatMap(([label, value]) => [make('dt', label), make('dd', value)]));
+  readout.textContent = layer.value === 'elevation'
+    ? 'Deep blue · low ocean floor. Pale gold · high ground.'
+    : 'Blue · ocean. Pale purple · ice. Mauve · mountain. Gold · desert. Mint · forest.';
   board.setAttribute('aria-label', 'Sector ' + (x + 1) + ', ' + (y + 1) + ': ' + kind + ', ' + life + ', ' + weather);
 }
 
@@ -60,10 +70,10 @@ board.onkeydown = event => {
   render();
 };
 get('download').onclick = () => {
-  const pixels = sectors.map((kind, i) => '<rect x="' + i % width + '" y="' + Math.floor(i / width) + '" width="1" height="1" fill="' + biomes[kind][0] + '"/>');
+  const pixels = sectors.map((tile, i) => '<rect x="' + i % width + '" y="' + Math.floor(i / width) + '" width="1" height="1" fill="' + color(tile) + '"/>');
   const svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 72 36" width="720" height="360" shape-rendering="crispEdges">' + pixels.join('') + '</svg>';
   const url = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
-  const link = make('a', '', { href: url, download: 'planet-' + seed + '.svg' });
+  const link = make('a', '', { href: url, download: 'planet-' + seed + '-' + layer.value + '.svg' });
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 };

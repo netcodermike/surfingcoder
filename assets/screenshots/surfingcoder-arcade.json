@@ -1,10 +1,10 @@
 {
   "name": "surfingcoder-arcade",
   "kind": "runtime",
-  "caption": "Surf Break ready to play with the start button above the scores, reef name and pearl count, and the full maze visible.",
-  "capture_date": "2026-11-20T07:35:27.048843+00:00",
+  "caption": "Show targets, shield time, and completion in Barrel Patrol.",
+  "capture_date": "2026-12-11T04:18:25.745195+00:00",
   "demo_data": true,
-  "capture_method": "Headless Chrome capture of Surf Break\u2019s ready screen without the site navigation",
+  "capture_method": "Headless Chrome exercising the application with demo data",
   "validation_passed": true,
-  "source_commit": "766fe6c3f44fbb9c14ff8c36e44437181f8764f1"
+  "source_commit": "dcf31b75830ab3f5f50a0bf55fbc00a0d89c8d2d"
 }

@@ -1,7 +1,10 @@
 {
   "name": "ceramic-blend-ladder",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-11-27T03:46:39.435286+00:00",
-  "demo_data": true
+  "caption": "Zoom into a blend range and total each material separately.",
+  "capture_date": "2026-12-11T04:16:14.201988+00:00",
+  "demo_data": true,
+  "source_commit": "e4269cb96507e5038d3ac42ebc4f5c62b3fb3d88",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

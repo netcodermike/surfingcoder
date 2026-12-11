@@ -5942,9 +5942,12 @@
     "capture": {
       "name": "spiral-draw-asm",
       "kind": "runtime",
-      "caption": "The completed square spiral and playback controls in the browser edition.",
-      "capture_date": "2026-11-25T04:22:36.835116+00:00",
-      "demo_data": true
+      "caption": "Scrub forward and backward through the animation.",
+      "capture_date": "2026-12-11T04:14:24.708690+00:00",
+      "demo_data": true,
+      "source_commit": "c072df5649cf8b6c158e1ee6eb655fe240039863",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "applicationUrl": "/apps/spiral-draw-asm/",
     "downloadUrl": "/apps/spiral-draw-asm/spiral-dos.zip"
@@ -6640,9 +6643,12 @@
     "capture": {
       "name": "canopy-shadow-sketch",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-17T02:41:25.165480+00:00",
-      "demo_data": true
+      "caption": "Rotate the canopy independently of the sun.",
+      "capture_date": "2026-12-11T04:16:13.356524+00:00",
+      "demo_data": true,
+      "source_commit": "d5711f7ca75f00bf7147d4145825a2fc4b4e9afd",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/canopy-shadow-sketch/actions/workflows/verify.yml",
     "applicationUrl": "/apps/canopy-shadow-sketch/"
@@ -6799,9 +6805,12 @@
     "capture": {
       "name": "rosette-thread-studio",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-20T02:41:02.119309+00:00",
-      "demo_data": true
+      "caption": "Shift every thread endpoint by a chosen number of anchors.",
+      "capture_date": "2026-12-11T04:16:13.807437+00:00",
+      "demo_data": true,
+      "source_commit": "70ab4859e786becaf34486fb978e651310fc0b02",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/rosette-thread-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/rosette-thread-studio/"
@@ -7176,9 +7185,12 @@
     "capture": {
       "name": "curb-use-strip-planner",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-26T02:34:56.166396+00:00",
-      "demo_data": true
+      "caption": "Highlight the area beyond block frontage and show each segment’s excess.",
+      "capture_date": "2026-12-11T04:16:14.009967+00:00",
+      "demo_data": true,
+      "source_commit": "327ef99ac3bac2e2bdefab8e412e670891bcb25d",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/curb-use-strip-planner/actions/workflows/verify.yml",
     "applicationUrl": "/apps/curb-use-strip-planner/"
@@ -7244,9 +7256,12 @@
     "capture": {
       "name": "ceramic-blend-ladder",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-27T03:46:39.435286+00:00",
-      "demo_data": true
+      "caption": "Zoom into a blend range and total each material separately.",
+      "capture_date": "2026-12-11T04:16:14.201988+00:00",
+      "demo_data": true,
+      "source_commit": "e4269cb96507e5038d3ac42ebc4f5c62b3fb3d88",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/ceramic-blend-ladder/actions/workflows/verify.yml",
     "applicationUrl": "/apps/ceramic-blend-ladder/"
@@ -7509,9 +7524,12 @@
     "capture": {
       "name": "paper-fold-panel-designer",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-30T07:38:08.403629+00:00",
-      "demo_data": true
+      "caption": "Choose the tuck edge to mirror the roll fold.",
+      "capture_date": "2026-12-11T04:16:14.485418+00:00",
+      "demo_data": true,
+      "source_commit": "89c25987d58c5305e628e3ab508e9fc15e9f287e",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/paper-fold-panel-designer/actions/workflows/verify.yml",
     "applicationUrl": "/apps/paper-fold-panel-designer/"
@@ -7558,9 +7576,12 @@
     "capture": {
       "name": "tool-library-shelf-label-layout",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-01T02:43:47.540575+00:00",
-      "demo_data": true
+      "caption": "Reuse a partially printed sheet by skipping occupied positions.",
+      "capture_date": "2026-12-11T04:16:14.791168+00:00",
+      "demo_data": true,
+      "source_commit": "61e2c435b40e154d8fc6904e01baca60914fa0bf",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/tool-library-shelf-label-layout/actions/workflows/verify.yml",
     "applicationUrl": "/apps/tool-library-shelf-label-layout/"
@@ -8208,9 +8229,12 @@
     "capture": {
       "name": "guitar-chord-desk",
       "kind": "runtime",
-      "caption": "Actual Electron app showing open C major chord diagram, note names, and voicing controls.",
-      "capture_date": "2026-11-12T01:28:16.006395+00:00",
-      "demo_data": true
+      "caption": "Add seventh chords and down, up, and arpeggio audition modes.",
+      "capture_date": "2026-12-11T04:13:55.167342+00:00",
+      "demo_data": true,
+      "source_commit": "c2de92f90636bb52609c5b66138cc3153cfc9f07",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/guitar-chord-desk/actions/workflows/verify.yml",
     "applicationUrl": "/apps/guitar-chord-desk/"
@@ -8231,11 +8255,12 @@
     "capture": {
       "name": "surfingcoder-guitar-chord-workshop",
       "kind": "runtime",
-      "caption": "An open C major shape with its recipe and chord tones.",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "caption": "Reorder saved progressions and keep the new order after reload.",
+      "capture_date": "2026-12-11T04:19:10.908108+00:00",
       "demo_data": true,
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "716398dd60bb4ab81a1ffdda434c52c01a83e336"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-guitar-chord-workshop/actions/workflows/verify.yml",
     "applicationUrl": "/guitar-chords/"
@@ -8256,11 +8281,12 @@
     "capture": {
       "name": "surfingcoder-guitar-tuner",
       "kind": "runtime",
-      "caption": "The twelve-string tuner showing the first course in tune with a synthetic E2 input.",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "caption": "Demonstrate flat, in-tune and sharp using the actual estimator and a synthetic signal.",
+      "capture_date": "2026-12-11T04:19:11.342588+00:00",
       "demo_data": true,
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "db94303872059796af8414597f31f465e7d798de"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-guitar-tuner/actions/workflows/verify.yml",
     "applicationUrl": "/guitar-tuner/"
@@ -8281,9 +8307,12 @@
     "capture": {
       "name": "electric-guitar-designer",
       "kind": "runtime",
-      "caption": "Actual Electron app showing three-quarter layout of a double-cut body with rose finish, two humbuckers, and chrome hardware.",
-      "capture_date": "2026-11-12T01:28:16.037938+00:00",
-      "demo_data": true
+      "caption": "Mirror the design for a left-handed guitar.",
+      "capture_date": "2026-12-11T04:13:55.674908+00:00",
+      "demo_data": true,
+      "source_commit": "184196c840a72764b6d8318f3d255b150ae5a3bd",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/electric-guitar-designer/actions/workflows/verify.yml",
     "applicationUrl": "/apps/electric-guitar-designer/"
@@ -8303,17 +8332,17 @@
     "image": "assets/screenshots/spectrogram-waterfall.webp",
     "capture": {
       "name": "spectrogram-waterfall",
-      "capture_date": "2026-11-06T12:09:04.511804+00:00",
+      "capture_date": "2026-12-11T04:19:16.365791+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "d39769904a4c09e7938f2329b80557d5035f0cc0",
+      "source_commit": "8d1619951cbe7de93330f30f42f9813b930fc5e6",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "Inspect frequencies on a log scale and run a silent frequency sweep.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "Input stopped"
     },
     "ci": "https://github.com/netcodermike/spectrogram-waterfall/actions",
@@ -8334,17 +8363,17 @@
     "image": "assets/screenshots/pocket-drum-foundry.webp",
     "capture": {
       "name": "pocket-drum-foundry",
-      "capture_date": "2026-11-06T12:09:02.231949+00:00",
+      "capture_date": "2026-12-11T04:18:26.709642+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "6e58089bef5c208e08b02eaf80f075da99943635",
+      "source_commit": "8281f92f89da9beedb98ad74a779c4ad45dc3f9e",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "Adjust each drum voice independently and follow a visible step playhead.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "Step 9"
     },
     "ci": "https://github.com/netcodermike/pocket-drum-foundry/actions",
@@ -8393,17 +8422,17 @@
     "image": "assets/screenshots/surfcoder-boombox.webp",
     "capture": {
       "name": "surfcoder-boombox",
-      "capture_date": "2026-11-17T05:30:19.458975+00:00",
+      "capture_date": "2026-12-11T04:21:19.998324+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "a9d964d644465700bfda0db8e69e6aa959f211d1",
+      "source_commit": "90f4c69304a83810d8758688dcb650e4e140f243",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "SurfingCoder Boombox with a generated tone in the local audio queue.",
-      "capture_method": "Headless Chrome running the app interface without the shared site navigation",
+      "caption": "Selectable and removable queue entries, Previous track, and a labeled local audio spectrum.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "Playing"
     },
     "ci": "https://github.com/netcodermike/surfcoder-boombox/actions",
@@ -8424,17 +8453,17 @@
     "image": "assets/screenshots/chord-voicing-lab.webp",
     "capture": {
       "name": "chord-voicing-lab",
-      "capture_date": "2026-11-06T12:08:53.639455+00:00",
+      "capture_date": "2026-12-11T04:13:10.173731+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "b57e7c4585fc2abe6b8e61992046d2c8501db1e3",
+      "source_commit": "c44078f6b24fb3b033e9fd26774005cd0a7d57ba",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner"
+      "caption": "Choose the second chord inversion and compare note motion.",
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/chord-voicing-lab/actions",
     "applicationUrl": "/apps/chord-voicing-lab/"
@@ -8454,17 +8483,17 @@
     "image": "assets/screenshots/blues-progression-atlas.webp",
     "capture": {
       "name": "blues-progression-atlas",
-      "capture_date": "2026-11-06T12:08:43.402266+00:00",
+      "capture_date": "2026-12-11T04:19:16.986025+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "45c09b420509d73a0b91be3cc17ca42b8c2354f4",
+      "source_commit": "5657937fefa109b10f06f36aaf17cde30da4128f",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner"
+      "caption": "Audition any bar and choose up to four choruses.",
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/blues-progression-atlas/actions",
     "applicationUrl": "/apps/blues-progression-atlas/"
@@ -8484,17 +8513,17 @@
     "image": "assets/screenshots/string-instrument-tuner.webp",
     "capture": {
       "name": "string-instrument-tuner",
-      "capture_date": "2026-11-06T12:08:37.917166+00:00",
+      "capture_date": "2026-12-11T04:17:41.859974+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "d72e6696ef4720a3ef0f12ef9ffd197b98249ba1",
+      "source_commit": "f2643c13b49252c314eaa49a1ae9ec3cddbfa079",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "Tune against a selected string with a signed cents meter.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "Microphone active · no audio is uploaded."
     },
     "ci": "https://github.com/netcodermike/string-instrument-tuner/actions",
@@ -8545,17 +8574,17 @@
     "image": "assets/screenshots/ambient-soundscape-mixer.webp",
     "capture": {
       "name": "ambient-soundscape-mixer",
-      "capture_date": "2026-11-06T12:08:56.294488+00:00",
+      "capture_date": "2026-12-11T04:16:15.536960+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "de199ba891a1dc4af8bfff089d8580994bd90b22",
+      "source_commit": "5aa756d871e92b15007e17d4f4da578f794144e7",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "Switch among live Coastal, Rain shower, and Low drone presets.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "Four synthesized layers · no recordings or network requests."
     },
     "ci": "https://github.com/netcodermike/ambient-soundscape-mixer/actions",
@@ -8576,17 +8605,17 @@
     "image": "assets/screenshots/audio-ab-loop-studio.webp",
     "capture": {
       "name": "audio-ab-loop-studio",
-      "capture_date": "2026-11-06T12:08:58.649656+00:00",
+      "capture_date": "2026-12-11T04:17:42.214737+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "a02ee7f631ca3cf580847c7cf6e5bd2190bc43c9",
+      "source_commit": "0ef912e3cf4c3676a45f71f64e5cdeaadf08ecad",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "Seek on an interactive timeline with loop markers and playback position.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "Loop active"
     },
     "ci": "https://github.com/netcodermike/audio-ab-loop-studio/actions",
@@ -8607,17 +8636,17 @@
     "image": "assets/screenshots/interval-ear-gym.webp",
     "capture": {
       "name": "interval-ear-gym",
-      "capture_date": "2026-11-06T12:08:50.873491+00:00",
+      "capture_date": "2026-12-11T04:13:10.413322+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "28af39662cc44fcc07cc16d8eb158e700854c520",
+      "source_commit": "2b9e187a0b17546eef1bf651ff187f345ded8e82",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner"
+      "caption": "Choose interval sets and track current and best streaks.",
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/interval-ear-gym/actions",
     "applicationUrl": "/apps/interval-ear-gym/",
@@ -8686,9 +8715,12 @@
     "capture": {
       "name": "rhythm-practice-lab",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:29:32.076958+00:00",
-      "demo_data": true
+      "caption": "Signed timing chart to distinguish early and late taps.",
+      "capture_date": "2026-12-11T04:21:20.253441+00:00",
+      "demo_data": true,
+      "source_commit": "f5e7bd179216e52e4c8df0c7ed000c27b90d99a0",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/rhythm-practice-lab/actions/runs/42206108035",
     "applicationUrl": "/apps/rhythm-practice-lab/"
@@ -11258,12 +11290,12 @@
     "capture": {
       "name": "surfingcoder-arcade",
       "kind": "runtime",
-      "caption": "Surf Break ready to play with the start button above the scores, reef name and pearl count, and the full maze visible.",
-      "capture_date": "2026-11-20T07:35:27.048843+00:00",
+      "caption": "Show targets, shield time, and completion in Barrel Patrol.",
+      "capture_date": "2026-12-11T04:18:25.745195+00:00",
       "demo_data": true,
-      "capture_method": "Headless Chrome capture of Surf Break’s ready screen without the site navigation",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "validation_passed": true,
-      "source_commit": "766fe6c3f44fbb9c14ff8c36e44437181f8764f1"
+      "source_commit": "dcf31b75830ab3f5f50a0bf55fbc00a0d89c8d2d"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-arcade/actions/workflows/verify.yml",
     "applicationUrl": "/arcade/",
@@ -11367,9 +11399,12 @@
     "capture": {
       "name": "surfingcoder-pinball",
       "kind": "runtime",
-      "caption": "Actual browser game showing the sunset table and launch controls.",
-      "capture_date": "2026-11-12T02:49:17.187248+00:00",
-      "demo_data": true
+      "caption": "Show launch power.",
+      "capture_date": "2026-12-11T04:14:24.399058+00:00",
+      "demo_data": true,
+      "source_commit": "734e5bc5cc91cbbce8942e05718b4b7ca1881384",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-pinball/actions/workflows/verify.yml",
     "applicationUrl": "/pinball/",
@@ -11419,11 +11454,12 @@
     "capture": {
       "name": "procedural-planet-explorer",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T04:21:03.402558+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Explore an elevation map and numeric sector index and export the selected layer as SVG.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "4d5ba3c6936de9e9eb288b334fe3df21095643c2"
     },
     "ci": "https://github.com/netcodermike/procedural-planet-explorer/actions",
     "gameMenuLabel": "Procedural Planet Explorer",
@@ -11472,11 +11508,12 @@
     "capture": {
       "name": "multiplayer-escape-room",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T04:21:03.760603+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Copy a local room invite or restore the original puzzles in the solo edition.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "3c0c977030d22ed9a3401e1ca9f413c7c1dcdf2d"
     },
     "ci": "https://github.com/netcodermike/multiplayer-escape-room/actions",
     "gameMenuLabel": "The Last Door (Solo)",

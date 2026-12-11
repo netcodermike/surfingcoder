@@ -1,5 +1,5 @@
 import { frequency, noteName } from './music.mjs';
-import { estimatePitch, pitchReading } from './pitch.mjs';
+import { demoReading, estimatePitch, pitchBufferLength, pitchReading } from './pitch.mjs';
 import { instruments } from './presets.mjs';
 import { playSound, stopSound, wakeAudio } from './synth.mjs';
 
@@ -8,6 +8,7 @@ const instrument = $('instrument');
 const preset = $('preset');
 const mode = $('mode');
 const reference = $('reference');
+const demo = $('demo-input');
 let locked = null;
 let stream;
 let source;
@@ -90,6 +91,19 @@ function renderTargets() {
   const detail = locked === null ? 'Choose a string to lock its target and hear its pitch.'
     : `${config.spellings[locked]} locked at ${frequency(config.notes[locked], a4()).toFixed(2)} Hz.`;
   $('target-detail').textContent = detail;
+  if (demo.value !== 'off') renderDemo();
+  else showReading(lastReading);
+}
+
+function renderDemo() {
+  const midi = tuning().notes[locked ?? 0];
+  if (demo.value === 'off') {
+    lastReading = null;
+    $('mic-status').textContent = 'Demo input off. Reference tones are still available.';
+  } else {
+    lastReading = demoReading(midi, Number(demo.value), a4());
+    $('mic-status').textContent = 'Synthetic demo input · microphone off.';
+  }
   showReading(lastReading);
 }
 
@@ -113,8 +127,10 @@ async function playReference() {
   if (locked === null) return;
   quietUntil = performance.now() + 1350;
   recent.length = 0;
-  lastReading = null;
-  showReading(null);
+  if (demo.value === 'off') {
+    lastReading = null;
+    showReading(null);
+  }
   try {
     await playSound([[tuning().notes[locked]]], { duration: 1, a4: a4() });
   } catch {
@@ -143,6 +159,9 @@ async function startMic() {
     return;
   }
   const attempt = ++request;
+  demo.value = 'off';
+  lastReading = null;
+  showReading(null);
   starting = true;
   $('mic').textContent = 'Cancel microphone';
   $('mic-status').textContent = 'Waiting for microphone access…';
@@ -160,7 +179,7 @@ async function startMic() {
     stream = input;
     source = audio.createMediaStreamSource(input);
     analyser = audio.createAnalyser();
-    analyser.fftSize = 8192;
+    analyser.fftSize = pitchBufferLength(audio.sampleRate);
     source.connect(analyser);
     input.getAudioTracks()[0]?.addEventListener('ended', () => {
       if (attempt === request) stopMic('Microphone disconnected. You can try again or use reference tones.');
@@ -203,5 +222,11 @@ reference.addEventListener('change', () => { reference.value = a4(); renderTarge
 $('auto').addEventListener('click', resetTarget);
 $('reference-tone').addEventListener('click', playReference);
 $('mic').addEventListener('click', () => stream || starting ? stopMic() : startMic());
+demo.addEventListener('change', () => {
+  if (stream || starting) stopMic();
+  stopSound();
+  recent.length = 0;
+  renderDemo();
+});
 window.addEventListener('pagehide', () => { stopMic(); stopSound(); });
 renderInstrument();

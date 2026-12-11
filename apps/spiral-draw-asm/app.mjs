@@ -3,6 +3,24 @@ const toggle = document.querySelector("#spiral-toggle");
 const replay = document.querySelector("#spiral-replay");
 const status = document.querySelector("#spiral-status");
 const tickDuration = 1000 / 70;
+const legs = 96;
+const pairs = legs / 2;
+const totalFrames = Math.ceil(4 * pairs * (pairs + 1) / 32);
+const frameLabel = document.createElement("label");
+frameLabel.className = "spiral-timeline";
+frameLabel.textContent = "Frame";
+const scrub = document.createElement("input");
+scrub.id = "spiral-frame";
+scrub.type = "range";
+scrub.max = totalFrames;
+scrub.min = 0;
+scrub.value = 0;
+scrub.disabled = true;
+frameLabel.htmlFor = scrub.id;
+const frameReadout = document.createElement("output");
+frameReadout.htmlFor = scrub.id;
+frameLabel.append(scrub, frameReadout);
+replay.closest(".playback").after(frameLabel);
 
 // VGA DAC colors have six bits per channel. Expand them for the browser canvas.
 const vgaColors = [
@@ -22,6 +40,12 @@ let state = "loading";
 let animationFrame = 0;
 let previousTime = null;
 let elapsed = 0;
+let frame = 0;
+
+function drawStep() {
+  frame++;
+  return engine.step() === 1;
+}
 
 function render() {
   const pixels = image.data;
@@ -32,6 +56,8 @@ function render() {
     pixels[pixel + 2] = palette[color + 2];
   }
   context.putImageData(image, 0, 0);
+  scrub.value = frame;
+  frameReadout.textContent = frame + " / " + totalFrames;
 }
 
 function setPlayback(next) {
@@ -45,6 +71,7 @@ function setPlayback(next) {
   toggle.disabled = next !== "playing" && next !== "paused";
   toggle.textContent = next === "paused" ? "Resume" : "Pause";
   replay.disabled = next === "unavailable";
+  scrub.disabled = next === "unavailable";
 }
 
 function animate(time) {
@@ -55,7 +82,7 @@ function animate(time) {
   if (elapsed >= tickDuration) {
     while (elapsed >= tickDuration) {
       elapsed -= tickDuration;
-      if (engine.step() === 1) {
+      if (drawStep()) {
         setPlayback("complete");
         break;
       }
@@ -76,6 +103,7 @@ function play() {
 function restart() {
   cancelAnimationFrame(animationFrame);
   engine.reset();
+  frame = 0;
   render();
   play();
 }
@@ -89,6 +117,21 @@ toggle.addEventListener("click", () => {
   }
 });
 replay.addEventListener("click", restart);
+scrub.addEventListener("input", () => {
+  cancelAnimationFrame(animationFrame);
+  const target = scrub.valueAsNumber;
+  if (target < frame) {
+    engine.reset();
+    frame = 0;
+  }
+  let complete = state === "complete" && target === frame;
+  while (frame < target && !complete) complete = drawStep();
+  render();
+  setPlayback(complete ? "complete" : "paused");
+});
+document.addEventListener("visibilitychange", () => {
+  previousTime = null;
+});
 
 async function initialize() {
   try {
@@ -105,7 +148,7 @@ async function initialize() {
 
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
       engine.reset();
-      while (engine.step() !== 1) {
+      while (!drawStep()) {
         // Skip to the final frame. Replay remains available as an explicit action.
       }
       render();

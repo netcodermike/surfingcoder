@@ -1,15 +1,15 @@
 {
   "name": "pocket-drum-foundry",
-  "capture_date": "2026-11-06T12:09:02.231949+00:00",
+  "capture_date": "2026-12-11T04:18:26.709642+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "6e58089bef5c208e08b02eaf80f075da99943635",
+  "source_commit": "8281f92f89da9beedb98ad74a779c4ad45dc3f9e",
   "validation_commands": [
     "npm install --ignore-scripts",
     "npm test"
   ],
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-  "capture_method": "Playwright Chromium on disposable CI runner",
+  "caption": "Adjust each drum voice independently and follow a visible step playhead.",
+  "capture_method": "Headless Chrome exercising the application with demo data",
   "visible_status": "Step 9"
 }

@@ -1,14 +1,14 @@
 {
   "name": "chord-voicing-lab",
-  "capture_date": "2026-11-06T12:08:53.639455+00:00",
+  "capture_date": "2026-12-11T04:13:10.173731+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "b57e7c4585fc2abe6b8e61992046d2c8501db1e3",
+  "source_commit": "c44078f6b24fb3b033e9fd26774005cd0a7d57ba",
   "validation_commands": [
     "npm install --ignore-scripts",
     "npm test"
   ],
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-  "capture_method": "Playwright Chromium on disposable CI runner"
+  "caption": "Choose the second chord inversion and compare note motion.",
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

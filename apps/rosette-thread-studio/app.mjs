@@ -1,4 +1,11 @@
-export const endpoints = (count, factor) => Array.from({length:count}, (_, i) => i*factor % count);
+export function endpoints(count, factor, phase = 0) {
+  if (!Number.isInteger(count) || count < 2 || count > 2000 || ![factor, phase].every(Number.isSafeInteger)) {
+    throw new RangeError('Choose 2–2,000 anchors and whole-number multipliers and offsets.');
+  }
+  const step = (factor % count + count) % count;
+  const shift = (phase % count + count) % count;
+  return Array.from({length:count}, (_, index) => (index * step + shift) % count);
+}
 
 if (typeof document !== 'undefined') {
   const by = id => document.getElementById(id);
@@ -6,8 +13,11 @@ if (typeof document !== 'undefined') {
   const ctx = canvas.getContext('2d');
   function paint() {
     const count = +by('points').value, factor = +by('factor').value;
+    const phase = by('phase');
+    phase.max = count - 1;
     by('points-value').textContent = count;
     by('factor-value').textContent = factor;
+    by('phase-value').textContent = phase.value;
     const center = [380,285], radius = 238;
     const ring = Array.from({length:count}, (_, i) => {
       const a = i/count * 2*Math.PI - Math.PI/2;
@@ -22,7 +32,7 @@ if (typeof document !== 'undefined') {
     ctx.strokeStyle = '#73608a';
     ctx.beginPath(); ctx.arc(...center,radius,0,2*Math.PI); ctx.stroke();
     let threads = 0;
-    endpoints(count,factor).forEach((destination,i) => {
+    endpoints(count,factor,+phase.value).forEach((destination,i) => {
       if (i === destination) return;
       threads++;
       ctx.strokeStyle = 'hsla('+(180 + i/count*245)+', 93%, 72%, .58)';

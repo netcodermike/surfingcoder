@@ -1,13 +1,14 @@
-export function planSheet({ width, height, count, trim, margin, kind }) {
+export function planSheet({ width, height, count, trim, margin, kind, tuck = 'left' }) {
   if (!Number.isFinite(width) || width < 60 || width > 1200 ||
       !Number.isFinite(height) || height < 40 || height > 850 ||
       !Number.isInteger(count) || count < 2 || count > 8 ||
-      !Number.isFinite(trim) || trim < 0 || trim > 18 ||
+      (kind === 'roll' && (!Number.isFinite(trim) || trim < 0 || trim > 18 || !['left', 'right'].includes(tuck))) ||
       !Number.isFinite(margin) || margin < 0 || margin > 30 ||
       !['roll', 'accordion'].includes(kind)) throw new RangeError('Choose dimensions and fold settings within their ranges.');
 
   const reductions = Array.from({ length: count }, (_, index) =>
     kind === 'roll' ? trim * Math.max(0, count - 2 - index) : 0);
+  if (kind === 'roll' && tuck === 'right') reductions.reverse();
   const base = (width + reductions.reduce((total, reduction) => total + reduction, 0)) / count;
   let start = 0;
   const panels = reductions.map((reduction, index) => {
@@ -22,7 +23,7 @@ export function planSheet({ width, height, count, trim, margin, kind }) {
   if (panels.some(panel => panel.width <= margin * 2) || height <= margin * 2) {
     throw new RangeError('The safety margins meet. Reduce the margin or increase the paper size.');
   }
-  return { width, height, margin, kind, panels };
+  return { width, height, margin, kind, panels, tuck: kind === 'roll' ? tuck : null };
 }
 
 const ns = 'http://www.w3.org/2000/svg';
@@ -69,7 +70,8 @@ function marks(document, parent, plan, x, y, factor, preview) {
     node('text', { x: x + width / 2, y: y + height + 38, 'text-anchor': 'middle', 'font-size': 18 },
       mm(plan.width) + ' × ' + mm(plan.height) + ' mm');
     node('text', { x: 360, y: y - 15, 'text-anchor': 'middle', 'font-size': 13, class: 'label' },
-      plan.kind === 'roll' ? 'TUCK EDGE  →  OUTER COVER' : 'EQUAL PANELS  ·  ALTERNATING FOLDS');
+      plan.kind === 'roll' ? (plan.tuck === 'left' ? 'TUCK EDGE  →  OUTER COVER' : 'OUTER COVER  ←  TUCK EDGE') :
+        'EQUAL PANELS  ·  ALTERNATING FOLDS');
   }
 }
 
@@ -83,6 +85,7 @@ function init() {
   function draw() {
     const kind = byId('fold').value;
     byId('trim').disabled = kind === 'accordion';
+    byId('tuck').disabled = kind === 'accordion';
     plot.replaceChildren();
     stats.replaceChildren();
     try {
@@ -90,13 +93,15 @@ function init() {
         kind, width: byId('width').valueAsNumber, height: byId('height').valueAsNumber,
         count: byId('panels').valueAsNumber, trim: byId('trim').valueAsNumber,
         margin: byId('margin').valueAsNumber,
+        tuck: byId('tuck').value,
       });
       const factor = Math.min(624 / current.width, 298 / current.height);
       marks(document, plot, current, (720 - current.width * factor) / 2, (370 - current.height * factor) / 2, factor, true);
       const folds = current.panels.slice(0, -1).map(panel => mm(panel.end));
       status.textContent = 'Fold marks from the left edge · ' + folds.join(', ') + ' mm.';
-      const widest = current.panels.at(-1).width;
-      const shortened = widest - current.panels[0].width;
+      const widths = current.panels.map(panel => panel.width);
+      const widest = Math.max(...widths);
+      const shortened = widest - Math.min(...widths);
       for (const [label, value] of [
         ['Panels', current.panels.length],
         ['Outer width', mm(widest) + ' mm'],
@@ -117,7 +122,7 @@ function init() {
     byId('save').disabled = !current;
   }
 
-  for (const id of ['fold', 'width', 'height', 'panels', 'trim', 'margin']) byId(id).addEventListener('input', draw);
+  for (const id of ['fold', 'width', 'height', 'panels', 'trim', 'margin', 'tuck']) byId(id).addEventListener('input', draw);
   byId('save').addEventListener('click', () => {
     if (!current) return;
     const exportSvg = document.createElementNS(ns, 'svg');

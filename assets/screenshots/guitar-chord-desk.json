@@ -1,7 +1,10 @@
 {
   "name": "guitar-chord-desk",
   "kind": "runtime",
-  "caption": "Actual Electron app showing open C major chord diagram, note names, and voicing controls.",
-  "capture_date": "2026-11-12T01:28:16.006395+00:00",
-  "demo_data": true
+  "caption": "Add seventh chords and down, up, and arpeggio audition modes.",
+  "capture_date": "2026-12-11T04:13:55.167342+00:00",
+  "demo_data": true,
+  "source_commit": "c2de92f90636bb52609c5b66138cc3153cfc9f07",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

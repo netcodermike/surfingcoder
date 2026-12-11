@@ -1,7 +1,10 @@
 {
   "name": "electric-guitar-designer",
   "kind": "runtime",
-  "caption": "Actual Electron app showing three-quarter layout of a double-cut body with rose finish, two humbuckers, and chrome hardware.",
-  "capture_date": "2026-11-12T01:28:16.037938+00:00",
-  "demo_data": true
+  "caption": "Mirror the design for a left-handed guitar.",
+  "capture_date": "2026-12-11T04:13:55.674908+00:00",
+  "demo_data": true,
+  "source_commit": "184196c840a72764b6d8318f3d255b150ae5a3bd",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

@@ -1,5 +1,28 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<script src="/site-theme.js?v=a59f6f0e32de"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rhythm Practice Lab</title><style>body{background:#142336;color:#f1f4ee;font:17px system-ui;max-width:1100px;margin:30px auto;padding:20px}h1{font-size:42px}button,input,select,textarea{font:inherit;padding:9px;margin:5px;border-radius:5px}button{background:#9fe0bc;cursor:pointer;border:0}table{width:100%;border-collapse:collapse}td,th{padding:12px;border-bottom:1px solid #496076;text-align:left}canvas{background:white;max-width:100%;touch-action:none}textarea{width:90%;min-height:110px}#status{min-height:24px}a{color:#9fe0bc}@media print{body{background:white;color:black}button,input,select{display:none}}</style><link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
+<script src="/site-theme.js?v=a59f6f0e32de"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Rhythm Practice Lab</title><style>
+.rhythm-lab{box-sizing:border-box;width:min(100% - 24px,1060px);margin:28px auto 54px;color:var(--ink,#f1eef8);font:16px/1.5 system-ui,sans-serif}
+body{background:#181622;margin:0}
+.rhythm-lab h1{font-size:clamp(2.2rem,7vw,3.8rem);line-height:1.06;margin:10px 0 12px;letter-spacing:-.05em;color:var(--accent-light,#e8c2ff)}
+.rhythm-lab h2{margin:0 0 8px;font-size:1.25rem}
+.rhythm-lab p{margin:0 0 12px}
+.rhythm-lab .rhythm-layout{display:grid;grid-template-columns:minmax(220px,285px) minmax(0,1fr);gap:15px}
+.rhythm-lab .rhythm-card{background:var(--panel,#272035);padding:clamp(12px,3vw,22px);border:1px solid var(--line,#5e4a6f);border-radius:14px;min-width:0}
+.rhythm-lab .rhythm-controls{display:grid;gap:8px}
+.rhythm-lab label{display:grid;gap:5px;margin:0}
+.rhythm-lab button,.rhythm-lab input{box-sizing:border-box;min-width:0;font:inherit;padding:8px 10px;border:1px solid var(--line,#684f7a);border-radius:8px}
+.rhythm-lab input{width:100%;background:var(--canvas-bg,#1a1725);color:var(--ink,#f3eaf8)}
+.rhythm-lab button{background:var(--accent,#c397ed);color:var(--accent-ink,#22172e);font-weight:650;cursor:pointer}
+.rhythm-lab button:disabled{cursor:default;opacity:.54}
+.rhythm-lab button:focus-visible,.rhythm-lab input:focus-visible{outline:2px solid var(--accent-light,#e8c2ff);outline-offset:2px}
+.rhythm-lab .rhythm-buttons{display:flex;gap:7px;flex-wrap:wrap}
+.rhythm-lab .rhythm-buttons button{flex:1 1 auto}
+.rhythm-lab svg{display:block;width:100%;height:auto;margin:12px 0;border-radius:8px;background:var(--canvas-bg,#1a1725)}
+.rhythm-lab .chart-label{font:17px system-ui;fill:var(--ink,#ede6f4)}
+.rhythm-lab #results{font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.rhythm-lab #status,.rhythm-lab #errors-detail{font-size:.86rem;color:var(--muted,#cfbfe0)}
+.rhythm-lab #beat-reference{font-weight:650;color:var(--accent-light,#e8c2ff)}
+@media(max-width:650px){.rhythm-lab .rhythm-layout{grid-template-columns:minmax(0,1fr)}}
+</style><link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/surfingcoder-favicon.png?v=20261118-clear">
 <link rel="stylesheet" href="/app-themes.css?v=f29445a49e78">
 </head><body data-layout="rhythm-practice-lab">
@@ -88,8 +111,177 @@
 <script defer src="/navigation.js?v=07e2a726d1de"></script>
 <script defer src="/surf-cams.js?v=fb479f63e9da"></script>
 <!-- SITE NAVIGATION END -->
-<h1>Rhythm Practice Lab</h1><p>Listen to a metronome, then measure taps against the nearest beat grid.</p><label>BPM <input id="bpm" type="number" min="30" max="240" value="120"></label><button id="start">Start metronome</button><button id="stop">Stop</button><button id="tap">Tap (Space)</button><button id="reset">Reset taps</button><p id="beat">Ready</p><pre id="results"></pre><p id="status" role="status"></p><script type="module">
-import{analyze}from'./core.js';const el=id=>document.getElementById(id);let ctx,timer,next=0,count=0,taps=[];const bpm=()=>{const n=+el('bpm').value;if(n<30||n>240||!Number.isFinite(n))throw Error('BPM 30–240 required');return n;};function stop(){clearInterval(timer);if(ctx){ctx.close();ctx=null;}el('bpm').disabled=false;el('beat').textContent='Stopped';}el('start').onclick=async()=>{try{const tempo=bpm();stop();ctx=new AudioContext();await ctx.resume();next=ctx.currentTime+.05;count=0;el('bpm').disabled=true;timer=setInterval(()=>{if(!ctx)return;while(next<ctx.currentTime+.1){const osc=ctx.createOscillator(),gain=ctx.createGain();osc.frequency.value=count%4===0?1000:650;gain.gain.setValueAtTime(.1,next);gain.gain.exponentialRampToValueAtTime(.001,next+.05);osc.connect(gain);gain.connect(ctx.destination);osc.start(next);osc.stop(next+.06);next+=60/tempo;count++;}el('beat').textContent='Beat '+count;},25);}catch(e){el('status').textContent=e.message;}};el('stop').onclick=stop;function tap(){try{bpm();taps.push(performance.now());if(taps.length>64)taps.shift();if(taps.length>1){const r=analyze(taps,bpm());el('results').textContent=`${taps.length} taps · mean absolute ${r.meanAbsolute.toFixed(1)} ms · RMS ${r.rms.toFixed(1)} ms\nSigned errors: ${r.errors.map(x=>x.toFixed(0)).join(', ')} ms`;}}catch(e){el('status').textContent=e.message;}}el('tap').onclick=tap;document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='INPUT'){e.preventDefault();if(!e.repeat)tap();}});el('reset').onclick=()=>{taps=[];el('results').textContent='';};window.onpagehide=stop;
+<main class="rhythm-lab">
+  <h1>Rhythm Practice Lab</h1>
+  <p>Practice with a metronome and see whether your taps land early or late.</p>
+  <div class="rhythm-layout">
+    <section class="rhythm-card" aria-label="Metronome controls">
+      <h2>Metronome</h2>
+      <div class="rhythm-controls">
+        <label>BPM <input id="bpm" type="number" min="30" max="240" value="120"></label>
+        <div class="rhythm-buttons"><button id="start">Start metronome</button><button id="stop" disabled>Stop</button></div>
+        <button id="tap">Tap (Space)</button>
+        <button id="reset">Reset taps</button>
+      </div>
+      <p id="beat">Ready</p>
+      <p id="status" role="status"></p>
+    </section>
+    <section class="rhythm-card" aria-label="Timing results">
+      <h2>Tap timing</h2>
+      <p id="beat-reference">Grid starts on your first tap.</p>
+      <svg id="timing-chart" viewBox="0 0 720 230" role="img" aria-label="Tap timing errors by tap number"></svg>
+      <p id="results">Tap at least twice to measure timing.</p>
+      <p id="errors-detail"></p>
+    </section>
+  </div>
+</main>
+<script type="module">
+import {analyze} from './core.js';
+
+const el=id=>document.getElementById(id);
+const chart=el('timing-chart');
+const ticks=el('bpm');
+const tapTimes=[];
+let ctx=null, scheduling, nextBeat=0, count=0, revision=0, grid=null, lastGrid=null;
+
+function tempo(){
+  const value=ticks.valueAsNumber;
+  if(!Number.isFinite(value)||value<30||value>240)throw new RangeError('Enter BPM from 30 to 240.');
+  return value;
+}
+function element(tag,attrs,text){
+  const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,value] of Object.entries(attrs))node.setAttribute(key,value);
+  if(text!==undefined)node.textContent=text;
+  chart.append(node);
+  return node;
+}
+function plot(errors){
+  chart.replaceChildren();
+  const left=106,right=694,top=25,bottom=195,mid=(top+bottom)/2;
+  const limit=Math.max(20,Math.ceil(Math.max(0,...errors.map(Math.abs))/10)*10);
+  const x=index=>left+(right-left)*index/Math.max(1,errors.length-1);
+  const y=error=>mid-error*(bottom-top)/(2*limit);
+  for(const [value,label] of [[limit,'+'+limit+' ms'],[0,'On beat'],[-limit,'−'+limit+' ms']]){
+    element('line',{x1:left,x2:right,y1:y(value),y2:y(value),stroke:value?'#5e516d':'#aa98be','stroke-width':value?1:2});
+    element('text',{x:left-9,y:y(value)+6,'text-anchor':'end',class:'chart-label'},label);
+  }
+  element('text',{x:right,y:220,'text-anchor':'end',class:'chart-label'},errors.length?errors.length+' taps':'Tap order');
+  if(errors.length){
+    element('polyline',{points:errors.map((value,index)=>x(index)+','+y(value)).join(' '),fill:'none',stroke:'#8ed6c3','stroke-width':3});
+    for(const [index,value] of errors.entries())element('circle',{cx:x(index),cy:y(value),r:4,fill:value<0?'#9cb9f7':value>0?'#f1c583':'#8ed6c3'});
+  }
+}
+function render(){
+  el('beat-reference').textContent=grid||lastGrid?.active?'Grid follows the metronome.':'Grid starts on your first tap.';
+  if(tapTimes.length<2){
+    el('results').textContent='Tap at least twice to measure timing.';
+    el('errors-detail').textContent='';
+    plot([]);return;
+  }
+  const report=analyze(tapTimes,lastGrid.tempo,lastGrid.origin);
+  const signed=report.meanSigned;
+  const average=signed===0?'on beat':Math.abs(signed).toFixed(1)+' ms '+(signed<0?'early':'late');
+  el('results').textContent=tapTimes.length+' taps · Average '+average+' · Mean absolute '+report.meanAbsolute.toFixed(1)+' ms · RMS '+report.rms.toFixed(1)+' ms';
+  el('errors-detail').textContent='Recent signed errors in ms · '+report.errors.slice(-12).map(error=>(error>0?'+':'')+error.toFixed(1)).join(', ');
+  plot(report.errors);
+}
+function reset(){
+  tapTimes.length=0;
+  lastGrid=null;
+  render();
+}
+function stop(announce=true){
+  revision++;
+  clearInterval(scheduling);
+  const active=ctx;
+  ctx=null;grid=null;
+  if(active&&active.state!=='closed')active.close().catch(()=>{});
+  ticks.disabled=false;
+  el('stop').disabled=true;
+  el('start').disabled=false;
+  if(announce)el('beat').textContent='Stopped';
+}
+function schedule(active,first,period){
+  const now=active.currentTime;
+  if(nextBeat<now-.1){
+    const skipped=Math.ceil((now-nextBeat)/period);
+    nextBeat+=skipped*period;
+    count+=skipped;
+  }
+  while(nextBeat<now+.1){
+    const osc=active.createOscillator(),gain=active.createGain();
+    const when=Math.max(now,nextBeat);
+    osc.frequency.value=count%4===0?1000:650;
+    gain.gain.setValueAtTime(.1,when);
+    gain.gain.exponentialRampToValueAtTime(.001,when+.05);
+    osc.connect(gain).connect(active.destination);
+    osc.start(when);osc.stop(when+.06);
+    nextBeat+=period;
+    count++;
+  }
+  const heard=Math.floor((now-first)/period)+1;
+  el('beat').textContent=heard>0?'Beat '+heard:'Starting on the next beat';
+}
+el('start').onclick=async()=>{
+  let request;
+  try{
+    const rate=tempo();
+    stop(false);
+    request=revision;
+    const active=new AudioContext();ctx=active;
+    el('start').disabled=true;
+    el('stop').disabled=false;
+    ticks.disabled=true;
+    el('status').textContent='';
+    await active.resume();
+    if(request!==revision)return;
+    const first=active.currentTime+.07,period=60/rate;
+    grid={origin:first*1000,tempo:rate,active:true};
+    nextBeat=first;count=0;reset();
+    schedule(active,first,period);
+    scheduling=setInterval(()=>schedule(active,first,period),25);
+  }catch(error){
+    if(request===undefined||request===revision){
+      stop(false);el('status').textContent=error.message;
+    }
+  }
+};
+el('stop').onclick=()=>{stop();render();};
+function timer(){
+  if(!grid||!ctx)return performance.now();
+  const timestamp=ctx.getOutputTimestamp?.();
+  if(timestamp?.contextTime>0&&timestamp.performanceTime>0){
+    return timestamp.contextTime*1000+performance.now()-timestamp.performanceTime;
+  }
+  return ctx.currentTime*1000;
+}
+function tap(){
+  try{
+    const rate=tempo();
+    const time=timer();
+    if(lastGrid?.active!==Boolean(grid)||lastGrid?.tempo!==rate){
+      tapTimes.length=0;
+      lastGrid=grid??{origin:time,tempo:rate,active:false};
+    }
+    if(tapTimes.length&&time<=tapTimes.at(-1))return;
+    tapTimes.push(time);
+    if(tapTimes.length>64)tapTimes.shift();
+    el('status').textContent='';
+    render();
+  }catch(error){el('status').textContent=error.message;}
+}
+el('tap').onclick=tap;
+el('reset').onclick=reset;
+ticks.onchange=reset;
+document.addEventListener('keydown',event=>{
+  if(event.code!=='Space'||event.target.isContentEditable
+    ||event.target.closest?.('input,select,textarea,button,a,summary'))return;
+  event.preventDefault();
+  if(!event.repeat)tap();
+});
+addEventListener('pagehide',()=>stop(false));
+render();
 </script>
 <!-- SITE FOOTER START -->
 <footer class="sc-site-footer">

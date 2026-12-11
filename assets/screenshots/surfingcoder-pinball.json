@@ -1,7 +1,10 @@
 {
   "name": "surfingcoder-pinball",
   "kind": "runtime",
-  "caption": "Actual browser game showing the sunset table and launch controls.",
-  "capture_date": "2026-11-12T02:49:17.187248+00:00",
-  "demo_data": true
+  "caption": "Show launch power.",
+  "capture_date": "2026-12-11T04:14:24.399058+00:00",
+  "demo_data": true,
+  "source_commit": "734e5bc5cc91cbbce8942e05718b4b7ca1881384",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

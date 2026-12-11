@@ -1,16 +1,18 @@
 export function planCurb(total, segments) {
   if (!Number.isFinite(total) || total <= 0 || total > 5000) throw new Error("Frontage must be between 0 and 5,000 feet.");
-  if (!segments.length || segments.length > 20) throw new Error("Enter between one and twenty segments.");
+  if (!Array.isArray(segments) || !segments.length || segments.length > 20) throw new Error("Enter between one and twenty segments.");
   let used = 0;
   const blocks = segments.map(({name, feet}) => {
-    if (!name || name.length > 50 || !Number.isFinite(feet) || feet <= 0 || feet > 5000) {
+    if (typeof name !== "string" || !name.trim() || name.length > 50 || !Number.isFinite(feet) || feet <= 0 || feet > 5000) {
       throw new Error("Each segment needs a name and a positive length up to 5,000 feet.");
     }
     const from = used;
     used += feet;
     return {name, feet, from, to: used};
   });
-  return {blocks, used, remaining: total - used};
+  const difference = total - used;
+  const tolerance = Number.EPSILON * Math.max(total, used) * blocks.length;
+  return {blocks, used, remaining: Math.abs(difference) <= tolerance ? 0 : difference};
 }
 
 export function readSegments(text) {
@@ -50,7 +52,8 @@ if (typeof document !== "undefined") {
         rect.append(title);
         strip.append(rect);
         const row = document.createElement("tr");
-        for (const value of [name, format.format(from), format.format(to), format.format(feet)]) {
+        const excess = result.remaining < 0 ? Math.min(feet, Math.max(0, to - frontage)) : 0;
+        for (const value of [name, format.format(from), format.format(to), format.format(feet), format.format(excess)]) {
           const cell = document.createElement("td");
           cell.textContent = value;
           row.append(cell);
@@ -58,6 +61,12 @@ if (typeof document !== "undefined") {
         row.firstElementChild.style.borderInlineStart = "4px solid " + color;
         rows.append(row);
       });
+      if (result.remaining < 0) {
+        const overrun = svg("rect", {class: "overrun", x: x(frontage), y: 45, width: -result.remaining * scale,
+          height: 54, fill: "#941f46", "fill-opacity": .46, stroke: "#ff8fa4", "stroke-width": 2});
+        overrun.style.pointerEvents = "none";
+        strip.append(overrun);
+      }
       strip.append(svg("line", {x1: x(frontage), x2: x(frontage), y1: 30, y2: 116, stroke: "#fff2dc", "stroke-width": 3}));
       const end = svg("text", {x: Math.max(140, x(frontage)), y: 141, fill: "#f1e6ff", "text-anchor": "end"});
       end.textContent = "Frontage " + format.format(frontage) + " ft";

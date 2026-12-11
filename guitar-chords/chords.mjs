@@ -45,14 +45,29 @@ export function identifyChord(frets) {
   const bass = pitchClass(Math.min(...notes));
   const played = new Set(notes.map(pitchClass));
   const candidates = [];
+  const omittedFifths = [];
   const roots = [bass, ...[...played].filter(pc => pc !== bass)];
   for (const root of roots) {
     for (const [quality, [, , intervals]] of Object.entries(qualities)) {
-      if (intervals.length !== played.size || !intervals.every(interval => played.has(pitchClass(root + interval)))) continue;
-      candidates.push(symbol(root, quality) + (bass === root ? '' : '/' + pitchName(bass)));
+      const inversion = bass === root ? '' : '/' + pitchName(bass);
+      if (intervals.length === played.size && intervals.every(interval => played.has(pitchClass(root + interval)))) {
+        candidates.push(symbol(root, quality) + inversion);
+      } else if (intervals.length === 5 && played.size === 4 && intervals.includes(7) &&
+          intervals.filter(interval => interval !== 7).every(interval => played.has(pitchClass(root + interval)))) {
+        omittedFifths.push(symbol(root, quality) + ' (no 5)' + inversion);
+      }
     }
   }
-  return candidates;
+  return candidates.concat(omittedFifths);
+}
+
+export function moveChord(sequence, index, direction) {
+  const next = index + direction;
+  if (!Number.isInteger(index) || Math.abs(direction) !== 1 || index < 0 || index >= sequence.length ||
+      next < 0 || next >= sequence.length) return sequence;
+  const reordered = sequence.slice();
+  [reordered[index], reordered[next]] = [reordered[next], reordered[index]];
+  return reordered;
 }
 
 const openShapes = {

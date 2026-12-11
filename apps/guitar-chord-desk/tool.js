@@ -4,6 +4,8 @@ const qualities = {
   'Major': { suffix: '', intervals: [0,4,7], e: [0,2,2,1,0,0], a: [-1,0,2,2,2,0] },
   'Minor': { suffix: 'm', intervals: [0,3,7], e: [0,2,2,0,0,0], a: [-1,0,2,2,1,0] },
   'Dominant 7': { suffix: '7', intervals: [0,4,7,10], e: [0,2,0,1,0,0], a: [-1,0,2,0,2,0] },
+  'Major 7': { suffix: 'maj7', intervals: [0,4,7,11], e: [0,2,1,1,0,0], a: [-1,0,2,1,2,0] },
+  'Minor 7': { suffix: 'm7', intervals: [0,3,7,10], e: [0,2,0,0,0,0], a: [-1,0,2,0,1,0] },
 }
 const open = {
   'C Major': [-1,3,2,0,1,0], 'D Major': [-1,-1,0,2,3,2],
@@ -12,23 +14,30 @@ const open = {
   'A Dominant 7': [-1,0,2,0,2,0], 'B Dominant 7': [-1,2,1,2,0,2],
   'C Dominant 7': [-1,3,2,3,1,0], 'D Dominant 7': [-1,-1,0,2,1,2],
   'E Dominant 7': [0,2,0,1,0,0], 'G Dominant 7': [3,2,0,0,0,1],
+  'C Major 7': [-1,3,2,0,0,0], 'D Major 7': [-1,-1,0,2,2,2], 'D Minor 7': [-1,-1,0,2,1,1],
+}
+
+export function fingering(root, quality, shape) {
+  const pitch = pitches.indexOf(root), base = qualities[quality]
+  if (pitch < 0 || !base) throw new RangeError('Choose a chord root and quality.')
+  const eFret = (pitch - 4 + 12) % 12, aFret = (pitch - 9 + 12) % 12
+  const e = base.e.map(fret => fret < 0 ? -1 : fret + eFret)
+  const a = base.a.map(fret => fret < 0 ? -1 : fret + aFret)
+  if (shape === 'E shape') return e
+  if (shape === 'A shape') return a
+  return open[`${root} ${quality}`]?.slice() ?? (eFret < aFret ? e : a)
+}
+
+export function strumNotes(frets, direction = 'Down') {
+  const notes = frets.flatMap((fret, index) => fret < 0 ? [] : [tuning[index] + fret])
+  return direction === 'Up' ? notes.reverse() : notes
 }
 
 export function mount({ context: ctx, choice, button, detail, status, exportAs }) {
-  let root = 'C', quality = 'Major', shape = 'Lowest position', frets, audio
-  function voice() {
-    const pitch = pitches.indexOf(root)
-    const eFret = (pitch - 4 + 12) % 12, aFret = (pitch - 9 + 12) % 12
-    const base = qualities[quality]
-    const e = base.e.map(fret => fret < 0 ? -1 : fret + eFret)
-    const a = base.a.map(fret => fret < 0 ? -1 : fret + aFret)
-    if (shape === 'E shape') return e
-    if (shape === 'A shape') return a
-    return open[`${root} ${quality}`] ?? (eFret < aFret ? e : a)
-  }
+  let root = 'C', quality = 'Major', shape = 'Lowest position', pattern = 'Down', frets, audio
   const note = (fret, index) => pitches[(tuning[index]+fret)%12]
   function draw() {
-    frets = voice()
+    frets = fingering(root, quality, shape)
     const played = frets.filter(fret => fret >= 0)
     const first = Math.min(...played) > 0 ? Math.min(...played) : 1
     const board = ctx.createLinearGradient(0,0,1000,640)
@@ -73,15 +82,15 @@ export function mount({ context: ctx, choice, button, detail, status, exportAs }
   const roots = choice('Root',pitches,root,value => { root = value; draw() })
   choice('Chord quality',Object.keys(qualities),quality,value => { quality = value; draw() })
   choice('Voicing',['Lowest position','E shape','A shape'],shape,value => { shape = value; draw() })
+  choice('Playback',['Down','Up','Arpeggio'],pattern,value => { pattern = value })
   button('Play chord', async () => {
     audio ??= new AudioContext()
     await audio.resume()
-    for (const [index,fret] of frets.entries()) {
-      if (fret < 0) continue
+    for (const [index,midi] of strumNotes(frets, pattern).entries()) {
       const oscillator = audio.createOscillator(), gain = audio.createGain()
-      const start = audio.currentTime + index*.035
+      const start = audio.currentTime + index * (pattern === 'Arpeggio' ? .16 : .035)
       oscillator.type = 'triangle'
-      oscillator.frequency.value = 440*2**((tuning[index]+fret-69)/12)
+      oscillator.frequency.value = 440*2**((midi-69)/12)
       gain.gain.setValueAtTime(.0001,start)
       gain.gain.exponentialRampToValueAtTime(.12,start+.015)
       gain.gain.exponentialRampToValueAtTime(.0001,start+.85)

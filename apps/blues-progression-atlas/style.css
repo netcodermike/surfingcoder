@@ -1,1 +1,6 @@
 @import url('../../app.css');
+
+.blues-bars { grid-template-columns: repeat(4,minmax(0,1fr)); margin-bottom: 8px; }
+.blues-bars .chip { color: #eaf2f3; padding: 8px 5px; border: 1px solid #416475; overflow-wrap: anywhere; }
+.blues-bars .chip b { font-size: clamp(15px,2vw,22px); }
+.blues-bars .chip[aria-current=true] { background: #34536e; border-color: #a5e4cc; }

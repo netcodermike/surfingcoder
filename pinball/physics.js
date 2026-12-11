@@ -20,6 +20,11 @@ export const LANES = [145, 225, 305]
 const RADIUS = 8
 const clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value))
 
+export function loadBest(raw) {
+  const best = Number(raw)
+  return Number.isSafeInteger(best) && best >= 0 ? best : 0
+}
+
 export function createGame(best = 0) {
   return {
     score: 0, best, number: 1, mode: 'ready', charge: 0, multiplier: 0,

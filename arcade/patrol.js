@@ -14,6 +14,14 @@ export function stageName(wave) {
   return reefNames[(wave - 1 - Math.floor(wave / 3)) % reefNames.length]
 }
 
+export function stageObjective(game) {
+  if (game.intermission > 0) return game.result
+  if (game.stage === 'bonus') return game.shells + ' / 21 shells'
+  const count = game.foes.length
+  const remaining = count + (count === 1 ? ' creature left' : ' creatures left')
+  return game.shield > 0 ? remaining + ' · Shield ' + Math.ceil(game.shield) + 's' : remaining
+}
+
 export function startWave(game) {
   game.stage = game.wave % 3 === 0 ? 'bonus' : 'reef'
   game.clock = 0

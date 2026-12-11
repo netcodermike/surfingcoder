@@ -1,4 +1,3 @@
-import { browser } from '../../assets/browser-studio-export.js'
 import { mount } from './tool.js'
 import { project } from './project.js'
 
@@ -160,9 +159,20 @@ function readExport() {
   })
 }
 
+async function saveArtwork(filename, bytes) {
+  if (window.desktop) return window.desktop.save(filename, bytes)
+  const url = URL.createObjectURL(new Blob([bytes], { type: format === 'txt' ? 'text/plain;charset=utf-8' : 'image/png' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(url), 1000)
+  return true
+}
+
 const save = button('Export PNG', async () => {
   const exported = await readExport()
-  if (await browser.save(`${project.slug}.${format}`, exported)) status('Export saved.')
+  if (await saveArtwork(`${project.slug}.${format}`, exported)) status(window.desktop ? 'Export saved.' : 'Download started.')
 }, select('actions'), true)
 exportAs(() => canvas)
 const test = mount({ canvas, context, controls, button, group, range, choice, color, photo, pointer, status, detail,
@@ -199,6 +209,6 @@ window.verifyDesktop = async () => {
   assert(checksum() !== before, 'Artwork did not change')
   const bytes = await readExport()
   assert(bytes.length > 15 && (format !== 'png' || bytes[0] === 137 && bytes[1] === 80), 'Invalid export data')
-  assert(await browser.save(`${project.slug}.${format}`, bytes), 'Native export bridge failed')
+  assert(await window.desktop.save(`${project.slug}.${format}`, bytes), 'Native export bridge failed')
   return 'editing interaction and export verified'
 }
