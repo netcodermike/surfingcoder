@@ -1,4 +1,75 @@
-import { $,field,select,area,button,on,show,download,audio,tone,plot,theme,notes,hz,note,microphone } from './ui.js';
-import * as core from './dist/core.js';
+import { $, download } from './ui.js';
+import { energy, parse } from './dist/core.js';
 
-$('controls').innerHTML=area('Appliances: name,watts,hours/day,count','items','Laptop,65,8,1\nLED lights,9,5,8\nAir purifier,35,12,1\nCoffee machine,1200,0.15,1')+field('Tariff per kWh (your currency)','rate','number',.18,'min="0" step=".01"')+field('Days','days','number',30,'min="1" max="366"')+field('Scenario usage reduction (%)','reduction','range',20,'min="0" max="100"')+button('Compare scenarios','compare')+button('Export report','export');let report;function draw(){const items=core.parse($('items').value),rate=+$('rate').value,days=+$('days').value,baseline=core.energy(items,rate,days),scenario=core.energy(items.map(p=>({...p,hours:p.hours*(1-+$('reduction').value/100)})),rate,days);report={days,rate,baseline,scenario};$('metric').textContent=baseline.kwh.toFixed(1)+' kWh';show('BASELINE\n'+baseline.rows.map(r=>`${r.name}: ${r.kwh.toFixed(2)} kWh · ${r.cost.toFixed(2)} currency units`).join('\n')+`\n\nBaseline cost: ${baseline.cost.toFixed(2)}\nScenario cost: ${scenario.cost.toFixed(2)}\nDifference: ${(baseline.cost-scenario.cost).toFixed(2)}`);plot(baseline.rows.map(r=>r.kwh));$('status').textContent='Constant power × active hours. Standby, taxes, fixed fees and tiered rates excluded.'}on('compare',draw);on('export',()=>download('energy-scenario.json',report));draw();
+const currency = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const measure = value => value >= 1e6 ? value.toExponential(2) : currency.format(value);
+
+function drawBars(baseline, scenario) {
+  const max = baseline.rows.reduce((largest, row) => Math.max(largest, row.kwh), 0) || 1;
+  const bars = document.createDocumentFragment();
+  for (const [index,row] of baseline.rows.entries()) {
+    const alternative = scenario.rows[index];
+    const item = document.createElement('div');
+    const title = document.createElement('strong');
+    title.textContent = row.name;
+    item.append(title);
+    for (const [name, estimate] of [['Baseline', row], ['Reduced use', alternative]]) {
+      const line = document.createElement('div');
+      line.className = 'use-bar';
+      const caption = document.createElement('span');
+      caption.textContent = name;
+      const track = document.createElement('span');
+      track.className = 'use-track';
+      const bar = document.createElement('span');
+      bar.className = name === 'Baseline' ? 'baseline' : 'scenario';
+      bar.style.width = (100 * (estimate.kwh / max)) + '%';
+      track.append(bar);
+      track.setAttribute('aria-hidden', 'true');
+      const value = document.createElement('strong');
+      value.textContent = measure(estimate.kwh) + ' kWh';
+      line.append(caption, track, value);
+      item.append(line);
+    }
+    bars.append(item);
+  }
+  $('visual').replaceChildren(bars);
+}
+
+function compare() {
+  const items = parse($('items').value);
+  const rate = $('rate').valueAsNumber;
+  const days = $('days').valueAsNumber;
+  const dailyCharge = $('daily-charge').valueAsNumber;
+  const reduction = $('reduction').valueAsNumber;
+  const baseline = energy(items, rate, days, dailyCharge);
+  const scenario = energy(items.map(item => ({ ...item, hours: item.hours * (1 - reduction / 100) })),
+    rate, days, dailyCharge);
+  $('metric').textContent = measure(baseline.kwh) + ' → ' + measure(scenario.kwh) + ' kWh';
+  $('output').textContent = [
+    'Baseline cost: ' + measure(baseline.cost),
+    'Reduced-use cost: ' + measure(scenario.cost),
+    'Fixed charge in each estimate: ' + measure(baseline.fixedCost),
+    'Usage savings: ' + measure(baseline.usageCost - scenario.usageCost),
+  ].join('\n');
+  drawBars(baseline, scenario);
+  $('status').textContent = 'Values use the same period and currency as the inputs.';
+  return { days, rate, dailyCharge, reduction, baseline, scenario };
+}
+
+function run(action) {
+  try {
+    const report = compare();
+    action?.(report);
+  } catch (error) {
+    $('metric').textContent = $('output').textContent = '';
+    $('visual').replaceChildren();
+    $('status').textContent = error.message;
+  }
+}
+
+$('reduction').addEventListener('input', () => {
+  $('reduction-label').value = $('reduction').value + '%';
+});
+$('compare').addEventListener('click', () => run());
+$('export').addEventListener('click', () => run(report => download('energy-scenario.json', report)));
+run();

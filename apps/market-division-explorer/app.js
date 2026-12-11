@@ -31,6 +31,7 @@ const sampleData=(()=>{
 const sampleCsv=()=>[sourceColumns.join(','),...sampleData.map(row=>sourceColumns.map(k=>row[k]).join(','))].join('\n');
 
 export function parseCsv(text){
+ text=text.replace(/^\uFEFF/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false;
  function push(){row.push(field);field='';closed=false;}
  function line(){push();if(row.some(x=>x.trim()))rows.push(row);row=[];}
@@ -55,7 +56,7 @@ export function parseCsv(text){
    return Object.fromEntries(columns.map((k,j)=>[k,values[j].trim()]));
  });
 }
-function normalize(raw){
+export function normalize(raw){
  const data=[],issues=[];
  raw.forEach((r,i)=>{
    const state=r.state.toUpperCase(), division=states.get(state);
@@ -64,6 +65,7 @@ function normalize(raw){
    for(const [key,columns] of Object.entries(attributes)){
      const values=columns.map(c=>c.toLowerCase()).map(c=>r[c]??(c==='sfmnp'?r.sfnmp:undefined)??'').map(v=>v.toUpperCase());
      if(values.some(v=>!known.includes(v)))issues.push([i+2,'Unrecognized Y/N value in '+key]);
+     columns.forEach((column,index)=>{entry[column]=values[index]==='Y'||values[index]==='N'?values[index]:'?';});
      entry[key]=values.includes('Y')?'Y':values.every(v=>v==='N')?'N':'?';
    }
    data.push(entry);
@@ -73,18 +75,31 @@ function normalize(raw){
 function upload(parent,state,redraw){
  const row=element('div',null,parent,'answer'), label=element('label','Upload CSV',row);
  const input=element('input',null,label);input.type='file';input.accept='.csv,text/csv';
- const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent);
+ const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent,'import-source');
+ const errorNote=element('p','',parent,'import-error');
+ errorNote.setAttribute('role','status');
  input.onchange=async()=>{
+   const file=input.files[0];
+   if(!file)return;
+   const revision=(state.importRevision??0)+1;
+   state.importRevision=revision;
    try{
-     const file=input.files[0];if(!file)return;
      if(file.size>1500000)throw new RangeError('Choose a CSV below 1.5 MB.');
-     const text=await file.text();parseCsv(text);
-     state.csv=text;state.file=file.name;redraw();
-   }catch(error){note.textContent=error.message;}
+     const data=normalize(parseCsv(await file.text()));
+     if(state.importRevision!==revision)return;
+     state.csv=data;state.file=file.name;redraw();
+   }catch(error){
+     if(state.importRevision===revision)errorNote.textContent=error.message;
+   }
  };
- element('button','Use synthetic sample',row).onclick=()=>{delete state.csv;delete state.file;redraw();};
- element('a','Download sample CSV',row).href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
- return normalize(parseCsv(state.csv??sampleCsv()));
+ element('button','Use synthetic sample',row).onclick=()=>{
+   state.importRevision=(state.importRevision??0)+1;
+   delete state.csv;delete state.file;redraw();
+ };
+ const sample=element('a','Download sample CSV',row);
+ sample.href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
+ sample.download='market-sample.csv';
+ return state.csv??(state.sample??=normalize(parseCsv(sampleCsv())));
 }
 const percent=(n,d)=>d?fmt(100*n/d)+'%':'—';
 const select=(key,label,value,options)=>({key,label,value,options,type:'select',live:true});
@@ -94,7 +109,7 @@ function records(parent,state,redraw){
  if(issues.length)element('p',issues.length+' data quality notices. Unknown state codes were excluded, and missing or invalid flags are marked unknown.',parent);
  return data;
 }
-function counts(data,key,flag){
+export function counts(data,key,flag){
  const map=new Map();
  for(const record of data){
    const row=map.get(record[key])??[0,0,0];
@@ -153,17 +168,30 @@ function treeRows(node,path='All training records'){
 function check(ok,label){if(!ok)throw Error(label);}
 export const app={
   title:'Market Division Explorer',description:'Roll market data up into nine divisions, then drill down to individual states.',
-  controls:[select('flag','Offering','Nutrition',fields),select('division','Geographic view','All divisions',['All divisions',...Object.keys(divisions)])],
+  controls:[
+   select('flag','Offering','Nutrition',[...fields,...Object.values(attributes).flat()]),
+   select('division','Geographic view','All divisions',['All divisions',...Object.keys(divisions)]),
+   select('chart','Bar metric','Volume',[['Volume','Market count'],['Prevalence','Offering prevalence']]),
+  ],
   method:'The hierarchy maps two-letter state codes to nine geographic divisions. Prevalence divides confirmed positives by records whose offering is known. Total records and unknown counts remain visible.',
   check(){const rows=counts([{Division:'South Atlantic',Food:'Y'},{Division:'South Atlantic',Food:'?'}],'Division','Food');check(rows[0][1].join(',')==='2,1,1'&&states.size===51,'Division roll-up');},
-  render(p,{flag,division},state,redraw){
+  render(p,{flag,division,chart},state,redraw){
    const data=records(p,state,redraw);
    const all=division==='All divisions';
-   const rows=counts(all?data:data.filter(r=>r.Division===division),all?'Division':'State',flag).sort((a,b)=>b[1][0]-a[1][0]);
+   const rows=counts(all?data:data.filter(r=>r.Division===division),all?'Division':'State',flag);
+   const prevalence=([n,y,u])=>n>u?y/(n-u):-1;
+   rows.sort((a,b)=>chart==='Prevalence'?prevalence(b[1])-prevalence(a[1]):b[1][0]-a[1][0]);
    badge(p,division+' · '+sum(rows.map(row=>row[1][0]))+' market records');
    const bars=element('div',null,p,'bar-list');
    const max=Math.max(1,...rows.map(([,v])=>v[0]));
-   rows.forEach(([name,[n]],i)=>{const b=element('div',name+' · '+n,bars,'bar');b.style.setProperty('--size',100*n/max+'%');b.style.setProperty('--swatch',colors[i%colors.length]);});
+   if(!rows.length)element('p','No records in this geographic view.',p);
+   rows.forEach(([name,row],i)=>{
+     const [n,y,u]=row;
+     const text=chart==='Prevalence'?percent(y,n-u)+' · '+(n-u)+' known':String(n);
+     const bar=element('div',name+' · '+text,bars,'bar');
+     bar.style.setProperty('--size',100*(chart==='Prevalence'?Math.max(0,prevalence(row)):n/max)+'%');
+     bar.style.setProperty('--swatch',colors[i%colors.length]);
+   });
    table(p,[all?'Division':'State','Markets',flag+' confirmed','Unknown','Prevalence'],rows.map(([k,[n,y,u]])=>[k,n,y,u,percent(y,n-u)]));
   }
  };

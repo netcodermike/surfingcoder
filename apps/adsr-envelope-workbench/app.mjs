@@ -1,4 +1,8 @@
 export function envelope(attack, decay, sustain, hold, release) {
+  if (![attack, decay, hold, release].every(value => Number.isFinite(value) && value >= 0) ||
+      !Number.isFinite(sustain) || sustain < 0 || sustain > 1 || !Number.isFinite(attack + decay + hold + release)) {
+    throw new RangeError('Use finite nonnegative times and a sustain level from zero to one.');
+  }
   const turn = attack + decay;
   return [[0, 0], [attack, 1], [turn, sustain], [turn + hold, sustain], [turn + hold + release, 0]];
 }
@@ -11,6 +15,7 @@ if (typeof document !== 'undefined') {
   const phases = ['Attack', 'Decay', 'Hold', 'Release'];
   const colors = ['#af79e9', '#d398f3', '#f1b3d6', '#f6b995'];
   let audio, active;
+  const presets = { pluck: [.03, .16, .18, .16, .18], swell: [.92, .3, .72, .87, .85], organ: [.04, .06, .92, .9, .09] };
   function points() {
     return envelope(...ids.map(id => Number(get(id).value)));
   }
@@ -57,8 +62,21 @@ if (typeof document !== 'undefined') {
   }
   get('settings').addEventListener('input', redraw);
   get('settings').addEventListener('submit', event => event.preventDefault());
+  get('preset').addEventListener('change', event => {
+    const values = presets[event.target.value];
+    if (values) ids.forEach((id, index) => { get(id).value = values[index]; });
+    redraw();
+  });
+  get('settings').addEventListener('input', event => {
+    if (ids.includes(event.target.id)) get('preset').value = '';
+  });
   get('stop').addEventListener('click', () => {
-    if (active) active.stop();
+    if (active) {
+      const now = audio.currentTime;
+      active.gain.gain.cancelAndHoldAtTime(now);
+      active.gain.gain.linearRampToValueAtTime(0, now + .02);
+      active.tone.stop(now + .02);
+    }
     active = null;
     get('stop').disabled = true;
   });
@@ -81,11 +99,11 @@ if (typeof document !== 'undefined') {
       tone.onended = () => {
         tone.disconnect();
         gain.disconnect();
-        if (tone === active) active = null;
+        if (tone === active?.tone) active = null;
         get('stop').disabled = !active;
         play.disabled = Boolean(active);
       };
-      active = tone;
+      active = { tone, gain };
       get('stop').disabled = false;
       tone.start(start);
       tone.stop(start + data.at(-1)[0] + .03);
@@ -94,6 +112,6 @@ if (typeof document !== 'undefined') {
       play.disabled = false;
     }
   });
-  window.addEventListener('pagehide', () => { if (active) active.stop(); });
+  window.addEventListener('pagehide', () => { if (active) active.tone.stop(); });
   redraw();
 }

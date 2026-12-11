@@ -31,19 +31,46 @@ function pick(elements, count, next) {
   return copy.slice(0, count);
 }
 
-export function compareSamples(pattern, count, seed) {
+const mean = rows => rows.reduce((sum, cell) => sum + cell.value, 0) / rows.length;
+
+function drawGenerator(seed) {
+  // Avalanche neighboring seeds before starting each reproducible draw.
+  let mixed = Math.imul(seed ^ (seed >>> 16), 0x7feb352d);
+  mixed = Math.imul(mixed ^ (mixed >>> 15), 0x846ca68b);
+  return generator(mixed ^ (mixed >>> 16));
+}
+
+function drawSamples(grid, count, seed) {
   if (!Number.isInteger(count) || count < 12 || count > 144 || count % 12) {
     throw new RangeError('Choose a multiple of 12 between 12 and 144.');
   }
   if (!Number.isInteger(seed) || seed < 1 || seed > 99999) throw new RangeError('Seed must be from 1 to 99999.');
-  const grid = population(pattern);
-  const simple = pick(grid, count, generator(seed));
-  const next = generator(seed ^ 0xb56c2fae);
+  const simple = pick(grid, count, drawGenerator(seed));
+  const next = drawGenerator(seed ^ 0xb56c2fae);
   const stratified = Array.from({ length: 12 }, (_, stratum) => pick(
     grid.filter(cell => cell.stratum === stratum), count / 12, next,
   )).flat();
-  const mean = rows => rows.reduce((sum, cell) => sum + cell.value, 0) / rows.length;
+  return { simple, stratified };
+}
+
+export function compareSamples(pattern, count, seed) {
+  const grid = population(pattern);
+  const { simple, stratified } = drawSamples(grid, count, seed);
   return { grid, simple, stratified, populationMean: mean(grid), simpleMean: mean(simple), stratifiedMean: mean(stratified) };
+}
+
+export function compareTrials(pattern, count, seed, trials = 100) {
+  if (!Number.isInteger(trials) || trials < 1 || trials > 500) throw new RangeError('Choose 1 to 500 trials.');
+  const grid = population(pattern);
+  const target = mean(grid);
+  let squaredRandom = 0, squaredStratified = 0;
+  for (let i = 0; i < trials; i++) {
+    const { simple, stratified } = drawSamples(grid, count, seed);
+    squaredRandom += (mean(simple) - target) ** 2;
+    squaredStratified += (mean(stratified) - target) ** 2;
+    seed = seed === 99999 ? 1 : seed + 1;
+  }
+  return { simple: Math.sqrt(squaredRandom / trials), stratified: Math.sqrt(squaredStratified / trials) };
 }
 
 if (typeof document !== 'undefined') {
@@ -59,6 +86,7 @@ if (typeof document !== 'undefined') {
     return node;
   }
   function render() {
+    get('trial-results').textContent = '';
     const seed = get('seed').valueAsNumber;
     const amount = Number(get('count').value);
     try {
@@ -118,6 +146,8 @@ if (typeof document !== 'undefined') {
       get('status').textContent = amount + ' observations per draw · absolute error '
         + error(data.simpleMean) + ' random, ' + error(data.stratifiedMean) + ' stratified.';
     } catch (error) {
+      plot.replaceChildren();
+      get('stats').replaceChildren();
       get('status').textContent = error.message;
     }
   }
@@ -126,6 +156,16 @@ if (typeof document !== 'undefined') {
     const current = get('seed').valueAsNumber;
     get('seed').value = Number.isInteger(current) && current >= 1 && current < 99999 ? current + 1 : 1;
     render();
+  });
+  get('trials').addEventListener('click', () => {
+    const output = get('trial-results');
+    try {
+      const result = compareTrials(get('pattern').value, Number(get('count').value), get('seed').valueAsNumber);
+      output.textContent = '100 draws · root mean squared error ' +
+        result.simple.toFixed(2) + ' random, ' + result.stratified.toFixed(2) + ' stratified.';
+    } catch (error) {
+      output.textContent = error.message;
+    }
   });
   render();
   document.documentElement.dataset.ready = 'true';

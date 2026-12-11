@@ -1,7 +1,10 @@
 {
   "name": "five-number-summary-builder",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-12-02T15:10:48.126440+00:00",
-  "demo_data": true
+  "caption": "Toggle individual observations and see duplicate counts.",
+  "capture_date": "2026-12-11T01:30:14.253507+00:00",
+  "demo_data": true,
+  "source_commit": "92f743397713faaa82ea8fc744772ac5cb1ab911",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

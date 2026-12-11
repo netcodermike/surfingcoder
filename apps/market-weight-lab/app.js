@@ -31,6 +31,7 @@ const sampleData=(()=>{
 const sampleCsv=()=>[sourceColumns.join(','),...sampleData.map(row=>sourceColumns.map(k=>row[k]).join(','))].join('\n');
 
 export function parseCsv(text){
+ text=text.replace(/^\uFEFF/,'');
  const rows=[];let row=[],field='',quoted=false,closed=false;
  function push(){row.push(field);field='';closed=false;}
  function line(){push();if(row.some(x=>x.trim()))rows.push(row);row=[];}
@@ -55,7 +56,7 @@ export function parseCsv(text){
    return Object.fromEntries(columns.map((k,j)=>[k,values[j].trim()]));
  });
 }
-function normalize(raw){
+export function normalize(raw){
  const data=[],issues=[];
  raw.forEach((r,i)=>{
    const state=r.state.toUpperCase(), division=states.get(state);
@@ -73,18 +74,31 @@ function normalize(raw){
 function upload(parent,state,redraw){
  const row=element('div',null,parent,'answer'), label=element('label','Upload CSV',row);
  const input=element('input',null,label);input.type='file';input.accept='.csv,text/csv';
- const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent);
+ const note=element('p',state.file?'Source · '+state.file:'Source · 306 synthetic market records',parent,'import-source');
+ const errorNote=element('p','',parent,'import-error');
+ errorNote.setAttribute('role','status');
  input.onchange=async()=>{
+   const file=input.files[0];
+   if(!file)return;
+   const revision=(state.importRevision??0)+1;
+   state.importRevision=revision;
    try{
-     const file=input.files[0];if(!file)return;
      if(file.size>1500000)throw new RangeError('Choose a CSV below 1.5 MB.');
-     const text=await file.text();parseCsv(text);
-     state.csv=text;state.file=file.name;redraw();
-   }catch(error){note.textContent=error.message;}
+     const data=normalize(parseCsv(await file.text()));
+     if(state.importRevision!==revision)return;
+     state.csv=data;state.file=file.name;redraw();
+   }catch(error){
+     if(state.importRevision===revision)errorNote.textContent=error.message;
+   }
  };
- element('button','Use synthetic sample',row).onclick=()=>{delete state.csv;delete state.file;redraw();};
- element('a','Download sample CSV',row).href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
- return normalize(parseCsv(state.csv??sampleCsv()));
+ element('button','Use synthetic sample',row).onclick=()=>{
+   state.importRevision=(state.importRevision??0)+1;
+   delete state.csv;delete state.file;redraw();
+ };
+ const sample=element('a','Download sample CSV',row);
+ sample.href='data:text/csv;charset=utf-8,'+encodeURIComponent(sampleCsv());
+ sample.download='market-sample.csv';
+ return state.csv??(state.sample??=normalize(parseCsv(sampleCsv())));
 }
 const percent=(n,d)=>d?fmt(100*n/d)+'%':'—';
 const select=(key,label,value,options)=>({key,label,value,options,type:'select',live:true});
@@ -151,16 +165,49 @@ function treeRows(node,path='All training records'){
  return details.concat(node.children?.flatMap(({value,node:next})=>treeRows(next,path+' / '+node.feature+' = '+value))??[]);
 }
 function check(ok,label){if(!ok)throw Error(label);}
+export function summarizeWeights(data,division){
+ const selected=data.filter(record=>record.Division===division);
+ const rows=fields.map(key=>({
+   key,
+   divisionPositives:selected.filter(record=>record[key]==='Y').length,
+   nationwidePositives:data.filter(record=>record[key]==='Y').length,
+   known:selected.filter(record=>record[key]!=='?').length,
+ }));
+ const total=sum(rows.map(row=>row.divisionPositives));
+ return {records:selected.length,total,rows:rows.map(row=>({...row,
+   tWeight:row.nationwidePositives?row.divisionPositives/row.nationwidePositives:null,
+   dWeight:total?row.divisionPositives/total:null,
+   prevalence:row.known?row.divisionPositives/row.known:null,
+ }))};
+}
+
 export const app={
   title:'Market Weight Lab',description:'Compare geographic concentration with offering composition using two distinct denominators.',
   controls:[select('division','Division','South Atlantic',Object.keys(divisions))],
   method:'Here T-weight means the division’s share of nationwide confirmed positives for an offering. D-weight means that offering’s share of all confirmed offering flags within the division. A market can contribute multiple flags. Prevalence is the percentage of markets with known status that offer the item.',
   check(){check(percent(2,8)==='25%'&&percent(1,0)==='—','Weight denominators');},
   render(p,{division},state,redraw){
-   const data=records(p,state,redraw), selected=data.filter(r=>r.Division===division);
-   const rows=fields.map(k=>[k,selected.filter(r=>r[k]==='Y').length,data.filter(r=>r[k]==='Y').length,selected.filter(r=>r[k]!=='?').length]);
-   const total=sum(rows.map(r=>r[1]));
-   badge(p,division+' · '+selected.length+' records · '+total+' confirmed offering flags');
-   table(p,['Offering','Division positives','Nationwide positives','T-weight','D-weight','Prevalence'],rows.map(([k,a,b,known])=>[k,a,b,percent(a,b),percent(a,total),percent(a,known)]));
+   const {records:count,total,rows}=summarizeWeights(records(p,state,redraw),division);
+   badge(p,division+' · '+count+' records · '+total+' confirmed offering flags');
+   if(!count)element('p','No market records in this division.',p);
+   const compare=element('section',null,p,'weight-comparison');
+   element('h2','T-weight and D-weight',compare);
+   const legend=element('div',null,compare,'legend');
+   for(const [caption,color] of [['T-weight · national share',colors[0]],['D-weight · division composition',colors[1]]]){
+     element('span',caption,legend).style.setProperty('--swatch',color);
+   }
+   const display=value=>value===null?'—':fmt(value*100)+'%';
+   for(const row of rows){
+     const group=element('div',null,compare,'weight-group');
+     element('strong',row.key,group);
+     const bars=element('div',null,group,'bar-list');
+     for(const [label,value,color] of [['T-weight',row.tWeight,colors[0]],['D-weight',row.dWeight,colors[1]]]){
+       const bar=element('div',label+' · '+display(value),bars,'bar');
+       bar.style.setProperty('--size',100*(value??0)+'%');
+       bar.style.setProperty('--swatch',color);
+     }
+   }
+   table(p,['Offering','Division positives','Nationwide positives','T-weight','D-weight','Prevalence'],rows.map(row=>
+     [row.key,row.divisionPositives,row.nationwidePositives,display(row.tWeight),display(row.dWeight),display(row.prevalence)]));
   }
  };

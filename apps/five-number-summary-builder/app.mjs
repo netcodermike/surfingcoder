@@ -8,6 +8,9 @@ export function readSample(text) {
   if (sample.some(value => !Number.isFinite(value) || Math.abs(value) > 1e9)) {
     throw new RangeError('Each observation must be between −1 billion and 1 billion.');
   }
+  if (sample.some((value, index) => value === 0 && /[1-9]/.test(fields[index].split(/e/i)[0]))) {
+    throw new RangeError('An observation is too close to zero to represent.');
+  }
   return sample;
 }
 
@@ -32,6 +35,19 @@ export function summarize(sample, rule) {
     min: values[0], q1, median: middle, q3, max: values.at(-1), range: q3 - q1,
     low: inside[0], high: inside.at(-1), outliers: values.filter(value => value < q1 - fence || value > q3 + fence),
   };
+}
+
+export function plotScale(minimum, maximum) {
+  const span = maximum - minimum;
+  const offset = span > 0 && span < Math.abs(minimum) / 1e4 ? minimum : 0;
+  const low = minimum - offset;
+  const high = maximum - offset;
+  const padding = span > 0 ? span * .075 : 1;
+  const start = low - padding, end = high + padding;
+  const ticks = Array.from({ length: 6 }, (_, i) => span === 0
+    ? start + (end - start) * (i / 5) : low + span * (i / 5));
+  const relativeFraction = value => (value - start) / (end - start);
+  return { offset, ticks: [...new Set(ticks)], relativeFraction, fraction: value => relativeFraction(value - offset) };
 }
 
 if (typeof document !== 'undefined') {
@@ -64,7 +80,7 @@ if (typeof document !== 'undefined') {
       label.scope = 'row';
       label.textContent = index === 0 ? 'A' : 'B';
       row.append(label);
-      for (const key of ['min', 'q1', 'median', 'q3', 'max']) row.insertCell().textContent = display(item[key]);
+      for (const key of ['min', 'q1', 'median', 'q3', 'max']) row.insertCell().textContent = String(item[key]).replace(/^-/u, '−');
     });
     get('results').className = 'table-wrap';
     get('results').replaceChildren(table);
@@ -73,21 +89,21 @@ if (typeof document !== 'undefined') {
   function render() {
     svg.replaceChildren();
     try {
-      const summaries = ['a', 'b'].map(label => summarize(readSample(get(label).value), get('rule').value));
+      const samples = ['a', 'b'].map(label => readSample(get(label).value));
+      const summaries = samples.map(sample => summarize(sample, get('rule').value));
       renderTable(summaries);
       const minimum = Math.min(...summaries.map(item => item.min));
       const maximum = Math.max(...summaries.map(item => item.max));
-      const padding = maximum > minimum ? (maximum - minimum) * .075 : 1;
-      const start = minimum - padding;
-      const end = maximum + padding;
-      const project = value => 50 + (value - start) * 500 / (end - start);
-      for (let index = 0; index <= 5; index++) {
-        const value = minimum === maximum ? start + (end - start) * index / 5 : minimum + (maximum - minimum) * index / 5;
-        const x = project(value);
+      const { offset, ticks, fraction, relativeFraction } = plotScale(minimum, maximum);
+      const project = value => 50 + fraction(value) * 500;
+      for (const value of ticks) {
+        const x = 50 + relativeFraction(value) * 500;
         line(x, 48, x, 278, { class: 'grid' });
         draw('text', { x, y: 301, class: 'muted', 'text-anchor': 'middle', 'font-size': 14 }, display(value));
       }
       line(50, 278, 550, 278, { class: 'axis' });
+      if (offset) draw('text', { x: 300, y: 326, 'text-anchor': 'middle', 'font-size': 14, class: 'muted' },
+        'Axis offset · ' + String(offset).replace(/^-/u, '−'));
       summaries.forEach((item, index) => {
         const y = 107 + index * 103;
         const color = colors[index];
@@ -110,6 +126,22 @@ if (typeof document !== 'undefined') {
             point.append(tip);
           });
         }
+        if (get('show-observations').checked) {
+          const counts = new Map();
+          for (const value of samples[index]) {
+            if (!get('show-outliers').checked && (value < item.low || value > item.high)) continue;
+            counts.set(value, (counts.get(value) ?? 0) + 1);
+          }
+          for (const [value, count] of counts) {
+            for (let occurrence = 0; occurrence < Math.min(count, 4); occurrence++) {
+              const node = draw('circle', { cx: project(value), cy: y + 33 + occurrence * 6,
+                r: 2.5, fill: color, class: 'observation' });
+              const tip = document.createElementNS('http://www.w3.org/2000/svg', 'title');
+              tip.textContent = 'Observation ' + value + ' · ' + count + (count === 1 ? ' occurrence' : ' occurrences');
+              node.append(tip);
+            }
+          }
+        }
       });
       get('status').textContent = summaries.map((item, index) => (index === 0 ? 'A' : 'B') +
         ' · IQR ' + display(item.range) + ' · ' + item.outliers.length + (item.outliers.length === 1 ? ' outlier' : ' outliers')).join(' | ');
@@ -118,7 +150,7 @@ if (typeof document !== 'undefined') {
       get('status').textContent = error.message;
     }
   }
-  for (const id of ['a', 'b', 'rule', 'show-outliers']) get(id).addEventListener('input', render);
+  for (const id of ['a', 'b', 'rule', 'show-outliers', 'show-observations']) get(id).addEventListener('input', render);
   render();
   document.documentElement.dataset.ready = 'true';
 }

@@ -1,1 +1,12 @@
 @import url('../../app.css');
+
+.use-chart { display: grid; gap: 14px; margin-top: 20px; }
+.use-chart > div { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
+.use-bar { display: grid; grid-template-columns: 5.5rem minmax(0,1fr) minmax(4.6rem,auto); align-items: center; gap: 6px; font-size: .8rem; }
+.use-bar strong { text-align: right; }
+.use-track { display: block; height: 9px; overflow: hidden; background: #0e1c27; border-radius: 5px; }
+.use-track > span { display: block; height: 100%; }
+.use-track .baseline { background: #a5e4cc; }
+.use-track .scenario { background: #9abaf3; }
+.metric { font-size: clamp(24px, 4vw, 44px); overflow-wrap: anywhere; }
+@media(max-width:360px) { header { gap: 10px; } .use-bar { grid-template-columns: 4.4rem minmax(0,1fr) minmax(4rem,auto); font-size: .74rem; } }

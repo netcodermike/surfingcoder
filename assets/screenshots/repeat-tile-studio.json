@@ -1,7 +1,10 @@
 {
   "name": "repeat-tile-studio",
   "kind": "runtime",
-  "caption": "Actual Electron app showing seamless orange and turquoise petal pattern repeated over a navy background.",
-  "capture_date": "2026-11-12T01:28:17.763935+00:00",
-  "demo_data": true
+  "caption": "Show optional tile boundaries in the preview while exporting the unmarked master.",
+  "capture_date": "2026-12-11T01:32:17.982039+00:00",
+  "demo_data": true,
+  "source_commit": "1ccae3dce62ddd5d04b683e5ebf21dda505468bb",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

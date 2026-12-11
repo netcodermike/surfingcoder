@@ -1,15 +1,15 @@
 {
   "name": "circuit-response-lab",
-  "capture_date": "2026-12-09T02:54:59.278375+00:00",
+  "capture_date": "2026-12-11T01:30:29.089980+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "476ca165d84f3048e4b18e0c1f33df27abc6b43a",
+  "source_commit": "5aaffcebe2663adc43e0d5cffab4070ba7be765a",
   "validation_commands": [
     "node --check app.mjs",
     "node --check plots.mjs",
     "node --test model.test.mjs"
   ],
   "kind": "runtime",
-  "caption": "An RLC series circuit with its output across the resistor, showing voltage gain and phase near the 159.2 Hz resonance.",
-  "capture_method": "Headless Chrome at a 1240-pixel viewport with a native 2× capture of the default circuit and response plots."
+  "caption": "Show series-current half-power markers, range and bandwidth.",
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

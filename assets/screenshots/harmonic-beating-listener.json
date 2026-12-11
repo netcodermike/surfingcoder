@@ -1,7 +1,10 @@
 {
   "name": "harmonic-beating-listener",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-11-22T02:53:41.171902+00:00",
-  "demo_data": true
+  "caption": "Adjust the level of the second tone and inspect the envelope minimum.",
+  "capture_date": "2026-12-11T01:32:20.618893+00:00",
+  "demo_data": true,
+  "source_commit": "47905103abe3307affb3753ba4e9f58893725a52",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

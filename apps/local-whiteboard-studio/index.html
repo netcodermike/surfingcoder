@@ -1,5 +1,25 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
-<script src="/site-theme.js?v=a59f6f0e32de"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Whiteboard Studio</title><style>body{background:#172337;color:#f4f0e5;font:17px system-ui;margin:30px auto;max-width:1250px;padding:18px}h1{font-size:44px}button,select,input{font:inherit;margin:5px;padding:8px;border-radius:5px}button{cursor:pointer;background:#b8e1ca;border:0}canvas{background:white;width:100%;touch-action:none;border-radius:12px}#status{min-height:24px}small{color:#a8c1d7}</style><link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
+<script src="/site-theme.js?v=a59f6f0e32de"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>Local Whiteboard Studio</title><style>
+* { box-sizing: border-box; }
+    body { background: #172337; color: #f4f0e5; font: 16px system-ui; margin: 24px auto; max-width: 1250px; padding: 0 16px; }
+    h1 { font-size: clamp(26px, 6vw, 44px); margin: 0 0 14px; }
+    fieldset { min-width: 0; margin: 8px 0; border: 1px solid #526880; border-radius: 8px; padding: 10px; }
+    legend { color: #c1d9e9; padding: 0 5px; }
+    .tools, #rename { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; }
+    label { min-width: 0; max-width: 100%; }
+    input, select, button { font: inherit; padding: 7px; border-radius: 5px; min-width: 0; max-width: 100%; }
+    input[type=color] { vertical-align: middle; padding: 2px; }
+    input[type=range] { vertical-align: middle; }
+    .import { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+    input[type=file] { width: min(240px, 100%); }
+    #layer-name { width: min(200px,100%); }
+    #rename { margin-top: 8px; }
+    button { cursor: pointer; background: #b8e1ca; color: #172337; border: 0; }
+    canvas { display: block; background: white; width: 100%; height: auto; touch-action: none; border-radius: 12px; }
+    #status { color: #c1d9e9; min-height: 24px; }
+    :focus-visible { outline: 2px solid #f7c78a; outline-offset: 3px; }
+    @media (max-width: 480px) { body { margin: 12px auto; padding: 0 12px; } }
+</style><link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/surfingcoder-favicon.png?v=20261118-clear">
 <link rel="stylesheet" href="/app-themes.css?v=f29445a49e78">
 </head><body data-layout="local-whiteboard-studio">
@@ -88,12 +108,38 @@
 <script defer src="/navigation.js?v=07e2a726d1de"></script>
 <script defer src="/surf-cams.js?v=fb479f63e9da"></script>
 <!-- SITE NAVIGATION END -->
-
-<small>DRAW · LAYER · KEEP IT LOCAL</small><h1>Room for an idea.</h1>
-<label>Tool <select id="tool"><option>pen</option><option>line</option><option>rect</option></select></label><label>Ink <input id="color" type="color" value="#164e63"></label><label>Width <input id="width" type="range" min="1" max="30" value="4"></label><button id="undo">Undo</button><button id="redo">Redo</button>
-<br><label>Layer <select id="layers"></select></label><button id="add">Add layer</button><button id="toggle">Show / hide layer</button><button id="remove">Delete layer</button><button id="clear">Clear layer</button>
-<br><button id="save">Save in browser</button><button id="load">Load browser save</button><button id="export">Export project</button><label>Import <input id="import" type="file" accept="application/json,.json"></label><button id="png">Export PNG</button>
-<p id="status" role="status">Draw on the canvas. Changes are saved only when you choose Save or Export.</p><canvas id="board" width="1200" height="800" aria-label="Layered drawing canvas"></canvas><script type="module" src="./app.js"></script>
+<main>
+  <h1>Local Whiteboard Studio</h1>
+  <fieldset>
+    <legend>Drawing</legend>
+    <div class="tools">
+      <label>Tool <select id="tool"><option>pen</option><option>line</option><option>rect</option></select></label>
+      <label>Ink <input id="color" type="color" value="#164e63"></label>
+      <label>Width <input id="width" type="range" min="1" max="30" value="4"></label>
+      <button id="undo">Undo</button><button id="redo">Redo</button>
+    </div>
+  </fieldset>
+  <fieldset>
+    <legend>Layers</legend>
+    <div class="tools">
+      <label>Selected <select id="layers"></select></label><button id="add">Add layer</button>
+      <button id="toggle">Show / hide layer</button><button id="remove">Delete layer</button>
+      <button id="clear">Clear layer</button>
+    </div>
+    <form id="rename"><label>Layer name <input id="layer-name" maxlength="80" required></label><button>Rename layer</button></form>
+  </fieldset>
+  <fieldset>
+    <legend>Project</legend>
+    <div class="tools">
+      <button id="save">Save in browser</button><button id="load">Load browser save</button>
+      <button id="export">Export project</button><button id="png">Export PNG</button>
+      <label class="import">Import <input id="import" type="file" accept="application/json,.json"></label>
+    </div>
+  </fieldset>
+  <p id="status" role="status">Draw on the canvas. Save or export to keep your changes.</p>
+  <canvas id="board" width="1200" height="800" aria-label="Layered drawing canvas"></canvas>
+</main>
+<script type="module" src="./app.js"></script>
 <!-- SITE FOOTER START -->
 <footer class="sc-site-footer">
   <div class="sc-footer-wrap">

@@ -1,5 +1,36 @@
-export function energy(items, rate, days = 30) { if (!Number.isFinite(rate) || rate < 0 || !Number.isInteger(days) || days < 1 || days > 366)
-    throw Error('Nonnegative tariff and 1–366 days required'); const rows = items.map(p => { if (!p.name || ![p.watts, p.hours, p.count].every(Number.isFinite) || p.watts < 0 || p.hours < 0 || p.hours > 24 || p.count < 1 || !Number.isInteger(p.count))
-    throw Error('Use name, nonnegative watts, 0–24 hours, positive integer count'); const kwh = p.watts / 1000 * p.hours * p.count * days; return { ...p, kwh, cost: kwh * rate }; }); return { rows, kwh: rows.reduce((s, r) => s + r.kwh, 0), cost: rows.reduce((s, r) => s + r.cost, 0) }; }
-export function parse(text) { return text.trim().split('\n').map(line => { const p = line.split(','); if (p.length !== 4 || p.slice(1).some(v => !v.trim()))
-    throw Error('Each row: name,watts,hours-per-day,count'); return { name: p[0].trim(), watts: Number(p[1]), hours: Number(p[2]), count: Number(p[3]) }; }); }
+export function energy(items, rate, days = 30, dailyCharge = 0) {
+    if (!Number.isFinite(rate) || rate < 0 || !Number.isInteger(days) || days < 1 || days > 366)
+        throw Error('Enter a nonnegative tariff and 1–366 days.');
+    if (!Number.isFinite(dailyCharge) || dailyCharge < 0)
+        throw Error('Enter a nonnegative daily charge.');
+    const rows = items.map(appliance => {
+        const { name, watts, hours, count } = appliance;
+        if (!name || !Number.isFinite(watts) || watts < 0 || !Number.isFinite(hours) || hours < 0 || hours > 24 ||
+            !Number.isSafeInteger(count) || count < 1)
+            throw Error('Each appliance needs a name, nonnegative watts, 0–24 hours, and a positive integer count.');
+        const kwh = (watts / 1000) * hours * count * days;
+        const cost = kwh * rate;
+        if (!Number.isFinite(kwh) || !Number.isFinite(cost))
+            throw Error('Appliance energy or cost exceeds numeric range.');
+        return { ...appliance, kwh, cost };
+    });
+    const kwh = rows.reduce((sum, row) => sum + row.kwh, 0);
+    const usageCost = rows.reduce((sum, row) => sum + row.cost, 0);
+    const fixedCost = dailyCharge * days;
+    const cost = usageCost + fixedCost;
+    if (!Number.isFinite(kwh) || !Number.isFinite(cost))
+        throw Error('Scenario totals exceed numeric range.');
+    return { rows, kwh, cost, usageCost, fixedCost };
+}
+export function parse(text) {
+    const lines = text.split(/\r?\n/).filter(line => line.trim());
+    if (!lines.length)
+        throw Error('Enter at least one appliance.');
+    return lines.map((line, index) => {
+        const fields = line.split(',').map(value => value.trim());
+        if (fields.length !== 4 || !fields[0] ||
+            fields.slice(1).some(value => !/^[+\-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+\-]?\d+)?$/i.test(value)))
+            throw Error('Appliance row ' + (index + 1) + ' needs name, watts, hours per day, and count.');
+        return { name: fields[0], watts: Number(fields[1]), hours: Number(fields[2]), count: Number(fields[3]) };
+    });
+}

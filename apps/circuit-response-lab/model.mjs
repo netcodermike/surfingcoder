@@ -53,7 +53,7 @@ function secondOrder(R, L, C) {
 export function characteristics(circuit) {
   validateCircuit(circuit);
   const { topology, R, L, C } = circuit;
-  const result = { resonance: null, cutoff: null, tau: null, quality: null, damping: null, timeSpan: .01 };
+  const result = { resonance: null, cutoff: null, tau: null, quality: null, damping: null, halfPower: null, timeSpan: .01 };
   if (topology === 'R') return result;
   if (topology !== 'RLC') {
     result.tau = topology === 'RC' ? R * C : L / R;
@@ -63,6 +63,13 @@ export function characteristics(circuit) {
     const { natural, alpha, rate, slow, damping } = secondOrder(R, L, C);
     result.resonance = natural / TAU;
     result.quality = natural / (2 * alpha);
+    const offset = 1 / (2 * result.quality);
+    const factor = Math.hypot(1, offset) + offset;
+    result.halfPower = {
+      lower: result.resonance / factor,
+      upper: result.resonance * factor,
+      bandwidth: R / (L * TAU),
+    };
     result.damping = damping;
     result.tau = 1 / slow;
     // Very high Q can pack thousands of oscillations into five decay times.

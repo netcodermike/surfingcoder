@@ -1,0 +1,9 @@
+.category-picker { display: inline-flex; align-items: center; gap: 7px; max-width: 100%; font-size: .88rem; }
+.category-picker:has(select:disabled) { display: none; }
+.category-picker select {
+  max-width: 100%; min-height: 42px; padding: 6px 9px; font: inherit; font-weight: 650; color: var(--puzzle-ink);
+  background: var(--puzzle-panel); border: 1px solid var(--puzzle-line); border-radius: 7px;
+}
+.category-picker select:focus-visible { outline: 2px solid var(--puzzle-accent); outline-offset: 3px; }
+#possible { margin-block: .2rem; color: var(--puzzle-accent); font-size: .88rem; font-weight: 700; }
+.answer-list > div + div { margin-top: .55rem; }

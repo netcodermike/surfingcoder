@@ -120,7 +120,8 @@
           <label>Seed<input id="seed" type="number" min="1" max="99999" step="1" value="28"></label>
         </div>
         <label>Displayed sample<select id="method"><option value="both">Both methods</option><option value="random">Simple random</option><option value="stratified">Stratified</option></select></label>
-        <div class="actions"><button id="resample" type="button">Next seed</button></div>
+        <div class="actions"><button id="resample" type="button">Next seed</button><button id="trials" type="button">Compare 100 draws</button></div>
+        <p id="trial-results" role="status"></p>
         <p>Violet outlines mark simple random picks. Mint dots mark stratified picks. The same seed repeats a draw.</p>
 
       <details><summary>How it works</summary><p>The 12 × 12 population is fully known in this exercise. A simple random draw samples unique cells across the full grid. Stratified sampling draws the same count from each of twelve equally sized regions.</p></details>

@@ -11,6 +11,7 @@
 <link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/surfingcoder-favicon.png?v=20261118-clear">
 <link rel="stylesheet" href="/app-themes.css?v=f29445a49e78">
+<link rel="stylesheet" href="./category-picker.css">
 </head>
 <body data-layout="20-questions">
 <!-- SITE NAVIGATION START -->
@@ -119,10 +120,14 @@
           <div class="wave-art" aria-hidden="true"></div>
           <div class="prompt-content">
             <h2 id="prompt" tabindex="-1">Pick something familiar.</h2>
+            <p id="possible" hidden></p>
             <p id="detail">Think of an animal, everyday object, food, place, or something you’d find by the ocean. Keep it to yourself.</p>
           </div>
         </div>
         <div id="answers" class="button-row">
+          <label for="category" class="category-picker">Category
+            <select id="category"><option value="">All categories</option></select>
+          </label>
           <button type="button" class="primary" id="start">Start round</button>
           <button type="button" class="primary" data-answer="yes" hidden>Yes</button>
           <button type="button" data-answer="no" hidden>No</button>

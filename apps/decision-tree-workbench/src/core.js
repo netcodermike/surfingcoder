@@ -1,6 +1,82 @@
-function counts(rows){const c=new Map();rows.forEach(r=>c.set(r.label,(c.get(r.label)||0)+1));return c}
-function gini(rows){return 1-[...counts(rows).values()].reduce((s,n)=>s+(n/rows.length)**2,0)}
-function majority(rows){return [...counts(rows)].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0]))[0][0]}
-export function train(rows,depth=3){if(!rows.length||rows.some(r=>r.x.length!==2||r.x.some(v=>!Number.isFinite(v))||!r.label))throw Error('Need two numeric features and a label per row');const label=majority(rows);if(depth===0||gini(rows)<1e-10)return {label,count:rows.length};let best=null;for(let feature=0;feature<2;feature++){const values=[...new Set(rows.map(r=>r.x[feature]))].sort((a,b)=>a-b);for(let i=1;i<values.length;i++){const threshold=(values[i-1]+values[i])/2,left=rows.filter(r=>r.x[feature]<=threshold),right=rows.filter(r=>r.x[feature]>threshold),impurity=(left.length*gini(left)+right.length*gini(right))/rows.length;if(!best||impurity<best.impurity)best={feature,threshold,left,right,impurity}}}if(!best||best.impurity>=gini(rows)-1e-10)return {label,count:rows.length};return {feature:best.feature,threshold:best.threshold,label,count:rows.length,left:train(best.left,depth-1),right:train(best.right,depth-1)}}
-export function predict(tree,x){return tree.left?predict(x[tree.feature]<=tree.threshold?tree.left:tree.right,x):tree.label}
-export function parse(text){return text.trim().split('\n').map(line=>{const a=line.split(',');if(a.length!==3||!a[0].trim()||!a[1].trim())throw Error('Each line: feature1,feature2,label');return {x:[Number(a[0]),Number(a[1])],label:a[2].trim()}})}
+function counts(rows) {
+  const totals = new Map();
+  for (const row of rows) totals.set(row.label, (totals.get(row.label) ?? 0) + 1);
+  return totals;
+}
+
+function gini(rows) {
+  return 1 - [...counts(rows).values()].reduce((sum, count) => sum + (count / rows.length) ** 2, 0);
+}
+
+function majority(rows) {
+  return [...counts(rows)].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
+}
+
+const validFeatures = features => Array.isArray(features) && features.length === 2 && features.every(Number.isFinite);
+
+export function train(rows, depth = 3) {
+  if (!rows.length || rows.some(row => !validFeatures(row.x) || typeof row.label !== 'string' || !row.label.trim())) {
+    throw new RangeError('Need two numeric features and a label per row.');
+  }
+  if (!Number.isInteger(depth) || depth < 0) throw new RangeError('Depth must be a nonnegative whole number.');
+  return buildTree(rows, depth);
+}
+
+function buildTree(rows, depth) {
+  const leaf = { label: majority(rows), count: rows.length };
+  const parentImpurity = gini(rows);
+  if (depth === 0 || parentImpurity < 1e-10) return leaf;
+  let best;
+  for (const feature of [0, 1]) {
+    const values = [...new Set(rows.map(row => row.x[feature]))].sort((a, b) => a - b);
+    for (let index = 1; index < values.length; index++) {
+      const lower = values[index - 1], upper = values[index];
+      const midpoint = lower / 2 + upper / 2;
+      // An interval between adjacent floating-point values can round to either endpoint.
+      const threshold = midpoint >= lower && midpoint < upper ? midpoint : lower;
+      const left = rows.filter(row => row.x[feature] <= threshold);
+      const right = rows.filter(row => row.x[feature] > threshold);
+      const impurity = (left.length * gini(left) + right.length * gini(right)) / rows.length;
+      if (!best || impurity < best.impurity) best = { feature, threshold, left, right, impurity };
+    }
+  }
+  if (!best || best.impurity >= parentImpurity - 1e-10) return leaf;
+  return { ...leaf, feature: best.feature, threshold: best.threshold,
+    left: buildTree(best.left, depth - 1), right: buildTree(best.right, depth - 1) };
+}
+
+function follow(tree, values, steps) {
+  let node = tree;
+  while (node.left) {
+    const { feature, threshold } = node;
+    const value = values[feature];
+    const direction = value <= threshold ? 'left' : 'right';
+    steps?.push({ feature, threshold, value, direction });
+    node = node[direction];
+  }
+  return node;
+}
+
+export function predict(tree, values) {
+  if (!validFeatures(values)) throw new RangeError('Query features must be finite.');
+  return follow(tree, values).label;
+}
+
+export function explain(tree, values) {
+  if (!validFeatures(values)) throw new RangeError('Query features must be finite.');
+  const steps = [];
+  const leaf = follow(tree, values, steps);
+  return { label: leaf.label, count: leaf.count, steps };
+}
+
+export function parse(text) {
+  const lines = text.trim().split(/\r?\n/).filter(line => line.trim());
+  if (!lines.length) throw new RangeError('Enter at least one training example.');
+  return lines.map(line => {
+    const [a,b,label,...extra] = line.split(',').map(value => value.trim());
+    if (!a || !b || !label || extra.length) throw new RangeError('Each line needs feature1, feature2, and a label.');
+    const x = [Number(a), Number(b)];
+    if (!validFeatures(x)) throw new RangeError('Training features must be finite numbers.');
+    return { x, label };
+  });
+}

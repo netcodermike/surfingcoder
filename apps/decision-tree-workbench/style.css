@@ -1,1 +1,5 @@
 @import url('../../app.css');
+
+#metric{overflow-wrap:anywhere}
+#visual h3{margin-bottom:8px}
+#visual ol{padding-inline-start:1.4em;margin:6px 0}

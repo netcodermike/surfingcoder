@@ -2,23 +2,26 @@ import { questions, subjects } from './deck.mjs';
 
 export const limit = 20;
 
-export function nextTurn(history) {
-  let candidates = subjects;
+export function nextTurn(history, category = '') {
+  let clueMatches = category ? subjects.filter(subject => subject.group === category) : subjects;
+  const rejected = new Set();
   const asked = new Set();
   for (const { turn, answer } of history) {
     if (turn.kind === 'guess') {
       if (answer === 'yes') return { kind: 'won', subject: turn.subject };
-      if (answer === 'no') candidates = candidates.filter(subject => subject.id !== turn.subject.id);
+      if (answer === 'no') rejected.add(turn.subject.id);
       continue;
     }
     asked.add(turn.key);
     if (answer !== 'skip') {
-      candidates = candidates.filter(subject => subject.traits.has(turn.key) === (answer === 'yes'));
+      clueMatches = clueMatches.filter(subject => subject.traits.has(turn.key) === (answer === 'yes'));
     }
   }
 
-  if (!candidates.length || history.length >= limit) {
-    return { kind: 'lost', matches: candidates.length };
+  const candidates = clueMatches.filter(subject => !rejected.has(subject.id));
+  const matches = candidates.length;
+  if (!matches || history.length >= limit) {
+    return { kind: 'lost', matches, reason: matches ? 'limit' : clueMatches.length ? 'rejected' : 'conflict' };
   }
 
   let bestKey;
@@ -36,8 +39,8 @@ export function nextTurn(history) {
   // Keep the last question available for a guess, even if some clues were skipped.
   if (!bestKey || history.length === limit - 1) {
     const [subject] = candidates;
-    return { kind: 'guess', subject, prompt: `Is it ${subject.name}?` };
+    return { kind: 'guess', subject, matches, prompt: `Is it ${subject.name}?` };
   }
 
-  return { kind: 'clue', key: bestKey, prompt: questions[bestKey] };
+  return { kind: 'clue', key: bestKey, matches, prompt: questions[bestKey] };
 }

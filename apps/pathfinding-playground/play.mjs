@@ -1,10 +1,18 @@
-import { canvasCell, get, setStatus } from '../../assets/game-editions.mjs';
+import { canvasCell, get, make, setStatus } from '../../assets/game-editions.mjs';
 import { search } from './rules.mjs';
 
 const board = get('board');
 const ctx = board.getContext('2d');
 const cols = 25, rows = 15, cell = board.width / cols;
 const key = 'surfingcoder-pathfinding-map-v1';
+const comparison = make('div', '', { id: 'comparison', role: 'group', 'aria-label': 'Algorithm comparison' });
+get('status').after(comparison);
+const compare = make('button', 'Compare algorithms', { id: 'compare', type: 'button' });
+get('run').after(compare);
+const algorithms = [['astar', 'A*'], ['dijkstra', 'Dijkstra'], ['bfs', 'Breadth-first']];
+const describe = route => route.path.length
+  ? (route.path.length - 1) + ' steps · Terrain cost ' + route.terrainCost + ' · ' + route.visited.length + ' cells visited'
+  : 'No route · ' + route.visited.length + ' cells visited';
 let grid, cursor, start, goal, result;
 const same = (a, b) => a[0] === b[0] && a[1] === b[1];
 
@@ -26,11 +34,13 @@ function render() {
 }
 
 function reset() {
-  grid = Array.from({ length: rows }, (_, y) => Array.from({ length: cols }, (_, x) => x === 10 && y > 2 && y < 12 ? 0 : x >= 13 && x <= 17 && y >= 5 && y <= 9 ? 5 : 1));
+  grid = Array.from({ length: rows }, (_, y) => Array.from({ length: cols }, (_, x) =>
+    x === 10 && y > 1 && y < 12 ? 0 : x >= 13 && x <= 17 && y >= 9 && y <= 13 ? 5 : 1));
   start = [3, 7];
   goal = [21, 7];
   cursor = [...start];
   result = null;
+  comparison.replaceChildren();
   setStatus('Teal is start. Peach is goal. Find a route through the example map or paint your own.');
   render();
 }
@@ -48,6 +58,7 @@ function paint() {
     grid[y][x] = { wall: 0, mud: 5, clear: 1 }[tool];
   }
   result = null;
+  comparison.replaceChildren();
   setStatus('Painted ' + tool + ' at column ' + (x + 1) + ', row ' + (y + 1) + '.');
   render();
 }
@@ -64,9 +75,17 @@ board.onkeydown = event => {
 };
 get('run').onclick = () => {
   result = search(grid, start, goal, get('algorithm').value);
-  setStatus(result.path.length
-    ? (result.path.length - 1) + ' steps · Cost ' + result.cost + ' · ' + result.visited.length + ' cells visited'
-    : 'No route. ' + result.visited.length + ' cells visited.');
+  comparison.replaceChildren();
+  setStatus(describe(result));
+  render();
+};
+compare.onclick = () => {
+  comparison.replaceChildren(...algorithms.map(([id, name]) => {
+    const route = search(grid, start, goal, id);
+    if (id === get('algorithm').value) result = route;
+    return make('p', name + ' · ' + describe(route), { class: 'mini-details' });
+  }));
+  setStatus('Showing the '+algorithms.find(([id]) => id === get('algorithm').value)[1]+' route on the grid.');
   render();
 };
 get('reset').onclick = reset;
@@ -86,6 +105,7 @@ get('load').onclick = () => {
     ({ grid, start, goal } = saved);
     cursor = [...start];
     result = null;
+    comparison.replaceChildren();
     setStatus('Saved map loaded.');
     render();
   } catch { setStatus('The saved map could not be loaded.'); }

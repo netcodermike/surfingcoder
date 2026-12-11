@@ -1,7 +1,7 @@
 import { random, polygon } from './art.js'
 
 export function mount({ context, surface, choice, range, color, button, group, pointer, detail }) {
-  let layer = 'Ink', ink = '#ffb98b', size = 15, marks = [], current = null
+  let layer = 'Ink', ink = '#ffb98b', size = 15, marks = [], redo = [], current = null
   let showInk = true, showDetails = true, sample = true
   const initial = surface()
   const art = initial.getContext('2d')
@@ -43,13 +43,16 @@ export function mount({ context, surface, choice, range, color, button, group, p
       for (const point of stroke.points.slice(1)) context.lineTo(...point)
       context.stroke()
     }
+    undoButton.disabled = !marks.length
+    redoButton.disabled = !redo.length
     detail(`${marks.length} strokes · 2 editable layers`)
   }
   choice('Active layer',['Ink','Details'],layer,value => { layer = value })
   color('Brush color',ink,value => { ink = value })
   range('Brush size',2,72,size,value => { size = value })
   const actions = group()
-  button('Undo stroke', () => { marks.pop(); draw() }, actions)
+  const undoButton = button('Undo stroke', () => { redo.push(marks.pop()); draw() }, actions)
+  const redoButton = button('Redo stroke', () => { marks.push(redo.pop()); draw() }, actions)
   const sampleButton = button('Hide sample', () => {
     sample = !sample
     sampleButton.textContent = sample ? 'Hide sample' : 'Show sample'
@@ -66,12 +69,21 @@ export function mount({ context, surface, choice, range, color, button, group, p
     draw()
   }, actions)
   pointer((x,y) => {
+    if (layer === 'Ink' && !showInk) inkButton.click()
+    if (layer === 'Details' && !showDetails) detailsButton.click()
+    redo = []
     current = { layer, ink, size, points: [[x,y]] }
     marks.push(current); draw()
   }, (x,y) => { if (current) { current.points.push([x,y]); draw() } }, () => { current = null })
   draw()
   return ({ clickCanvas, assert }) => {
+    inkButton.click()
+    assert(!showInk, 'Ink should be hidden before drawing')
     clickCanvas(166,205)
-    assert(marks.length === 1 && marks[0].layer === 'Ink', 'Brush stroke missing')
+    assert(showInk && marks.length === 1 && marks[0].layer === 'Ink', 'Active layer did not reveal the stroke')
+    undoButton.click()
+    assert(marks.length === 0 && !redoButton.disabled, 'Undo lost the stroke')
+    redoButton.click()
+    assert(marks.length === 1 && redoButton.disabled, 'Redo did not restore the stroke')
   }
 }

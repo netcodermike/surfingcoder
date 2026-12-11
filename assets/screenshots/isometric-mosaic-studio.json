@@ -1,7 +1,10 @@
 {
   "name": "isometric-mosaic-studio",
   "kind": "runtime",
-  "caption": "Actual Electron app showing paintable geometric mosaic in the Lagoon palette.",
-  "capture_date": "2026-11-12T01:28:17.763935+00:00",
-  "demo_data": true
+  "caption": "Undo the last stroke, clear, or inversion.",
+  "capture_date": "2026-12-11T01:32:18.822780+00:00",
+  "demo_data": true,
+  "source_commit": "d167147221930d3a7fb47e12181330bf6abbe06c",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

@@ -1,7 +1,10 @@
 {
   "name": "quilt-block-composer",
   "kind": "runtime",
-  "caption": "Actual Electron app showing six-by-six quilt block layout using the Sunset fabric palette.",
-  "capture_date": "2026-11-12T01:28:17.763935+00:00",
-  "demo_data": true
+  "caption": "Toggle seam guides in the preview and exported PNG.",
+  "capture_date": "2026-12-11T01:32:19.161859+00:00",
+  "demo_data": true,
+  "source_commit": "3f556b4095d1aa14e8a7e69ead0c2865ff00a617",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

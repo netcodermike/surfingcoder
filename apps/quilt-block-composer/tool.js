@@ -7,7 +7,7 @@ const palettes = {
 }
 
 export function mount({ context, surface, choice, range, button, pointer, detail, exportAs }) {
-  let palette = 'Sunset', count = 6, cells = []
+  let palette = 'Sunset', count = 6, cells = [], seams = true
   const quilt = surface(600,600)
   const ctx = quilt.getContext('2d')
   function reset() {
@@ -19,9 +19,11 @@ export function mount({ context, surface, choice, range, button, pointer, detail
   }
   function draw() {
     const size = 600 / count
+    const colors = palettes[palette]
+    ctx.fillStyle = colors[0]
+    ctx.fillRect(0, 0, quilt.width, quilt.height)
     cells.forEach((turn, index) => {
       const x = index % count, y = Math.floor(index / count)
-      const colors = palettes[palette]
       ctx.save()
       ctx.translate((x + .5) * size, (y + .5) * size)
       ctx.rotate(turn * Math.PI / 2)
@@ -30,7 +32,7 @@ export function mount({ context, surface, choice, range, button, pointer, detail
       polygon(ctx, colors[2 + ((x + y) % 2)], [[-size/2,-size/2],[size/2,-size/2],[-size/2,size/2]])
       ctx.strokeStyle = '#0c112749'
       ctx.lineWidth = 1
-      ctx.strokeRect(-size/2,-size/2,size,size)
+      if (seams) ctx.strokeRect(-size/2,-size/2,size,size)
       ctx.restore()
     })
     context.fillStyle = '#191828'
@@ -38,9 +40,15 @@ export function mount({ context, surface, choice, range, button, pointer, detail
     context.drawImage(quilt,200,20)
     detail(`${count} × ${count} blocks · 600 px square`)
   }
-  choice('Fabric palette', Object.keys(palettes), palette, value => { palette = value; draw() })
-  range('Blocks per side', 4, 10, count, value => { count = value; reset() })
+  const fabric = choice('Fabric palette', Object.keys(palettes), palette, value => { palette = value; draw() })
+  const blocks = range('Blocks per side', 4, 10, count, value => { count = value; reset() })
   button('Reset layout', reset)
+  const guide = button('Seam guides', () => {
+    seams = !seams
+    guide.setAttribute('aria-pressed', String(seams))
+    draw()
+  })
+  guide.setAttribute('aria-pressed', 'true')
   pointer((x,y) => {
     if (x < 200 || x >= 800 || y < 20 || y >= 620) return
     const index = Math.floor((y - 20) * count / 600) * count + Math.floor((x - 200) * count / 600)
@@ -49,7 +57,16 @@ export function mount({ context, surface, choice, range, button, pointer, detail
   })
   exportAs(() => quilt)
   reset()
-  return ({ clickCanvas, assert }) => {
+  return ({ update, clickCanvas, assert }) => {
+    update(blocks, '7')
+    update(fabric, 'Berry')
+    guide.click()
+    const first = quilt.toDataURL()
+    update(fabric, 'Tidepool')
+    update(fabric, 'Berry')
+    assert(quilt.toDataURL() === first, 'Fractional cell edges retained previous palette')
+    guide.click()
+    assert(quilt.toDataURL() !== first, 'Seam guide did not affect export')
     const before = cells[0]
     clickCanvas(235,55)
     assert(cells[0] === (before + 1) % 4, 'Quilt block did not rotate')

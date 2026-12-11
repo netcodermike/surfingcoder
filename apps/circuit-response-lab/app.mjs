@@ -11,6 +11,7 @@ const modeButtons = [...document.querySelectorAll('[data-mode]')];
 const display = new Intl.NumberFormat('en-US', { maximumSignificantDigits: 4 });
 const schematic = byId('schematic');
 const tune = byId('match-frequency');
+const showBand = byId('show-band');
 let circuit = { ...initial };
 let mode = 'sweep';
 let frequency = characteristics(initial).resonance;
@@ -68,25 +69,31 @@ function setPlots(first, second) {
 
 function getPalette() {
   const styles = getComputedStyle(document.documentElement);
-  return Object.fromEntries(Object.entries({ output: '#79e8d2', input: '#c29af3', secondary: '#89b7ff', marker: '#ffcf8b' })
+  return Object.fromEntries(Object.entries({ output: '#79e8d2', input: '#c29af3', secondary: '#89b7ff', marker: '#ffcf8b', resistor: '#ee91b5' })
     .map(([key, fallback]) => [key, styles.getPropertyValue(`--trace-${key}`).trim() || fallback]));
 }
 
 function sweep(info, colors) {
   const reference = info.resonance ?? info.cutoff;
-  const left = Math.min(10, 10 ** Math.floor(Math.log10(Math.min(frequency, reference ?? frequency) / 1.1)));
-  const right = Math.max(10000, 10 ** Math.ceil(Math.log10(Math.max(frequency, reference ?? frequency) * 1.1)));
+  const band = showBand.checked ? info.halfPower : null;
+  const left = Math.min(10, 10 ** Math.floor(Math.log10(Math.min(frequency, reference ?? frequency, band?.lower ?? frequency) / 1.1)));
+  const right = Math.max(10000, 10 ** Math.ceil(Math.log10(Math.max(frequency, reference ?? frequency, band?.upper ?? frequency) * 1.1)));
   const domain = [left, right];
   const frequencies = [...sample(domain, 430, true), frequency];
   if (reference) frequencies.push(reference);
-  if (info.resonance && info.quality) {
-    const half = 1 / (2 * info.quality);
-    const factor = Math.hypot(1, half) + half;
-    frequencies.push(...sample([info.resonance / factor, info.resonance * factor], 128, true));
+  if (info.halfPower) {
+    const { lower, upper } = info.halfPower;
+    frequencies.push(...sample([lower, upper], 128, true));
   }
   const rows = [...new Set(frequencies.filter(value => value >= left && value <= right))]
     .sort((a, b) => a - b).map(hz => ({ hz, ...acResponse(circuit, hz) }));
   const markers = reference ? [{ x: reference, label: info.resonance ? 'Resonance' : 'Corner frequency', color: colors.marker }] : [];
+  if (band) {
+    markers.push(
+      { x: band.lower, label: 'Low half-power', color: colors.secondary },
+      { x: band.upper, label: 'High half-power', color: colors.secondary },
+    );
+  }
   const common = { domain, log: true, xLabel: 'Frequency (Hz)', markers };
   const options = [
     { ...common, title: 'Voltage gain', yLabel: 'Gain (V/V)', series: [{ label: 'Output / source', color: colors.output, points: rows.map(row => [row.hz, row.gain]) }] },
@@ -130,7 +137,7 @@ function timePlots(info, colors) {
   if (!response) {
     for (const id of circuit.topology) {
       if (id === circuit.output) continue;
-      voltage.push({ label: `Across ${id}`, color: id === 'L' ? colors.marker : colors.secondary, points: rows.map(row => [row.x, row[id]]) });
+      voltage.push({ label: `Across ${id}`, color: { R: colors.resistor, L: colors.marker, C: colors.secondary }[id], points: rows.map(row => [row.x, row[id]]) });
     }
   }
   setPlots({ ...common, title: 'Voltage over time', yLabel: 'Voltage (V)', series: voltage },
@@ -148,6 +155,10 @@ function timePlots(info, colors) {
 function setMetrics(info) {
   const values = [];
   if (info.resonance) values.push(['Series resonance', quantity(info.resonance, 'Hz')], ['Quality factor', display.format(info.quality)]);
+  if (info.halfPower && mode === 'sweep' && showBand.checked) {
+    values.push(['Half-power range', quantity(info.halfPower.lower, 'Hz') + ' to ' + quantity(info.halfPower.upper, 'Hz')],
+      ['Bandwidth', quantity(info.halfPower.bandwidth, 'Hz')]);
+  }
   if (info.cutoff) values.push(['Corner frequency', quantity(info.cutoff, 'Hz')]);
   if (info.tau && mode === 'step') {
     const time = unitScale(info.tau, 's');
@@ -187,6 +198,7 @@ function render() {
   fields['l-slider'].closest('.control').hidden = !circuit.topology.includes('L');
   fields['c-slider'].closest('.control').hidden = !circuit.topology.includes('C');
   fields['frequency-slider'].closest('.control').hidden = mode === 'step';
+  byId('band-option').hidden = mode !== 'sweep' || !info.halfPower;
   tune.hidden = mode === 'step' || !(info.resonance ?? info.cutoff);
   tune.textContent = info.resonance ? 'Tune to resonance' : 'Tune to corner';
   const reference = info.resonance ?? info.cutoff ?? frequency;
@@ -219,6 +231,7 @@ function reset() {
   circuit = { ...initial };
   frequency = characteristics(initial).resonance;
   mode = 'sweep';
+  showBand.checked = false;
   byId('circuit').value = circuit.topology;
   setOutputs();
   fields['r-slider'].value = Math.log10(circuit.R);
@@ -260,6 +273,7 @@ tune.addEventListener('click', () => {
   fields['frequency-slider'].value = Math.log10(frequency);
   queueRender();
 });
+showBand.addEventListener('change', queueRender);
 byId('reset').addEventListener('click', reset);
 new ResizeObserver(() => drawSchematic(schematic, circuit, mode)).observe(schematic);
 new MutationObserver(queueRender).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });

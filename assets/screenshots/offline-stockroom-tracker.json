@@ -1,7 +1,10 @@
 {
   "name": "offline-stockroom-tracker",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:29:30.166101+00:00",
-  "demo_data": true
+  "caption": "Filter stock by name, SKU, or reorder status.",
+  "capture_date": "2026-12-11T01:36:12.415690+00:00",
+  "demo_data": true,
+  "source_commit": "20495f678e848b63a904bc2b50aa8d896bbaf8e5",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

@@ -1,7 +1,10 @@
 {
   "name": "layered-ink-studio",
   "kind": "runtime",
-  "caption": "Actual Electron app showing original illustrated mountain study with the two editable ink layers and brush controls.",
-  "capture_date": "2026-11-12T01:28:16.029511+00:00",
-  "demo_data": true
+  "caption": "Redo an undone stroke.",
+  "capture_date": "2026-12-11T01:32:18.378622+00:00",
+  "demo_data": true,
+  "source_commit": "562ed5b60013a1b2d3bacd861b062514b9f8a0e0",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }

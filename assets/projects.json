@@ -196,18 +196,18 @@
     "image": "assets/screenshots/circuit-response-lab.webp",
     "capture": {
       "name": "circuit-response-lab",
-      "capture_date": "2026-12-09T02:54:59.278375+00:00",
+      "capture_date": "2026-12-11T01:30:29.089980+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "476ca165d84f3048e4b18e0c1f33df27abc6b43a",
+      "source_commit": "5aaffcebe2663adc43e0d5cffab4070ba7be765a",
       "validation_commands": [
         "node --check app.mjs",
         "node --check plots.mjs",
         "node --test model.test.mjs"
       ],
       "kind": "runtime",
-      "caption": "An RLC series circuit with its output across the resistor, showing voltage gain and phase near the 159.2 Hz resonance.",
-      "capture_method": "Headless Chrome at a 1240-pixel viewport with a native 2× capture of the default circuit and response plots."
+      "caption": "Show series-current half-power markers, range and bandwidth.",
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/circuit-response-lab/actions/workflows/verify.yml",
     "applicationUrl": "/apps/circuit-response-lab/"
@@ -1850,17 +1850,17 @@
     "image": "assets/screenshots/tiny-neural-network-playground.webp",
     "capture": {
       "name": "tiny-neural-network-playground",
-      "capture_date": "2026-11-06T12:33:32.427902+00:00",
+      "capture_date": "2026-12-11T01:33:29.464977+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "f980a7c61ab3eb516db2ea340d6b06da0e551763",
+      "source_commit": "6a91fd5f681333dc4e1b7bf4334bca388d1d1b9d",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner"
+      "caption": "Graph loss checkpoints at exact completed epochs.",
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/tiny-neural-network-playground/actions",
     "applicationUrl": "/apps/tiny-neural-network-playground/"
@@ -1880,17 +1880,17 @@
     "image": "assets/screenshots/decision-tree-workbench.webp",
     "capture": {
       "name": "decision-tree-workbench",
-      "capture_date": "2026-11-06T12:33:36.407288+00:00",
+      "capture_date": "2026-12-11T01:30:29.487469+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "43d2fddbdc3fdd764cbcd846a7b2cc23587a2760",
+      "source_commit": "1f8ac240d89e8b249ebd3f091c89914ba7cc3527",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "Trace the exact decision path and leaf sample count.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "CART with Gini impurity; chart axes 0–10."
     },
     "ci": "https://github.com/netcodermike/decision-tree-workbench/actions",
@@ -1911,17 +1911,17 @@
     "image": "assets/screenshots/embedding-neighbor-map.webp",
     "capture": {
       "name": "embedding-neighbor-map",
-      "capture_date": "2026-11-06T12:33:30.532475+00:00",
+      "capture_date": "2026-12-11T01:33:29.863649+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "8d447c6030faa43aa2546ae919f62bae1c44a440",
+      "source_commit": "179bf464fdaefa796bb96e35d4c1c3a1517c6be3",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "Filter by similarity and focus on a document’s closest neighbors.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "Lexical TF-IDF vectors, not a pretrained semantic model."
     },
     "ci": "https://github.com/netcodermike/embedding-neighbor-map/actions",
@@ -2455,9 +2455,12 @@
     "capture": {
       "name": "market-division-explorer",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:46.757332+00:00",
-      "demo_data": true
+      "caption": "Compare prevalence across known offering responses.",
+      "capture_date": "2026-12-11T01:27:58.039738+00:00",
+      "demo_data": true,
+      "source_commit": "a1bb66cab392c5f9da904604bf0847e9606e5688",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "applicationUrl": "/apps/market-division-explorer/",
     "ci": "https://github.com/netcodermike/market-division-explorer/actions/workflows/verify.yml"
@@ -2478,9 +2481,12 @@
     "capture": {
       "name": "market-weight-lab",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-11-12T05:49:46.933507+00:00",
-      "demo_data": true
+      "caption": "Compare T and D on aligned percentage scales.",
+      "capture_date": "2026-12-11T01:27:58.411725+00:00",
+      "demo_data": true,
+      "source_commit": "5f4212551090473e71d87c46add985d4be0a2974",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "applicationUrl": "/apps/market-weight-lab/",
     "ci": "https://github.com/netcodermike/market-weight-lab/actions/workflows/verify.yml"
@@ -3452,9 +3458,12 @@
     "capture": {
       "name": "catalog-grid-sampling-lab",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-01T02:43:47.907471+00:00",
-      "demo_data": true
+      "caption": "Compare the sampling error across 100 draws.",
+      "capture_date": "2026-12-11T01:30:13.994335+00:00",
+      "demo_data": true,
+      "source_commit": "0b8c4fe23568d478497564fa9576115d44230e79",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/catalog-grid-sampling-lab/actions/workflows/verify.yml",
     "applicationUrl": "/apps/catalog-grid-sampling-lab/"
@@ -3497,9 +3506,12 @@
     "capture": {
       "name": "five-number-summary-builder",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-02T15:10:48.126440+00:00",
-      "demo_data": true
+      "caption": "Toggle individual observations and see duplicate counts.",
+      "capture_date": "2026-12-11T01:30:14.253507+00:00",
+      "demo_data": true,
+      "source_commit": "92f743397713faaa82ea8fc744772ac5cb1ab911",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/five-number-summary-builder/actions/workflows/verify.yml",
     "applicationUrl": "/apps/five-number-summary-builder/"
@@ -3898,9 +3910,12 @@
     "capture": {
       "name": "local-whiteboard-studio",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:29:28.017534+00:00",
-      "demo_data": true
+      "caption": "Rename layers with undo and redo.",
+      "capture_date": "2026-12-11T01:37:07.480282+00:00",
+      "demo_data": true,
+      "source_commit": "5a23483c78d7502000564bdb307565f2731a4c90",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/local-whiteboard-studio/actions/runs/42204015675",
     "applicationUrl": "/apps/local-whiteboard-studio/"
@@ -3921,9 +3936,12 @@
     "capture": {
       "name": "offline-stockroom-tracker",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:29:30.166101+00:00",
-      "demo_data": true
+      "caption": "Filter stock by name, SKU, or reorder status.",
+      "capture_date": "2026-12-11T01:36:12.415690+00:00",
+      "demo_data": true,
+      "source_commit": "20495f678e848b63a904bc2b50aa8d896bbaf8e5",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/offline-stockroom-tracker/actions/runs/42205297197",
     "applicationUrl": "/apps/offline-stockroom-tracker/"
@@ -3943,17 +3961,17 @@
     "image": "assets/screenshots/home-energy-scenario-lab.webp",
     "capture": {
       "name": "home-energy-scenario-lab",
-      "capture_date": "2026-11-06T12:33:29.902926+00:00",
+      "capture_date": "2026-12-11T01:36:12.089313+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "2cb181a55e5df132c1356a89f30c4cf0dda50f1d",
+      "source_commit": "06566f2dca1f03284023c9b762438bc2539abec7",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "Include fixed daily charges and compare baseline and reduced use per appliance.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
       "visible_status": "Constant power × active hours. Standby, taxes, fixed fees and tiered rates excluded."
     },
     "ci": "https://github.com/netcodermike/home-energy-scenario-lab/actions",
@@ -4669,9 +4687,12 @@
     "capture": {
       "name": "daylight-overlap-planner",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-16T02:42:45.404280+00:00",
-      "demo_data": true
+      "caption": "Show overlap in both local zones with offsets.",
+      "capture_date": "2026-12-11T01:30:13.678645+00:00",
+      "demo_data": true,
+      "source_commit": "9d87f61c1f7ba978f4ec1ffc76470284bafb626f",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/daylight-overlap-planner/actions/workflows/verify.yml",
     "applicationUrl": "/apps/daylight-overlap-planner/"
@@ -5931,9 +5952,12 @@
     "capture": {
       "name": "repeat-tile-studio",
       "kind": "runtime",
-      "caption": "Actual Electron app showing seamless orange and turquoise petal pattern repeated over a navy background.",
-      "capture_date": "2026-11-12T01:28:17.763935+00:00",
-      "demo_data": true
+      "caption": "Show optional tile boundaries in the preview while exporting the unmarked master.",
+      "capture_date": "2026-12-11T01:32:17.982039+00:00",
+      "demo_data": true,
+      "source_commit": "1ccae3dce62ddd5d04b683e5ebf21dda505468bb",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/repeat-tile-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/repeat-tile-studio/"
@@ -5954,9 +5978,12 @@
     "capture": {
       "name": "layered-ink-studio",
       "kind": "runtime",
-      "caption": "Actual Electron app showing original illustrated mountain study with the two editable ink layers and brush controls.",
-      "capture_date": "2026-11-12T01:28:16.029511+00:00",
-      "demo_data": true
+      "caption": "Redo an undone stroke.",
+      "capture_date": "2026-12-11T01:32:18.378622+00:00",
+      "demo_data": true,
+      "source_commit": "562ed5b60013a1b2d3bacd861b062514b9f8a0e0",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/layered-ink-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/layered-ink-studio/"
@@ -5977,9 +6004,12 @@
     "capture": {
       "name": "isometric-mosaic-studio",
       "kind": "runtime",
-      "caption": "Actual Electron app showing paintable geometric mosaic in the Lagoon palette.",
-      "capture_date": "2026-11-12T01:28:17.763935+00:00",
-      "demo_data": true
+      "caption": "Undo the last stroke, clear, or inversion.",
+      "capture_date": "2026-12-11T01:32:18.822780+00:00",
+      "demo_data": true,
+      "source_commit": "d167147221930d3a7fb47e12181330bf6abbe06c",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/isometric-mosaic-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/isometric-mosaic-studio/"
@@ -6046,9 +6076,12 @@
     "capture": {
       "name": "quilt-block-composer",
       "kind": "runtime",
-      "caption": "Actual Electron app showing six-by-six quilt block layout using the Sunset fabric palette.",
-      "capture_date": "2026-11-12T01:28:17.763935+00:00",
-      "demo_data": true
+      "caption": "Toggle seam guides in the preview and exported PNG.",
+      "capture_date": "2026-12-11T01:32:19.161859+00:00",
+      "demo_data": true,
+      "source_commit": "3f556b4095d1aa14e8a7e69ead0c2865ff00a617",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/quilt-block-composer/actions/workflows/verify.yml",
     "applicationUrl": "/apps/quilt-block-composer/"
@@ -8442,17 +8475,17 @@
     "image": "assets/screenshots/polyrhythm-matrix.webp",
     "capture": {
       "name": "polyrhythm-matrix",
-      "capture_date": "2026-11-06T12:08:48.927813+00:00",
+      "capture_date": "2026-12-11T01:32:19.927607+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "b052e57298d9c8811caa967604f8d91000d4c0db",
+      "source_commit": "0e9cff2d7a29843f47ea21f524d3320defa7823a",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner"
+      "caption": "Show shared onsets in separate voice lanes and optionally accent them.",
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/polyrhythm-matrix/actions",
     "applicationUrl": "/apps/polyrhythm-matrix/"
@@ -8989,9 +9022,12 @@
     "capture": {
       "name": "adsr-envelope-workbench",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-16T02:42:46.236914+00:00",
-      "demo_data": true
+      "caption": "Try Pluck, Swell and Organ presets.",
+      "capture_date": "2026-12-11T01:32:20.207968+00:00",
+      "demo_data": true,
+      "source_commit": "71c34980c5f4cc4923061d9327fef44f4fa4735d",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/adsr-envelope-workbench/actions/workflows/verify.yml",
     "applicationUrl": "/apps/adsr-envelope-workbench/"
@@ -9191,9 +9227,12 @@
     "capture": {
       "name": "harmonic-beating-listener",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-11-22T02:53:41.171902+00:00",
-      "demo_data": true
+      "caption": "Adjust the level of the second tone and inspect the envelope minimum.",
+      "capture_date": "2026-12-11T01:32:20.618893+00:00",
+      "demo_data": true,
+      "source_commit": "47905103abe3307affb3753ba4e9f58893725a52",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome exercising the application with demo data"
     },
     "ci": "https://github.com/netcodermike/harmonic-beating-listener/actions/workflows/verify.yml",
     "applicationUrl": "/apps/harmonic-beating-listener/"
@@ -11195,11 +11234,12 @@
     "capture": {
       "name": "surfingcoder-20-questions",
       "kind": "runtime",
-      "caption": "A round in progress with three answers in the clue log.",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "caption": "Choose category rounds and see the current candidate count.",
+      "capture_date": "2026-12-11T01:27:47.264636+00:00",
       "demo_data": true,
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "a2708ebc51c853db2e48213adb29c7a273074d0b"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-20-questions/actions/workflows/verify.yml",
     "applicationUrl": "/20-questions/",
@@ -11348,11 +11388,12 @@
     "capture": {
       "name": "pathfinding-playground",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T01:33:40.115883+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Compare A*, Dijkstra and BFS on a weighted detour.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "14a3727c5676276ab2d5e64adac89ff3fac6759b"
     },
     "ci": "https://github.com/netcodermike/pathfinding-playground/actions/runs/42198834987",
     "gameMenuLabel": "Pathfinding Playground",
@@ -11400,11 +11441,12 @@
     "capture": {
       "name": "chess-tactics-trainer",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T01:33:40.536662+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Replay the starting position without inflating solved counts.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "6799890412c89f8d3a1420e686e768564ebe5578"
     },
     "ci": "https://github.com/netcodermike/chess-tactics-trainer/actions/runs/42207308725",
     "gameMenuLabel": "Chess Tactics Trainer",
@@ -11620,11 +11662,12 @@
     "capture": {
       "name": "nonogram-line-enumerator",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T01:27:47.602728+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Count compatible completions and undo a mark.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "b7b14b47ea213fdebc91be3d038ef06806d9f88f"
     },
     "ci": "https://github.com/netcodermike/nonogram-line-enumerator/actions/workflows/verify.yml",
     "gameMenuLabel": "Nonogram Line Puzzle",
@@ -11668,11 +11711,12 @@
     "capture": {
       "name": "word-ladder-generator",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T01:30:09.413733+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Show shortest move count and flag optimal completion.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "215ba98ca0cc61f17d8678237e5c38077058f859"
     },
     "ci": "https://github.com/netcodermike/word-ladder-generator/actions/workflows/verify.yml",
     "gameMenuLabel": "Word Ladder",
@@ -11740,11 +11784,12 @@
     "capture": {
       "name": "robot-grid-command-replay",
       "kind": "runtime",
-      "capture_date": "2026-11-17T04:42:34.973004+00:00",
+      "capture_date": "2026-12-11T01:34:59.703482+00:00",
       "demo_data": true,
-      "caption": "Playable SurfingCoder browser edition shown during a sample game.",
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "caption": "Step backward and inspect the command, heading and collision state.",
+      "capture_method": "Headless Chrome exercising the application with demo data",
+      "validation_passed": true,
+      "source_commit": "b69ef719b9e77874ad10c2caf49fc55972c5fb47"
     },
     "ci": "https://github.com/netcodermike/robot-grid-command-replay/actions/workflows/verify.yml",
     "gameMenuLabel": "Robot Grid Challenge",

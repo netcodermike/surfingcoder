@@ -88,7 +88,32 @@
 <script defer src="/navigation.js?v=07e2a726d1de"></script>
 <script defer src="/surf-cams.js?v=fb479f63e9da"></script>
 <!-- SITE NAVIGATION END -->
-<header role="group" aria-label="Page controls"><strong>SurfingCoder / Useful</strong><a href="https://github.com/netcodermike/home-energy-scenario-lab">Source & documentation ↗</a></header><main><div class="eyebrow">A little curiosity. A useful instrument.</div><h1>Home Energy Scenario Lab</h1><p>Compare appliance schedules, energy use, and tariff costs with a downloadable scenario report.</p><div class="workspace"><section class="panel" aria-label="Controls" id="controls"></section><section class="panel" aria-label="Results"><div class="eyebrow">Workspace</div><h2 id="result-title">Explore the details</h2><div id="metric" class="metric"></div><div id="visual"></div><canvas id="canvas" width="1000" height="360" aria-label="Visualization"></canvas><div id="status" class="status" role="status"></div><pre id="output"></pre></section></div></main><footer>Built for discovery. Simple constant-power scenario model, not measured household usage or a billing prediction. No utility credentials are requested.<br>Local files stay in your browser unless the interface explicitly describes a request.</footer>
+<header role="group" aria-label="Page controls"><strong>SurfingCoder / Useful</strong><a href="https://github.com/netcodermike/home-energy-scenario-lab">Source & documentation ↗</a></header><main>
+    <h1>Home Energy Scenario Lab</h1>
+    <p>Compare appliance schedules, energy use, and tariff costs with a downloadable scenario report.</p>
+    <div class="workspace">
+      <section class="panel" aria-label="Controls" id="controls">
+        <label for="items">Appliances · name, watts, hours/day, count</label>
+        <textarea id="items">Laptop,65,8,1
+LED lights,9,5,8
+Air purifier,35,12,1
+Coffee machine,1200,0.15,1</textarea>
+        <label for="rate">Tariff per kWh</label><input id="rate" type="number" value="0.18" min="0" step="any" required>
+        <label for="daily-charge">Fixed daily charge</label><input id="daily-charge" type="number" value="0" min="0" step="any" required>
+        <label for="days">Days</label><input id="days" type="number" value="30" min="1" max="366" required>
+        <label for="reduction">Scenario usage reduction · <output id="reduction-label" for="reduction">20%</output></label>
+        <input id="reduction" type="range" value="20" min="0" max="100">
+        <button id="compare">Compare scenarios</button><button id="export">Export report</button>
+      </section>
+      <section class="panel" aria-label="Results">
+        <h2>Energy use comparison</h2>
+        <div id="metric" class="metric"></div>
+        <div id="visual" class="use-chart"></div>
+        <pre id="output"></pre>
+        <div id="status" class="status" role="status"></div>
+      </section>
+    </div>
+  </main><footer>Built for discovery. Simple constant-power scenario model, not measured household usage or a billing prediction. No utility credentials are requested.<br>Local files stay in your browser unless the interface explicitly describes a request.</footer>
 <!-- SITE FOOTER START -->
 <footer class="sc-site-footer">
   <div class="sc-footer-wrap">

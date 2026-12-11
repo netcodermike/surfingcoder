@@ -299,3 +299,8 @@ input[type="range"] {
   #chart-primary { height: 230px; }
   #chart-secondary { height: 190px; }
 }
+
+.band-option { display: flex; align-items: center; gap: 8px; margin: 4px 0 12px; color: var(--muted); }
+.band-option[hidden] { display: none; }
+.band-option input { width: auto; accent-color: var(--trace-output); }
+:root[data-theme="light"] { --trace-resistor: #ac2f6b; }

@@ -30,17 +30,44 @@ export function mount({ context, choice, button, pointer, detail, group }) {
   const palette = choice('Palette', Object.keys(colors), theme, value => { theme = value; draw() })
   choice('Paint color', ['01','02','03','04','05'], '03', value => { paint = Number(value) - 1 })
   const actions = group()
-  button('Invert colors', () => { for (const tile of tiles) tile.index = 4 - tile.index; draw() }, actions)
-  button('Clear', () => { for (const tile of tiles) tile.index = 0; draw() }, actions)
+  let beforeEdit, previousPoint
+  const takeSnapshot = () => tiles.map(tile => tile.index)
+  function restore() {
+    if (!beforeEdit) return
+    tiles.forEach((tile, index) => { tile.index = beforeEdit[index] })
+    beforeEdit = undefined
+    undo.disabled = true
+    draw()
+  }
+  const undo = button('Undo edit', restore, actions)
+  undo.disabled = true
+  function beginEdit() {
+    beforeEdit = takeSnapshot()
+    undo.disabled = false
+  }
+  button('Invert colors', () => { beginEdit(); for (const tile of tiles) tile.index = 4 - tile.index; draw() }, actions)
+  button('Clear', () => { beginEdit(); for (const tile of tiles) tile.index = 0; draw() }, actions)
   const stamp = (x,y) => {
     const tile = tiles.find(item => Math.abs(x - item.x) / 37 + Math.abs(y - item.y) / 39 <= 1)
-    if (tile && tile.index !== paint) { tile.index = paint; draw() }
+    if (tile && tile.index !== paint) tile.index = paint
   }
-  pointer(stamp, stamp)
+  const drag = (x, y) => {
+    const [fromX, fromY] = previousPoint
+    const steps = Math.max(1, Math.ceil(Math.hypot(x - fromX, y - fromY) / 12))
+    for (let i = 1; i <= steps; i++) stamp(fromX + (x - fromX) * i / steps, fromY + (y - fromY) * i / steps)
+    previousPoint = [x, y]
+    draw()
+  }
+  pointer((x, y) => { beginEdit(); previousPoint = [x, y]; drag(x, y) }, drag)
   draw()
   return ({ update, clickCanvas, assert }) => {
     update(palette, 'Glacier')
     clickCanvas(62,51)
     assert(theme === 'Glacier' && tiles[0].index === 2, 'Mosaic paint failed')
+    drag(222, 51)
+    assert(tiles[1].index === 2 && tiles[2].index === 2, 'Fast drag skipped facets')
+    undo.click()
+    assert(tiles.slice(0, 3).every(tile => tile.index === 0), 'Undo failed to restore the whole drag')
+    clickCanvas(62, 51)
   }
 }

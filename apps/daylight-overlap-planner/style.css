@@ -36,6 +36,8 @@ fieldset .pair { margin-top: 8px; }
 .track.second span { background: linear-gradient(100deg, #d48887, #f8bea5); }
 .track.shared span { background: linear-gradient(100deg, #d9ae66, #ffe49f); }
 #overlap-list { padding-left: 20px; color: #e9d9f2; }
+#overlap-list li + li { margin-top: 9px; }
+#overlap-list span { display: block; margin-top: 2px; font-size: .85rem; color: #d1bddc; }
 .island { display: grid; grid-template-columns: repeat(6,minmax(0,1fr)); gap: clamp(3px, .9vw, 8px); width: min(100%, 465px); margin-inline: auto; }
 .tile { aspect-ratio: 1; display: grid; place-items: center; border-radius: 9px; font-weight: 800; font-size: clamp(.7rem, 2vw, 1.4rem); }
 .tile.connected { outline: 2px solid #fff5ff; outline-offset: -3px; }

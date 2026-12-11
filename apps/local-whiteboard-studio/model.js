@@ -18,3 +18,20 @@ export function validate(value        )      {
 }
 export function append(board      ,index       ,stroke       )      {const next=structuredClone(board);if(!next.layers[index])throw Error('Missing layer');next.layers[index].strokes.push(stroke);return validate(next);}
 export function visible(board      )         {return board.layers.filter(l=>l.visible).flatMap(l=>l.strokes);}
+
+export function rename(board      ,index       ,label       )      {
+ const name=label.trim();
+ if(!name||name.length>80)throw Error('Use a layer name with 1–80 characters');
+ if(!board.layers[index])throw Error('Missing layer');
+ const next=structuredClone(board);
+ next.layers[index].name=name;
+ return validate(next);
+}
+
+export function extendStroke(stroke       ,point      )     {
+ const last=stroke.points.at(-1);
+ if(last?.x===point.x&&last.y===point.y)return;
+ if(stroke.tool!=='pen'&&stroke.points.length>1)stroke.points[1]=point;
+ else if(stroke.points.length<10000)stroke.points.push(point);
+ else stroke.points[stroke.points.length-1]=point;
+}

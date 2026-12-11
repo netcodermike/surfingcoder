@@ -1,1 +1,5 @@
 @import url('../../app.css');
+
+.loss-panel h3{margin-block:4px 2px}
+.loss-panel canvas{height:clamp(120px,20vw,225px);margin-block:6px 0}
+.loss-panel p{margin:6px 0 0;font-size:.85rem}

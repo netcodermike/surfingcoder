@@ -1,7 +1,10 @@
 {
   "name": "market-division-explorer",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-11-12T05:49:46.757332+00:00",
-  "demo_data": true
+  "caption": "Compare prevalence across known offering responses.",
+  "capture_date": "2026-12-11T01:27:58.039738+00:00",
+  "demo_data": true,
+  "source_commit": "a1bb66cab392c5f9da904604bf0847e9606e5688",
+  "validation_passed": true,
+  "capture_method": "Headless Chrome exercising the application with demo data"
 }
