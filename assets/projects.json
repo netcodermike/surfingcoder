@@ -11303,6 +11303,32 @@
     "gamesOrder": 0
   },
   {
+    "name": "shape-train",
+    "title": "Shape Train",
+    "description": "Help Bear load his train by matching circles, squares, and triangles. A gentle five-turn game for age 3, with spoken prompts and a shape hunt to try with a grown-up.",
+    "languages": [
+      "JavaScript"
+    ],
+    "platform": "Web browser, keyboard and touch",
+    "url": "https://github.com/netcodermike/shape-train",
+    "category": "Games & learning",
+    "featured": false,
+    "order": 564,
+    "image": "assets/screenshots/shape-train.webp",
+    "capture": {
+      "name": "shape-train",
+      "kind": "runtime",
+      "caption": "Bear waits at the station while the player picks a train car with the matching shape.",
+      "capture_date": "2026-12-11T23:08:42.051947+00:00",
+      "demo_data": true,
+      "source_commit": "527d5d76bb9010a16c9c87e95ad19ef2943ef244",
+      "validation_passed": true,
+      "capture_method": "Headless Chrome showing the actual playable first turn."
+    },
+    "ci": "https://github.com/netcodermike/shape-train/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/shape-train/"
+  },
+  {
     "name": "surfingcoder-20-questions",
     "title": "SurfingCoder 20 Questions",
     "description": "Think of a familiar subject and see if the computer can guess it using up to 20 adaptive questions.",
