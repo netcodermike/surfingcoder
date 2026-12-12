@@ -1,11 +1,14 @@
 {
   "name": "pantry-meal-planner",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:33:15.633251+00:00",
+  "caption": "The packaged Windows app displays the Ready to cook only filter beside a synthetic pantry and its recipe matches.",
+  "capture_date": "2026-12-12T01:41:52.646967+00:00",
   "demo_data": true,
   "command": [
     "/usr/bin/python3",
     "planner.py"
-  ]
+  ],
+  "source_commit": "c9519550b83029b58180c6d580fa05215c33df42",
+  "validation_passed": true,
+  "capture_method": "Browser or native interface exercised with synthetic inputs."
 }

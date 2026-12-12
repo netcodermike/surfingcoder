@@ -23,6 +23,7 @@ const sound = document.querySelector('#sound');
 const soundLabel = document.querySelector('#sound-label');
 const listen = document.querySelector('#listen');
 const grownUpDialog = document.querySelector('#grown-up-dialog');
+const practice = document.querySelector('#practice-round');
 const narration = new Audio();
 
 let soundOn = true;
@@ -31,6 +32,7 @@ let index = 0;
 let mistakes = 0;
 let matched = false;
 let lastPosition = -1;
+let twoShapes = false;
 
 function shuffle(items) {
   const result = [...items];
@@ -46,9 +48,9 @@ function stopNarration() {
   narration.pause();
 }
 
-function say(...clips) {
+function playNarration(clips, once = false) {
   stopNarration();
-  if (!soundOn || document.hidden) return;
+  if ((!soundOn && !once) || document.hidden) return;
 
   function playClip(position) {
     narration.src = `audio/${clips[position]}.wav`;
@@ -59,16 +61,21 @@ function say(...clips) {
   playClip(0);
 }
 
+function say(...clips) {
+  playNarration(clips);
+}
+
 function updateSound() {
   sound.setAttribute('aria-pressed', String(soundOn));
   soundLabel.textContent = soundOn ? 'Sound on' : 'Sound off';
-  listen.setAttribute('aria-label', soundOn ? 'Listen to the instruction' : 'Turn sound on and hear the instruction');
+  listen.setAttribute('aria-label', soundOn ? 'Listen to the instruction' : 'Listen once while sound is off');
 }
 
-function hearCurrentPrompt() {
-  if (!finish.hidden) say('done', 'outdoors');
-  else if (matched) say(sequence[index]);
-  else say(index === 0 ? 'welcome' : 'next');
+function hearCurrentPrompt(once = false) {
+  const clips = !finish.hidden ? ['done', 'outdoors']
+    : matched || mistakes >= 2 ? [sequence[index]]
+    : [index === 0 ? 'welcome' : 'next'];
+  playNarration(clips, once);
 }
 
 function makeCar(shape) {
@@ -95,10 +102,10 @@ function showTurn() {
   target.dataset.shape = shape;
   target.dataset.variant = variants[index];
   target.setAttribute('aria-label', `Shape to match: ${shape}`);
-  const choices = shuffle(index < 2 ? shapeNames.slice(0, 2) : shapeNames);
+  const choices = shuffle(twoShapes || index < 2 ? shapeNames.slice(0, 2) : shapeNames);
   const position = choices.indexOf(shape);
   // Change the answer's screen position across turns to invite comparison.
-  if (position === lastPosition) choices.push(choices.shift());
+  if (choices.length > 2 && position === lastPosition) choices.push(choices.shift());
   lastPosition = choices.indexOf(shape);
   options.dataset.count = String(choices.length);
   options.replaceChildren(...choices.map(makeCar));
@@ -145,7 +152,7 @@ function choose(car) {
 
 function startRound() {
   const first = shuffle(shapeNames.slice(0, 2));
-  sequence = [...first, 'triangle', 'circle', 'square'];
+  sequence = [...first, twoShapes ? first[0] : 'triangle', 'circle', 'square'];
   index = 0;
   lastPosition = -1;
   story.classList.remove('is-ready');
@@ -191,14 +198,21 @@ sound.addEventListener('click', () => {
 });
 
 listen.addEventListener('click', () => {
-  soundOn = true;
-  updateSound();
-  hearCurrentPrompt();
+  hearCurrentPrompt(true);
 });
 
 document.querySelector('#grown-ups').addEventListener('click', () => {
   stopNarration();
+  practice.textContent = twoShapes ? 'Start a mixed round' : 'Start a two-shape round';
   grownUpDialog.showModal();
+});
+
+practice.addEventListener('click', () => {
+  twoShapes = !twoShapes;
+  grownUpDialog.close();
+  startRound();
+  task.focus({ preventScroll: true });
+  say('welcome');
 });
 
 document.addEventListener('visibilitychange', () => {

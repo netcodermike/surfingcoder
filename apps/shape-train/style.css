@@ -204,6 +204,7 @@ dialog::backdrop { background: #142d23a6; }
 dialog h2 { font: 700 2rem/1.1 Georgia, serif; }
 dialog p { margin-top: 13px; line-height: 1.55; }
 dialog form { margin-top: 19px; }
+dialog #practice-round { margin-top: 12px; }
 
 @media (max-width: 780px) {
   .shell { width: min(560px, 100% - 28px); padding: 16px 0 24px; }

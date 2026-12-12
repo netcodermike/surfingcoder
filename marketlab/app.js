@@ -16,7 +16,9 @@ function frame(low,high,height=350){
 }
 function grid(scale,{fixed=false}={}){
  let s='';for(let i=0;i<5;i++){const v=scale.low+(scale.high-scale.low)*i/4,y=scale.y(v),label=Math.abs(v)>=1000?v.toLocaleString('en-US',{notation:'compact',maximumFractionDigits:1}):fmt(v,scale.high-scale.low>10?0:1);s+=`<line x1="62" y1="${y}" x2="980" y2="${y}" stroke="#44394f"/><text x="5" y="${y+4}" fill="#b5a9c2" font-size="12">${label}</text>`;}
- const count=revealed-windowStart;for(let j=0;j<6;j++){const i=windowStart+Math.round((count-1)*j/5);s+=`<text x="${Math.min(scale.x(i),930)}" y="${scale.height-12}" fill="#b5a9c2" font-size="12">${esc(rows[i].date.slice(5))}</text>`;}
+ const count=revealed-windowStart;
+ const ticks=new Set(Array.from({length:6},(_,j)=>windowStart+Math.round((count-1)*j/5)));
+ for(const i of ticks)s+=`<text x="${Math.min(scale.x(i),930)}" y="${scale.height-12}" fill="#b5a9c2" font-size="12">${esc(rows[i].date.slice(5))}</text>`;
  return s;
 }
 function path(values,scale){let d='',active=false;for(let i=windowStart;i<revealed;i++){const v=values[i];if(!Number.isFinite(v)){active=false;continue;}d+=`${active?'L':'M'}${scale.x(i).toFixed(2)},${scale.y(v).toFixed(2)} `;active=true;}return d;}
@@ -72,7 +74,8 @@ function renderTable(){const first=Math.max(0,revealed-100);$('table').innerHTML
 function render(){
  calc=indicators(rows.slice(0,revealed).map(r=>r.close),settings);const window=$('window').value==='all'?revealed:+$('window').value;windowStart=Math.max(0,revealed-window);selected=Math.min(revealed-1,Math.max(windowStart,selected));
  $('reveal').max=rows.length;$('reveal').value=revealed;$('reveal-count').textContent=`${revealed} / ${rows.length}`;
- $('inspect-bar').min=windowStart;$('inspect-bar').max=revealed-1;$('inspect-bar').value=selected;$('next').disabled=revealed===rows.length;
+ $('inspect-bar').min=windowStart;$('inspect-bar').max=revealed-1;$('inspect-bar').value=selected;
+ $('next').disabled=revealed===rows.length;$('previous').disabled=revealed===1;
  $('source-label').textContent=source.toUpperCase();$('status').textContent=`${revealed} bars revealed · ${rows[0].date} to ${rows[revealed-1].date} · closing prices`;
  $('data-note').textContent=source.startsWith('Synthetic')?'Generated example prices, not a real security. One bar represents one calendar day.':`Imported locally: ${source.slice(6)}. No currency or split adjustment is inferred.`;
  renderPrice();renderMomentum();inspect();renderTable();
@@ -85,10 +88,21 @@ for(const id of ['show-sma','show-ema','show-bands','window'])$(id).onchange=()=
 $('lesson').onchange=lesson;$('inspect-bar').oninput=e=>{selected=+e.target.value;inspect();};
 $('rsi-view').onclick=()=>{oscillator='rsi';renderMomentum();};$('macd-view').onclick=()=>{oscillator='macd';renderMomentum();};
 $('reveal').oninput=e=>{stop();revealed=+e.target.value;selected=revealed-1;render();};
+$('previous').onclick=()=>{stop();if(revealed>1){revealed--;selected=revealed-1;render();}};
 $('next').onclick=()=>{stop();if(revealed<rows.length){revealed++;selected=revealed-1;render();}};
 $('all').onclick=()=>{stop();revealed=rows.length;selected=revealed-1;render();};
-$('play').onclick=()=>{if(timer){stop();return;}if(revealed===rows.length){revealed=Math.min(30,rows.length);selected=revealed-1;render();}$('play').textContent='Pause';timer=setInterval(()=>{if(revealed>=rows.length){stop();return;}revealed++;selected=revealed-1;render();},350);};
+$('play').onclick=()=>{
+ if(timer){stop();return;}
+ if(revealed===rows.length){revealed=Math.min(30,Math.floor(rows.length/2));selected=revealed-1;render();}
+ $('play').textContent='Pause';
+ timer=setInterval(()=>{
+  revealed++;selected=revealed-1;render();
+  if(revealed===rows.length)stop();
+ },350);
+};
 $('csv-file').onchange=async e=>{const file=e.target.files[0],request=++loadSequence;if(!file)return;stop();try{if(file.size>1000000)throw Error('CSV file limit is 1 MB.');const parsed=parseCSV(await file.text());if(request!==loadSequence)return;rows=parsed;source='CSV · '+file.name;dataChanged();}catch(e){if(request===loadSequence)error(e);}};
 $('sample').onclick=()=>{const sample=synthetic('trend',120);download('sample-price-history.csv','date,close\n'+sample.map(r=>`${r.date},${r.close}`).join('\n'));};
 $('export').onclick=()=>download('indicator-history.csv',exportCSV(rows.slice(0,revealed),calc));
-window.addEventListener('pagehide',stop);render();
+window.addEventListener('pagehide',stop);
+document.addEventListener('visibilitychange',()=>{if(document.hidden)stop();});
+render();

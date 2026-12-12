@@ -2187,7 +2187,7 @@
   {
     "name": "trading-indicator-playground",
     "title": "Trading Indicator Playground",
-    "description": "Explore moving averages, Bollinger Bands, RSI, and MACD with interactive charts, formula explanations, historical replay, and local CSV import.",
+    "description": "Compare SMA, EMA, Bollinger Bands, RSI, and MACD with synthetic or imported prices, then step backward or forward through the replay.",
     "languages": [
       "JavaScript"
     ],
@@ -2200,11 +2200,12 @@
     "capture": {
       "name": "trading-indicator-playground",
       "kind": "runtime",
-      "caption": "Actual Trading Indicator Playground interface with deterministic synthetic prices, SMA and EMA overlays, and Bollinger Bands.",
-      "capture_date": "2026-11-09",
-      "capture_method": "Browser screenshot after mathematical, CSV-import, replay, and responsive checks",
+      "caption": "A synthetic MACD chart above the historical replay controls, which now step one price bar backward or forward.",
+      "capture_date": "2026-12-12T01:41:52.643406+00:00",
+      "capture_method": "Browser or native interface exercised with synthetic inputs.",
       "demo_data": true,
-      "validation_passed": true
+      "validation_passed": true,
+      "source_commit": "01444504ef46cd9f113be02b8172e4ca2c8cc04f"
     },
     "ci": "https://github.com/netcodermike/trading-indicator-playground/actions",
     "applicationUrl": "/marketlab/"
@@ -4020,7 +4021,7 @@
   {
     "name": "password-entropy-playground",
     "title": "Password Entropy Playground",
-    "description": "Compare explicit password-generation models and generate random passphrases entirely on-device.",
+    "description": "Compare independent random character and word models, find the word count that matches an entropy target, and generate passphrases locally.",
     "languages": [
       "JavaScript"
     ],
@@ -4032,17 +4033,17 @@
     "image": "assets/screenshots/password-entropy-playground.webp",
     "capture": {
       "name": "password-entropy-playground",
-      "capture_date": "2026-11-06T12:33:33.795170+00:00",
+      "capture_date": "2026-12-12T01:41:52.645297+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "c030a99d6064cc4652ad01378072fb1f0a84f09f",
+      "source_commit": "fa5cd07e748aedc6af50864ab79b7a66f594e779",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner"
+      "caption": "The character and word models display the minimum word count needed to reach equivalent entropy.",
+      "capture_method": "Browser or native interface exercised with synthetic inputs."
     },
     "ci": "https://github.com/netcodermike/password-entropy-playground/actions",
     "applicationUrl": "/apps/password-entropy-playground/"
@@ -10039,16 +10040,19 @@
     "capture": {
       "name": "pantry-meal-planner",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:33:15.633251+00:00",
+      "caption": "The packaged Windows app displays the Ready to cook only filter beside a synthetic pantry and its recipe matches.",
+      "capture_date": "2026-12-12T01:41:52.646967+00:00",
       "demo_data": true,
       "command": [
         "/usr/bin/python3",
         "planner.py"
-      ]
+      ],
+      "source_commit": "c9519550b83029b58180c6d580fa05215c33df42",
+      "validation_passed": true,
+      "capture_method": "Browser or native interface exercised with synthetic inputs."
     },
     "ci": "https://github.com/netcodermike/pantry-meal-planner/actions/runs/42198816571",
-    "downloadUrl": "https://github.com/netcodermike/pantry-meal-planner/releases/download/v1.0.0/pantry-meal-planner-1.0.0-windows-x64.zip"
+    "downloadUrl": "https://github.com/netcodermike/pantry-meal-planner/releases/download/v1.0.1/pantry-meal-planner-1.0.1-windows-x64.zip"
   },
   {
     "name": "family-tree-builder",
@@ -11305,7 +11309,7 @@
   {
     "name": "shape-train",
     "title": "Shape Train",
-    "description": "Help Bear load his train by matching circles, squares, and triangles. A gentle five-turn game for age 3, with spoken prompts and a shape hunt to try with a grown-up.",
+    "description": "Help Bear load his train by matching circles, squares, and triangles. A gentle five-turn game for age 3 with optional narration and a simpler two-shape practice round.",
     "languages": [
       "JavaScript"
     ],

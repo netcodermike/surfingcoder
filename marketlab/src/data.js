@@ -1,6 +1,6 @@
 export const patterns={trend:'Trend + pullbacks',range:'Sideways market',squeeze:'Volatility squeeze',shock:'Sudden price shock',reversal:'Trend reversal',flat:'Flat price'};
 export function synthetic(pattern='squeeze',length=240,seed=42017){
- if(!(pattern in patterns))throw Error('Unknown synthetic pattern.');
+ if(!Object.hasOwn(patterns,pattern))throw Error('Unknown synthetic pattern.');
  if(!Number.isInteger(length)||length<10||length>2000)throw Error('Use 10–2,000 synthetic bars.');
  let state=seed>>>0,price=100;const random=()=>{state=(Math.imul(state,1664525)+1013904223)>>>0;return state/2**32;};
  return Array.from({length},(_,i)=>{
@@ -15,8 +15,20 @@ export function synthetic(pattern='squeeze',length=240,seed=42017){
  });
 }
 function fields(line){
- const out=[];let part='',quoted=false;
- for(let i=0;i<line.length;i++){const c=line[i];if(c==='"'){if(quoted&&line[i+1]==='"'){part+='"';i++;}else if(quoted||part.trim()===''){quoted=!quoted;}else throw Error('Unexpected quote in CSV.');}else if(c===','&&!quoted){out.push(part.trim());part='';}else part+=c;}
+ const out=[];let part='',quoted=false,closed=false;
+ for(let i=0;i<line.length;i++){
+  const c=line[i];
+  if(quoted){
+   if(c==='"'&&line[i+1]==='"'){part+='"';i++;}
+   else if(c==='"'){quoted=false;closed=true;}
+   else part+=c;
+  }else if(c===','){out.push(part.trim());part='';closed=false;}
+  else if(closed){if(c.trim())throw Error('Unexpected text after a closing CSV quote.');}
+  else if(c==='"'){
+   if(part.trim())throw Error('Unexpected quote in CSV.');
+   part='';quoted=true;
+  }else part+=c;
+ }
  if(quoted)throw Error('Unclosed CSV quote; multiline fields are not supported.');out.push(part.trim());return out;
 }
 export function parseCSV(text){

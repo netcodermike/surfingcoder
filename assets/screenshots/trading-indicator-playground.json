@@ -1,9 +1,10 @@
 {
   "name": "trading-indicator-playground",
   "kind": "runtime",
-  "caption": "Actual Trading Indicator Playground interface with deterministic synthetic prices, SMA and EMA overlays, and Bollinger Bands.",
-  "capture_date": "2026-11-09",
-  "capture_method": "Browser screenshot after mathematical, CSV-import, replay, and responsive checks",
+  "caption": "A synthetic MACD chart above the historical replay controls, which now step one price bar backward or forward.",
+  "capture_date": "2026-12-12T01:41:52.643406+00:00",
+  "capture_method": "Browser or native interface exercised with synthetic inputs.",
   "demo_data": true,
-  "validation_passed": true
+  "validation_passed": true,
+  "source_commit": "01444504ef46cd9f113be02b8172e4ca2c8cc04f"
 }
