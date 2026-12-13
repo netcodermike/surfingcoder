@@ -1,11 +1,14 @@
 {
   "name": "subtitle-sync-studio",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:33:20.727355+00:00",
+  "caption": "The preview shows a retained subtitle after a negative offset, with elapsed cues omitted.",
+  "capture_date": "2026-12-13T05:07:37.076327+00:00",
   "demo_data": true,
   "command": [
     "/usr/bin/python3",
     "app.py"
-  ]
+  ],
+  "source_commit": "100ca38eabd8f0b4f0c1a0c9328b0acbfcb4d98d",
+  "validation_passed": true,
+  "capture_method": "Native Windows controls with synthetic demonstration data."
 }

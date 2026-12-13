@@ -2239,7 +2239,7 @@
   {
     "name": "document-similarity-explorer",
     "title": "Document Similarity Explorer",
-    "description": "Compare local text documents with TF-IDF cosine similarity and threshold-based connected clusters.",
+    "description": "Compare local text documents with TF-IDF cosine similarity, inspect cluster members, and adjust the grouping threshold without reloading the files.",
     "languages": [
       "Python"
     ],
@@ -2252,13 +2252,16 @@
     "capture": {
       "name": "document-similarity-explorer",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:33:23.004491+00:00",
+      "caption": "The Cluster members tab groups two identical documents together at threshold 1.",
+      "capture_date": "2026-12-13T05:07:37.062185+00:00",
       "demo_data": true,
       "command": [
         "/usr/bin/python3",
         "app.py"
-      ]
+      ],
+      "source_commit": "2c922ac74b05af40ececbe63621bd344af91eb5c",
+      "validation_passed": true,
+      "capture_method": "Native Windows controls with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/document-similarity-explorer/actions/runs/42206091516"
   },
@@ -4073,7 +4076,7 @@
   {
     "name": "markdown-note-graph",
     "title": "Markdown Note Graph",
-    "description": "Open a folder of Markdown notes, inspect wiki links and backlinks, explore a neighbor graph, and edit note text.",
+    "description": "Open a folder of Markdown notes, follow wiki links and backlinks from search results, explore the neighbor graph, and edit note text.",
     "languages": [
       "C#"
     ],
@@ -4086,15 +4089,20 @@
     "capture": {
       "name": "markdown-note-graph",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demo data.",
-      "platform": "Windows"
+      "caption": "A synthetic vault shows Beta, its outgoing link to Gamma, and its backlink from Alpha.",
+      "platform": "Windows",
+      "capture_date": "2026-12-13T05:07:37.065921+00:00",
+      "source_commit": "10e284a0997a76e4bd95e9d3b944d2dd8efc6d75",
+      "demo_data": true,
+      "validation_passed": true,
+      "capture_method": "Native Windows controls with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/markdown-note-graph/actions/runs/42204053636"
   },
   {
     "name": "personal-library-tracker",
     "title": "Personal Library Tracker",
-    "description": "Catalog books, track reading status, manage checkouts and due dates, search your shelves, and export a CSV.",
+    "description": "Catalog books, track reading status, filter checked-out or overdue loans, search your shelves, and export a CSV.",
     "languages": [
       "Python"
     ],
@@ -4107,13 +4115,16 @@
     "capture": {
       "name": "personal-library-tracker",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:33:18.040378+00:00",
+      "caption": "The Overdue view combines loan filtering with a literal percent-sign search.",
+      "capture_date": "2026-12-13T05:07:37.069441+00:00",
       "demo_data": true,
       "command": [
         "/usr/bin/python3",
         "library.py"
-      ]
+      ],
+      "source_commit": "e3436d064a51e14686cadceccaf8e3f92d9abe7c",
+      "validation_passed": true,
+      "capture_method": "Native Windows controls with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/personal-library-tracker/actions/runs/42204015297"
   },
@@ -4245,7 +4256,7 @@
   {
     "name": "local-clipboard-history",
     "title": "Local Clipboard History",
-    "description": "Keep an explicitly enabled, memory-only Windows clipboard text history.",
+    "description": "Opt in to a searchable, memory-only Windows clipboard text history. Copy or export selected entries, and clear the history to stop capture.",
     "languages": [
       "C#"
     ],
@@ -4258,8 +4269,13 @@
     "capture": {
       "name": "local-clipboard-history",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demo data.",
-      "platform": "Windows"
+      "caption": "Searching the memory-only history for HARBOR displays two synthetic matches while capture is stopped.",
+      "platform": "Windows",
+      "capture_date": "2026-12-13T05:07:37.072795+00:00",
+      "source_commit": "205015eb935bab4396f0829ad669a7248584bc3b",
+      "demo_data": true,
+      "validation_passed": true,
+      "capture_method": "Native Windows controls with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/local-clipboard-history/actions/runs/42206145406"
   },
@@ -6318,7 +6334,7 @@
   {
     "name": "subtitle-sync-studio",
     "title": "Subtitle Sync Studio",
-    "description": "Shift SRT subtitle timing with a live text preview and explicit export.",
+    "description": "Shift SRT subtitle timing with a live preview, optionally drop cues that end before the video starts, and export the revised file.",
     "languages": [
       "Python"
     ],
@@ -6331,13 +6347,16 @@
     "capture": {
       "name": "subtitle-sync-studio",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:33:20.727355+00:00",
+      "caption": "The preview shows a retained subtitle after a negative offset, with elapsed cues omitted.",
+      "capture_date": "2026-12-13T05:07:37.076327+00:00",
       "demo_data": true,
       "command": [
         "/usr/bin/python3",
         "app.py"
-      ]
+      ],
+      "source_commit": "100ca38eabd8f0b4f0c1a0c9328b0acbfcb4d98d",
+      "validation_passed": true,
+      "capture_method": "Native Windows controls with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/subtitle-sync-studio/actions/runs/42205280646"
   },
@@ -10057,7 +10076,7 @@
   {
     "name": "family-tree-builder",
     "title": "Family Tree Builder",
-    "description": "Create a small local genealogy graph with parent links, birth years, cycle checks, and JSON portability.",
+    "description": "Build a local family tree, add or remove parent links, catch cycles, and save or reopen the graph as JSON.",
     "languages": [
       "Python"
     ],
@@ -10070,13 +10089,16 @@
     "capture": {
       "name": "family-tree-builder",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:33:25.299912+00:00",
+      "caption": "The family graph shows one remaining parent link after another is removed.",
+      "capture_date": "2026-12-13T05:07:37.079878+00:00",
       "demo_data": true,
       "command": [
         "/usr/bin/python3",
         "app.py"
-      ]
+      ],
+      "source_commit": "e147b71876dd0b880bc198db0cfdb4ba3cad210b",
+      "validation_passed": true,
+      "capture_method": "Native Windows controls with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/family-tree-builder/actions/runs/42206807459"
   },

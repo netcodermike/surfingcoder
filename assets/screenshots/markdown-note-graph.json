@@ -1,6 +1,11 @@
 {
   "name": "markdown-note-graph",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demo data.",
-  "platform": "Windows"
+  "caption": "A synthetic vault shows Beta, its outgoing link to Gamma, and its backlink from Alpha.",
+  "platform": "Windows",
+  "capture_date": "2026-12-13T05:07:37.065921+00:00",
+  "source_commit": "10e284a0997a76e4bd95e9d3b944d2dd8efc6d75",
+  "demo_data": true,
+  "validation_passed": true,
+  "capture_method": "Native Windows controls with synthetic demonstration data."
 }

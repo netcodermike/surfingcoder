@@ -1,11 +1,14 @@
 {
   "name": "document-similarity-explorer",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:33:23.004491+00:00",
+  "caption": "The Cluster members tab groups two identical documents together at threshold 1.",
+  "capture_date": "2026-12-13T05:07:37.062185+00:00",
   "demo_data": true,
   "command": [
     "/usr/bin/python3",
     "app.py"
-  ]
+  ],
+  "source_commit": "2c922ac74b05af40ececbe63621bd344af91eb5c",
+  "validation_passed": true,
+  "capture_method": "Native Windows controls with synthetic demonstration data."
 }

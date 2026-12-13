@@ -1,11 +1,14 @@
 {
   "name": "personal-library-tracker",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:33:18.040378+00:00",
+  "caption": "The Overdue view combines loan filtering with a literal percent-sign search.",
+  "capture_date": "2026-12-13T05:07:37.069441+00:00",
   "demo_data": true,
   "command": [
     "/usr/bin/python3",
     "library.py"
-  ]
+  ],
+  "source_commit": "e3436d064a51e14686cadceccaf8e3f92d9abe7c",
+  "validation_passed": true,
+  "capture_method": "Native Windows controls with synthetic demonstration data."
 }

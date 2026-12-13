@@ -1,6 +1,11 @@
 {
   "name": "local-clipboard-history",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demo data.",
-  "platform": "Windows"
+  "caption": "Searching the memory-only history for HARBOR displays two synthetic matches while capture is stopped.",
+  "platform": "Windows",
+  "capture_date": "2026-12-13T05:07:37.072795+00:00",
+  "source_commit": "205015eb935bab4396f0829ad669a7248584bc3b",
+  "demo_data": true,
+  "validation_passed": true,
+  "capture_method": "Native Windows controls with synthetic demonstration data."
 }
