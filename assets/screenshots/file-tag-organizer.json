@@ -1,13 +1,16 @@
 {
   "name": "file-tag-organizer",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:21:50.896173+00:00",
+  "caption": "A tagged note is selected and a missing file is labeled in a synthetic index.",
+  "capture_date": "2026-12-14T01:48:12.242255+00:00",
   "demo_data": true,
   "command": [
     "java",
     "-cp",
     "build",
     "App"
-  ]
+  ],
+  "source_commit": "f3a81f81a377f9093664414188bdcffbb8a93e5e",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

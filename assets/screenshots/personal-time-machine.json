@@ -1,7 +1,10 @@
 {
   "name": "personal-time-machine",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:28:47.869222+00:00",
-  "demo_data": true
+  "caption": "The loopback timeline shows two synthetic snapshots and the folder name without its full path.",
+  "capture_date": "2026-12-14T01:48:12.239428+00:00",
+  "demo_data": true,
+  "source_commit": "71c88da5b129b316de46d7920b7dd58bb6977c38",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

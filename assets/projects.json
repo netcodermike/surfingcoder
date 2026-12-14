@@ -1930,7 +1930,7 @@
   {
     "name": "local-model-chat-desk",
     "title": "Local Model Chat Desk",
-    "description": "Chat with installed Ollama models through a localhost-only server, with conversation export.",
+    "description": "Chat with installed Ollama models through a localhost-only server, stop waiting for a reply, and export the conversation.",
     "languages": [
       "Python"
     ],
@@ -1942,16 +1942,16 @@
     "image": "assets/screenshots/local-model-chat-desk.webp",
     "capture": {
       "name": "local-model-chat-desk",
-      "capture_date": "2026-11-06T12:33:35.133090+00:00",
+      "capture_date": "2026-12-14T01:48:12.229146+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "968f1b2adc30d9aa472e361342540b07f1f62097",
+      "source_commit": "899a9838c130d290df053d696566e1ab997e87fa",
       "validation_commands": [
         "python server.py --self-test"
       ],
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration inputs; microphone apps use a generated test tone.",
-      "capture_method": "Playwright Chromium on disposable CI runner",
+      "caption": "A synthetic conversation shows Stop waiting while a mock local reply is pending.",
+      "capture_method": "Actual application interface with synthetic demonstration data.",
       "visible_status": "Ollama unavailable. Start it locally and install a model."
     },
     "ci": "https://github.com/netcodermike/local-model-chat-desk/actions"
@@ -4054,7 +4054,7 @@
   {
     "name": "personal-time-machine",
     "title": "Personal Time Machine",
-    "description": "Keep immutable snapshots of a folder, compare text changes, restore a revision to a new directory, and browse a local visual timeline.",
+    "description": "Snapshot a folder, compare revisions, verify stored file hashes, and safely restore a revision to a new directory.",
     "languages": [
       "Python"
     ],
@@ -4067,9 +4067,12 @@
     "capture": {
       "name": "personal-time-machine",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:28:47.869222+00:00",
-      "demo_data": true
+      "caption": "The loopback timeline shows two synthetic snapshots and the folder name without its full path.",
+      "capture_date": "2026-12-14T01:48:12.239428+00:00",
+      "demo_data": true,
+      "source_commit": "71c88da5b129b316de46d7920b7dd58bb6977c38",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/personal-time-machine/actions"
   },
@@ -4202,7 +4205,7 @@
   {
     "name": "file-tag-organizer",
     "title": "File Tag Organizer",
-    "description": "Maintain a local file-path/tag index with AND filtering and portable saves.",
+    "description": "Maintain a local file-tag index, filter by multiple tags, and retag a selected entry even when its file is missing.",
     "languages": [
       "Java"
     ],
@@ -4215,15 +4218,18 @@
     "capture": {
       "name": "file-tag-organizer",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:21:50.896173+00:00",
+      "caption": "A tagged note is selected and a missing file is labeled in a synthetic index.",
+      "capture_date": "2026-12-14T01:48:12.242255+00:00",
       "demo_data": true,
       "command": [
         "java",
         "-cp",
         "build",
         "App"
-      ]
+      ],
+      "source_commit": "f3a81f81a377f9093664414188bdcffbb8a93e5e",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/file-tag-organizer/actions/runs/42206226540"
   },
@@ -8402,7 +8408,7 @@
   {
     "name": "midi-pattern-studio",
     "title": "MIDI Pattern Studio",
-    "description": "Compose one-bar drum patterns on an 8×16 grid, loop them through MIDI, and export standard MIDI files or editable patterns.",
+    "description": "Build one-bar drum patterns on an 8×16 grid, start from editable grooves, and export MIDI or editable patterns.",
     "languages": [
       "Java"
     ],
@@ -8415,15 +8421,18 @@
     "capture": {
       "name": "midi-pattern-studio",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:21:43.687813+00:00",
+      "caption": "The Straight rock groove places kick, snare and closed hi-hat steps in the grid at 155 BPM.",
+      "capture_date": "2026-12-14T01:48:12.245255+00:00",
       "demo_data": true,
       "command": [
         "java",
         "-cp",
         "build",
         "MidiStudio"
-      ]
+      ],
+      "source_commit": "2c5f5f134daed6eb7361b8b9997b5ffe4dc74568",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/midi-pattern-studio/actions/runs/42204138450"
   },
@@ -8675,7 +8684,7 @@
   {
     "name": "interactive-audio-synthesizer",
     "title": "Patch Synth",
-    "description": "An interactive synthesis workbench that renders oscillator patches through an envelope, low-pass filter, and feedback echo into standard WAV files.",
+    "description": "Shape oscillator patches with an envelope, low-pass filter, and adjustable echo delay, then render them to WAV.",
     "languages": [
       "C++"
     ],
@@ -8688,9 +8697,12 @@
     "capture": {
       "name": "interactive-audio-synthesizer",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:29:19.130083+00:00",
-      "demo_data": true
+      "caption": "The standalone playground shows a synthesized waveform with the echo delay set to 430 ms.",
+      "capture_date": "2026-12-14T01:48:12.248154+00:00",
+      "demo_data": true,
+      "source_commit": "9cedb8ea001c725f5fd11747b23014519eb240db",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/interactive-audio-synthesizer/actions"
   },
@@ -11655,7 +11667,7 @@
   {
     "name": "round-robin-tournament-studio",
     "title": "Round-Robin Tournament Studio",
-    "description": "Create round-robin fixtures, record scores, calculate standings, and export a tournament report.",
+    "description": "Create round-robin fixtures, record or clear scores, and see standings before exporting a tournament report.",
     "languages": [
       "Java"
     ],
@@ -11668,15 +11680,18 @@
     "capture": {
       "name": "round-robin-tournament-studio",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:21:39.548593+00:00",
+      "caption": "A five-team tournament shows a recorded score and the Clear score control.",
+      "capture_date": "2026-12-14T01:48:12.251056+00:00",
       "demo_data": true,
       "command": [
         "java",
         "-cp",
         "build",
         "Tournament"
-      ]
+      ],
+      "source_commit": "0b9ab56fdf13982d6eff195c913084ceb73ceff5",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/round-robin-tournament-studio/actions/runs/42198953221"
   },

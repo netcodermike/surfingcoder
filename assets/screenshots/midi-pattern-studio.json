@@ -1,13 +1,16 @@
 {
   "name": "midi-pattern-studio",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:21:43.687813+00:00",
+  "caption": "The Straight rock groove places kick, snare and closed hi-hat steps in the grid at 155 BPM.",
+  "capture_date": "2026-12-14T01:48:12.245255+00:00",
   "demo_data": true,
   "command": [
     "java",
     "-cp",
     "build",
     "MidiStudio"
-  ]
+  ],
+  "source_commit": "2c5f5f134daed6eb7361b8b9997b5ffe4dc74568",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

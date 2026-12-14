@@ -1,7 +1,10 @@
 {
   "name": "interactive-audio-synthesizer",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:29:19.130083+00:00",
-  "demo_data": true
+  "caption": "The standalone playground shows a synthesized waveform with the echo delay set to 430 ms.",
+  "capture_date": "2026-12-14T01:48:12.248154+00:00",
+  "demo_data": true,
+  "source_commit": "9cedb8ea001c725f5fd11747b23014519eb240db",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

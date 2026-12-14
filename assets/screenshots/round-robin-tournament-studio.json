@@ -1,13 +1,16 @@
 {
   "name": "round-robin-tournament-studio",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:21:39.548593+00:00",
+  "caption": "A five-team tournament shows a recorded score and the Clear score control.",
+  "capture_date": "2026-12-14T01:48:12.251056+00:00",
   "demo_data": true,
   "command": [
     "java",
     "-cp",
     "build",
     "Tournament"
-  ]
+  ],
+  "source_commit": "0b9ab56fdf13982d6eff195c913084ceb73ceff5",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }
