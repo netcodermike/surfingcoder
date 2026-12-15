@@ -1,10 +1,10 @@
 {
   "name": "pixel-sprite-workshop",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:21:37.430422+00:00",
+  "caption": "The second frame of a pixel arrow with the previous frame visible through onion skinning.",
+  "capture_date": "2026-12-15T05:42:12.255557+00:00",
   "demo_data": true,
-  "command": [
-    "/tmp/surf-capture-dsqp6yb5/pixel-sprite-workshop/build/sprite"
-  ]
+  "source_commit": "465846804537ee23ac0d2cfdc0e59aaa794362ac",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

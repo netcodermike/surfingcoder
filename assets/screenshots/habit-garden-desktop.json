@@ -1,10 +1,10 @@
 {
   "name": "habit-garden-desktop",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:30:23.936895+00:00",
+  "caption": "The first of two garden beds with a selected habit.",
+  "capture_date": "2026-12-15T05:42:12.296585+00:00",
   "demo_data": true,
-  "command": [
-    "/tmp/surf-capture-6rwpvnb_/habit-garden-desktop/build/install/HabitGarden/bin/HabitGarden"
-  ]
+  "source_commit": "8d2ba3e12a3185b715a9b37cb02860bc31ca4576",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

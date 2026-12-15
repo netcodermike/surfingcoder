@@ -1,10 +1,10 @@
 {
   "name": "wave-spectrum-lab",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:21:45.406250+00:00",
+  "caption": "A synthetic stereo tone peaks at 500 Hz.",
+  "capture_date": "2026-12-15T05:42:12.276357+00:00",
   "demo_data": true,
-  "command": [
-    "/tmp/surf-capture-dsqp6yb5/wave-spectrum-lab/build/app"
-  ]
+  "source_commit": "f4d1c0242337ca178d31998a6217a5db9114a96e",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

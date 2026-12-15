@@ -1,10 +1,10 @@
 {
   "name": "tiny-raytracer-studio",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:21:53.660845+00:00",
+  "caption": "Two spheres lit from the left with smooth edges enabled.",
+  "capture_date": "2026-12-15T05:42:12.266329+00:00",
   "demo_data": true,
-  "command": [
-    "/tmp/surf-capture-dsqp6yb5/tiny-raytracer-studio/build/app"
-  ]
+  "source_commit": "93ce03fe657a69210b2d2f2e12d1953492032071",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

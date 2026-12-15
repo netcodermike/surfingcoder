@@ -1,10 +1,10 @@
 {
   "name": "fractal-render-lab",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:22:01.320826+00:00",
+  "caption": "A 10× Mandelbrot zoom rendered with a 1,000-iteration limit.",
+  "capture_date": "2026-12-15T05:42:12.245240+00:00",
   "demo_data": true,
-  "command": [
-    "/tmp/surf-capture-dsqp6yb5/fractal-render-lab/build/app"
-  ]
+  "source_commit": "89b57b8f5501a0b1b1ac50dcb4f07b2b6aa8a8fe",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

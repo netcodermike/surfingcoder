@@ -4134,7 +4134,7 @@
   {
     "name": "fairshare-expense-splitter",
     "title": "FairShare Expense Splitter",
-    "description": "Record shared expenses in exact cents, calculate equal shares, and propose payments that settle everyone’s balance.",
+    "description": "Split shared expenses down to the cent. Compare what each person paid with their share and export a settlement plan.",
     "languages": [
       "Kotlin"
     ],
@@ -4147,12 +4147,12 @@
     "capture": {
       "name": "fairshare-expense-splitter",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:29:54.191597+00:00",
+      "caption": "A three-person ledger showing individual shares and suggested settlements.",
+      "capture_date": "2026-12-15T05:42:12.224693+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-6rwpvnb_/fairshare-expense-splitter/build/install/FairShare/bin/FairShare"
-      ]
+      "source_commit": "e8c1937ef6467cebef8a6b85b6bbbbcc6fcdff65",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/fairshare-expense-splitter/actions/runs/42198923981"
   },
@@ -4180,7 +4180,7 @@
   {
     "name": "weekly-timetable-planner",
     "title": "Weekly Timetable Planner",
-    "description": "Plan a weekly timetable with time parsing, overlap rejection, and portable saved schedules.",
+    "description": "Plan your week, spot scheduling conflicts and filter by day to see how much time you’ve set aside.",
     "languages": [
       "Kotlin"
     ],
@@ -4193,12 +4193,12 @@
     "capture": {
       "name": "weekly-timetable-planner",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:31:53.383881+00:00",
+      "caption": "A weekly schedule with three events, including one ending at midnight.",
+      "capture_date": "2026-12-15T05:42:12.235427+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-6rwpvnb_/weekly-timetable-planner/build/install/weekly-timetable-planner/bin/weekly-timetable-planner"
-      ]
+      "source_commit": "2e51feef88f000ec4f760966e1b82ff5cfedd34f",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/weekly-timetable-planner/actions/runs/42206191126"
   },
@@ -5925,7 +5925,7 @@
   {
     "name": "fractal-render-lab",
     "title": "Fractal Render Lab",
-    "description": "Explore Mandelbrot views through center/zoom controls and export rendered PNGs.",
+    "description": "Explore the Mandelbrot set, zoom into its boundary, adjust the iteration limit and export your view as a PNG.",
     "languages": [
       "C++"
     ],
@@ -5938,12 +5938,12 @@
     "capture": {
       "name": "fractal-render-lab",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:22:01.320826+00:00",
+      "caption": "A 10× Mandelbrot zoom rendered with a 1,000-iteration limit.",
+      "capture_date": "2026-12-15T05:42:12.245240+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-dsqp6yb5/fractal-render-lab/build/app"
-      ]
+      "source_commit": "89b57b8f5501a0b1b1ac50dcb4f07b2b6aa8a8fe",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/fractal-render-lab/actions/runs/42207093709"
   },
@@ -6186,7 +6186,7 @@
   {
     "name": "pixel-sprite-workshop",
     "title": "Pixel Sprite Workshop",
-    "description": "Paint 16×16 pixel-art frames, use palettes and transparency, preview animation, and export editable projects or PNG sprite sheets.",
+    "description": "Paint and animate 16×16 sprites. Trace the previous frame with onion skinning and export a transparent PNG sprite sheet.",
     "languages": [
       "C++"
     ],
@@ -6199,19 +6199,19 @@
     "capture": {
       "name": "pixel-sprite-workshop",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:21:37.430422+00:00",
+      "caption": "The second frame of a pixel arrow with the previous frame visible through onion skinning.",
+      "capture_date": "2026-12-15T05:42:12.255557+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-dsqp6yb5/pixel-sprite-workshop/build/sprite"
-      ]
+      "source_commit": "465846804537ee23ac0d2cfdc0e59aaa794362ac",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/pixel-sprite-workshop/actions/runs/42204087555"
   },
   {
     "name": "tiny-raytracer-studio",
     "title": "Tiny Raytracer Studio",
-    "description": "Render a small sphere scene with adjustable light position and PNG export.",
+    "description": "Move a light across two spheres, watch the shadows shift and smooth jagged edges with four samples per pixel.",
     "languages": [
       "C++"
     ],
@@ -6224,12 +6224,12 @@
     "capture": {
       "name": "tiny-raytracer-studio",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:21:53.660845+00:00",
+      "caption": "Two spheres lit from the left with smooth edges enabled.",
+      "capture_date": "2026-12-15T05:42:12.266329+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-dsqp6yb5/tiny-raytracer-studio/build/app"
-      ]
+      "source_commit": "93ce03fe657a69210b2d2f2e12d1953492032071",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/tiny-raytracer-studio/actions/runs/42207016000"
   },
@@ -8709,7 +8709,7 @@
   {
     "name": "wave-spectrum-lab",
     "title": "Wave Spectrum Lab",
-    "description": "Inspect a 16-bit PCM WAV with a native Qt spectrum image and PNG export.",
+    "description": "Analyze a mono or stereo PCM WAV file, find the strongest frequency in Hz and export a spectrum chart in dBFS.",
     "languages": [
       "C++"
     ],
@@ -8722,12 +8722,12 @@
     "capture": {
       "name": "wave-spectrum-lab",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:21:45.406250+00:00",
+      "caption": "A synthetic stereo tone peaks at 500 Hz.",
+      "capture_date": "2026-12-15T05:42:12.276357+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-dsqp6yb5/wave-spectrum-lab/build/app"
-      ]
+      "source_commit": "f4d1c0242337ca178d31998a6217a5db9114a96e",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/wave-spectrum-lab/actions/runs/42205365452"
   },
@@ -10010,7 +10010,7 @@
   {
     "name": "habit-garden-desktop",
     "title": "Habit Garden Desktop",
-    "description": "Plant named habits, check in once per day, track streaks, and grow a small illustrated garden from completed days. Portable download for Windows x64.",
+    "description": "Grow an illustrated garden as you check in each day. Browse up to 100 habits across garden beds and track each streak.",
     "languages": [
       "Kotlin"
     ],
@@ -10023,15 +10023,15 @@
     "capture": {
       "name": "habit-garden-desktop",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:30:23.936895+00:00",
+      "caption": "The first of two garden beds with a selected habit.",
+      "capture_date": "2026-12-15T05:42:12.296585+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-6rwpvnb_/habit-garden-desktop/build/install/HabitGarden/bin/HabitGarden"
-      ]
+      "source_commit": "8d2ba3e12a3185b715a9b37cb02860bc31ca4576",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/habit-garden-desktop/actions/runs/42204101585",
-    "downloadUrl": "https://github.com/netcodermike/habit-garden-desktop/releases/download/v1.0.0/HabitGardenDesktop-win-x64.zip"
+    "downloadUrl": "https://github.com/netcodermike/habit-garden-desktop/releases/download/v1.0.1/HabitGardenDesktop-win-x64.zip"
   },
   {
     "name": "offline-field-journal",
