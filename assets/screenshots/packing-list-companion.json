@@ -1,10 +1,10 @@
 {
   "name": "packing-list-companion",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:37:08.109276+00:00",
+  "caption": "A beach packing list with two of six units packed.",
+  "capture_date": "2026-12-16T01:35:42.130547+00:00",
   "demo_data": true,
-  "command": [
-    "/tmp/surf-capture-r16lfqri/packing-list-companion/build/install/packing-list-companion/bin/packing-list-companion"
-  ]
+  "source_commit": "8077ac8738d6508bdfd66302072a7700f5269578",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

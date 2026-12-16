@@ -1,10 +1,10 @@
 {
   "name": "interval-workout-composer",
   "kind": "runtime",
-  "caption": "Actual application interface with synthetic demonstration data.",
-  "capture_date": "2026-11-06T11:32:20.543525+00:00",
+  "caption": "A two-minute sequence showing the active interval and start times.",
+  "capture_date": "2026-12-16T01:35:42.119978+00:00",
   "demo_data": true,
-  "command": [
-    "/tmp/surf-capture-6rwpvnb_/interval-workout-composer/build/install/interval-workout-composer/bin/interval-workout-composer"
-  ]
+  "source_commit": "ef64c1e3d5e97d96967d59eedc7336895669b5ba",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

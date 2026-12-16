@@ -10117,7 +10117,7 @@
   {
     "name": "interval-workout-composer",
     "title": "Interval Workout Composer",
-    "description": "Compose named timed intervals and run them in a local desktop sequence timer.",
+    "description": "Build a timed sequence of work and rest intervals, see each start time and the total duration, then follow the countdown.",
     "languages": [
       "Kotlin"
     ],
@@ -10130,12 +10130,12 @@
     "capture": {
       "name": "interval-workout-composer",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:32:20.543525+00:00",
+      "caption": "A two-minute sequence showing the active interval and start times.",
+      "capture_date": "2026-12-16T01:35:42.119978+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-6rwpvnb_/interval-workout-composer/build/install/interval-workout-composer/bin/interval-workout-composer"
-      ]
+      "source_commit": "ef64c1e3d5e97d96967d59eedc7336895669b5ba",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/interval-workout-composer/actions/runs/42206906731"
   },
@@ -10168,7 +10168,7 @@
   {
     "name": "packing-list-companion",
     "title": "Packing List Companion",
-    "description": "Compose reusable categorized packing checklists and track packed quantities.",
+    "description": "Build a categorized packing list, track individual units left to pack, remove items and export a checklist.",
     "languages": [
       "Kotlin"
     ],
@@ -10181,12 +10181,12 @@
     "capture": {
       "name": "packing-list-companion",
       "kind": "runtime",
-      "caption": "Actual application interface with synthetic demonstration data.",
-      "capture_date": "2026-11-06T11:37:08.109276+00:00",
+      "caption": "A beach packing list with two of six units packed.",
+      "capture_date": "2026-12-16T01:35:42.130547+00:00",
       "demo_data": true,
-      "command": [
-        "/tmp/surf-capture-r16lfqri/packing-list-companion/build/install/packing-list-companion/bin/packing-list-companion"
-      ]
+      "source_commit": "8077ac8738d6508bdfd66302072a7700f5269578",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/packing-list-companion/actions/runs/42205383501"
   },
