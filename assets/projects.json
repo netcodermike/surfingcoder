@@ -2576,7 +2576,7 @@
   {
     "name": "campground-occupancy",
     "title": "Campground Occupancy",
-    "description": "Calculate peak occupied campsites and flag days that exceed a campground’s capacity.",
+    "description": "Find peak campground occupancy, flag overbooked dates and total the extra site nights needed.",
     "languages": [
       "JavaScript"
     ],
@@ -2664,7 +2664,7 @@
   {
     "name": "sensor-calibration-drift",
     "title": "Sensor Calibration Drift",
-    "description": "Fit sensor error against elapsed time and report drift slope and residual error.",
+    "description": "Measure sensor drift over time and compare the largest raw reading error with the fitted model's residual error.",
     "languages": [
       "JavaScript"
     ],
@@ -2686,7 +2686,7 @@
   {
     "name": "park-visit-distribution",
     "title": "Park Visit Distribution",
-    "description": "Compare hourly park visit counts and calculate the share of visits during the busiest hour.",
+    "description": "Compare hourly park visits, spot tied peaks and see how much of the day's traffic arrives in the busiest hour.",
     "languages": [
       "Python"
     ],
@@ -2708,7 +2708,7 @@
   {
     "name": "exhibit-dwell-summary",
     "title": "Exhibit Dwell Summary",
-    "description": "Summarize observed exhibit dwell times with medians and nearest-rank 90th percentiles.",
+    "description": "Compare total visitor time, median dwell time and the 90th percentile for each exhibit.",
     "languages": [
       "Python"
     ],
@@ -2796,7 +2796,7 @@
   {
     "name": "counter-rollover-audit",
     "title": "Counter Rollover Audit",
-    "description": "Recover deltas from modular counter samples and distinguish likely rollovers from unexplained resets.",
+    "description": "Recover counter increments, distinguish likely rollovers from resets and locate uncertain readings.",
     "languages": [
       "Python"
     ],
@@ -2862,7 +2862,7 @@
   {
     "name": "median-filter-track",
     "title": "Median Filter Track",
-    "description": "Remove short impulse spikes with a centered rolling median and report sample changes.",
+    "description": "Smooth spikes with a rolling median, list changed samples and locate the largest correction.",
     "languages": [
       "JavaScript"
     ],
@@ -4487,7 +4487,7 @@
   {
     "name": "repair-parts-tally",
     "title": "Repair Parts Tally",
-    "description": "Consolidate repair orders into a parts list and calculate shortages against available stock.",
+    "description": "Combine repair orders, deduct parts already in stock and generate a shopping list for the remaining shortages.",
     "languages": [
       "Python"
     ],
@@ -4553,7 +4553,7 @@
   {
     "name": "transfer-buffer-audit",
     "title": "Transfer Buffer Audit",
-    "description": "Calculate whether train connections allow enough transfer time after a simulated delay.",
+    "description": "Test delayed train transfers across midnight and see how many minutes each missed connection needed.",
     "languages": [
       "Python"
     ],
@@ -4575,7 +4575,7 @@
   {
     "name": "crate-fit-estimator",
     "title": "Crate Fit Estimator",
-    "description": "Estimate uniform carton capacity across all six axis-aligned orientations.",
+    "description": "Compare carton orientations to find the largest uniform load and measure unused volume after wall clearance.",
     "languages": [
       "Python"
     ],
@@ -4597,7 +4597,7 @@
   {
     "name": "archive-box-labels",
     "title": "Archive Box Labels",
-    "description": "Assign stable box and slot labels to an ordered archival accession list.",
+    "description": "Assign box and slot labels to accession records and check how many slots remain in the final box.",
     "languages": [
       "JavaScript"
     ],
@@ -5019,7 +5019,7 @@
   {
     "name": "classroom-seat-rotation",
     "title": "Classroom Seat Rotation",
-    "description": "Build a repeatable seat rotation that lets each participant use every numbered seat once per cycle.",
+    "description": "Plan a classroom rotation and follow each participant's seat assignments day by day.",
     "languages": [
       "Python"
     ],
@@ -6369,7 +6369,7 @@
   {
     "name": "print-signature-planner",
     "title": "Print Signature Planner",
-    "description": "Lay out front and back page pairs for folded booklet signatures, including blank padding.",
+    "description": "Arrange duplex booklet pages into folded signatures and count blank pages and physical sheets.",
     "languages": [
       "JavaScript"
     ],
@@ -6457,7 +6457,7 @@
   {
     "name": "patch-area-audit",
     "title": "Patch Area Audit",
-    "description": "Calculate area, perimeter, and winding from vertices of a polygonal patch.",
+    "description": "Calculate polygon area, perimeter, winding direction and bounding coordinates from ordered vertices.",
     "languages": [
       "JavaScript"
     ],
@@ -6634,7 +6634,7 @@
   {
     "name": "filament-spool-budget",
     "title": "Filament Spool Budget",
-    "description": "Estimate filament mass for a queue of 3D prints from measured extrusion lengths and material density.",
+    "description": "Estimate filament mass and waste for a queue of 3D prints and see how many extra grams you need.",
     "languages": [
       "Python"
     ],
@@ -6774,7 +6774,7 @@
   {
     "name": "tape-roll-length-estimator",
     "title": "Tape Roll Length Estimator",
-    "description": "Estimate remaining tape or film length from a roll diameter, core diameter, and material thickness.",
+    "description": "Estimate the length and layers left on a tape or film roll from its diameters and material thickness.",
     "languages": [
       "Python"
     ],
@@ -7637,7 +7637,7 @@
   {
     "name": "photo-contact-sheet-index",
     "title": "Photo Contact Sheet Index",
-    "description": "Build a numbered contact-sheet layout from a synthetic image manifest and export an HTML index for selecting frames.",
+    "description": "Number photos, flag missing captions and export an HTML contact sheet for selecting frames.",
     "languages": [
       "Python"
     ],
@@ -9353,7 +9353,7 @@
   {
     "name": "podcast-ad-slot-map",
     "title": "Podcast Ad Slot Map",
-    "description": "Choose a set of candidate podcast ad breaks that maximizes editorial priority while respecting a minimum gap.",
+    "description": "Choose podcast ad breaks that maximize editorial priority, respect minimum gaps and report total ad time.",
     "languages": [
       "JavaScript"
     ],
@@ -10193,7 +10193,7 @@
   {
     "name": "reading-pace-report",
     "title": "Reading Pace Report",
-    "description": "Use a reading log to estimate the time and number of sessions needed to finish a book.",
+    "description": "Use your reading log to estimate pages per session and the time and sessions needed to finish a book.",
     "languages": [
       "Python"
     ],
@@ -10237,7 +10237,7 @@
   {
     "name": "shelf-spacing-planner",
     "title": "Shelf Spacing Planner",
-    "description": "Find equal clearance around objects on a shelf and report their start positions.",
+    "description": "Find the minimum shelf width for a set of items and place them with equal gaps at both ends and between neighbors.",
     "languages": [
       "JavaScript"
     ],
@@ -10259,7 +10259,7 @@
   {
     "name": "weekly-meal-budget",
     "title": "Weekly Meal Budget",
-    "description": "Choose one meal per day to minimize a weekly menu budget while meeting a protein target.",
+    "description": "Build the cheapest daily menu that meets a protein goal or see how many grams the available choices fall short.",
     "languages": [
       "Python"
     ],
@@ -10281,7 +10281,7 @@
   {
     "name": "library-hold-forecast",
     "title": "Library Hold Forecast",
-    "description": "Simulate when holds become available as library copies return and recirculate.",
+    "description": "Simulate library returns and loans to predict pickup dates for queued readers and the next person in line.",
     "languages": [
       "Python"
     ],
@@ -10325,7 +10325,7 @@
   {
     "name": "rope-coil-estimator",
     "title": "Rope Coil Estimator",
-    "description": "Estimate rope length and winding layers on a cylindrical spool.",
+    "description": "Estimate complete turns per layer, winding layers and rope length on a cylindrical spool.",
     "languages": [
       "JavaScript"
     ],
@@ -10435,7 +10435,7 @@
   {
     "name": "backyard-water-budget",
     "title": "Backyard Water Budget",
-    "description": "Model rain capture, overflow, irrigation demand and shortages across an ordered series of days.",
+    "description": "Track daily rain capture, tank overflow and shortages, then see how much irrigation demand the tank supplied.",
     "languages": [
       "JavaScript"
     ],
@@ -10457,7 +10457,7 @@
   {
     "name": "bike-gear-range-report",
     "title": "Bike Gear Range Report",
-    "description": "Compare bicycle drivetrain ratios, speed at a chosen cadence, and the gaps between gears.",
+    "description": "Compare speeds and gear gaps at a chosen cadence and count distinct ratios across overlapping chainrings.",
     "languages": [
       "Python"
     ],
@@ -11725,7 +11725,7 @@
   {
     "name": "swim-lane-seeding",
     "title": "Swim Lane Seeding",
-    "description": "Seed timed swimmers into heats with the quickest entries assigned to center lanes.",
+    "description": "Seed swimmers into heats with the fastest entries in the center and identify open lanes in each heat.",
     "languages": [
       "JavaScript"
     ],
