@@ -2165,7 +2165,7 @@
   {
     "name": "stratified-label-audit",
     "title": "Stratified Label Audit",
-    "description": "Compare label distribution between reference data and evaluation splits using total variation distance.",
+    "description": "Compare class proportions across evaluation splits and spot reference labels missing from each split.",
     "languages": [
       "Python"
     ],
@@ -3173,7 +3173,7 @@
   {
     "name": "bridge-span-photo-index",
     "title": "Bridge Span Photo Index",
-    "description": "Organize bridge survey photo records by measured span and flag missing requested views or photos recorded outside the span ranges.",
+    "description": "Index photos by bridge span and generate a checklist of missing views for the next field visit.",
     "languages": [
       "JavaScript"
     ],
@@ -3261,7 +3261,7 @@
   {
     "name": "historic-map-scale-calibrator",
     "title": "Historic Map Scale Calibrator",
-    "description": "Estimate a historic map's distance scale from landmark baselines and inspect residuals before trusting the same scale across the sheet.",
+    "description": "Calibrate a historic map against known distances and check the largest measurement error alongside the overall fit.",
     "languages": [
       "Python"
     ],
@@ -3305,7 +3305,7 @@
   {
     "name": "nest-box-occupancy-streaks",
     "title": "Nest Box Occupancy Streaks",
-    "description": "Calculate each box’s occupied share of surveyed dates and its longest uninterrupted occupied streak, accounting for missing visits.",
+    "description": "Track each nest box’s latest and longest occupancy streaks while accounting for missed visits and unknown observations.",
     "languages": [
       "Python"
     ],
@@ -3437,7 +3437,7 @@
   {
     "name": "library-shelf-sample-audit",
     "title": "Library Shelf Sample Audit",
-    "description": "Sample shelf positions and report observations of misplaced or missing books against a synthetic catalog.",
+    "description": "Draw a repeatable library shelf sample, flag misplaced books and list positions still awaiting inspection.",
     "languages": [
       "Python"
     ],
@@ -3776,7 +3776,7 @@
   {
     "name": "drawbridge-log-interval-merge",
     "title": "Drawbridge Log Interval Merge",
-    "description": "Merge overlapping synthetic bridge closures and report open intervals inside a requested time window.",
+    "description": "Merge overlapping drawbridge closures and find the longest uninterrupted opening in a chosen time window.",
     "languages": [
       "Python"
     ],
@@ -4843,7 +4843,7 @@
   {
     "name": "retry-delay-budget",
     "title": "Retry Delay Budget",
-    "description": "Calculate capped exponential retry delays and the total retry window.",
+    "description": "Map every retry start time and the total wait under capped exponential backoff.",
     "languages": [
       "JavaScript"
     ],
@@ -5283,7 +5283,7 @@
   {
     "name": "pantry-case-allocation",
     "title": "Pantry Case Allocation",
-    "description": "Split sealed cases of one item among partner pantries using equal shares, site requests, storage limits, and a central reserve.",
+    "description": "Share pantry cases across partner sites and separate storage limits from supply shortages.",
     "languages": [
       "Python"
     ],
@@ -5441,7 +5441,7 @@
   {
     "name": "punchboard-quantity-audit",
     "title": "Punchboard Quantity Audit",
-    "description": "Compare usable punchboard sheet yields with a board game's bill of materials to find short components, surplus pieces, and feasible single-sheet-type reprints.",
+    "description": "Check usable punchboard yields, identify components limiting complete game sets and estimate reprints.",
     "languages": [
       "Python"
     ],
@@ -5507,7 +5507,7 @@
   {
     "name": "orchard-harvest-overlap",
     "title": "Orchard Harvest Overlap",
-    "description": "Sweep overlapping inclusive harvest windows to find days over the crew’s estimated load limit.",
+    "description": "Spot overlapping harvest windows and total the bins that exceed daily picking capacity.",
     "languages": [
       "Python"
     ],
@@ -5529,7 +5529,7 @@
   {
     "name": "trail-sign-arrow-index",
     "title": "Trail Sign Arrow Index",
-    "description": "Compare a trail intersection adjacency list with a proposed sign inventory and identify missing or conflicting directions.",
+    "description": "Compare trail signs with planned routes and group incorrect, missing or duplicate signs by junction for follow-up.",
     "languages": [
       "JavaScript"
     ],
@@ -5793,7 +5793,7 @@
   {
     "name": "classroom-desk-supply-balance",
     "title": "Classroom Desk Supply Balance",
-    "description": "Balance synthetic desk supply needs against storage and report what can be delivered by priority.",
+    "description": "Allocate classroom supplies by priority, split scarce items fairly and build a restocking list.",
     "languages": [
       "Python"
     ],
@@ -6796,7 +6796,7 @@
   {
     "name": "viewbox-fit-planner",
     "title": "ViewBox Fit Planner",
-    "description": "Calculate scale and centered offsets for fitting a source rectangle into a destination frame.",
+    "description": "Calculate centered contain and cover layouts with scaled dimensions, offsets and cropping per edge.",
     "languages": [
       "JavaScript"
     ],
@@ -7154,7 +7154,7 @@
   {
     "name": "darkroom-enlargement-exposure",
     "title": "Darkroom Enlargement Exposure",
-    "description": "Estimate a new darkroom print exposure from measured paper-plane light levels and generate a bracketed test strip.",
+    "description": "Convert changes in enlarger illumination to exposure stops and calculate test strip times.",
     "languages": [
       "Python"
     ],
@@ -7383,7 +7383,7 @@
   {
     "name": "storybook-spread-check",
     "title": "Storybook Spread Check",
-    "description": "Check page assignments for repeated or missing slots, unsheltered full-spread art and front-matter placement.",
+    "description": "Check storybook page assignments for overlaps and gaps and find available facing pages for new spreads.",
     "languages": [
       "JavaScript"
     ],
@@ -7493,7 +7493,7 @@
   {
     "name": "subtitle-reel-offset-map",
     "title": "Subtitle Reel Offset Map",
-    "description": "Translate subtitle times across a sequence of kept reel intervals, splitting or dropping cues around edits.",
+    "description": "Remap subtitles after editing clips, identify dropped or split cues and measure time without captions.",
     "languages": [
       "JavaScript"
     ],
@@ -7515,7 +7515,7 @@
   {
     "name": "calligraphy-nib-angle-grid",
     "title": "Calligraphy Nib Angle Grid",
-    "description": "Calculate the stroke widths of an ideal broad-edge nib for common writing directions and compare a second nib angle.",
+    "description": "Compare stroke widths at different nib angles and identify the directions that produce the widest strokes.",
     "languages": [
       "JavaScript"
     ],
@@ -7932,7 +7932,7 @@
   {
     "name": "folded-map-panel-index",
     "title": "Folded Map Panel Index",
-    "description": "Index synthetic map grid references to panel numbers and flag positions ambiguous at fold boundaries.",
+    "description": "Locate landmarks on a folded map and list references near folds or outside the printed area.",
     "languages": [
       "Python"
     ],
@@ -9735,7 +9735,7 @@
   {
     "name": "melody-interval-fold-index",
     "title": "Melody Interval Fold Index",
-    "description": "Summarize ascending and descending intervals in synthetic note sequences and group octave-equivalent steps.",
+    "description": "Compare melodic intervals by direction and octave class and find the largest leap in semitones.",
     "languages": [
       "Python"
     ],
@@ -10303,7 +10303,7 @@
   {
     "name": "stair-rise-planner",
     "title": "Stair Rise Planner",
-    "description": "Compare equal riser counts that fit a user-specified height and tread run.",
+    "description": "Compare stair layouts within your rise and tread constraints and see the recommended riser and tread counts.",
     "languages": [
       "JavaScript"
     ],
@@ -10501,7 +10501,7 @@
   {
     "name": "drip-emitter-zone-budget",
     "title": "Drip Emitter Zone Budget",
-    "description": "Compare irrigation emitter flow by zone and estimate water use from each zone’s schedule.",
+    "description": "Estimate water use per cycle, find peak zone flow and flag zones exceeding the available irrigation supply.",
     "languages": [
       "JavaScript"
     ],
@@ -10787,7 +10787,7 @@
   {
     "name": "seed-lot-viability-planner",
     "title": "Seed Lot Viability Planner",
-    "description": "Translate a small garden germination test into a seed count based on your target and observed germination rate.",
+    "description": "Estimate seed quantities from a germination test and see exactly how many seeds the reserve adds.",
     "languages": [
       "Python"
     ],
@@ -10875,7 +10875,7 @@
   {
     "name": "reusable-jar-deposit-ledger",
     "title": "Reusable Jar Deposit Ledger",
-    "description": "Reconcile deposit charges and returns by jar type using integer cents and flag a return with no matching outstanding container.",
+    "description": "Track jar deposits, unmatched returns and the total number of jars still out, including zero-deposit containers.",
     "languages": [
       "JavaScript"
     ],
@@ -10897,7 +10897,7 @@
   {
     "name": "library-hold-shelf-expiry",
     "title": "Library Hold Shelf Expiry",
-    "description": "Use collection dates, open weekdays and holiday closures to compute hold expiries and list items due on a chosen date.",
+    "description": "Calculate pickup deadlines around library closures and see which active holds expire next.",
     "languages": [
       "JavaScript"
     ],
@@ -12464,7 +12464,7 @@
   {
     "name": "triplet-tile-puzzle-scorer",
     "title": "Triplet Tile Puzzle Scorer",
-    "description": "Score three-letter tile combinations against a user-defined puzzle dictionary and score table.",
+    "description": "Score three-letter plays, explain rejected entries and show all words tied for first place.",
     "languages": [
       "Python"
     ],
