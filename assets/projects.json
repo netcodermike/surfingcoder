@@ -2143,7 +2143,7 @@
   {
     "name": "ensemble-vote-disagreement-map",
     "title": "Ensemble Vote Disagreement Map",
-    "description": "Measure pairwise disagreement between classifiers and identify cases without a majority decision.",
+    "description": "Compare model predictions pair by pair and identify unanimous votes and cases with no majority.",
     "languages": [
       "Python"
     ],
@@ -2752,7 +2752,7 @@
   {
     "name": "sliding-window-anomaly-audit",
     "title": "Sliding Window Anomaly Audit",
-    "description": "Flag time-series departures with an earlier rolling median, median absolute deviation and an explicit noise floor.",
+    "description": "Detect spikes against a rolling median and group consecutive flagged readings into episodes.",
     "languages": [
       "JavaScript"
     ],
@@ -2818,7 +2818,7 @@
   {
     "name": "vector-clock-order-audit",
     "title": "Vector Clock Order Audit",
-    "description": "Classify pairs of distributed events as ordered, concurrent, or equivalent using vector clocks.",
+    "description": "Compare vector clocks for order, equality and concurrency and identify events with no later successor.",
     "languages": [
       "JavaScript"
     ],
@@ -2996,7 +2996,7 @@
   {
     "name": "lexicon-reading-density",
     "title": "Lexicon Reading Density",
-    "description": "Compare unknown word density across text passages against an editable reference vocabulary.",
+    "description": "Check passages against a vocabulary list and rank unfamiliar words by frequency across the collection.",
     "languages": [
       "Python"
     ],
@@ -3085,7 +3085,7 @@
   {
     "name": "field-plot-stratified-sampler",
     "title": "Field Plot Stratified Sampler",
-    "description": "Divide a field grid into sampling strata and draw a repeatable set of plots from every stratum while skipping inaccessible cells.",
+    "description": "Draw repeatable samples across field strata and measure sampling coverage after excluding unavailable plots.",
     "languages": [
       "Python"
     ],
@@ -3107,7 +3107,7 @@
   {
     "name": "coastal-transect-offsets",
     "title": "Coastal Transect Offsets",
-    "description": "Project local survey observations onto a straight coastal transect to measure distance along the line and signed cross-track offsets.",
+    "description": "Project survey observations onto a coastal transect and measure the distance to the nearest point on the segment.",
     "languages": [
       "Python"
     ],
@@ -3485,7 +3485,7 @@
   {
     "name": "street-tree-recheck-sampler",
     "title": "Street Tree Recheck Sampler",
-    "description": "Choose repeatable reinspection samples across synthetic blocks while honoring risk-independent quotas and historical visits.",
+    "description": "Sample street trees by block, exclude recent inspections and identify the next eligible alternate for each quota.",
     "languages": [
       "Python"
     ],
@@ -3599,7 +3599,7 @@
   {
     "name": "reef-photo-belt-transect-summary",
     "title": "Reef Photo Belt Transect Summary",
-    "description": "Aggregate labeled synthetic transect quadrats by zone and report relative counts and sampled coverage.",
+    "description": "Compare reef photo coverage, population counts and density by zone and count distinct species observed across the survey.",
     "languages": [
       "Python"
     ],
@@ -3710,7 +3710,7 @@
   {
     "name": "dial-indicator-repeatability-ledger",
     "title": "Dial Indicator Repeatability Ledger",
-    "description": "Compare synthetic reading spreads across operators and runs and report repeatability statistics.",
+    "description": "Compare repeated measurements by operator and count runs exceeding a chosen spread limit.",
     "languages": [
       "Python"
     ],
@@ -4663,7 +4663,7 @@
   {
     "name": "archive-retention-calendar",
     "title": "Archive Retention Calendar",
-    "description": "Forecast review dates from record dates and retention periods.",
+    "description": "Calculate file retention deadlines and group all files sharing the next upcoming date.",
     "languages": [
       "JavaScript"
     ],
@@ -4685,7 +4685,7 @@
   {
     "name": "markdown-footnote-inspector",
     "title": "Markdown Footnote Inspector",
-    "description": "Find missing, duplicated or unused Markdown footnotes and report where they occur.",
+    "description": "Find missing, unused and duplicate Markdown footnotes and trace each label to its first reference.",
     "languages": [
       "JavaScript"
     ],
@@ -4733,7 +4733,7 @@
   {
     "name": "json-leaf-path-inventory",
     "title": "JSON Leaf Path Inventory",
-    "description": "Enumerate values and empty containers in nested JSON with escaped JSON Pointer paths.",
+    "description": "Index JSON leaves with escaped paths and summarize their types, including empty arrays and objects.",
     "languages": [
       "JavaScript"
     ],
@@ -5261,7 +5261,7 @@
   {
     "name": "referee-rotation-check",
     "title": "Referee Rotation Check",
-    "description": "Audit a one-day officiating schedule for overlapping fixtures and breaks shorter than a rest window you set.",
+    "description": "Flag conflicting referee assignments and short breaks and total each official’s duty time without double-counting overlaps.",
     "languages": [
       "Python"
     ],
@@ -5397,7 +5397,7 @@
   {
     "name": "trail-segment-service-ledger",
     "title": "Trail Segment Service Ledger",
-    "description": "Turn a trail crew's completed visits and chosen service cadence into a follow-up worklist, with overdue segments and past scheduling slips.",
+    "description": "Review trail maintenance deadlines, past delays and segments with no recorded service.",
     "languages": [
       "JavaScript"
     ],
@@ -5595,7 +5595,7 @@
   {
     "name": "workbench-bin-capacity-map",
     "title": "Workbench Bin Capacity Map",
-    "description": "Match part counts with compatible storage bins and report shortages and overflow before sorting.",
+    "description": "Allocate parts to compatible storage bins and see both unplaced inventory and remaining free slots.",
     "languages": [
       "Python"
     ],
@@ -6501,7 +6501,7 @@
   {
     "name": "dye-bath-batch-calculator",
     "title": "Dye Bath Batch Calculator",
-    "description": "Calculate dye and water amounts for a batch of fabric swatches.",
+    "description": "Calculate total dry fabric weight, water volume and dye quantities for a batch of swatches.",
     "languages": [
       "Python"
     ],
@@ -7000,7 +7000,7 @@
   {
     "name": "tile-offset-seam-check",
     "title": "Tile Offset Seam Check",
-    "description": "Find the lowest-contrast crop offset for a repeating grayscale tile and quantify the seam before and after.",
+    "description": "Find the best horizontal and vertical offsets for a repeating tile and measure the reduction in seam contrast.",
     "languages": [
       "JavaScript"
     ],
@@ -7088,7 +7088,7 @@
   {
     "name": "basket-weave-draft-reader",
     "title": "Basket Weave Draft Reader",
-    "description": "Render a loom lift plan as a text drawdown and measure horizontal weft floats and vertical warp floats.",
+    "description": "Render a weave draft, measure warp and weft floats and spot threaded shafts that never lift.",
     "languages": [
       "Python"
     ],
@@ -7176,7 +7176,7 @@
   {
     "name": "paper-marbling-palette",
     "title": "Paper Marbling Palette",
-    "description": "Create repeatable color recipes from a starting palette and compare their screen contrast against the paper color.",
+    "description": "Mix marbling colors from recipes and shortlist distinct shades meeting a contrast target against the paper.",
     "languages": [
       "JavaScript"
     ],
@@ -9375,7 +9375,7 @@
   {
     "name": "chord-shape-capo-finder",
     "title": "Chord Shape Capo Finder",
-    "description": "Find capo positions where a playable fingering produces exactly the requested set of pitch classes.",
+    "description": "Match a chord shape to a target chord and inspect the sounding pitch class of each string at every matching capo position.",
     "languages": [
       "JavaScript"
     ],
@@ -10479,7 +10479,7 @@
   {
     "name": "seed-start-window-planner",
     "title": "Seed Start Window Planner",
-    "description": "Turn your local frost date and seed-packet offsets into a sowing and transplant calendar.",
+    "description": "Plan seed starting and transplant windows around a frost date and group crops by sowing deadline.",
     "languages": [
       "Python"
     ],
@@ -10765,7 +10765,7 @@
   {
     "name": "mango-ripeness-sampler",
     "title": "Mango Ripeness Sampler",
-    "description": "Group measured fruit samples by two editable ripeness thresholds and summarize how the batch is distributed.",
+    "description": "Compare sweetness and firmness readings and see what percentage of mangoes meet both ripeness targets.",
     "languages": [
       "Python"
     ],
@@ -10831,7 +10831,7 @@
   {
     "name": "clothing-care-batch-sorter",
     "title": "Clothing Care Batch Sorter",
-    "description": "Group garments by the machine-wash, color, and drying instructions you enter and flag labels that need review.",
+    "description": "Group garments by wash and drying needs and tally missing care details before sorting.",
     "languages": [
       "JavaScript"
     ],
@@ -10941,7 +10941,7 @@
   {
     "name": "seed-envelope-rotation",
     "title": "Seed Envelope Rotation",
-    "description": "Prioritize older open seed packets and allocate stock to a list of sowing runs without overselling inventory.",
+    "description": "Allocate dated seed packets to planting runs and total unfilled seed needs by variety.",
     "languages": [
       "Python"
     ],
@@ -12212,7 +12212,7 @@
   {
     "name": "museum-handling-kit-routes",
     "title": "Museum Handling Kit Routes",
-    "description": "Assign finite sets of teaching replicas to simultaneous museum activities, then see what each station receives and which roles are still unfilled.",
+    "description": "Assign museum replicas to activity kits and see whether gaps come from missing tags or competition for the same objects.",
     "languages": [
       "JavaScript"
     ],
