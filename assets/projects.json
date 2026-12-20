@@ -3040,7 +3040,7 @@
   {
     "name": "herbarium-duplicate-exchange",
     "title": "Herbarium Duplicate Exchange",
-    "description": "Match requested specimen accessions with spare herbarium sheets while reserving one voucher per accession at each collection.",
+    "description": "Allocate duplicate herbarium specimens between collections and see which sites still have copies to share.",
     "languages": [
       "Python",
       "SQL"
@@ -4509,7 +4509,7 @@
   {
     "name": "museum-rotation-planner",
     "title": "Museum Rotation Planner",
-    "description": "Schedule the highest-priority display requests across a single exhibition case using interval optimization.",
+    "description": "Choose nonoverlapping museum displays by priority and list the requests left out of the schedule.",
     "languages": [
       "Python"
     ],
@@ -4777,7 +4777,7 @@
   {
     "name": "ndjson-chunk-planner",
     "title": "NDJSON Chunk Planner",
-    "description": "Plan ordered newline-delimited JSON batches that fit an exact UTF-8 byte budget.",
+    "description": "Split NDJSON records into byte-limited batches and see how much space remains in each chunk after line breaks.",
     "languages": [
       "Python"
     ],
@@ -4909,7 +4909,7 @@
   {
     "name": "markdown-fence-auditor",
     "title": "Markdown Fence Auditor",
-    "description": "Locate unmatched fenced code blocks and summarize languages used in Markdown.",
+    "description": "Audit Markdown code fences by language and locate unfinished blocks and opening lines missing language tags.",
     "languages": [
       "Python"
     ],
@@ -5661,7 +5661,7 @@
   {
     "name": "grain-storage-rotation-check",
     "title": "Grain Storage Rotation Check",
-    "description": "Reconcile synthetic bulk lots against dated usage and report inventory and unfilled requests by grade.",
+    "description": "Reconcile grain usage against dated lots, flag rotation exceptions and identify depleted lots.",
     "languages": [
       "Python"
     ],
@@ -5727,7 +5727,7 @@
   {
     "name": "botanical-plot-tag-reconciler",
     "title": "Botanical Plot Tag Reconciler",
-    "description": "Compare labeled plants in two synthetic inventories and flag duplicate tags, moves, and record mismatches.",
+    "description": "Compare plant inventories by tag and build one review list for moves, changes, duplicate tags and missing or new plants.",
     "languages": [
       "Python"
     ],
@@ -6708,7 +6708,7 @@
   {
     "name": "camera-exposure-equivalence",
     "title": "Camera Exposure Equivalence",
-    "description": "Calculate an equivalent shutter duration after changing aperture, ISO, and neutral-density filtration.",
+    "description": "Adjust aperture, ISO and filter strength and compare the equivalent shutter time with the original exposure.",
     "languages": [
       "C#"
     ],
@@ -6934,7 +6934,7 @@
   {
     "name": "print-imposition-count",
     "title": "Print Imposition Count",
-    "description": "Estimate sheets, blank positions and run waste for a booklet print job.",
+    "description": "Calculate paper needs for single-sided and duplex jobs and count unused page positions across the print run.",
     "languages": [
       "C#"
     ],
@@ -6956,7 +6956,7 @@
   {
     "name": "camera-media-capacity",
     "title": "Camera Media Capacity",
-    "description": "Estimate capture capacity across clips with different bitrates and an explicit storage reserve.",
+    "description": "Estimate recording time after reserving card space and see how much additional storage an oversized clip list needs.",
     "languages": [
       "C#"
     ],
@@ -7681,7 +7681,7 @@
   {
     "name": "stencil-bridge-island-checker",
     "title": "Stencil Bridge Island Checker",
-    "description": "Flag disconnected stencil islands in a small text grid and report the adjacency-dependent support count.",
+    "description": "Find unsupported stencil islands, count floating cells and preview whether proposed bridges connect them to the border.",
     "languages": [
       "Python"
     ],
@@ -7817,7 +7817,7 @@
   {
     "name": "dye-batch-strip-sequence",
     "title": "Dye Batch Strip Sequence",
-    "description": "Compare synthetic swatch sequences and rank neighboring color steps by perceptual difference.",
+    "description": "Rank adjacent dye swatches by CIELAB color difference and count steps above a chosen limit.",
     "languages": [
       "Python"
     ],
@@ -7954,7 +7954,7 @@
   {
     "name": "postcard-title-stamp-layout",
     "title": "Postcard Title Stamp Layout",
-    "description": "Fit synthetic title, subtitle, and date lines into a postcard stamp area and export their positions.",
+    "description": "Fit a postcard title, subtitle and date into a printable layout, measure the text block and export an SVG preview.",
     "languages": [
       "Python"
     ],
@@ -8064,7 +8064,7 @@
   {
     "name": "ceramic-glaze-layer-order-audit",
     "title": "Ceramic Glaze Layer Order Audit",
-    "description": "Compare synthetic recorded stacking orders with planned decorative layers and flag absent or extra layers.",
+    "description": "Compare ceramic glaze layers with a planned sequence and identify pieces needing review for order or quantity differences.",
     "languages": [
       "Python"
     ],
@@ -8086,7 +8086,7 @@
   {
     "name": "quilting-seam-thread-color-check",
     "title": "Quilting Seam Thread Color Check",
-    "description": "Compare synthetic adjoining panels and count mismatched thread-color tags along their shared seams.",
+    "description": "Compare thread colors across neighboring quilt panels and count seams with mismatched or unpaired tags.",
     "languages": [
       "Python"
     ],
@@ -8131,7 +8131,7 @@
   {
     "name": "call-sheet-scene-continuity",
     "title": "Call Sheet Scene Continuity",
-    "description": "Check a synthetic shooting schedule for costume and prop state discontinuities between adjoining scenes.",
+    "description": "Check costume and prop continuity in story order and flag incoming scenes with unexplained changes or incomplete records.",
     "languages": [
       "Python"
     ],
@@ -9895,7 +9895,7 @@
   {
     "name": "rollout-cohort-lab",
     "title": "Rollout Cohort Lab",
-    "description": "Try percentage rollouts and explicit overrides with independent policy and deterministic cohort services.",
+    "description": "Try percentage-based feature rollouts with stable cohorts and see which subjects received explicit overrides.",
     "languages": [
       "JavaScript",
       "Python"
@@ -9941,7 +9941,7 @@
   {
     "name": "food-rescue-dispatch",
     "title": "Food Rescue Dispatch",
-    "description": "Route surplus food batches to partner sites using separate eligibility and capacity-allocation services.",
+    "description": "Route donated meals by distance, refrigeration and capacity and see how many more portions eligible partners can accept.",
     "languages": [
       "JavaScript",
       "Python"
@@ -9964,7 +9964,7 @@
   {
     "name": "energy-meter-mesh",
     "title": "Energy Meter Mesh",
-    "description": "Ingest interval readings into a SQLite-backed meter service and compare site energy use through a separate reporting API.",
+    "description": "Record half-hour energy readings, replay submissions safely and find the first peak interval alongside usage and cost.",
     "languages": [
       "JavaScript",
       "Python"
@@ -10523,7 +10523,7 @@
   {
     "name": "heat-pump-break-even",
     "title": "Heat Pump Break-Even",
-    "description": "Compare scenario heating costs and find the heat-pump efficiency needed to match an alternative heating source.",
+    "description": "Compare heat pump and fuel costs and calculate the break-even efficiency and savings for the same delivered heat.",
     "languages": [
       "C#"
     ],
@@ -10567,7 +10567,7 @@
   {
     "name": "fare-cap-journey-ledger",
     "title": "Fare Cap Journey Ledger",
-    "description": "Track the charges on a sequence of rides under configurable daily and weekly fare caps.",
+    "description": "Apply daily and weekly transit fare caps and see how much you paid each day and saved overall.",
     "languages": [
       "Python"
     ],
@@ -10655,7 +10655,7 @@
   {
     "name": "recipe-batch-yield",
     "title": "Recipe Batch Yield",
-    "description": "Rescale recipe ingredient weights and round each item to the resolution of the kitchen scale.",
+    "description": "Scale ingredient weights to a serving target and see how measurement rounding changes the total batch weight.",
     "languages": [
       "C#"
     ],
@@ -10743,7 +10743,7 @@
   {
     "name": "community-fridge-turnover",
     "title": "Community Fridge Turnover",
-    "description": "Track donation usage in first-in-first-out order and identify any demand that available inventory could not meet.",
+    "description": "Track community fridge donations and withdrawals by batch and identify items with unmet demand.",
     "languages": [
       "Python"
     ],
@@ -10985,7 +10985,7 @@
   {
     "name": "mail-drop-walk-window",
     "title": "Mail Drop Walk Window",
-    "description": "Compare synthetic collection times with a walking loop and identify drops reached before cutoff.",
+    "description": "Plan a walking route around mail collection times and see how much earlier to leave to make every known cutoff.",
     "languages": [
       "Python"
     ],
@@ -11183,7 +11183,7 @@
   {
     "name": "community-library-bundle-rotation",
     "title": "Community Library Bundle Rotation",
-    "description": "Allocate synthetic book bundles to waiting groups while honoring capacities and older requests.",
+    "description": "Assign book bundles by topic and size and see which groups are still waiting in request order.",
     "languages": [
       "Python"
     ],
@@ -12030,7 +12030,7 @@
   {
     "name": "match-record-feasibility",
     "title": "Match Record Feasibility",
-    "description": "Enumerate win, draw, and loss records consistent with a game count and a points total.",
+    "description": "Find every win, draw and loss combination for a target score and see the fewest wins required.",
     "languages": [
       "C#"
     ],
