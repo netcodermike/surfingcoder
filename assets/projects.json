@@ -2730,7 +2730,7 @@
   {
     "name": "shelter-stay-summary",
     "title": "Shelter Stay Summary",
-    "description": "Summarize resolved animal shelter stays and the age of open cases as of a selected date.",
+    "description": "Track open shelter cases, median stay length and total days spent in completed stays as of a chosen date.",
     "languages": [
       "C#"
     ],
@@ -3151,7 +3151,7 @@
   {
     "name": "transit-stop-dwell-profile",
     "title": "Transit Stop Dwell Profile",
-    "description": "Break a transit trip’s change in schedule delay into time gained or lost at each stop and between stops.",
+    "description": "Compare planned and actual transit stops, total time spent at stops and delays gained between them.",
     "languages": [
       "C#"
     ],
@@ -3217,7 +3217,7 @@
   {
     "name": "tide-pool-survey-effort",
     "title": "Tide Pool Survey Effort",
-    "description": "Compare recorded tide pool encounters across sites after accounting for survey effort and visits with no sightings.",
+    "description": "Compare tide pool sightings by site and observer hour, counting survey time even when no species were spotted.",
     "languages": [
       "C#"
     ],
@@ -3283,7 +3283,7 @@
   {
     "name": "cafe-dial-in-log",
     "title": "Cafe Dial-in Log",
-    "description": "Summarize measured espresso dose, yield ratio, shot time and variability by recipe across explicit target ranges.",
+    "description": "Track espresso shots against dose, yield and time targets and see what percentage met all three.",
     "languages": [
       "C#"
     ],
@@ -3415,7 +3415,7 @@
   {
     "name": "park-bench-route-gap-check",
     "title": "Park Bench Route Gap Check",
-    "description": "Summarize distances between rest stops along a measured route and identify gaps above a user-set threshold.",
+    "description": "Find long gaps between park benches and estimate how many additional seats would meet your spacing target.",
     "languages": [
       "C#"
     ],
@@ -4531,7 +4531,7 @@
   {
     "name": "filter-service-calendar",
     "title": "Filter Service Calendar",
-    "description": "Forecast upcoming filter service dates from calendar and operating-hour intervals.",
+    "description": "Plan filter changes by date or operating hours and count the filters due in the next seven days.",
     "languages": [
       "C#"
     ],
@@ -4931,7 +4931,7 @@
   {
     "name": "conveyor-buffer-simulator",
     "title": "Conveyor Buffer Simulator",
-    "description": "Simulate a finite conveyor buffer under variable arrivals and downstream capacity to expose bottlenecks.",
+    "description": "Simulate a conveyor buffer tick by tick to spot overflow, peak backlog and remaining inventory.",
     "languages": [
       "C#"
     ],
@@ -4953,7 +4953,7 @@
   {
     "name": "dimensional-shipping-compare",
     "title": "Dimensional Shipping Compare",
-    "description": "Compare the billable weight and estimated costs of packing the same order in different boxes.",
+    "description": "Compare billable weights and prices across box sizes and see how much the cheapest option saves.",
     "languages": [
       "C#"
     ],
@@ -5107,7 +5107,7 @@
   {
     "name": "meeting-load-equity",
     "title": "Meeting Load Equity",
-    "description": "Total attendee-minutes by participant and distinguish meeting duration from overall staff time.",
+    "description": "Compare meeting time across attendees and measure the gap between the busiest and lightest schedules.",
     "languages": [
       "C#"
     ],
@@ -5129,7 +5129,7 @@
   {
     "name": "warehouse-pick-path-score",
     "title": "Warehouse Pick Path Score",
-    "description": "Compare two or more pick orders on a rectangular grid and show their travel distances.",
+    "description": "Compare warehouse picking routes on a grid and see how many steps the shortest route saves over the longest.",
     "languages": [
       "PowerShell"
     ],
@@ -5217,7 +5217,7 @@
   {
     "name": "community-fridge-expiry-board",
     "title": "Community Fridge Expiry Board",
-    "description": "Arrange community fridge inventory by its recorded use-by labels and count the units listed before, on, and after a chosen review date.",
+    "description": "Sort community fridge lots by label date and count units dated today and tomorrow.",
     "languages": [
       "C#"
     ],
@@ -5239,7 +5239,7 @@
   {
     "name": "newsletter-run-of-show",
     "title": "Newsletter Run of Show",
-    "description": "Build a chronological newsletter schedule by working back from a publish time through editing, proofing, and test-send milestones.",
+    "description": "Work backward from newsletter publication to schedule each milestone and compare workloads by owner.",
     "languages": [
       "C#"
     ],
@@ -5349,7 +5349,7 @@
   {
     "name": "stage-changeover-gap-audit",
     "title": "Stage Changeover Gap Audit",
-    "description": "Check event schedules for overlapping acts and find where stages fall short of their allotted turnaround.",
+    "description": "Check stage transitions for overlapping acts and measure the biggest shortfall in turnaround time.",
     "languages": [
       "PowerShell"
     ],
@@ -6391,7 +6391,7 @@
   {
     "name": "fabric-cut-stock",
     "title": "Fabric Cut Stock",
-    "description": "Lay out cut lengths on identical fabric bolts with a first-fit decreasing heuristic.",
+    "description": "Lay out fabric cuts across bolts and find the largest reusable offcut alongside total unused length.",
     "languages": [
       "C#"
     ],
@@ -6523,7 +6523,7 @@
   {
     "name": "sheet-panel-yield",
     "title": "Sheet Panel Yield",
-    "description": "Compare regular-grid rectangular panel yield with or without ninety-degree rotation.",
+    "description": "Compare panel layouts in both orientations and measure the sheet area lost to kerf and offcuts.",
     "languages": [
       "C#"
     ],
@@ -6545,7 +6545,7 @@
   {
     "name": "dance-mark-spacing",
     "title": "Dance Mark Spacing",
-    "description": "Measure minimum spacing and flag close pairs in a rehearsal formation.",
+    "description": "Check distances between dance marks and get a list of every marker involved in a spacing conflict.",
     "languages": [
       "C#"
     ],
@@ -6567,7 +6567,7 @@
   {
     "name": "wood-finish-coverage",
     "title": "Wood Finish Coverage",
-    "description": "Estimate finish needed for flat boards, including optional edge coverage and multiple coats.",
+    "description": "Estimate finish for board faces and edges, count whole cans and see how many liters should remain.",
     "languages": [
       "C#"
     ],
@@ -6978,7 +6978,7 @@
   {
     "name": "episode-release-gap-audit",
     "title": "Episode Release Gap Audit",
-    "description": "Find long breaks and same-day releases in an episode calendar.",
+    "description": "Find duplicate release dates, flag long breaks and measure the longest gap in the episode calendar.",
     "languages": [
       "PowerShell"
     ],
@@ -7110,7 +7110,7 @@
   {
     "name": "press-sheet-fold-thickness",
     "title": "Press Sheet Fold Thickness",
-    "description": "Compare paper stocks for a folded insert, showing the growing layer count, estimated caliper and last fold that fits a clearance.",
+    "description": "Compare folded paper thickness against a clearance limit and list stocks that fit at the requested fold count.",
     "languages": [
       "C#"
     ],
@@ -9509,7 +9509,7 @@
   {
     "name": "stage-light-address-map",
     "title": "Stage Light Address Map",
-    "description": "Check fixture address footprints within DMX universes, list collisions and identify the largest free address ranges.",
+    "description": "Map stage lighting addresses, locate free channel blocks and identify universes with conflicting fixtures.",
     "languages": [
       "C#"
     ],
@@ -10391,7 +10391,7 @@
   {
     "name": "canoe-pace-itinerary",
     "title": "Canoe Pace Itinerary",
-    "description": "Plan elapsed paddle and break time across an ordered trip.",
+    "description": "Plan canoe legs by speed and distance and separate paddling time from the full itinerary with breaks.",
     "languages": [
       "C#"
     ],
@@ -10413,7 +10413,7 @@
   {
     "name": "route-turn-collator",
     "title": "Route Turn Collator",
-    "description": "Convert compass bearings into an ordered report of left turns, right turns and reversals.",
+    "description": "Convert compass bearings into signed turns and total the degrees of turning along the route.",
     "languages": [
       "C#"
     ],
@@ -10633,7 +10633,7 @@
   {
     "name": "rain-barrel-balance",
     "title": "Rain Barrel Balance",
-    "description": "Run a rain-barrel water balance to measure overflow and unmet draw across a series of events.",
+    "description": "Simulate rainwater storage, track overflow and count how often the barrel falls short of demand.",
     "languages": [
       "C#"
     ],
@@ -10699,7 +10699,7 @@
   {
     "name": "reading-queue-budget",
     "title": "Reading Queue Budget",
-    "description": "Carry a page budget across reading sessions and see which books finish and which remain.",
+    "description": "Allocate reading sessions across books and track pages read, unfinished books and unused page budgets.",
     "languages": [
       "PowerShell"
     ],
@@ -12992,7 +12992,7 @@
   {
     "name": "field-sensor-gap-audit",
     "title": "Field Sensor Gap Audit",
-    "description": "Find missed logging slots and duplicate timestamps in field sensor records with a configurable cadence.",
+    "description": "Audit time gaps and duplicates in sensor logs and total missed readings across all sensors.",
     "languages": [
       "PowerShell"
     ],
