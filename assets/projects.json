@@ -3129,7 +3129,7 @@
   {
     "name": "culvert-invert-survey-check",
     "title": "Culvert Invert Survey Check",
-    "description": "Recalculate signed slopes from culvert survey notes and flag recorded slopes that disagree with the entered elevations and run.",
+    "description": "Check culvert slopes against survey readings and flag outlets higher than their inlets, even when the recorded slope agrees.",
     "languages": [
       "C#"
     ],
@@ -3349,7 +3349,7 @@
   {
     "name": "basketball-possession-segmenter",
     "title": "Basketball Possession Segmenter",
-    "description": "Reconstruct possession spans and points from an explicit synthetic event log, with turnover and period-break handling.",
+    "description": "Reconstruct basketball possessions from game events, check scores and find the longest possession across periods.",
     "languages": [
       "C#"
     ],
@@ -3371,7 +3371,7 @@
   {
     "name": "recipe-cooling-log-summary",
     "title": "Recipe Cooling Log Summary",
-    "description": "Summarize supplied cooling measurements and estimate elapsed time between user-chosen temperature thresholds.",
+    "description": "Estimate when temperatures crossed two thresholds and spot the longest gap between recorded readings.",
     "languages": [
       "PowerShell"
     ],
@@ -3533,7 +3533,7 @@
   {
     "name": "storm-drain-transect-index",
     "title": "Storm Drain Transect Index",
-    "description": "Tie synthetic drain observations to a route and flag skipped segments and duplicate survey IDs.",
+    "description": "Locate drain observations along a surveyed route, identify missing segments and total their length in meters.",
     "languages": [
       "C#"
     ],
@@ -3577,7 +3577,7 @@
   {
     "name": "trail-sign-reflector-facing-audit",
     "title": "Trail Sign Reflector Facing Audit",
-    "description": "Compare recorded sign orientations to route headings and calculate circular angular differences.",
+    "description": "Check trail sign reflectors against travel headings and find the largest alignment error across the route.",
     "languages": [
       "C#"
     ],
@@ -3688,7 +3688,7 @@
   {
     "name": "weigh-station-bin-tare-reconciler",
     "title": "Weigh Station Bin Tare Reconciler",
-    "description": "Compute synthetic net bin mass from paired gross and tare measurements and flag mismatched tare IDs.",
+    "description": "Match gross weights to container tares, flag mismatches and total net weight by bin across grams and kilograms.",
     "languages": [
       "C#"
     ],
@@ -3732,7 +3732,7 @@
   {
     "name": "parcel-tare-spread-audit",
     "title": "Parcel Tare Spread Audit",
-    "description": "Summarize tare variation in synthetic parcel batches and flag readings outside the configured allowance.",
+    "description": "Check packaging weights against target allowances and see how many readings passed alongside each batch's spread.",
     "languages": [
       "C#"
     ],
@@ -4619,7 +4619,7 @@
   {
     "name": "railcar-load-balance",
     "title": "Railcar Load Balance",
-    "description": "Calculate total load, left-right imbalance and axle estimates from positioned cargo.",
+    "description": "Estimate how cargo placement distributes weight between axles and see the remaining load margin on each side.",
     "languages": [
       "C#"
     ],
@@ -4821,7 +4821,7 @@
   {
     "name": "charging-session-allocator",
     "title": "Charging Session Allocator",
-    "description": "Allocate a limited energy budget across booked vehicle charging windows and show unmet requests.",
+    "description": "Allocate charging slots by departure time and identify vehicles still short of their energy targets.",
     "languages": [
       "C#"
     ],
@@ -5151,7 +5151,7 @@
   {
     "name": "lab-reagent-expiry-plan",
     "title": "Lab Reagent Expiry Plan",
-    "description": "Sort lab stock by expiry and surface items due within a planning window.",
+    "description": "Sort inventory by expiry date and separate already expired quantities from upcoming stock deadlines.",
     "languages": [
       "PowerShell"
     ],
@@ -5173,7 +5173,7 @@
   {
     "name": "kitchen-lot-trace",
     "title": "Kitchen Lot Trace",
-    "description": "Trace a kitchen ingredient lot through intermediate prep batches to finished goods, tracking the minimum number of handoffs.",
+    "description": "Trace downstream kitchen lots, distinguish immediate uses from later links and handle cycles without double counting.",
     "languages": [
       "PowerShell"
     ],
@@ -5305,7 +5305,7 @@
   {
     "name": "civic-bid-line-reconcile",
     "title": "Civic Bid Line Reconcile",
-    "description": "Check a quoted bill of materials against the requested SKUs, quantities, units, and line arithmetic.",
+    "description": "Compare bid lines against requested quantities and units and total the difference between stated and recalculated amounts.",
     "languages": [
       "C#"
     ],
@@ -5327,7 +5327,7 @@
   {
     "name": "makerspace-inspection-board",
     "title": "Makerspace Inspection Board",
-    "description": "Turn recorded makerspace inspections into a dated checklist for missing records, upcoming checks, and open follow-up.",
+    "description": "Review equipment inspection records and find assets due today, including those with open follow-ups.",
     "languages": [
       "PowerShell"
     ],
@@ -5419,7 +5419,7 @@
   {
     "name": "reusable-crate-load-plan",
     "title": "Reusable Crate Load Plan",
-    "description": "Assign differently weighted items to reusable crates while keeping handling groups separate and reporting items that exceed the entered capacity.",
+    "description": "Group items by handling requirements, plan crate loads and measure unused capacity across packed crates.",
     "languages": [
       "C#"
     ],
@@ -5463,7 +5463,7 @@
   {
     "name": "shared-tool-return-chain",
     "title": "Shared Tool Return Chain",
-    "description": "Check requested loans against booked windows, overdue returns and preparation time between borrowers.",
+    "description": "Check tool requests against bookings, overdue returns and preparation time, with a quick list of blocked requests.",
     "languages": [
       "C#"
     ],
@@ -5485,7 +5485,7 @@
   {
     "name": "planetarium-seat-buffer",
     "title": "Planetarium Seat Buffer",
-    "description": "Allocate consecutive seat blocks while honoring reserved empty gaps, then report groups that do not fit.",
+    "description": "Place groups around reserved seats with spacing rules and see how many guests are assigned to each row.",
     "languages": [
       "C#"
     ],
@@ -5573,7 +5573,7 @@
   {
     "name": "acrylic-sheet-offcut-planner",
     "title": "Acrylic Sheet Offcut Planner",
-    "description": "Fit rectangular parts onto sheets with a cut allowance and compare waste under two packing orders.",
+    "description": "Compare acrylic cutting layouts, account for blade width and count pieces rotated in the recommended plan.",
     "languages": [
       "C#"
     ],
@@ -5617,7 +5617,7 @@
   {
     "name": "timesheet-punch-pair-audit",
     "title": "Timesheet Punch Pair Audit",
-    "description": "Pair clock-in and clock-out events, calculate elapsed minutes, and flag duplicate or unmatched punches.",
+    "description": "Pair clock punches across time zones, flag unmatched entries and total minutes across all completed shifts.",
     "languages": [
       "PowerShell"
     ],
@@ -5639,7 +5639,7 @@
   {
     "name": "print-shop-proof-queue",
     "title": "Print Shop Proof Queue",
-    "description": "Order print proof jobs by available time and deadline across a fixed number of proofing stations.",
+    "description": "Schedule print proofs across stations and compare late jobs, finish times and the longest wait for a station.",
     "languages": [
       "C#"
     ],
@@ -5705,7 +5705,7 @@
   {
     "name": "stage-prop-call-sheet-builder",
     "title": "Stage Prop Call Sheet Builder",
-    "description": "Build act-by-act prop lists, track reset instructions, and flag props needed in conflicting places.",
+    "description": "Build prop lists by act and scene and flag props needed in two locations at the same time.",
     "languages": [
       "C#"
     ],
@@ -5749,7 +5749,7 @@
   {
     "name": "merch-table-change-float-plan",
     "title": "Merch Table Change Float Plan",
-    "description": "Simulate change from synthetic cash sales using a finite denomination inventory and list transactions without exact change.",
+    "description": "Simulate cash sales with limited change, identify failed transactions and total the closing drawer in cents.",
     "languages": [
       "C#"
     ],
@@ -5771,7 +5771,7 @@
   {
     "name": "market-stall-aisle-width-check",
     "title": "Market Stall Aisle Width Check",
-    "description": "Audit synthetic rectangles for intersections and measure the smallest open cross-section between rows.",
+    "description": "Check market stall layouts for overlap, find narrow spots and measure the length of fully blocked aisle.",
     "languages": [
       "C#"
     ],
@@ -5815,7 +5815,7 @@
   {
     "name": "window-seat-hold-release-audit",
     "title": "Window Seat Hold Release Audit",
-    "description": "Replay a synthetic reservation log and flag confirmations after a seat hold expired.",
+    "description": "Audit seat holds, releases and confirmations in time order and list seats still on hold at the last event.",
     "languages": [
       "C#"
     ],
@@ -7295,7 +7295,7 @@
   {
     "name": "reclaimed-hardware-fit-match",
     "title": "Reclaimed Hardware Fit Match",
-    "description": "Match rescued hardware to mounting slots by measured dimensions and clearance, maximizing the number of slots filled.",
+    "description": "Match reclaimed hardware to available slots by measurements and list the slots still needing parts.",
     "languages": [
       "C#"
     ],
@@ -7317,7 +7317,7 @@
   {
     "name": "oral-history-date-crosscheck",
     "title": "Oral History Date Crosscheck",
-    "description": "Turn differently precise dates from oral histories and records into comparable windows and surface incompatible accounts.",
+    "description": "Cross-check oral histories by year, month or date and count the days each event's sources agree on.",
     "languages": [
       "C#"
     ],
