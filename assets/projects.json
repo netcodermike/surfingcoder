@@ -7022,7 +7022,7 @@
   {
     "name": "media-delivery-checklist",
     "title": "Media Delivery Checklist",
-    "description": "Compare an expected media manifest against a delivery inventory for missing files, unexpected files, and size changes.",
+    "description": "Compare expected and delivered media by path and byte count, separating matches from missing or mismatched files.",
     "languages": [
       "PowerShell"
     ],
@@ -7224,7 +7224,7 @@
   {
     "name": "public-art-loan-return-board",
     "title": "Public Art Loan Return Board",
-    "description": "Track public art loans by due date and return status, and flag missing outbound or return condition reports.",
+    "description": "Track artwork returns and missing condition reports and list the open loans that are past due.",
     "languages": [
       "PowerShell"
     ],
@@ -7405,7 +7405,7 @@
   {
     "name": "frame-aspect-letterbox-audit",
     "title": "Frame Aspect Letterbox Audit",
-    "description": "Fit multiple square-pixel source frames into a fixed output resolution and calculate integer padding for each edge.",
+    "description": "Fit source frames into a target resolution and see exact edge padding and unused pixels for each frame.",
     "languages": [
       "C#"
     ],
@@ -7615,7 +7615,7 @@
   {
     "name": "record-sleeve-spine-fit",
     "title": "Record Sleeve Spine Fit",
-    "description": "Compare sleeve insert dimensions and detect when spine, flap, or bleed settings exceed a flat board size.",
+    "description": "Lay out record sleeve artwork with flaps, spine and bleed, compare orientations and calculate leftover stock area.",
     "languages": [
       "C#"
     ],
@@ -7659,7 +7659,7 @@
   {
     "name": "ceramic-kiln-shelf-load-plan",
     "title": "Ceramic Kiln Shelf Load Plan",
-    "description": "Place pieces on model shelves from a synthetic inventory and flag clearance failures for an existing layout.",
+    "description": "Check planned kiln shelf placements for clearance issues, unplaced pieces and shelves still empty.",
     "languages": [
       "C#"
     ],
@@ -7725,7 +7725,7 @@
   {
     "name": "stage-light-cue-duration-check",
     "title": "Stage Light Cue Duration Check",
-    "description": "Audit synthetic lighting cues for overlaps within a fixture group and report cue time totals.",
+    "description": "Check lighting cue overlaps and find the peak number of cues running at once within a group.",
     "languages": [
       "PowerShell"
     ],
@@ -7747,7 +7747,7 @@
   {
     "name": "camera-memory-card-rollover",
     "title": "Camera Memory Card Rollover",
-    "description": "Assign an ordered synthetic shot list to memory cards and report rollover points, over-capacity shots, and card headroom.",
+    "description": "Plan shot storage across memory cards and see how much space is left behind when recording rolls to the next card.",
     "languages": [
       "C#"
     ],
@@ -8020,7 +8020,7 @@
   {
     "name": "transcript-speaker-turn-audit",
     "title": "Transcript Speaker Turn Audit",
-    "description": "Inspect synthetic transcript segments for overlaps, handoff gaps, and speaking time by narrator.",
+    "description": "Measure speech, silence, handoff gaps and the peak number of simultaneous speakers in a timed transcript.",
     "languages": [
       "C#"
     ],
@@ -8042,7 +8042,7 @@
   {
     "name": "book-exhibit-page-width-check",
     "title": "Book Exhibit Page Width Check",
-    "description": "Check how far synthetic book spreads can open under a width bound and report remaining space.",
+    "description": "Compare book opening angles and projected widths to find the minimum display width for an exhibit.",
     "languages": [
       "C#"
     ],
@@ -9305,7 +9305,7 @@
   {
     "name": "pedalboard-power-match",
     "title": "Pedalboard Power Match",
-    "description": "Match synthetic pedal requirements against individual power outputs by voltage and current capacity.",
+    "description": "Match pedals to individual power outputs by voltage and current and check the remaining current margin per pedal.",
     "languages": [
       "C#"
     ],
@@ -9463,7 +9463,7 @@
   {
     "name": "orchestra-part-packet-check",
     "title": "Orchestra Part Packet Check",
-    "description": "Build an orchestra print list from player counts, stand sharing, spare copies, and the parts already on hand.",
+    "description": "Calculate orchestra part shortages and prioritize the print queue by the number of missing copies.",
     "languages": [
       "PowerShell"
     ],
@@ -9643,7 +9643,7 @@
   {
     "name": "tempered-interval-cent-offset",
     "title": "Tempered Interval Cent Offset",
-    "description": "Compare synthetic measured intervals with equal temperament and show signed cent deviations by pair.",
+    "description": "Compare musical intervals with equal temperament, inspect unrounded deviations and find the largest tuning error in cents.",
     "languages": [
       "C#"
     ],
@@ -9687,7 +9687,7 @@
   {
     "name": "guitar-stand-footprint-allocation",
     "title": "Guitar Stand Footprint Allocation",
-    "description": "Match synthetic guitars to stands by shape and width and report the most constrained matches.",
+    "description": "Assign guitars to compatible stands and spot instruments that have only one possible fit.",
     "languages": [
       "C#"
     ],
@@ -10545,7 +10545,7 @@
   {
     "name": "runoff-storage-ledger",
     "title": "Runoff Storage Ledger",
-    "description": "Replay rainfall capture, tank overflow, and scheduled withdrawals through a water-storage scenario.",
+    "description": "Track captured runoff, spills and demand day by day and count how often stored water falls short.",
     "languages": [
       "C#"
     ],
@@ -10589,7 +10589,7 @@
   {
     "name": "tile-grout-material-estimator",
     "title": "Tile Grout Material Estimator",
-    "description": "Estimate grout volume, product mass, and whole bags needed for a rectangular tiled surface.",
+    "description": "Estimate grout volume and weight from tile dimensions, then calculate whole bags and expected leftover material.",
     "languages": [
       "C#"
     ],
@@ -10721,7 +10721,7 @@
   {
     "name": "bike-fit-stack-reach",
     "title": "Bike Fit Stack and Reach",
-    "description": "Compare handlebar coordinates for alternative stems, spacer heights, and frame geometry.",
+    "description": "Compare bike stem and spacer options and see how far each setup sits above, below or away from your target.",
     "languages": [
       "C#"
     ],
@@ -10809,7 +10809,7 @@
   {
     "name": "knitting-short-row-shaper",
     "title": "Knitting Short Row Shaper",
-    "description": "Distribute paired short-row turns from a full knitting width to a chosen center panel, balancing uneven spacing across the wedge.",
+    "description": "Plan paired short-row turns and see how many stitches remain in the working section at each step.",
     "languages": [
       "C#"
     ],
@@ -10853,7 +10853,7 @@
   {
     "name": "rainwater-barrel-overflow",
     "title": "Rainwater Barrel Overflow",
-    "description": "Model daily roof capture, barrel overflow, and requested water use to compare storage capacity with a given rainfall record.",
+    "description": "Model rain barrel storage and daily use, track unmet demand and list dates when the barrel overflowed.",
     "languages": [
       "C#"
     ],
@@ -10919,7 +10919,7 @@
   {
     "name": "tool-lending-return-ledger",
     "title": "Tool Lending Return Ledger",
-    "description": "Reconcile a synthetic tool inventory with lending events and flag overdue or conflicting checkouts.",
+    "description": "Reconcile checkouts and returns as of a chosen date, flag conflicts and see which tools are available.",
     "languages": [
       "C#"
     ],
@@ -10963,7 +10963,7 @@
   {
     "name": "bike-parts-compatibility-ledger",
     "title": "Bike Parts Compatibility Ledger",
-    "description": "Compare part and frame interface tags in a catalog and report missing or conflicting adapters.",
+    "description": "Check bike part and frame compatibility and flag connections where the only listed adapters run in reverse.",
     "languages": [
       "C#"
     ],
@@ -11029,7 +11029,7 @@
   {
     "name": "kitchen-proofing-timeline",
     "title": "Kitchen Proofing Timeline",
-    "description": "Back-plan mixing, proofing, and baking windows around a target time across synthetic recipes.",
+    "description": "Schedule recipe steps backward from a target time, calculate total lead time and flag equipment conflicts.",
     "languages": [
       "C#"
     ],
@@ -11073,7 +11073,7 @@
   {
     "name": "reading-list-edition-crosscheck",
     "title": "Reading List Edition Crosscheck",
-    "description": "Match a list of expected editions to catalog entries using normalized ISBNs and flag conflicts and check-digit errors.",
+    "description": "Cross-check reading lists against a catalog and find duplicate editions across ISBN-10 and ISBN-13 formats.",
     "languages": [
       "C#"
     ],
@@ -11986,7 +11986,7 @@
   {
     "name": "rubric-normalization-audit",
     "title": "Rubric Normalization Audit",
-    "description": "Compute weighted rubric results while keeping ungraded assignments distinct from scores of zero.",
+    "description": "Calculate weighted grades across scored categories and count pending assignments separately from zero scores.",
     "languages": [
       "PowerShell"
     ],
@@ -12120,7 +12120,7 @@
   {
     "name": "waterfall-tile-traversal",
     "title": "Waterfall Tile Traversal",
-    "description": "Trace the longest strictly descending path from a chosen tile on a height map, with a deterministic route through ties.",
+    "description": "Find a longest downhill path through a tile grid and measure its total vertical drop.",
     "languages": [
       "C#"
     ],
@@ -12926,7 +12926,7 @@
   {
     "name": "access-cache-simulator",
     "title": "Access Cache Simulator",
-    "description": "Compare FIFO and least-recently-used cache hits on the same access trace.",
+    "description": "Replay a sequence of cache accesses and compare FIFO and LRU hit percentages, hits and misses.",
     "languages": [
       "C#"
     ],
