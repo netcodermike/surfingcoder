@@ -2121,7 +2121,7 @@
   {
     "name": "sentence-simhash-map",
     "title": "Sentence SimHash Map",
-    "description": "Compare short documents by Hamming distance over deterministic word-frequency fingerprints.",
+    "description": "Rank documents by SimHash distance to a query and break ties alphabetically.",
     "languages": [
       "Python"
     ],
@@ -2884,7 +2884,7 @@
   {
     "name": "sqlite-session-boundary-lab",
     "title": "SQLite Session Boundary Lab",
-    "description": "Group timestamped events into sessions using SQLite window functions and a configurable inactivity threshold.",
+    "description": "Group timestamped events into SQLite sessions and compare the longest session for each stream.",
     "languages": [
       "Python",
       "SQL"
@@ -3621,7 +3621,7 @@
   {
     "name": "sqlite-reading-room-occupancy",
     "title": "SQLite Reading Room Occupancy",
-    "description": "Reconstruct occupancy from synthetic arrivals and departures, report peaks, and flag inconsistent event totals.",
+    "description": "Combine simultaneous room entries and exits in SQLite and list rooms that exceeded capacity.",
     "languages": [
       "SQL"
     ],
@@ -5859,7 +5859,7 @@
   {
     "name": "sqlite-paper-stock-slack-check",
     "title": "SQLite Paper Stock Slack Check",
-    "description": "Join synthetic paper stock to incoming and reserved quantities and report what remains available per stock code.",
+    "description": "Track daily paper receipts and reservations and calculate the extra sheets needed to prevent shortages by stock.",
     "languages": [
       "SQL"
     ],
@@ -6752,7 +6752,7 @@
   {
     "name": "resin-mix-ratio-sheet",
     "title": "Resin Mix Ratio Sheet",
-    "description": "Calculate component masses for a specified total mix and a manufacturer-supplied weight ratio.",
+    "description": "Split a batch by weight ratio and see the extra grams included for your chosen reserve.",
     "languages": [
       "PowerShell"
     ],
@@ -7427,7 +7427,7 @@
   {
     "name": "cloth-bolt-pattern-nester",
     "title": "Cloth Bolt Pattern Nester",
-    "description": "Lay simple rectangular patterns into fixed-width fabric rows with grain direction and estimated offcuts.",
+    "description": "Arrange pattern pieces by grain direction and measure offcut area, fabric use and the widest leftover side strip.",
     "languages": [
       "PowerShell"
     ],
@@ -7449,7 +7449,7 @@
   {
     "name": "bookbinding-signature-page-map",
     "title": "Bookbinding Signature Page Map",
-    "description": "Map a book into saddle-stitch signatures with paired printer pages and explicit padding blanks.",
+    "description": "Map pages to folded signatures and count sheets, print sides and blank slots for a duplex run.",
     "languages": [
       "PowerShell"
     ],
@@ -7861,7 +7861,7 @@
   {
     "name": "carousel-frame-angle-check",
     "title": "Carousel Frame Angle Check",
-    "description": "Check synthetic turntable image angles for gaps and near-duplicates in a full rotation.",
+    "description": "Check frame angles around a full circle and count near duplicates and coverage gaps, including the last-to-first interval.",
     "languages": [
       "Java"
     ],
@@ -7976,7 +7976,7 @@
   {
     "name": "deck-board-print-mask",
     "title": "Deck Board Print Mask",
-    "description": "Generate a text stencil for striped board graphics with configurable offsets and inspect coverage per stripe.",
+    "description": "Preview repeating stripe masks across offset boards and count both painted and unpainted cells.",
     "languages": [
       "Java"
     ],
@@ -7998,7 +7998,7 @@
   {
     "name": "clip-label-case-audit",
     "title": "Clip Label Case Audit",
-    "description": "Normalize synthetic recorder clip labels and report filenames that collide after case and separator normalization.",
+    "description": "Normalize clip filenames and see how many files share a conflicting label across sources.",
     "languages": [
       "PowerShell"
     ],
@@ -8153,7 +8153,7 @@
   {
     "name": "paper-fold-stack-index",
     "title": "Paper Fold Stack Index",
-    "description": "Track labeled paper panels through a stack of left and right simulated folds.",
+    "description": "Simulate successive paper folds, inspect panel orientation and find the thickest final stack.",
     "languages": [
       "Java"
     ],
@@ -11007,7 +11007,7 @@
   {
     "name": "sqlite-community-room-changeover",
     "title": "SQLite Community Room Changeover",
-    "description": "Flag overlapping or too-close room bookings using a SQLite window query and synthetic reservations.",
+    "description": "Check room bookings for overlaps and short turnarounds and find the largest changeover deficit in minutes.",
     "languages": [
       "SQL"
     ],
@@ -11051,7 +11051,7 @@
   {
     "name": "sqlite-craft-fair-booth-turnover",
     "title": "SQLite Craft Fair Booth Turnover",
-    "description": "Audit synthetic booth sales and replenishment per vendor and show items that ran out during the day.",
+    "description": "Reconcile booth sales and restocks and list vendor items with no stock left at closing.",
     "languages": [
       "SQL"
     ],
@@ -11117,7 +11117,7 @@
   {
     "name": "folder-divider-punch-fit",
     "title": "Folder Divider Punch Fit",
-    "description": "Compare measured hole patterns in dividers and binders and report whether a shift can bring all holes inside a chosen tolerance.",
+    "description": "Compare divider holes with binder rings, find the best alignment and see how much extra tolerance a mismatch needs.",
     "languages": [
       "C#"
     ],
@@ -11139,7 +11139,7 @@
   {
     "name": "sqlite-instrument-case-fit",
     "title": "SQLite Instrument Case Fit",
-    "description": "Match synthetic instrument dimensions to suitable cases and rank the clearances using a SQLite join.",
+    "description": "Check case dimensions against instrument padding and rotation rules and flag instruments without a fit.",
     "languages": [
       "SQL"
     ],
@@ -11161,7 +11161,7 @@
   {
     "name": "donation-box-sorting-caps",
     "title": "Donation Box Sorting Caps",
-    "description": "Sort a synthetic donation manifest into accepted categories under count caps and show deferred items.",
+    "description": "Allocate donations against category caps and see which categories are full and which items must wait.",
     "languages": [
       "C#"
     ],
@@ -11205,7 +11205,7 @@
   {
     "name": "garden-station-rotation-board",
     "title": "Garden Station Rotation Board",
-    "description": "Build a synthetic garden shift rotation that respects volunteer availability and balances assignments.",
+    "description": "Match garden volunteers to available time slots, balance assignments and list shifts that still need coverage.",
     "languages": [
       "C#"
     ],
@@ -12234,7 +12234,7 @@
   {
     "name": "tabletop-turn-order-rotation",
     "title": "Tabletop Turn Order Rotation",
-    "description": "Build balanced starting-player rotations with byes for different table sizes and audit first-seat counts.",
+    "description": "Rotate tabletop seating and byes, then compare how often players go first and how many games each plays.",
     "languages": [
       "C#"
     ],
@@ -12280,7 +12280,7 @@
   {
     "name": "chess-tournament-bye-audit",
     "title": "Chess Tournament Bye Audit",
-    "description": "Read a tournament pairing log and flag players assigned multiple byes, repeat pairings, and games with inconsistent results.",
+    "description": "Audit chess pairings and results for repeated byes and duplicate assignments and see who has yet to take a bye.",
     "languages": [
       "C#"
     ],
@@ -12374,7 +12374,7 @@
   {
     "name": "shuffle-bag-coverage-check",
     "title": "Shuffle Bag Coverage Check",
-    "description": "Verify that a synthetic shuffle-bag draw log honors multiplicities between resets and detect early resets.",
+    "description": "Replay shuffle bag draws and resets to spot overdraws and see how many valid draws remain.",
     "languages": [
       "C#"
     ],
@@ -12442,7 +12442,7 @@
   {
     "name": "draft-order-index-audit",
     "title": "Draft Order Index Audit",
-    "description": "Validate a synthetic snake-draft pick log against round ordering, available pieces, and unique selections.",
+    "description": "Check a snake draft for skipped turns and repeat picks and preview the next five scheduled players.",
     "languages": [
       "C#"
     ],
@@ -12486,7 +12486,7 @@
   {
     "name": "tabletop-trick-history-audit",
     "title": "Tabletop Trick History Audit",
-    "description": "Check a synthetic trick-taking log for legal follows, repeated cards, and winner order.",
+    "description": "Replay card tricks, check play order and winners and tally each player's wins through the last valid trick.",
     "languages": [
       "C#"
     ],
@@ -13014,7 +13014,7 @@
   {
     "name": "csv-retention-capacity-audit",
     "title": "CSV Retention Capacity Audit",
-    "description": "Estimate how much disk space recurring CSV jobs need for their retention windows, and see which sources consume the most capacity.",
+    "description": "Compare retained CSV data against available storage and calculate how much extra usable space is needed.",
     "languages": [
       "C#"
     ],
@@ -13036,7 +13036,7 @@
   {
     "name": "log-rotation-retention-simulator",
     "title": "Log Rotation Retention Simulator",
-    "description": "Simulate size-based rotation and retention, tracking how each write batch affects active logs, archives and pruned bytes.",
+    "description": "Simulate log rotation and pruning and see how many more bytes fit before the next rotation.",
     "languages": [
       "PowerShell"
     ],
@@ -13058,7 +13058,7 @@
   {
     "name": "csv-fixture-key-linker",
     "title": "CSV Fixture Key Linker",
-    "description": "Check linked fixture tables for duplicate primary keys and unresolved foreign keys before loading a test database.",
+    "description": "Check primary keys and references across CSV files and group errors by source table.",
     "languages": [
       "C#"
     ],
