@@ -1959,7 +1959,7 @@
   {
     "name": "local-rag-notebook",
     "title": "Local RAG Notebook",
-    "description": "Retrieve cited document chunks with BM25 and optionally answer using a local Ollama model.",
+    "description": "Search local Markdown and text files with BM25, choose how many excerpts to cite, and optionally ask a local Ollama model for an answer.",
     "languages": [
       "Python"
     ],
@@ -1987,7 +1987,7 @@
   {
     "name": "prompt-evaluation-bench",
     "title": "Prompt Evaluation Bench",
-    "description": "Score model responses against reproducible contains, forbidden-text, and regular-expression checks.",
+    "description": "Check model responses against required text, forbidden phrases and regular expressions. Fail a test run when an answer misses a rule.",
     "languages": [
       "Python"
     ],
@@ -2043,7 +2043,7 @@
   {
     "name": "naive-bayes-mail-lab",
     "title": "Naive Bayes Mail Lab",
-    "description": "Train and evaluate a Laplace-smoothed text classifier with readable per-token evidence.",
+    "description": "Train a Naive Bayes mail classifier, see its predicted label and compare the underlying log scores for each class.",
     "languages": [
       "Go"
     ],
@@ -3842,7 +3842,7 @@
   {
     "name": "monotone-response-envelope",
     "title": "Monotone Response Envelope",
-    "description": "Fit a nondecreasing response to weighted synthetic measurements and report pooled blocks.",
+    "description": "Fit a rising or falling trend to weighted measurements. Inspect pooled blocks and the weighted squared error.",
     "languages": [
       "C++"
     ],
@@ -3864,7 +3864,7 @@
   {
     "name": "coinbase-ladder",
     "title": "Coinbase Ladder",
-    "description": "A local-first trading workstation with percentage ladders, preview-bound orders, price triggers, audit history, and a React + Python workspace.",
+    "description": "Preview percentage ladders and monitor local price triggers. Inspect the spot market rankings with USD and USDC volume aliases counted once.",
     "languages": [
       "Python",
       "TypeScript"
@@ -4288,7 +4288,7 @@
   {
     "name": "network-subnet-workbench",
     "title": "Network Subnet Workbench",
-    "description": "Inspect IPv4 or IPv6 CIDR networks, membership, address counts, and subnet splits offline.",
+    "description": "Inspect IPv4 and IPv6 networks offline. Check membership, see inclusive address ranges and split a prefix into smaller subnets.",
     "languages": [
       "Go"
     ],
@@ -7703,7 +7703,7 @@
   {
     "name": "photo-take-sequence-audit",
     "title": "Photo Take Sequence Audit",
-    "description": "Use Bash and AWK to find missing, repeated, and out-of-order photograph numbers in a synthetic session list.",
+    "description": "Find missing, repeated and out-of-order photo takes in a session log. Isolate gaps to plan reshoots.",
     "languages": [
       "Shell"
     ],
@@ -7839,7 +7839,7 @@
   {
     "name": "row-run-picture-profile",
     "title": "Row Run Picture Profile",
-    "description": "Count runs in a plain-text pixel grid and compare symbol usage and run-length storage by row.",
+    "description": "Compare raw and run-length encoded sizes for a text pixel grid. Inspect each row or see a compact compression summary.",
     "languages": [
       "C"
     ],
@@ -8818,7 +8818,7 @@
   {
     "name": "scale-fingering-planner",
     "title": "Scale Fingering Planner",
-    "description": "Map scale notes to any fretted string tuning and export positions as JSON or readable tablature.",
+    "description": "Map scale positions for custom string tunings and export a selected fret range as JSON with scale degrees and MIDI note numbers.",
     "languages": [
       "Go"
     ],
@@ -9555,7 +9555,7 @@
   {
     "name": "wav-silence-segment-map",
     "title": "WAV Silence Segment Map",
-    "description": "Find quiet spans in a PCM WAV with configurable thresholds and report time ranges for editing.",
+    "description": "Map quiet intervals in a PCM WAV and see how many seconds and what percentage of the recording meet your silence threshold.",
     "languages": [
       "Python"
     ],
@@ -9849,7 +9849,7 @@
   {
     "name": "carbon-aware-job-planner",
     "title": "Carbon-Aware Job Planner",
-    "description": "Compare feasible batch-job start times against an hourly grid carbon forecast.",
+    "description": "Find the lowest-emission time for a batch job using hourly grid estimates, an earliest start and a completion deadline.",
     "languages": [
       "Python",
       "C#"
@@ -9987,7 +9987,7 @@
   {
     "name": "incident-signal-mesh",
     "title": "Incident Signal Mesh",
-    "description": "Group noisy deployment and health alerts by service and fingerprint, then rank the active incidents.",
+    "description": "Group service alerts by fingerprint, rank incidents by severity and see how many signal retries were filtered out.",
     "languages": [
       "Python",
       "JavaScript"
@@ -12530,7 +12530,7 @@
   {
     "name": "linux-backup-server",
     "title": "Linux Backup Vault",
-    "description": "Store client-encrypted folder backups in a self-hosted content-addressed vault, list snapshots, and restore files with verified hashes.",
+    "description": "Back up folders to a self-hosted encrypted vault, verify snapshots without writing restored files and recover earlier revisions.",
     "languages": [
       "Go"
     ],
@@ -12618,7 +12618,7 @@
   {
     "name": "linux-cgroup-explorer",
     "title": "Linux cgroup Explorer",
-    "description": "Inspect local cgroup memory, PID, and CPU budgets with bounded hierarchy traversal and structured JSON output.",
+    "description": "Inspect Linux cgroup CPU, memory and process limits. See the percentage of each finite memory budget in use.",
     "languages": [
       "Go"
     ],
@@ -12640,7 +12640,7 @@
   {
     "name": "linux-config-drift-monitor",
     "title": "Linux Config Drift Monitor",
-    "description": "Compare configuration file contents against an explicit SHA-256 baseline.",
+    "description": "Track added, changed and deleted configuration files against a SHA-256 baseline. Export sorted changes as JSON.",
     "languages": [
       "Go"
     ],
@@ -12662,7 +12662,7 @@
   {
     "name": "linux-systemd-unit-checker",
     "title": "Linux systemd Unit Checker",
-    "description": "Find common mistakes in systemd service files without starting, enabling, or modifying a service.",
+    "description": "Check systemd service files for restart policy errors, missing commands and inconsistent settings without starting a service.",
     "languages": [
       "Go"
     ],
@@ -12684,7 +12684,7 @@
   {
     "name": "linux-journal-explorer",
     "title": "Linux Journal Explorer",
-    "description": "Query a bounded systemd journal selection and emit structured, filtered JSON records.",
+    "description": "Filter a bounded Linux journal selection by unit, time and priority, then export matching records as JSON.",
     "languages": [
       "Go"
     ],
@@ -12706,7 +12706,7 @@
   {
     "name": "linux-resource-job-queue",
     "title": "Linux Resource Job Queue",
-    "description": "Run a bounded queue of trusted local commands concurrently with per-process resource limits and wall-time cleanup.",
+    "description": "Preview a queue of trusted commands, then run concurrent jobs with CPU, memory and wall-time limits.",
     "languages": [
       "C"
     ],
@@ -12750,7 +12750,7 @@
   {
     "name": "linux-directory-watch",
     "title": "Linux Directory Watch",
-    "description": "Stream immediate directory changes as JSON Lines, including paired rename cookies and explicit overflow notices.",
+    "description": "Watch Linux directory changes as JSON Lines with paired rename events, or stop automatically after one event.",
     "languages": [
       "C"
     ],
@@ -12772,7 +12772,7 @@
   {
     "name": "linux-unix-socket-relay",
     "title": "Linux Unix Socket Relay",
-    "description": "Forward one bidirectional Unix socket stream at a time, preserve half-closes, and report byte totals.",
+    "description": "Relay local Unix socket traffic with half-close handling and byte totals. Run continuously or close after a single session.",
     "languages": [
       "C"
     ],
@@ -12816,7 +12816,7 @@
   {
     "name": "linux-epoll-chat",
     "title": "Linux Epoll Chat",
-    "description": "Run a small loopback chat broadcast server using Linux epoll and a terminal client.",
+    "description": "Run a Linux loopback chat server with epoll. Broadcast to the whole room or send messages only to other clients.",
     "languages": [
       "C"
     ],
@@ -12838,7 +12838,7 @@
   {
     "name": "linux-mmap-search",
     "title": "Linux Mmap Search",
-    "description": "Search a regular file with a read-only memory mapping and report exact byte offsets.",
+    "description": "Search a memory-mapped file for overlapping matches. Print line numbers and byte offsets or just the total count.",
     "languages": [
       "C"
     ],
@@ -12882,7 +12882,7 @@
   {
     "name": "linux-job-scheduler",
     "title": "Linux Job Scheduler",
-    "description": "Execute trusted local command argument arrays after bounded foreground delays.",
+    "description": "Preview the run order and delays of trusted local jobs before running them in the foreground.",
     "languages": [
       "Go"
     ],
@@ -13102,7 +13102,7 @@
   {
     "name": "tabular-cut-list-balance",
     "title": "Tabular Cut List Balance",
-    "description": "Audit material issued versus cut and returned quantities from a plain TSV using Bash and AWK.",
+    "description": "Reconcile issued, cut and returned materials by unit. Filter the TSV report to show only shortages and overreported quantities.",
     "languages": [
       "Shell"
     ],
@@ -13124,7 +13124,7 @@
   {
     "name": "tab-separated-hardware-sort-card",
     "title": "Tab Separated Hardware Sort Card",
-    "description": "Canonicalize synthetic hardware descriptions and report repeated part numbers with conflicting measurements.",
+    "description": "Normalize hardware descriptions and measurements. Isolate part numbers with conflicting specifications while merging exact repeats.",
     "languages": [
       "Shell"
     ],
