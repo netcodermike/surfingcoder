@@ -83,3 +83,15 @@ test('NOAA tide interpolation includes neighboring GMT dates', async t => {
   assert.ok(Math.abs(tideAt(samples, start - 180) - 0.3) < 1e-10);
   assert.equal(tideAt(samples, start + 361), null);
 });
+
+test('chart ranges cover the full week and never rewind expired data', async () => {
+  const { RANGE_DAYS, forecastWindow, DAY_SECONDS } = await import('../surfreport/src/chart-ranges.js');
+  assert.deepEqual(RANGE_DAYS, [1,2,3,4,5,6,7]);
+  const rows = Array.from({length: 169}, (_, i) => ({time: i * 3600}));
+  for (const days of RANGE_DAYS) {
+    const view = forecastWindow(rows, days, 0);
+    assert.equal(view.end, days * DAY_SECONDS);
+    assert.equal(view.rows.length, days * 24 + 1);
+  }
+  for (const data of [[], rows]) assert.deepEqual(forecastWindow(data, 1, 700000).rows, []);
+});

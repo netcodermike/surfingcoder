@@ -2071,7 +2071,7 @@
   {
     "name": "knn-signal-classifier",
     "title": "KNN Signal Classifier",
-    "description": "Classify numeric feature vectors using standardized nearest neighbors and confidence votes.",
+    "description": "Classify standardized signals, see the top vote or all tied labels and compare each class’s share of nearest neighbors.",
     "languages": [
       "Rust"
     ],
@@ -2310,7 +2310,7 @@
   {
     "name": "photo-metadata-inspector",
     "title": "Photo Metadata Inspector",
-    "description": "Browse image metadata locally, filter property paths, switch between selected files, and export a full text report.",
+    "description": "Inspect image metadata locally on macOS. Filter rows by several words in any order and distinguish duplicate filenames by position.",
     "languages": [
       "Swift"
     ],
@@ -2336,7 +2336,7 @@
   {
     "name": "linux-package-footprint",
     "title": "Linux Package Footprint",
-    "description": "Rank Debian-family installed packages by declared installed size.",
+    "description": "Rank installed Debian packages by declared size and see the total footprint of every match before the top 50 cutoff.",
     "languages": [
       "Rust"
     ],
@@ -4236,7 +4236,7 @@
   {
     "name": "menubar-snippet-library",
     "title": "Menubar Snippet Library",
-    "description": "Store named local text snippets in a Mac menu and copy them only on explicit selection.",
+    "description": "Copy snippets from an alphabetical macOS menu with stable ordering for matching titles. The saved library keeps its original order.",
     "languages": [
       "Swift"
     ],
@@ -4373,7 +4373,7 @@
   {
     "name": "markdown-link-health-map",
     "title": "Markdown Link Health Map",
-    "description": "Check relative Markdown links and anchor targets locally without sending files to a remote crawler.",
+    "description": "Check Markdown links and headings offline. Follow angle-bracket paths containing spaces and skip links inside fenced code examples.",
     "languages": [
       "Rust"
     ],
@@ -4430,7 +4430,7 @@
   {
     "name": "portable-invoice-ledger",
     "title": "Portable Invoice Ledger",
-    "description": "Generate itemized invoice JSON using integer cents, explicit tax basis points, and validated quantities.",
+    "description": "Track partial invoice payments, tax and remaining balances in integer cents. Append invoices to a local JSON Lines ledger.",
     "languages": [
       "PHP"
     ],
@@ -4458,7 +4458,7 @@
   {
     "name": "offline-recipe-scaling-kit",
     "title": "Offline Recipe Scaling Kit",
-    "description": "Scale structured ingredient quantities and servings without rounding intermediate measurements.",
+    "description": "Resize a recipe to a target serving count or scale every ingredient by a factor such as 1.5x.",
     "languages": [
       "Swift"
     ],
@@ -5837,7 +5837,7 @@
   {
     "name": "typed-marker-three-way-review",
     "title": "Typed Marker Three-Way Review",
-    "description": "Compare each key in a synthetic base marker manifest and two edited versions to identify compatible changes and conflicts.",
+    "description": "Review three versions of line markers and filter the change list to unresolved conflicts while retaining the automatic merge.",
     "languages": [
       "TypeScript"
     ],
@@ -6262,7 +6262,7 @@
   {
     "name": "searchable-screenshot-library",
     "title": "Searchable Screenshot Library",
-    "description": "Import screenshots into a native Mac library, recognize text locally, group by topic, search recognized content, and inspect or delete copies.",
+    "description": "Search local screenshot filenames and recognized text together. Find words in any order and narrow results by topic.",
     "languages": [
       "Swift"
     ],
@@ -6288,7 +6288,7 @@
   {
     "name": "image-palette-studio",
     "title": "Image Palette Studio",
-    "description": "Extract a ranked, quantized color palette from a Mac image thumbnail.",
+    "description": "Extract a color palette on macOS and see each color’s share of visible thumbnail pixels alongside its hex value.",
     "languages": [
       "Swift"
     ],
@@ -6314,7 +6314,7 @@
   {
     "name": "batch-image-resizer",
     "title": "Batch Image Resizer",
-    "description": "Write resized PNG copies of selected Mac images into an explicit output folder.",
+    "description": "Resize images in batches and see exactly how many files were saved, failed or skipped beyond the 100-image limit.",
     "languages": [
       "Swift"
     ],
@@ -8874,7 +8874,7 @@
   {
     "name": "midi-file-inspector",
     "title": "MIDI File Inspector",
-    "description": "Parse Standard MIDI Files, running status, tempo events, track names, and note counts.",
+    "description": "Inspect MIDI track metadata, tempo and timing with a per-channel breakdown of note-on events.",
     "languages": [
       "Rust"
     ],
@@ -8903,7 +8903,7 @@
   {
     "name": "impulse-response-forge",
     "title": "Impulse Response Forge",
-    "description": "Generate deterministic stereo delay impulse-response WAV files for convolution experiments.",
+    "description": "Create a stereo PCM impulse response at 44.1 or 48 kHz with adjustable echo spacing, decay and duration.",
     "languages": [
       "C"
     ],
@@ -8991,7 +8991,7 @@
   {
     "name": "practice-session-composer",
     "title": "Practice Session Composer",
-    "description": "Allocate focused music-practice blocks using weighted priorities and export a timed Markdown plan.",
+    "description": "Divide practice time by weighted priorities. Use compact mode to hide zero-minute activities in short sessions.",
     "languages": [
       "Kotlin"
     ],
@@ -9019,7 +9019,7 @@
   {
     "name": "lyrics-rhyme-notebook",
     "title": "Lyrics Rhyme Notebook",
-    "description": "Keep original lyric fragments in a local JSON notebook and search approximate suffix rhymes.",
+    "description": "Find saved fragments by literal text or explore similar word endings in an offline writing notebook.",
     "languages": [
       "Ruby"
     ],
@@ -10036,7 +10036,7 @@
   {
     "name": "offline-field-journal",
     "title": "Offline Field Journal",
-    "description": "A native Android field journal that saves observations, copies photo attachments into app storage, adds cached location markers, and exports JSON without internet access.",
+    "description": "Search saved observations by title or notes, attach photos and export a local field journal on Android.",
     "languages": [
       "Kotlin"
     ],
@@ -10142,7 +10142,7 @@
   {
     "name": "menubar-break-reminder",
     "title": "Menu Bar Break Reminder",
-    "description": "Keep a focus/break countdown in the menu bar, pause it, snooze reminders, and display a small break panel.",
+    "description": "Take a break immediately or follow a timed focus cycle from the macOS menu bar. Pause, snooze or restart a session.",
     "languages": [
       "Swift"
     ],
@@ -12552,7 +12552,7 @@
   {
     "name": "linux-system-dashboard",
     "title": "Linux System Dashboard",
-    "description": "A dependency-free terminal dashboard for CPU, memory, network, block I/O, thermal readings, history, and threshold alerts.",
+    "description": "Monitor Linux CPU, memory, disk and network rates for a fixed number of samples or continuously with usage alerts.",
     "languages": [
       "Rust"
     ],
@@ -12574,7 +12574,7 @@
   {
     "name": "linux-process-explorer",
     "title": "Linux Process Explorer",
-    "description": "Inspect parent-child process trees, sort by resident memory, filter by name/PID, and watch a live view.",
+    "description": "Explore Linux processes as a tree or by memory usage. Set a minimum resident size and filter by process name or PID.",
     "languages": [
       "Rust"
     ],
@@ -12596,7 +12596,7 @@
   {
     "name": "linux-open-port-atlas",
     "title": "Linux Open Port Atlas",
-    "description": "Map local TCP listeners and bound UDP sockets to addresses, ports, UIDs, and visible owning processes.",
+    "description": "Inspect local Linux socket tables with optional owner details. Skip process enumeration for a more private view.",
     "languages": [
       "Rust"
     ],
@@ -12728,7 +12728,7 @@
   {
     "name": "linux-sandbox-runner",
     "title": "Linux Sandbox Runner",
-    "description": "Explore Linux isolation by running a static executable in fresh namespaces with an empty tmpfs root, no external network, and resource limits.",
+    "description": "Preview resource limits before running a trusted static test program in isolated Linux namespaces.",
     "languages": [
       "C"
     ],
@@ -12794,7 +12794,7 @@
   {
     "name": "linux-disk-space-sentinel",
     "title": "Linux Disk Space Sentinel",
-    "description": "Sample Linux filesystem capacity and show recent usage with threshold alerts.",
+    "description": "Watch disk usage with independent alerts for high utilization and low available space in KiB.",
     "languages": [
       "Rust"
     ],
@@ -12860,7 +12860,7 @@
   {
     "name": "linux-mount-explorer",
     "title": "Linux Mount Explorer",
-    "description": "Inspect the current Linux mount namespace with filesystem types, sources, parent IDs, and options.",
+    "description": "Explore Linux mount paths, parent IDs and filesystems. Isolate read-only mounts within a path selection.",
     "languages": [
       "Rust"
     ],

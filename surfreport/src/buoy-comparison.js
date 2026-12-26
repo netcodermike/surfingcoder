@@ -1,4 +1,4 @@
-import { MAX_RANGE_DAYS } from './chart-ranges.js?v=20261124-five-days';
+import { MAX_RANGE_DAYS } from './chart-ranges.js?v=20261225-ranges';
 
 const MARINE_API = 'https://marine-api.open-meteo.com/v1/marine';
 const HOUR = 60 * 60 * 1000;

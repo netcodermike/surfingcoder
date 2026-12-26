@@ -1,8 +1,8 @@
 import { compass, distanceKm, height } from './core.js?v=20261124-review';
-import { drawBuoyChart } from './buoy-chart.js?v=20261124-five-days';
+import { drawBuoyChart } from './buoy-chart.js?v=20261225-ranges';
 import { renderBuoyComparison } from './buoy-comparison-chart.js?v=20261127-buoy-comparison';
-import { loadBuoyModel, matchBuoyObservations } from './buoy-comparison.js?v=20261127-buoy-comparison';
-import { DAY_SECONDS, MAX_RANGE_DAYS, formatDayRange } from './chart-ranges.js?v=20261124-five-days';
+import { loadBuoyModel, matchBuoyObservations } from './buoy-comparison.js?v=20261225-ranges';
+import { DAY_SECONDS, MAX_RANGE_DAYS, formatDayRange } from './chart-ranges.js?v=20261225-ranges';
 
 const HOUR = 3600000;
 const MINUTE = 60000;

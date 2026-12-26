@@ -52,3 +52,7 @@ The publication branch is `main`, with GitHub Pages serving the repository root 
 ## Trading indicator lab
 
 [Trading Indicator Playground](https://surfingcoder.com/marketlab/) explains SMA, EMA, Bollinger Bands, RSI, and MACD with synthetic data and local CSV import. Its [standalone repository](https://github.com/netcodermike/trading-indicator-playground) documents formulas, numerical conventions, input limits, and tests. The hosted copy uses the shared site theme. Gallery validation now checks the large header, filter, and initial result counts against the canonical catalog.
+
+## Gallery search and surf charts
+
+Search across project names, technologies and descriptions in any word order. For example, try `rust classifier`. The surf charts support each whole-day range from one to seven.
