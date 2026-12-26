@@ -53,3 +53,17 @@ label.check input { width: auto; margin: 0; accent-color: #d8a6f7; }
 .term-list button { text-align: left; }
 .term-list button[aria-pressed="true"] { background: #5e4380; }
 @media (max-width: 730px) { main { width: calc(100% - 24px); } .workspace { grid-template-columns: 1fr; } }
+
+canvas[tabindex] {height:clamp(260px,35vw,390px);cursor:crosshair;touch-action:pan-y}
+.lab-head,.inspect,.stats {display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+.lab-head {margin-bottom:12px;color:#70e8d8}
+#reference {color:#ffd28d;font-size:.86rem}
+.stats {margin-top:12px}
+.stats div {background:#171527;flex:1;padding:12px;border-radius:9px;font-size:.86rem;color:#ded2ee}
+.stats b {display:block;font-size:1.45rem;color:#70e8d8}
+.stats div+div b {color:#d39eff}
+.inspect {border-top:1px solid #60476d;margin-top:12px;padding:12px 0;font-size:.9rem}
+#play {background:#d0a4fc;color:#171325}
+#probe-help {color:#cbbbd6}
+.controls {min-width:0}
+@media(max-width:480px){ .lab-head,.inspect{font-size:.83rem} .panel{padding:12px} }

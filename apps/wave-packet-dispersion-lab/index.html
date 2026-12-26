@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Compare group velocity and phase velocity as a simple wave packet travels.">
   <title>Wave Packet Dispersion Lab</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
+  <link rel="stylesheet" href="./style.css?v=spread2">
+  <script type="module" src="./app.mjs?v=spread2"></script>
 <link rel="stylesheet" href="/navigation.css?v=4f84e47f4f3c">
 <link rel="icon" type="image/png" sizes="64x64" href="/assets/surfingcoder-favicon.png?v=20261118-clear">
 <link rel="stylesheet" href="/app-themes.css?v=f29445a49e78">
@@ -106,12 +106,16 @@
   </div>
   <div class="workspace">
     <section class="panel stage" aria-label="Project workspace">
-      <canvas width="760" height="390" aria-label="Carrier wave inside a moving Gaussian envelope"></canvas>
+      <div class="lab-head"><strong id="model"></strong><span id="reference">··· Fixed-width reference</span></div>
+      <canvas tabindex="0" aria-describedby="probe-help" width="760" height="390" aria-label="Carrier wave inside a moving Gaussian envelope"></canvas>
+      <div class="stats"><div>Envelope width σ <b id="width"></b></div><div>Peak amplitude <b id="peak"></b></div></div>
       <p id="reading" role="status"></p>
+      <div class="inspect"><span id="probe"></span><button type="button" id="center">Follow center</button></div>
+      <small id="probe-help">Point, tap or use ← → to inspect. Esc follows the center.</small>
       <p class="extra" id="markers" hidden></p>
     </section>
     <section class="panel controls" aria-label="Controls">
-      <form id="settings"><label for="frequency">Carrier wavenumber<output id="frequency-value" for="frequency"></output><input id="frequency" type="range" min="1" max="4" step="0.1" value="2"></label><label for="dispersion">Dispersion coefficient<output id="dispersion-value" for="dispersion"></output><input id="dispersion" type="range" min="0.05" max="0.45" step="0.05" value="0.25"></label><label for="elapsed">Elapsed time<output id="elapsed-value" for="elapsed"></output><input id="elapsed" type="range" min="0" max="5" step="0.05" value="2"></label><label class="check"><input id="show-markers" type="checkbox"> Track crest and envelope</label><button id="play" type="button">Play</button><p>The purple carrier sits inside the dashed teal envelope.</p></form>
+      <form id="settings"><label for="frequency">Carrier wavenumber<output id="frequency-value" for="frequency"></output><input id="frequency" type="range" min="1" max="4" step="0.1" value="2"></label><label for="dispersion">Dispersion coefficient<output id="dispersion-value" for="dispersion"></output><input id="dispersion" type="range" min="0.05" max="0.45" step="0.05" value="0.25"></label><label for="sigma">Initial width σ<output id="sigma-value" for="sigma"></output><input id="sigma" type="range" min="1" max="3.5" step="0.1" value="1.5"></label><label for="elapsed">Elapsed time<output id="elapsed-value" for="elapsed"></output><input id="elapsed" type="range" min="0" max="5" step="0.05" value="2"></label><label class="check"><input id="spreading" type="checkbox" checked> Allow wave packet to spread</label><label class="check"><input id="show-markers" type="checkbox"> Track reference crest and center</label><div class="pair"><button id="play" type="button">Play</button><button id="reset-lab" type="button">Reset</button></div><p>Watch the violet wave inside the teal envelope. As the packet widens, its peak falls. Try a smaller initial width for faster spreading.</p></form>
     </section>
   </div>
 </main>

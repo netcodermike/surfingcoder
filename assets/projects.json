@@ -308,7 +308,7 @@
   {
     "name": "wave-packet-dispersion-lab",
     "title": "Wave Packet Dispersion Lab",
-    "description": "Compare group velocity and phase velocity as a simple wave packet travels.",
+    "description": "Watch a wave packet spread, compare it with a fixed-width reference and probe the wave at any position. Adjust the initial width, dispersion and carrier wavenumber.",
     "languages": [
       "JavaScript"
     ],
@@ -321,8 +321,8 @@
     "capture": {
       "name": "wave-packet-dispersion-lab",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-09T02:17:59.497759+00:00",
+      "caption": "A dispersing Gaussian wave packet with a dotted gold fixed-width reference at 3.5 seconds.",
+      "capture_date": "2026-12-26T02:29:59.985799+00:00",
       "demo_data": true
     },
     "ci": "https://github.com/netcodermike/wave-packet-dispersion-lab/actions/workflows/verify.yml",
