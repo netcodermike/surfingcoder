@@ -925,7 +925,7 @@
   {
     "name": "triangle-center-playground",
     "title": "Triangle Center Playground",
-    "description": "Move a triangle's vertices and compare its centroid, incenter, circumcenter and orthocenter.",
+    "description": "Move a triangle's vertices and compare its centroid, incenter, circumcenter and orthocenter. Capture two shapes and measure the area change.",
     "languages": [
       "JavaScript"
     ],
@@ -994,7 +994,7 @@
   {
     "name": "flow-network-cut-lab",
     "title": "Flow Network Cut Lab",
-    "description": "Adjust link capacities in a small flow network and see the bottleneck cut that limits throughput.",
+    "description": "Adjust link capacities in a small flow network and see the bottleneck cut that limits throughput. Compare throughput before and after a capacity change.",
     "languages": [
       "JavaScript"
     ],
@@ -6611,7 +6611,7 @@
   {
     "name": "bezier-curve-playground",
     "title": "Bézier Curve Playground",
-    "description": "Drag three control points and trace how linear interpolation constructs a quadratic Bézier curve.",
+    "description": "Drag three control points and trace how linear interpolation constructs a quadratic Bézier curve. Compare the lengths of two curves side by side.",
     "languages": [
       "JavaScript"
     ],
@@ -6818,7 +6818,7 @@
   {
     "name": "rosette-thread-studio",
     "title": "Rosette Thread Studio",
-    "description": "Change point counts and modular multipliers to draw intricate circular string-art patterns.",
+    "description": "Change point counts and modular multipliers to draw intricate circular string-art patterns. Count distinct target anchors across two designs.",
     "languages": [
       "JavaScript"
     ],
@@ -6866,7 +6866,7 @@
   {
     "name": "moire-angle-studio",
     "title": "Moiré Angle Studio",
-    "description": "Rotate two line screens to explore geometric interference patterns.",
+    "description": "Rotate two line screens to explore geometric interference patterns. Compare fringe density across two settings.",
     "languages": [
       "JavaScript"
     ],
@@ -12075,7 +12075,7 @@
   {
     "name": "elementary-cell-loom",
     "title": "Elementary Cell Loom",
-    "description": "Explore all 256 elementary cellular automata, edit the starting row and compare fixed and wrapping edges.",
+    "description": "Explore all 256 elementary cellular automata, edit the starting row and compare fixed and wrapping edges. Compare the density of two patterns.",
     "languages": [
       "JavaScript"
     ],
