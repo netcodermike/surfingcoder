@@ -1217,7 +1217,7 @@
   {
     "name": "stellar-parallax-viewer",
     "title": "Stellar Parallax Viewer",
-    "description": "Compare a nearby star from two points in Earth's orbit and estimate its distance from its apparent shift.",
+    "description": "Estimate a nearby star’s distance from its apparent shift across Earth’s orbit. Pick a distance to see how the shift changes.",
     "languages": [
       "JavaScript"
     ],
@@ -1262,7 +1262,7 @@
   {
     "name": "spring-resonance-sweep",
     "title": "Spring Resonance Sweep",
-    "description": "Explore the amplitude response of a driven, damped oscillator and adjust natural frequency and damping.",
+    "description": "Explore the amplitude response of a driven, damped oscillator and adjust natural frequency and damping. Select a frequency near the response peak to inspect it.",
     "languages": [
       "JavaScript"
     ],
@@ -1286,7 +1286,7 @@
   {
     "name": "thin-lens-ray-desk",
     "title": "Thin Lens Ray Desk",
-    "description": "Move an object and change focal length to see where rays meet, including virtual and real images.",
+    "description": "Move an object and change focal length to see where rays meet, including virtual and real images. Compare image distances on either side of the focal point.",
     "languages": [
       "JavaScript"
     ],
@@ -1334,7 +1334,7 @@
   {
     "name": "polarizer-transmission-lab",
     "title": "Polarizer Transmission Lab",
-    "description": "Rotate three ideal linear polarizers and see how each angle changes the transmitted intensity.",
+    "description": "Rotate three ideal linear polarizers and see how each angle changes the transmitted intensity. Compare middle filter angles against the optimum.",
     "languages": [
       "JavaScript"
     ],
@@ -1541,7 +1541,7 @@
   {
     "name": "stepped-volume-slice-lab",
     "title": "Stepped Volume Slice Lab",
-    "description": "Compare midpoint and endpoint volume estimates from circular cross-sections with a 3D solid’s exact volume.",
+    "description": "Compare midpoint and endpoint volume estimates from circular cross-sections with a 3D solid’s exact volume. See how approximation error changes with slice count.",
     "languages": [
       "JavaScript"
     ],
@@ -7563,7 +7563,7 @@
   {
     "name": "lamp-beam-layout-board",
     "title": "Lamp Beam Layout Board",
-    "description": "Plot overlapping spot beams on a work surface and inspect the beam footprint as height and angle change.",
+    "description": "Arrange spotlights on a work surface, inspect overlaps and compare the area lit at different beam angles.",
     "languages": [
       "JavaScript"
     ],
@@ -12326,7 +12326,7 @@
   {
     "name": "carry-bit-adder-lab",
     "title": "Carry Bit Adder Lab",
-    "description": "Step through binary addition to inspect carry bits, unsigned wraparound, and signed overflow.",
+    "description": "Step through binary addition to inspect carry bits, unsigned wraparound, and signed overflow. Try operands on either side of the wraparound boundary.",
     "languages": [
       "JavaScript"
     ],
