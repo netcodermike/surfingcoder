@@ -4,3 +4,15 @@
 .blues-bars .chip { color: #eaf2f3; padding: 8px 5px; border: 1px solid #416475; overflow-wrap: anywhere; }
 .blues-bars .chip b { font-size: clamp(15px,2vw,22px); }
 .blues-bars .chip[aria-current=true] { background: #34536e; border-color: #a5e4cc; }
+#visual .blues-bars .chip { padding: 6px 4px; display:block; text-align:center; }
+#visual .blues-bars .chip[aria-current=true] { outline: 2px solid var(--accent-light,#a5e4cc); }
+.tab-guide { font-size:14px; margin:0 0 12px; line-height:1.5; }
+.tab-staff { display:block; margin-top:6px; font: bold 16px/19px monospace; }
+.tab-string { display:grid; grid-template-columns:14px 1fr; align-items:center; }
+.tab-string small { font: 13px monospace; opacity:.85; }
+.tab-string span { display:flex; align-items:center; gap:4px; }
+.tab-string span::before, .tab-string span::after { content:""; height:1px; background:currentColor; opacity:.4; flex:1; }
+@media(max-width:480px) {
+  #visual .blues-bars { gap:4px; }
+  #visual .blues-bars .chip b { font-size:clamp(12px,3.5vw,16px); }
+}

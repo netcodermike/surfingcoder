@@ -1,9 +1,11 @@
+import { instruments, tabFor, tabNotes, tabText } from './src/tabs.js';
 import { $, field, select, button, on, show, download, audio, plot, notes, hz, note } from './ui.js';
-import { forms, progression, voicing } from './src/core.js';
+import { forms, progression } from './src/core.js';
 
-$('controls').innerHTML = select('Key','key',notes.map((name,index) => [index,name])) +
+$('controls').innerHTML = select('Instrument','instrument',Object.entries(instruments).map(([id,m])=>[id,m.label])) +
+  select('Key','key',notes.map((name,index) => [index,name])) +
   select('Blues form','form',Object.keys(forms)) + field('Tempo (BPM)','bpm','number',90,'min="35" max="220"') +
-  select('Choruses','choruses',[1,2,3,4]) + button('Play chart','play') + button('Stop','stop') + button('Export chart','export');
+  select('Choruses','choruses',[1,2,3,4]) + button('Play chart','play') + button('Stop','stop') + button('Download tab','tab-export') + button('Export chart','export');
 const status = message => { $('status').textContent = message; };
 let chart, active, generation = 0;
 
@@ -30,6 +32,16 @@ function stopPlayback() {
 function draw() {
   stopPlayback();
   chart = progression(Number($('key').value), $('form').value);
+  const instrument = $('instrument').value;
+  const model = instruments[instrument];
+  $('result-title').textContent = model.label + ' · ' + model.strings.join(' ');
+  const guide = document.createElement('p');
+  guide.className = 'tab-guide';
+  guide.textContent = 'First string on top · 0 open · x mute. ' + ({
+    guitar: 'Standard tuning. Lowercase e is the high E.',
+    banjo: 'Open G tuning. Skip the short fifth string.',
+    mandolin: 'Standard tuning. Fret both strings of each pair together.'
+  })[instrument];
   const grid = document.createElement('div');
   grid.className = 'pads blues-bars';
   for (const entry of chart) {
@@ -41,13 +53,27 @@ function draw() {
     label.textContent = 'Bar ' + entry.bar;
     const chord = document.createElement('b');
     chord.textContent = notes[entry.root] + entry.quality;
-    chip.append(label, chord);
+    const staff = document.createElement('span');
+    staff.className = 'tab-staff';
+    staff.setAttribute('aria-hidden','true');
+    const frets = tabFor(instrument, entry);
+    const instructions = frets.map((fret,i) => {
+      const string = model.strings.at(-1-i);
+      const row = document.createElement('span');
+      row.className = 'tab-string';
+      row.innerHTML = `<small>${string}</small><span>${fret}</span>`;
+      staff.append(row);
+      const action = fret === 'x' ? 'mute' : fret === '0' ? 'open' : 'fret '+fret;
+      return `string ${i+1} ${string} ${action}`;
+    });
+    chip.setAttribute('aria-label',[label.textContent,chord.textContent,...instructions].join(', '));
+    chip.append(label, chord, staff);
     chip.onclick = () => play([entry], 1, true).catch(error => { stopPlayback(); status(error.message); });
     grid.append(chip);
   }
-  $('visual').replaceChildren(grid);
+  $('visual').replaceChildren(guide,grid);
   $('metric').textContent = notes[Number($('key').value)] + ' blues';
-  show(chart.map(entry => `${String(entry.bar).padStart(2)}  ${notes[entry.root]}${entry.quality}  ${voicing(entry.root,entry.quality).map(note).join(' · ')}`).join('\n'));
+  show(chart.map(entry => `${String(entry.bar).padStart(2)}  ${notes[entry.root]}${entry.quality}  ${tabNotes(instrument,entry).map(note).join(' · ')}`).join('\n'));
   plot(chart.map(entry => entry.root - 6));
   status('Select a bar to hear its chord.');
 }
@@ -66,7 +92,7 @@ async function play(bars, choruses, single = false) {
   const sequence = Array.from({ length: choruses }, () => bars).flat();
   const start = sound.currentTime + .04;
   for (const [index, entry] of sequence.entries()) {
-    for (const [string, midi] of voicing(entry.root, entry.quality).entries()) {
+    for (const [string, midi] of tabNotes($('instrument').value,entry).entries()) {
       const voice = sound.createOscillator(), envelope = sound.createGain();
       voice.type = 'triangle';
       voice.frequency.value = hz(midi);
@@ -98,9 +124,15 @@ async function play(bars, choruses, single = false) {
   tick();
 }
 
-for (const id of ['key','form']) $(id).addEventListener('change', draw);
+for (const id of ['key','form','instrument']) $(id).addEventListener('change', draw);
 on('play', () => play(chart, Number($('choruses').value)));
 on('stop', () => { stopPlayback(); status('Stopped.'); });
+on('tab-export', () => {
+  const instrument = $('instrument').value;
+  const title = $('metric').textContent + ' · ' + $('form').value;
+  const text = tabText(instrument,chart,entry => notes[entry.root]+entry.quality);
+  download('blues-'+instrument+'.txt', title+'\n'+text, 'text/plain;charset=utf-8');
+});
 on('export', () => download('blues-chart.json', chart));
 window.addEventListener('pagehide', stopPlayback);
 draw();
