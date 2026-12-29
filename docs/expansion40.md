@@ -12,7 +12,7 @@ Completed November 6, 2026. Forty separate public repositories under netcodermik
 | App | Language | Repository | Try it |
 | --- | --- | --- | --- |
 | String Instrument Tuner | TypeScript | [string-instrument-tuner](https://github.com/netcodermike/string-instrument-tuner) | [Launch](https://surfingcoder.com/apps/string-instrument-tuner/) |
-| Blues Progression Atlas | JavaScript | [blues-progression-atlas](https://github.com/netcodermike/blues-progression-atlas) | [Launch](https://surfingcoder.com/apps/blues-progression-atlas/) |
+| Chord Progression Atlas | JavaScript | [blues-progression-atlas](https://github.com/netcodermike/blues-progression-atlas) | [Launch](https://surfingcoder.com/apps/blues-progression-atlas/) |
 | SurfingCoder Boombox | TypeScript | [surfcoder-boombox](https://github.com/netcodermike/surfcoder-boombox) | [Launch](https://surfingcoder.com/apps/surfcoder-boombox/) |
 | Polyrhythm Matrix | JavaScript | [polyrhythm-matrix](https://github.com/netcodermike/polyrhythm-matrix) | [Launch](https://surfingcoder.com/apps/polyrhythm-matrix/) |
 | Interval Ear Gym | TypeScript | [interval-ear-gym](https://github.com/netcodermike/interval-ear-gym) | [Launch](https://surfingcoder.com/apps/interval-ear-gym/) |

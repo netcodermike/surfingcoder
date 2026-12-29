@@ -72,7 +72,7 @@ def game_links():
 
 GAMES = game_links()
 GUITAR = (
-    ('Blues Progression Atlas', '/apps/blues-progression-atlas/', 'apps/blues-progression-atlas/index.html'),
+    ('Chord Progression Atlas', '/apps/blues-progression-atlas/', 'apps/blues-progression-atlas/index.html'),
     ('Chord Voicing Lab', '/apps/chord-voicing-lab/', 'apps/chord-voicing-lab/index.html'),
     ('Guitar Chord Workshop', '/guitar-chords/', 'guitar-chords/index.html'),
     ('Guitar Tuner', '/guitar-tuner/', 'guitar-tuner/index.html'),

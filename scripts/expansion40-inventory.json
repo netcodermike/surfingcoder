@@ -22,15 +22,15 @@
   },
   {
     "name": "blues-progression-atlas",
-    "title": "Blues Progression Atlas",
+    "title": "Chord Progression Atlas",
     "language": "JavaScript",
     "group": "music",
-    "summary": "Transpose classic blues forms, inspect chord tones, and audition a twelve-bar backing pattern.",
+    "summary": "Explore 79 chord progressions in 15 genres, from blues and jazz to rock and pop. Transpose to any key, follow guitar, banjo, mandolin or ukulele tabs, or play along with numbered piano fingerings.",
     "batch": 1,
     "kind": "web",
     "features": [
-      "Four original educational blues form charts",
-      "All twelve keys and chord-tone inspection",
+      "79 practice charts across 15 genres",
+      "All twelve keys, string tabs and keyboard fingerings",
       "Synthesized backing playback and JSON export"
     ],
     "limits": "Educational harmonic templates; no copyrighted recordings or lyrics are bundled.",

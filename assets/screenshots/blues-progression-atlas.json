@@ -1,14 +1,14 @@
 {
   "name": "blues-progression-atlas",
-  "capture_date": "2026-12-11T04:19:16.986025+00:00",
+  "capture_date": "2026-12-29T05:18:30.844373+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "5657937fefa109b10f06f36aaf17cde30da4128f",
+  "source_commit": "71635318c7c4c187017699d7da4de0a091e1c2dd",
   "validation_commands": [
-    "npm install --ignore-scripts",
-    "npm test"
+    "node --test tests/core.test.js",
+    "node --check app.js"
   ],
   "kind": "runtime",
-  "caption": "Audition any bar and choose up to four choruses.",
-  "capture_method": "Headless Chrome exercising the application with demo data"
+  "caption": "Jazz ii–V–I in C with suggested piano fingers and optional left-hand bass.",
+  "capture_method": "Chrome desktop capture of the live app running locally"
 }
