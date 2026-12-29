@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 const svgNamespace = 'http://www.w3.org/2000/svg';
 const get = id => document.getElementById(id);
 
@@ -111,3 +112,29 @@ if (typeof document !== 'undefined') watchControls(() => {
     ? 'Equal-power panning keeps the sum of the two squared gains at 100%.'
     : 'Linear panning keeps the gains adding to one. The combined power falls near the center.';
 });
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Pan law comparisons", "Compare left and right gains and mono compatibility across pan laws.", "stereo-pan-law-desk", () => {
+    const fields = {};
+    const labels = {
+      "Pan": "pan",
+      "Law": "law",
+      "Metric": "metric"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
+}

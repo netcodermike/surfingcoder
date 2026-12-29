@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export function clockMinute(time) {
   if (!/^(?:[01]\d|2[0-3]):[0-5]\d$/.test(time)) throw new RangeError('Use times between 00:00 and 23:59.');
   return Number(time.slice(0, 2)) * 60 + Number(time.slice(3));
@@ -55,6 +56,7 @@ if (typeof document !== 'undefined') {
   function update() {
     const date = get('date').value;
     if (!date || !get('settings').checkValidity()) {
+      delete get('reading').dataset.minutes;
       get('reading').textContent = 'Choose a UTC date and set start and end times for both windows.';
       for (const id of ['row-a', 'row-b', 'shared']) get(id).replaceChildren();
       get('overlap-list').replaceChildren();
@@ -74,6 +76,7 @@ if (typeof document !== 'undefined') {
       }));
     }
     const total = shared.filter(Boolean).length;
+    get('reading').dataset.minutes = total;
     get('reading').textContent = total ? Math.floor(total / 60) + ' h ' + total % 60 + ' min together' : 'No overlap on this UTC date';
     get('overlap-list').replaceChildren(...ranges(shared).map(([start, end]) => {
       const item = document.createElement('li');
@@ -93,4 +96,38 @@ if (typeof document !== 'undefined') {
   get('settings').addEventListener('input', update);
   get('settings').addEventListener('submit', event => event.preventDefault());
   update();
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Overlap planner log", "Compare a pair of working windows on different dates, including daylight saving transitions.", "daylight-overlap-planner", () => {
+    const fields = {};
+    const labels = {
+      "UTC date": "date",
+      "Zone A": "zone-a",
+      "Start A": "from-a",
+      "End A": "to-a",
+      "Zone B": "zone-b",
+      "Start B": "from-b",
+      "End B": "to-b",
+      "Together": "reading",
+      "Local windows": "overlap-list"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    fields['Overlap minutes'] = document.getElementById('reading').dataset.minutes;
+    if (!fields['Overlap minutes']) return null;
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

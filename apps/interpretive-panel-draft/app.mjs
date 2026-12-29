@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 const words = new Intl.Segmenter("en", { granularity: "word" });
 
 function wordCount(text) {
@@ -67,4 +68,38 @@ if (typeof document !== "undefined") {
   form.addEventListener("submit", event => event.preventDefault());
   form.addEventListener("input", update);
   update();
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Draft comparisons", "Keep named versions of your text alongside reading time and section counts.", "interpretive-panel-draft", () => {
+    const fields = {};
+    const labels = {
+      "Headline": "headline",
+      "Body": "body-copy",
+      "Caption": "annotation",
+      "Budget": "budget",
+      "Pace": "pace",
+      "Layout": "layout",
+      "Reading": "reading",
+      "Sections": "word-breakdown"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    const draft = previewDraft({title:fields.Headline,body:fields.Body,caption:fields.Caption});
+    fields['Word count'] = draft.count;
+    fields['Words remaining'] = Number(fields.Budget)-draft.count;
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

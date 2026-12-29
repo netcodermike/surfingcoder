@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export const colors = ['violet', 'mint'];
 export const columns = 8;
 export const rows = 6;
@@ -119,4 +120,28 @@ if (typeof document !== 'undefined') {
   get('clear').addEventListener('click', () => { stitches = []; draw(); });
   draw();
   document.documentElement.dataset.ready = 'true';
+  mountNotebook("Thread route log", "Compare placement order and nearest cross routes at different stitch pitches.", "embroidery-stitch-path-planner", () => {
+    const fields = {};
+    const labels = {
+      "Pitch": "pitch",
+      "Side": "face",
+      "Order": "route-order"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    fields.Pattern = JSON.stringify(stitches);
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

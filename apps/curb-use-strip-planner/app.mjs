@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export function planCurb(total, segments) {
   if (!Number.isFinite(total) || total <= 0 || total > 5000) throw new Error("Frontage must be between 0 and 5,000 feet.");
   if (!Array.isArray(segments) || !segments.length || segments.length > 20) throw new Error("Enter between one and twenty segments.");
@@ -79,5 +80,34 @@ if (typeof document !== "undefined") {
       reading.textContent = error.message;
     }
   });
+  form.addEventListener("input", () => { if (form.checkValidity()) form.requestSubmit(); });
   form.requestSubmit();
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Frontage alternatives", "Compare proposed curb allocations and check the space remaining on each block.", "curb-use-strip-planner", () => {
+    const fields = {};
+    const labels = {
+      "Frontage (ft)": "frontage",
+      "Assignments": "segments",
+      "Capacity": "reading"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    if (!document.querySelector('#curb-rows tr')) return null;
+    fields['Spare feet'] = Number(planCurb(Number(fields['Frontage (ft)']), readSegments(fields.Assignments)).remaining.toFixed(2));
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

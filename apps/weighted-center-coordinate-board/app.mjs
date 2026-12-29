@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 const element = id => document.getElementById(id);
 const ns = 'http://www.w3.org/2000/svg';
 const clamp = (value, low, high) => Math.max(low, Math.min(high, value));
@@ -233,4 +234,24 @@ if (typeof document !== 'undefined') {
   element('equal-weights').addEventListener('change', draw);
   reset();
   ready();
+  mountNotebook("Balance studies", "Change one weight and compare the center with the original distribution.", "weighted-center-coordinate-board", () => {
+    const fields = {};
+    const labels = {};
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    fields['Point weights and positions'] = JSON.stringify(points);
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

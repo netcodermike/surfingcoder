@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export const rooms = {
   gallery: [[2.75, 1, 2.75, 7], [5, 3.5, 8.75, 3.5], [6.25, 6.25, 6.25, 9], [7.75, 7.5, 9, 7.5]],
   atrium: [[2.5, 5, 4.75, 5], [4.75, 2, 4.75, 5], [7, 1, 7, 3], [7, 6, 7, 9]],
@@ -115,4 +116,31 @@ if (typeof document !== "undefined") {
   });
   clear.addEventListener('click', () => { reference = null; render(); });
   render();
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Sightline survey", "Record a sequence of viewpoints and identify which exposes the largest share of the room.", "floorplan-sightline-sketch", () => {
+    const fields = {};
+    const labels = {
+      "Room": "room",
+      "East": "east",
+      "South": "south",
+      "Visibility": "reading"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 const width = 10;
 const height = 8;
 const edgeTerms = (a, b, c) => [(b[0] - a[0]) * (c[1] - a[1]), (b[1] - a[1]) * (c[0] - a[0])];
@@ -125,4 +126,34 @@ if (typeof document !== 'undefined') {
   plot.addEventListener('lostpointercapture', () => { drag = null; });
   render();
   document.documentElement.dataset.ready = 'true';
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Raster coverage log", "Compare sampling modes on the same triangle and track approximation error.", "raster-edge-coverage-lab", () => {
+    const fields = {};
+    const labels = {
+      "Sampling": "mode",
+      "X0": "x0",
+      "Y0": "y0",
+      "X1": "x1",
+      "Y1": "y1",
+      "X2": "x2",
+      "Y2": "y2"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

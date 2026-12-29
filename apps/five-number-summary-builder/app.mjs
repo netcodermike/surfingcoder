@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export function readSample(text) {
   const fields = text.trim().split(/[,\s]+/).filter(Boolean);
   if (fields.length < 3 || fields.length > 100 ||
@@ -153,4 +154,35 @@ if (typeof document !== 'undefined') {
   for (const id of ['a', 'b', 'rule', 'show-outliers', 'show-observations']) get(id).addEventListener('input', render);
   render();
   document.documentElement.dataset.ready = 'true';
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Quartile comparisons", "Change the quartile rule to compare the same two samples and their outliers.", "five-number-summary-builder", () => {
+    const fields = {};
+    const labels = {
+      "Rule": "rule",
+      "Spread": "status"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+    }
+    const table = document.querySelector('#results table');
+    if (!table) return null;
+    for (const row of table.tBodies[0].rows) {
+      for (let i=1;i<row.cells.length;i++) {
+        fields[row.cells[0].innerText+' · '+table.rows[0].cells[i].innerText] = row.cells[i].innerText;
+      }
+    }
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

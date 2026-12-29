@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export function parseCounts(text) {
   const labels = new Set();
   const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
@@ -117,4 +118,33 @@ if (typeof document !== 'undefined') {
   });
   draw();
   document.documentElement.dataset.ready = 'true';
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Pictogram scale log", "Compare symbol sizes and see how many observations each rounding rule leaves out.", "pictogram-legend-scale-lab", () => {
+    const fields = {};
+    const labels = {
+      "Unit": "unit",
+      "Rule": "mode",
+      "Counts": "counts",
+      "Interpretation": "status"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    const rows = pictogram(parseCounts(fields.Counts),Number(fields.Unit),document.getElementById('mode').value);
+    fields['Full symbols'] = rows.reduce((sum,row) => sum+row.full,0);
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

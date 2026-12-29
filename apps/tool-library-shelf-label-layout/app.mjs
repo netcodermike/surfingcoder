@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export const papers = { a4: [210, 297], letter: [215.9, 279.4], landscape: [297, 210] };
 
 export function readLabels(source) {
@@ -150,4 +151,36 @@ if (typeof document !== 'undefined') {
   });
   draw();
   document.documentElement.dataset.ready = 'true';
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Label stock planner", "Compare paper formats, margins and skipped slots before printing sheets.", "tool-library-shelf-label-layout", () => {
+    const fields = {};
+    const labels = {
+      "Paper": "paper",
+      "Width": "width",
+      "Height": "height",
+      "Margin": "margin",
+      "Gap": "gap",
+      "Used slots": "skip",
+      "Alignment": "align",
+      "Sheet": "sheet",
+      "Print notes": "status"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

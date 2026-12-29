@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export function clockWalk(size, start, jump) {
   if (!Number.isInteger(size) || size < 2 || size > 24) throw new RangeError('Use 2 to 24 clock positions.');
   if (!Number.isInteger(start) || start < 0 || start >= size) throw new RangeError('Start must be a valid clock position.');
@@ -123,4 +124,31 @@ if (typeof document !== 'undefined') {
   });
   render();
   document.documentElement.dataset.ready = 'true';
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Clock cycle log", "Compare orbit lengths as you change the jump size or number of positions.", "modular-clock-walk", () => {
+    const fields = {};
+    const labels = {
+      "Positions": "size",
+      "Start": "start",
+      "Jump": "jump",
+      "Progress": "status"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

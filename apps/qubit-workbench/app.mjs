@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 import { applyGate, bloch, canonicalState, fromAngles, presetAngles, probabilities, sample, stateAngles } from './model.mjs?v=2';
 
 const byId = id => document.getElementById(id);
@@ -264,3 +265,34 @@ byId('reset-view').addEventListener('click', () => updateCamera(home.yaw, home.p
 
 drawSphere();
 updateState();
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Qubit measurements", "Measure the same state in different bases and compare observed and predicted outcomes.", "qubit-workbench", () => {
+    const fields = {};
+    const labels = {
+      "State": "ket",
+      "Bloch vector": "coordinates",
+      "Basis": "basis",
+      "Shots": "shot-status",
+      "Result 0": "result-0",
+      "Result 1": "result-1"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    fields['Zero count'] = tally[0];
+    fields['One count'] = tally[1];
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
+}

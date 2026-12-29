@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 import { emptyRun, observedScore, prediction, PRESETS, sampleRound } from './model.mjs?v=2';
 
 const get = id => document.getElementById(id);
@@ -126,5 +127,40 @@ for (const button of document.querySelectorAll('[data-run]')) {
     draw();
     const result = `${get('round-count').textContent}. Entangled win rate ${percent(run.quantumWins / run.rounds)}. Classical win rate ${percent(run.classicalWins / run.rounds)}.`;
     get('bell-status').textContent = count === 1 ? get('latest-round').textContent + '. ' + result : result;
+  });
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Bell trial log", "Run several batches and compare observed CHSH scores with their predictions.", "bell-test-challenge", () => {
+    const fields = {};
+    const labels = {
+      "Rounds": "round-count",
+      "Expected wins": "prediction",
+      "Expected S": "chsh-score",
+      "Measured S": "observed-score",
+      "Quantum": "quantum-result",
+      "Classical": "classical-result",
+      "A0": "a0",
+      "A1": "a1",
+      "B0": "b0",
+      "B1": "b1"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    fields['Quantum wins'] = run.quantumWins;
+    fields['Classical wins'] = run.classicalWins;
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
   });
 }

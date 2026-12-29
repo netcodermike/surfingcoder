@@ -55,7 +55,7 @@
   {
     "name": "wave-pool-lab",
     "title": "Wave Pool Lab",
-    "description": "Shape a wave pool, rotate the 3D basin, and estimate water volume, wavelength, and wave power alongside live gauge plots.",
+    "description": "Shape a wave pool, rotate the 3D basin, and estimate water volume, wavelength, and wave power alongside live gauge plots. Save up to six designs and compare their water volumes and wave power.",
     "languages": [
       "JavaScript"
     ],
@@ -160,7 +160,7 @@
   {
     "name": "qubit-workbench",
     "title": "Qubit Workbench",
-    "description": "Prepare a qubit, rotate its 3D Bloch sphere, apply quantum gates, and compare repeated measurements with their predicted probabilities.",
+    "description": "Prepare a qubit, rotate its 3D Bloch sphere, apply quantum gates, and compare repeated measurements with their predicted probabilities. Keep a downloadable record of shot counts across bases.",
     "languages": [
       "JavaScript"
     ],
@@ -184,7 +184,7 @@
   {
     "name": "circuit-response-lab",
     "title": "Circuit Response Lab",
-    "description": "Tune resistors, capacitors, and inductors in four classic series circuits. Watch the AC gain and phase, compare waveforms, and explore DC step response and resonance.",
+    "description": "Tune resistors, capacitors, and inductors in four classic series circuits. Watch the AC gain and phase, compare waveforms, and explore DC step response and resonance. Compare up to six circuit setups in a printable report.",
     "languages": [
       "JavaScript"
     ],
@@ -215,7 +215,7 @@
   {
     "name": "bell-test-challenge",
     "title": "Bell Test Challenge",
-    "description": "Tune Alice and Bob’s measurement angles and simulate the CHSH game with entangled qubits. Compare the observed win rates with the classical 75% ceiling.",
+    "description": "Tune Alice and Bob’s measurement angles and simulate the CHSH game with entangled qubits. Compare the observed win rates with the classical 75% ceiling. Track score changes against a chosen trial.",
     "languages": [
       "JavaScript"
     ],
@@ -4707,7 +4707,7 @@
   {
     "name": "daylight-overlap-planner",
     "title": "Daylight Overlap Planner",
-    "description": "Compare local daytime windows across two time zones over a UTC date and find their overlap.",
+    "description": "Find shared hours across two time zones. Compare overlap in minutes across dates and download the local time windows.",
     "languages": [
       "JavaScript"
     ],
@@ -5371,7 +5371,7 @@
   {
     "name": "interpretive-panel-draft",
     "title": "Interpretive Panel Draft",
-    "description": "Draft a heritage display panel, preview two sizes, and check the word budget and estimated reading time.",
+    "description": "Draft a heritage display panel, preview two sizes, and check the word budget and estimated reading time. Compare drafts and download the text with its reading estimates.",
     "languages": [
       "JavaScript"
     ],
@@ -7198,7 +7198,7 @@
   {
     "name": "curb-use-strip-planner",
     "title": "Curb Use Strip Planner",
-    "description": "Lay out loading, pickup, and parking segments along a block and spot gaps or overages on a scaled strip.",
+    "description": "Lay out loading, pickup, and parking segments along a block and spot gaps or overages on a scaled strip. Track spare frontage as you edit and compare layouts.",
     "languages": [
       "JavaScript"
     ],

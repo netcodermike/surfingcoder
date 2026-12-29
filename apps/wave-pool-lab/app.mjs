@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 import { createBasin, depthAt, designMetrics, estimates, normalizeSettings, PRESETS } from './model.mjs';
 import { drawBasin3d } from './basin-view.mjs';
 
@@ -294,3 +295,33 @@ element('download').onclick = () => {
 setFields(currentSettings);
 restart();
 new ResizeObserver(render).observe(section.parentElement);
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Basin design log", "Apply a design, then compare volume and wave behavior at the gauge.", "wave-pool-lab", () => {
+    const fields = {};
+    const labels = {
+      "Basin width": "basin-width-value",
+      "Volume": "basin-volume",
+      "Wavelength": "gauge-wave",
+      "Group speed": "inlet-group",
+      "Inlet power": "inlet-power",
+      "Transit": "arrival"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    for (const [key,val] of Object.entries(currentSettings)) fields[key.replace(/[A-Z]/g, letter => ' '+letter.toLowerCase())] = val;
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
+}

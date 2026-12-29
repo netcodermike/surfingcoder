@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 const examples = {
   concave: [[-6, -2], [-1, -4], [5, -2], [5, 3], [0, 1], [-4, 4]],
   triangle: [[-4, -2], [5, -2], [0, 4]],
@@ -196,6 +197,28 @@ function init() {
   byId('reverse').addEventListener('click', () => edit(() => { points.reverse(); selected = 0; }));
   byId('clear').addEventListener('click', () => edit(() => { points = []; selected = -1; }));
   draw();
+  mountNotebook("Polygon area log", "Reverse the vertices to see which signed measurements change while area stays fixed.", "polygon-area-dissection-board", () => {
+    const fields = {};
+    const labels = {
+      "Orientation": "status"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    fields.VerticesXY = JSON.stringify(points);
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }
 
 if (typeof document !== 'undefined') {

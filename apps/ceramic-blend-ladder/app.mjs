@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export function blendLadder(grams, steps, start = 0, end = 100) {
   if (!Number.isFinite(grams) || grams < .01 || grams > 100000) throw Error("Enter 0.01 to 100,000 grams per sample.");
   if (!Number.isInteger(steps) || steps < 3 || steps > 21) throw Error("Enter a whole number of samples from 3 to 21.");
@@ -63,4 +64,35 @@ if (typeof document !== "undefined") {
     setTimeout(() => URL.revokeObjectURL(href), 1000);
   });
   draw();
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Blend batch log", "Compare batch sizes and retain material totals and individual sample weights.", "ceramic-blend-ladder", () => {
+    const fields = {};
+    const labels = {
+      "Grams per sample": "grams",
+      "Samples": "steps",
+      "Start B (%)": "start-b",
+      "End B (%)": "end-b",
+      "Totals": "reading",
+      "Weighing sheet": "blend-rows"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    if (!document.querySelector('#blend-rows tr')) return null;
+    for (const [j,key] of ['A','B'].entries()) fields['Material '+key] = (Array.from(document.querySelectorAll('#blend-rows tr')).reduce((sum,row) => sum + Number(row.cells[j+2].textContent),0)).toFixed(2)+' g';
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

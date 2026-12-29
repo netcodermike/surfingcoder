@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 import { acResponse, characteristics, dcResponse } from './model.mjs';
 import { createChart, drawSchematic } from './plots.mjs';
 
@@ -278,3 +279,33 @@ byId('reset').addEventListener('click', reset);
 new ResizeObserver(() => drawSchematic(schematic, circuit, mode)).observe(schematic);
 new MutationObserver(queueRender).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 reset();
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Circuit experiments", "Vary resistance at fixed capacitance and inductance to compare bandwidth and resonance.", "circuit-response-lab", () => {
+    const fields = {};
+    const labels = {
+      "Circuit": "circuit",
+      "Output": "measure",
+      "Resistance": "r-value",
+      "Inductance": "l-value",
+      "Capacitance": "c-value",
+      "Source": "source-value",
+      "Frequency": "frequency-value"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
+}

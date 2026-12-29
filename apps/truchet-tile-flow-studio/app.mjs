@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 const element = id => document.getElementById(id);
 const ns = 'http://www.w3.org/2000/svg';
 
@@ -184,4 +185,27 @@ if (typeof document !== 'undefined') {
   element('reset').addEventListener('click', reset);
   reset();
   ready();
+  mountNotebook("Tile path studies", "Flip tiles and compare loop counts and longest paths. Each record includes the tile orientations.", "truchet-tile-flow-studio", () => {
+    const fields = {};
+    const labels = {
+      "Board size": "size",
+      "Pattern": "pattern"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    fields.Orientations = Array.from(orientations, Number).join('');
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

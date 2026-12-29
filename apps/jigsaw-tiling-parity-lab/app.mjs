@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 const directions = [[-1, 0], [0, -1], [1, 0], [0, 1]];
 
 function validatedCuts(width, height, removed) {
@@ -157,4 +158,28 @@ if (typeof document !== 'undefined') {
   get('solution').addEventListener('change', () => render());
   load(get('example').value);
   document.documentElement.dataset.ready = 'true';
+  mountNotebook("Tiling investigations", "Compare parity and matched domino counts for different missing squares.", "jigsaw-tiling-parity-lab", () => {
+    const fields = {};
+    const labels = {
+      "Width": "width",
+      "Height": "height",
+      "Diagnosis": "status"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    fields['Removed cells'] = [...removed].join(', ') || 'None';
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }

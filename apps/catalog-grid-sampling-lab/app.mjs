@@ -1,3 +1,4 @@
+import { mountNotebook } from './notebook.mjs';
 export function generator(seed) {
   let state = seed >>> 0;
   return () => {
@@ -169,4 +170,33 @@ if (typeof document !== 'undefined') {
   });
   render();
   document.documentElement.dataset.ready = 'true';
+}
+
+if (typeof document !== 'undefined') {
+  mountNotebook("Sampling trials", "Change the seed to compare sampling error across repeated draws.", "catalog-grid-sampling-lab", () => {
+    const fields = {};
+    const labels = {
+      "Seed": "seed",
+      "Population": "pattern",
+      "Sample size": "count",
+      "Method": "method",
+      "Draw": "status",
+      "Trials": "trial-results"
+    };
+    for (const [name,id] of Object.entries(labels)) {
+      const node = document.getElementById(id);
+      if (!node) continue;
+      if (node.matches('input,textarea') && !node.disabled && (!node.validity.valid || (node.type === 'number' && !node.value))) return null;
+      fields[name] = node.tagName === 'SELECT' ? node.selectedOptions[0]?.textContent ?? '—'
+        : (node.value ?? node.innerText).trim();
+    }
+    const statsPanel = document.querySelector('#stats,#metrics');
+    if (statsPanel) {
+      for (const term of statsPanel.querySelectorAll('dt')) {
+        fields[term.textContent.trim()] = term.nextElementSibling.textContent.trim();
+      }
+      if (!statsPanel.querySelector('dt')) return null;
+    }
+    return Object.fromEntries(Object.entries(fields).map(([label,value]) => [label,String(value)]));
+  });
 }
