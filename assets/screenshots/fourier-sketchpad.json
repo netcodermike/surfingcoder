@@ -1,7 +1,10 @@
 {
   "name": "fourier-sketchpad",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:17:58.818059+00:00",
-  "demo_data": true
+  "caption": "A combined waveform and the contribution of each harmonic to its mean-square amplitude.",
+  "capture_date": "2026-12-30T01:46:20.686910+00:00",
+  "demo_data": true,
+  "source_commit": "5f538bb513300e977fbe6a1f11fd05c719c44f05",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

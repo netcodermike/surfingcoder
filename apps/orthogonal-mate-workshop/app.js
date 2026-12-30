@@ -117,6 +117,10 @@ export const app={
       cell.classList.toggle('invalid',pairs.get(a+','+b)>1);
       cell.classList.toggle('highlight',b===focus);
     }
+    const locations=inspect(grid);
+    explore(parent,'Pair locator · occurrences',locations,0,i=>{
+      [...panel.children].forEach((tile,j)=>tile.classList.toggle('inspected',locations[i][3].includes(j)));
+    });
     element('h2','Compare mate coefficients',parent);
     table(parent,['Coefficient','Unique pairs','Result'],coefficientSummary(n).map(({coefficient,uniquePairs,orthogonal})=>
       [coefficient===m ? coefficient+' (selected)' : coefficient,uniquePairs+' / '+n*n,orthogonal?'Orthogonal':'Pairs repeat']));
@@ -143,4 +147,79 @@ function overlap(n,m){
     return [a,b];
   }));
   return {grid,pairs};
+}
+
+// Each reading supplies a label, an explanation and a nonnegative bar height.
+function explore(parent,title,readings,initial=0,select=()=>{}) {
+  const box=document.createElement('section');
+  box.className='study';
+  box.setAttribute('aria-label',title);
+  const heading=document.createElement('strong');
+  heading.textContent=title;
+  const message=document.createElement('div');
+  message.setAttribute('role','status');
+  box.append(heading);
+  parent.append(box);
+  if (!readings.length) {
+    message.textContent='No entries for this selection.';
+    box.append(message);
+    return;
+  }
+  const strip=document.createElement('div');
+  strip.className='study-strip';
+  if (readings.length>80) strip.style.gap='0';
+  strip.setAttribute('aria-hidden','true');
+  const peak=Math.max(1e-15,...readings.map(row=>row[2]));
+  for (const [label,detail,value] of readings) {
+    const bar=document.createElement('i');
+    bar.style.height=100*value/peak+'%';
+    strip.append(bar);
+  }
+  const nav=document.createElement('div');
+  nav.className='study-nav';
+  const input=document.createElement('input');
+  Object.assign(input,{type:'range',min:0,max:readings.length-1,value:initial,disabled:readings.length===1});
+  input.setAttribute('aria-label',title);
+  const arrow=(text,step)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    b.setAttribute('aria-label',(step>0?'Next ':'Previous ')+title);
+    b.onclick=()=>{input.value=Number(input.value)+step; update();};
+    return b;
+  };
+  const prev=arrow('←',-1),next=arrow('→',1);
+  nav.append(prev,input,next);
+  box.append(strip,nav,message);
+  let last;
+  function update() {
+    const i=Number(input.value), [label,detail]=readings[i];
+    last?.removeAttribute('data-current');
+    last=strip.children[i];
+    last.dataset.current='true';
+    input.setAttribute('aria-valuetext',label);
+    prev.disabled=i===0;
+    next.disabled=i===readings.length-1;
+    const name=document.createElement('b');
+    name.textContent=label;
+    message.replaceChildren(name,' · '+detail);
+    select(i);
+  }
+  input.oninput=update;
+  strip.onclick=event=>{
+    const rect=strip.getBoundingClientRect();
+    input.value=Math.floor((event.clientX-rect.left)/rect.width*readings.length);
+    update();
+  };
+  update();
+}
+
+export function inspect(grid) {
+  const n=grid.length;
+  return range(n*n).map(k=>{
+    const a=Math.floor(k/n), b=k%n;
+    const cells=grid.flat().flatMap(([x,y],i)=>x===a&&y===b?[i]:[]);
+    const positions=cells.map(i=>'R'+(Math.floor(i/n)+1)+' C'+(i%n+1));
+    return ['Pair ('+a+', '+b+')',positions.join(' · ')||'Missing pair',cells.length,cells];
+  });
 }

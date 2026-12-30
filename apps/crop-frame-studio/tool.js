@@ -19,9 +19,15 @@ export function mount({ context, surface, choice, color, range, photo, pointer, 
   let source = landscape(surface), ratio = 1, zoom = 1.18, border = 12, borderColor = '#f5dfc0'
   let center = [.55, .5], layout, guides = true
 
+  const anchors=['Free','Top left','Top','Top right','Left','Center','Right','Bottom left','Bottom','Bottom right']
+  let anchor='Free'
   function crop() {
     const w = Math.min(source.width, source.height * ratio) / zoom
     const h = w / ratio
+    if (anchor!=='Free') {
+      const index=anchors.indexOf(anchor)-1
+      return [(source.width-w)*(index%3)/2,(source.height-h)*Math.floor(index/3)/2,w,h]
+    }
     return [clamp(center[0] * source.width - w / 2, 0, source.width - w),
       clamp(center[1] * source.height - h / 2, 0, source.height - h), w, h]
   }
@@ -58,8 +64,14 @@ export function mount({ context, surface, choice, color, range, photo, pointer, 
   range('Zoom (%)', 100, 300, 118, value => { zoom = value / 100; draw() })
   range('Frame (px)', 0, 55, border, value => { border = value; draw() })
   color('Frame color', borderColor, value => { borderColor = value; draw() })
+  const position=choice('Crop anchor',anchors,anchor,value=>{
+    const [x,y,w,h]=crop()
+    center=[(x+w/2)/source.width,(y+h/2)/source.height]
+    anchor=value
+    draw()
+  })
   const actions = group()
-  button('Center crop', () => { center = [.5, .5]; draw() }, actions)
+  button('Center crop', () => { center = [.5, .5]; anchor=position.value='Center'; draw() }, actions)
   const grid = button('Rule-of-thirds guides', () => {
     guides = !guides
     grid.setAttribute('aria-pressed', String(guides))
@@ -67,11 +79,12 @@ export function mount({ context, surface, choice, color, range, photo, pointer, 
   }, actions)
   grid.setAttribute('aria-pressed', 'true')
   const aim = (x, y) => {
+    anchor=position.value='Free'
     center = [(x - layout.x) / layout.w, (y - layout.y) / layout.h]
     draw()
   }
   pointer(aim, aim, aim)
-  photo((image, filename) => { source = image; center = [.5, .5]; status(filename); draw() })
+  photo((image, filename) => { source = image; anchor=position.value='Center'; center = [.5, .5]; status(filename); draw() })
   exportAs(() => {
     const [x,y,w,h] = crop()
     const [width, height] = outputSize(w, h, border)
@@ -91,5 +104,12 @@ export function mount({ context, surface, choice, color, range, photo, pointer, 
     clickCanvas(630, 310)
     const [, , w, h] = crop()
     assert(Math.abs(w / h - 16 / 9) < 1e-9, 'Incorrect crop ratio')
+    update(position,'Bottom right')
+    const [left,top,width,height]=crop()
+    assert(Math.abs(left+width-source.width)<1e-6 && Math.abs(top+height-source.height)<1e-6,'Edge alignment failed')
+    update(position,'Free')
+    assert(Math.abs(crop()[0]-left)<1e-6,'Jump on release')
+    update(position,'Top left')
+    assert(crop()[0]===0 && crop()[1]===0,'Wrong origin')
   }
 }

@@ -1,7 +1,10 @@
 {
   "name": "transversal-hunt",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:40:11.306556+00:00",
-  "demo_data": true
+  "caption": "A partial selection and the available next moves by row.",
+  "capture_date": "2026-12-30T01:46:20.703707+00:00",
+  "demo_data": true,
+  "source_commit": "612aaa10a3b59490fdd9611bb6f906c47253533b",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

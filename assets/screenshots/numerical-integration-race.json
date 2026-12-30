@@ -1,7 +1,10 @@
 {
   "name": "numerical-integration-race",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:22:59.063777+00:00",
-  "demo_data": true
+  "caption": "Error curves and the first tested grid meeting a selected tolerance for each method.",
+  "capture_date": "2026-12-30T01:46:20.722928+00:00",
+  "demo_data": true,
+  "source_commit": "c368940f5aac3f9ae80faa8be78c5debd9691243",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -15,7 +15,11 @@ export function mount({ context, surface, range, photo, button, group, detail, s
   let source = landscape(surface), name = 'Sample landscape'
   const initial = { brightness: 104, contrast: 109, saturation: 119, warmth: 0 }
   const values = { ...initial }
-  let compare = true, split = 50
+  let compare = true, split = 50, clipping = false
+  const mask = surface()
+  const report = document.createElement('p')
+  report.setAttribute('role','status')
+  report.hidden=true
   const edited = surface()
 
   function draw() {
@@ -39,6 +43,36 @@ export function mount({ context, surface, range, photo, button, group, detail, s
       context.fillRect(box.x + divide - 1, box.y, 2, box.h)
     }
     const data = output.getImageData(0, 0, edited.width, edited.height).data
+    if (clipping) {
+      mask.width=edited.width
+      mask.height=edited.height
+      const overlay=mask.getContext('2d')
+      const pixels=overlay.createImageData(mask.width,mask.height)
+      let shadows=0,lights=0,visible=0
+      for(let i=0;i<data.length;i+=4){
+        if (!data[i+3]) continue
+        visible++
+        const low=Math.min(data[i],data[i+1],data[i+2])===0
+        const high=Math.max(data[i],data[i+1],data[i+2])===255
+        if(low) shadows++
+        if(high) lights++
+        if(low||high) {
+          pixels.data[i]=high?255:40
+          pixels.data[i+1]=60
+          pixels.data[i+2]=low?255:60
+          pixels.data[i+3]=220
+        }
+      }
+      overlay.putImageData(pixels,0,0)
+      context.save()
+      const offset=compare?box.w*split/100:0
+      context.beginPath()
+      context.rect(box.x+offset,box.y,box.w-offset,box.h)
+      context.clip()
+      context.drawImage(mask,box.x,box.y,box.w,box.h)
+      context.restore()
+      report.textContent='Full edit · '+visible+' visible pixels · blue shadows '+shadows+' · red highlights '+lights+' · pink counts in both'
+    }
     const bins = histogram(data)
     const peak = Math.max(1, ...bins[0], ...bins[1], ...bins[2])
     for (let channel = 0; channel < 3; channel++) {
@@ -63,7 +97,17 @@ export function mount({ context, surface, range, photo, button, group, detail, s
     toggle.textContent = compare ? 'Hide comparison' : 'Show comparison'
     draw()
   }, actions)
-  button('Reset', () => {
+  const check=button('Clipping check',()=>{
+    clipping=!clipping
+    check.setAttribute('aria-pressed',String(clipping))
+    report.hidden=!clipping
+    draw()
+  },actions)
+  check.setAttribute('aria-pressed','false')
+  actions.after(report)
+  const reset=button('Reset', () => {
+    if(!compare) toggle.click()
+    if(clipping) check.click()
     for (const [key, input] of Object.entries(inputs)) {
       input.value = initial[key]
       input.previousElementSibling.textContent = initial[key]
@@ -83,5 +127,12 @@ export function mount({ context, surface, range, photo, button, group, detail, s
     assert(values.saturation === 42 && edited.width === source.width, 'Tone update failed')
     update(divider, 65)
     assert(split === 65, 'Comparison divider did not move')
+    const original=edited.toDataURL()
+    check.click()
+    assert(!report.hidden && report.textContent.includes('visible pixels') && original===edited.toDataURL(),'Clipping changed export')
+    toggle.click()
+    reset.click()
+    assert(compare && !clipping && !divider.disabled,'Reset lost comparison')
+    update(inputs.saturation,53)
   }
 }

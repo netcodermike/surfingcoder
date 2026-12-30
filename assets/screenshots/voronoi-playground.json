@@ -1,7 +1,10 @@
 {
   "name": "voronoi-playground",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:17:59.213319+00:00",
-  "demo_data": true
+  "caption": "A five-site Voronoi map with a coverage chart based on the rendered samples.",
+  "capture_date": "2026-12-30T01:46:20.689486+00:00",
+  "demo_data": true,
+  "source_commit": "523ea40f7fd10e0251973f912f72953ccc14bb84",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

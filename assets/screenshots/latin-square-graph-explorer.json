@@ -1,7 +1,10 @@
 {
   "name": "latin-square-graph-explorer",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:36:54.081161+00:00",
-  "demo_data": true
+  "caption": "A matching diagram and the number of legal replacement edges for each row.",
+  "capture_date": "2026-12-30T01:46:20.697444+00:00",
+  "demo_data": true,
+  "source_commit": "0d25d2b808906f31e99ab09a4ab1556f0f97fe20",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

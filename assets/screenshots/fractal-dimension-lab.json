@@ -1,7 +1,10 @@
 {
   "name": "fractal-dimension-lab",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:17:28.464699+00:00",
-  "demo_data": true
+  "caption": "A fractal carpet and the fraction of the square retained at each step.",
+  "capture_date": "2026-12-30T01:46:20.694508+00:00",
+  "demo_data": true,
+  "source_commit": "2330b6e31e6e8656d679b67c6e94767279673a73",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -1,7 +1,10 @@
 {
   "name": "orthogonal-mate-workshop",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:40:12.417766+00:00",
-  "demo_data": true
+  "caption": "A pair locator links ordered pairs with their positions on the grid.",
+  "capture_date": "2026-12-30T01:46:20.714530+00:00",
+  "demo_data": true,
+  "source_commit": "085643eae58a114ad112dfba834ff45fe836273f",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

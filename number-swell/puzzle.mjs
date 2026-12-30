@@ -88,3 +88,18 @@ export function createPuzzle(previous, random = Math.random) {
   }
   return previous.target === opening.target ? { numbers: [2, 4, 6, 8], target: 48 } : opening;
 }
+
+export function inspect(tiles,target) {
+  if (tiles.length>4) throw new RangeError('Use up to four tiles.');
+  return operators.map(operator=>{
+    let valid=0, leads=0;
+    for (const [i,left] of tiles.entries()) for (const [j,right] of tiles.entries()) {
+      if (i===j || (j<i && ['+','×'].includes(operator))) continue;
+      const next=applyMove(tiles,left,operator,right);
+      if (!next) continue;
+      valid++;
+      if (findSolution(next,target)!==null) leads++;
+    }
+    return {operator,valid,leads};
+  });
+}

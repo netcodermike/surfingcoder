@@ -29,6 +29,8 @@ export function mount({ context, choice, button, pointer, detail, group }) {
   }
   const palette = choice('Palette', Object.keys(colors), theme, value => { theme = value; draw() })
   choice('Paint color', ['01','02','03','04','05'], '03', value => { paint = Number(value) - 1 })
+  let mode='Brush', changed=false
+  const paintMode=choice('Paint mode',['Brush','Replace matching'],mode,value=>{mode=value})
   const actions = group()
   let beforeEdit, previousPoint
   const takeSnapshot = () => tiles.map(tile => tile.index)
@@ -49,7 +51,12 @@ export function mount({ context, choice, button, pointer, detail, group }) {
   button('Clear', () => { beginEdit(); for (const tile of tiles) tile.index = 0; draw() }, actions)
   const stamp = (x,y) => {
     const tile = tiles.find(item => Math.abs(x - item.x) / 37 + Math.abs(y - item.y) / 39 <= 1)
-    if (tile && tile.index !== paint) tile.index = paint
+    if (!tile || tile.index === paint) return
+    if (!changed) { beginEdit(); changed=true }
+    if (mode === 'Replace matching') {
+      const original=tile.index
+      for (const item of tiles) if(item.index===original) item.index=paint
+    } else tile.index = paint
   }
   const drag = (x, y) => {
     const [fromX, fromY] = previousPoint
@@ -58,7 +65,7 @@ export function mount({ context, choice, button, pointer, detail, group }) {
     previousPoint = [x, y]
     draw()
   }
-  pointer((x, y) => { beginEdit(); previousPoint = [x, y]; drag(x, y) }, drag)
+  pointer((x, y) => { changed=false; previousPoint = [x,y]; drag(x,y) }, (x,y)=>{ if(mode==='Brush') drag(x,y) })
   draw()
   return ({ update, clickCanvas, assert }) => {
     update(palette, 'Glacier')
@@ -69,5 +76,12 @@ export function mount({ context, choice, button, pointer, detail, group }) {
     undo.click()
     assert(tiles.slice(0, 3).every(tile => tile.index === 0), 'Undo failed to restore the whole drag')
     clickCanvas(62, 51)
+    const saved=takeSnapshot()
+    update(paintMode,'Replace matching')
+    clickCanvas(142,51)
+    assert(tiles.every(tile=>tile.index!==0),'Did not replace all matching facets')
+    clickCanvas(0,0)
+    undo.click()
+    assert(takeSnapshot().join()===saved.join(),'Empty click lost undo')
   }
 }

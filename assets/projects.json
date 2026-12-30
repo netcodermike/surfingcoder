@@ -88,7 +88,7 @@
   {
     "name": "spacetime-lab",
     "title": "Spacetime Lab",
-    "description": "Explore relativity by flying a round trip and seeing who ages less on return. Drag events to test simultaneity, compare GPS clock effects, and try the 100-year challenge. Built with JavaScript and SVG.",
+    "description": "Fly a round trip and compare how much time passes on Earth and on the ship at 21 speeds. Drag events to explore simultaneity, compare GPS clock effects, and try the 100-year challenge in this JavaScript and SVG lab.",
     "languages": [
       "JavaScript"
     ],
@@ -101,10 +101,12 @@
     "capture": {
       "name": "spacetime-lab",
       "kind": "runtime",
-      "caption": "The Twin Trip diagram shows 10 Earth years and 6 ship years after a round trip of 4 light-years each way at 0.8c.",
-      "capture_date": "2026-12-09T02:38:23.900841+00:00",
+      "caption": "Earth and ship clocks after a round trip, with the age difference plotted across 21 cruise speeds.",
+      "capture_date": "2026-12-30T01:46:20.680543+00:00",
       "demo_data": true,
-      "capture_method": "Chrome workspace capture at 2x device scale"
+      "capture_method": "Actual application interface with synthetic demonstration data.",
+      "source_commit": "42459959470557b771768f5407f6ebd07d24cca5",
+      "validation_passed": true
     },
     "applicationUrl": "/apps/spacetime-lab/",
     "ci": "https://github.com/netcodermike/spacetime-lab/actions/workflows/verify.yml"
@@ -239,7 +241,7 @@
   {
     "name": "pde-wave-and-heat-explorer",
     "title": "PDE Wave and Heat Explorer",
-    "description": "Animate how a temperature profile diffuses or a wave travels and reflects.",
+    "description": "Watch heat spread or a wave reflect. Pick a position to find its largest displacement or temperature magnitude, when it peaked, and its final value.",
     "languages": [
       "JavaScript"
     ],
@@ -252,9 +254,12 @@
     "capture": {
       "name": "pde-wave-and-heat-explorer",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:38:24.338007+00:00",
-      "demo_data": true
+      "caption": "The position probe compares peak magnitudes along a simulated one-dimensional domain.",
+      "capture_date": "2026-12-30T01:46:20.683751+00:00",
+      "demo_data": true,
+      "source_commit": "118d1ae4b9b9c6b646d057d0b93aec988e706238",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/pde-wave-and-heat-explorer/",
     "ci": "https://github.com/netcodermike/pde-wave-and-heat-explorer/actions/workflows/verify.yml"
@@ -262,7 +267,7 @@
   {
     "name": "fourier-sketchpad",
     "title": "Fourier Sketchpad",
-    "description": "Combine sinusoidal harmonics and inspect the waveform and its frequency spectrum.",
+    "description": "Mix harmonics to shape a waveform. Explore the spectrum, measure each harmonic’s share of the power, and see how much signal remains without it.",
     "languages": [
       "JavaScript"
     ],
@@ -275,9 +280,12 @@
     "capture": {
       "name": "fourier-sketchpad",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:17:58.818059+00:00",
-      "demo_data": true
+      "caption": "A combined waveform and the contribution of each harmonic to its mean-square amplitude.",
+      "capture_date": "2026-12-30T01:46:20.686910+00:00",
+      "demo_data": true,
+      "source_commit": "5f538bb513300e977fbe6a1f11fd05c719c44f05",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/fourier-sketchpad/",
     "ci": "https://github.com/netcodermike/fourier-sketchpad/actions/workflows/verify.yml"
@@ -285,7 +293,7 @@
   {
     "name": "voronoi-playground",
     "title": "Voronoi Playground",
-    "description": "Move sites and watch the nearest-neighbor regions change.",
+    "description": "Drag a site or move it with the arrow keys. See how much of the map belongs to each site as the nearest-neighbor boundaries shift.",
     "languages": [
       "JavaScript"
     ],
@@ -298,9 +306,12 @@
     "capture": {
       "name": "voronoi-playground",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:17:59.213319+00:00",
-      "demo_data": true
+      "caption": "A five-site Voronoi map with a coverage chart based on the rendered samples.",
+      "capture_date": "2026-12-30T01:46:20.689486+00:00",
+      "demo_data": true,
+      "source_commit": "523ea40f7fd10e0251973f912f72953ccc14bb84",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/voronoi-playground/",
     "ci": "https://github.com/netcodermike/voronoi-playground/actions/workflows/verify.yml"
@@ -354,7 +365,7 @@
   {
     "name": "second-order-ode-grapher",
     "title": "Second-Order ODE Grapher",
-    "description": "Graph displacement, velocity and phase for linear forced oscillators.",
+    "description": "Graph displacement, velocity and phase for a driven oscillator. Sweep the driving frequency to see how damping changes its response near resonance.",
     "languages": [
       "JavaScript"
     ],
@@ -367,9 +378,12 @@
     "capture": {
       "name": "second-order-ode-grapher",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:16:07.173890+00:00",
-      "demo_data": true
+      "caption": "The time plot and steady-state frequency response for a driven oscillator.",
+      "capture_date": "2026-12-30T01:46:20.692011+00:00",
+      "demo_data": true,
+      "source_commit": "104fc4ab2228f29f2bf23f13073dbac09631a4cb",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/second-order-ode-grapher/",
     "ci": "https://github.com/netcodermike/second-order-ode-grapher/actions/workflows/verify.yml"
@@ -377,7 +391,7 @@
   {
     "name": "fractal-dimension-lab",
     "title": "Fractal Dimension Lab",
-    "description": "Count occupied boxes across scales and compare slopes with self-similar reference dimensions.",
+    "description": "Count occupied boxes across scales, compare dimension estimates and measure how much of the square survives each iteration.",
     "languages": [
       "JavaScript"
     ],
@@ -390,9 +404,12 @@
     "capture": {
       "name": "fractal-dimension-lab",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:17:28.464699+00:00",
-      "demo_data": true
+      "caption": "A fractal carpet and the fraction of the square retained at each step.",
+      "capture_date": "2026-12-30T01:46:20.694508+00:00",
+      "demo_data": true,
+      "source_commit": "2330b6e31e6e8656d679b67c6e94767279673a73",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/fractal-dimension-lab/",
     "ci": "https://github.com/netcodermike/fractal-dimension-lab/actions/workflows/verify.yml"
@@ -400,7 +417,7 @@
   {
     "name": "latin-square-graph-explorer",
     "title": "Latin Square Graph Explorer",
-    "description": "Trace grid symbols as colored edges between rows and columns.",
+    "description": "Trace a Latin square as colored edges between rows and columns. Choose a row to find alternate matches that leave the rest of your selection intact.",
     "languages": [
       "JavaScript"
     ],
@@ -413,9 +430,12 @@
     "capture": {
       "name": "latin-square-graph-explorer",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:36:54.081161+00:00",
-      "demo_data": true
+      "caption": "A matching diagram and the number of legal replacement edges for each row.",
+      "capture_date": "2026-12-30T01:46:20.697444+00:00",
+      "demo_data": true,
+      "source_commit": "0d25d2b808906f31e99ab09a4ab1556f0f97fe20",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/latin-square-graph-explorer/",
     "ci": "https://github.com/netcodermike/latin-square-graph-explorer/actions/workflows/verify.yml"
@@ -423,7 +443,7 @@
   {
     "name": "sixteen-card-square",
     "title": "Sixteen Card Square",
-    "description": "Arrange all 16 cards so every row and column has four ranks and four suits.",
+    "description": "Arrange 16 cards so each row and column has four different ranks and suits. Inspect a line to spot duplicates before your next swap.",
     "languages": [
       "JavaScript"
     ],
@@ -436,9 +456,12 @@
     "capture": {
       "name": "sixteen-card-square",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:36:54.395934+00:00",
-      "demo_data": true
+      "caption": "The rank and suit checker highlights one line of a four-by-four card puzzle.",
+      "capture_date": "2026-12-30T01:46:20.700621+00:00",
+      "demo_data": true,
+      "source_commit": "bf3105a2a0c9afbfcb36ebab9443a0e18fd637e5",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/sixteen-card-square/",
     "ci": "https://github.com/netcodermike/sixteen-card-square/actions/workflows/verify.yml",
@@ -447,7 +470,7 @@
   {
     "name": "transversal-hunt",
     "title": "Transversal Hunt",
-    "description": "Pick a set of symbols without repeating a row, column or symbol.",
+    "description": "Pick symbols without repeating a row, column or symbol. Compare the legal choices left in each row before making your next move.",
     "languages": [
       "JavaScript"
     ],
@@ -460,9 +483,12 @@
     "capture": {
       "name": "transversal-hunt",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:40:11.306556+00:00",
-      "demo_data": true
+      "caption": "A partial selection and the available next moves by row.",
+      "capture_date": "2026-12-30T01:46:20.703707+00:00",
+      "demo_data": true,
+      "source_commit": "612aaa10a3b59490fdd9611bb6f906c47253533b",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/transversal-hunt/",
     "ci": "https://github.com/netcodermike/transversal-hunt/actions/workflows/verify.yml",
@@ -471,7 +497,7 @@
   {
     "name": "modular-arithmetic-arcade",
     "title": "Modular Arithmetic Arcade",
-    "description": "Practice remainders, clock arithmetic and modular inverses.",
+    "description": "Practice remainders, clock arithmetic and modular inverses. Build a first-try streak, ask for hints, or reset your score for another round.",
     "languages": [
       "JavaScript"
     ],
@@ -484,9 +510,12 @@
     "capture": {
       "name": "modular-arithmetic-arcade",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:40:11.730668+00:00",
-      "demo_data": true
+      "caption": "A solved clock arithmetic challenge and the first-try score.",
+      "capture_date": "2026-12-30T01:46:20.706408+00:00",
+      "demo_data": true,
+      "source_commit": "2c49521c71dd8b05c1bc5c9e17ceacfc99edece1",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/modular-arithmetic-arcade/",
     "ci": "https://github.com/netcodermike/modular-arithmetic-arcade/actions/workflows/verify.yml",
@@ -495,7 +524,7 @@
   {
     "name": "surfingcoder-number-swell",
     "title": "SurfingCoder Number Swell",
-    "description": "Combine four number tiles to hit an arithmetic target. Get a hint, undo a move, or generate a new solvable puzzle.",
+    "description": "Combine four number tiles to hit a target. Check how many moves still lead to a solution without revealing the answer, or ask for a hint and try again.",
     "languages": [
       "JavaScript"
     ],
@@ -508,11 +537,12 @@
     "capture": {
       "name": "surfingcoder-number-swell",
       "kind": "runtime",
-      "caption": "An arithmetic puzzle in progress showing a hint and the move log.",
-      "capture_date": "2026-12-09T02:36:54.760040+00:00",
+      "caption": "Number tiles, a target and a check for winning continuations after a move.",
+      "capture_date": "2026-12-30T01:46:20.708975+00:00",
       "demo_data": true,
-      "capture_method": "Headless Chrome running the published app interface without the shared site navigation",
-      "validation_passed": true
+      "capture_method": "Actual application interface with synthetic demonstration data.",
+      "validation_passed": true,
+      "source_commit": "87098179d8e99322987e918b4345960ccb4b84dd"
     },
     "ci": "https://github.com/netcodermike/surfingcoder-number-swell/actions/workflows/verify.yml",
     "applicationUrl": "/number-swell/",
@@ -521,7 +551,7 @@
   {
     "name": "multi-latin-square-studio",
     "title": "Multi-Latin Square Studio",
-    "description": "Build, validate and export boards with several symbols per cell.",
+    "description": "Build, validate and export boards with several symbols per cell. Highlight a symbol to find its occurrences and see which rows or columns are missing it.",
     "languages": [
       "JavaScript"
     ],
@@ -534,9 +564,12 @@
     "capture": {
       "name": "multi-latin-square-studio",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:40:12.052617+00:00",
-      "demo_data": true
+      "caption": "The selected symbol is highlighted across a multi-Latin square.",
+      "capture_date": "2026-12-30T01:46:20.712028+00:00",
+      "demo_data": true,
+      "source_commit": "32c8006e59fcddde8ccb57004c80f99bff7737f1",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/multi-latin-square-studio/",
     "ci": "https://github.com/netcodermike/multi-latin-square-studio/actions/workflows/verify.yml"
@@ -544,7 +577,7 @@
   {
     "name": "orthogonal-mate-workshop",
     "title": "Orthogonal Mate Workshop",
-    "description": "Overlay two Latin squares and see how distinct pairs create disjoint transversals.",
+    "description": "Overlay Latin squares, locate ordered pairs and find missing or repeated combinations. Compare coefficients to see which ones produce an orthogonal mate.",
     "languages": [
       "JavaScript"
     ],
@@ -557,9 +590,12 @@
     "capture": {
       "name": "orthogonal-mate-workshop",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:40:12.417766+00:00",
-      "demo_data": true
+      "caption": "A pair locator links ordered pairs with their positions on the grid.",
+      "capture_date": "2026-12-30T01:46:20.714530+00:00",
+      "demo_data": true,
+      "source_commit": "085643eae58a114ad112dfba834ff45fe836273f",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/orthogonal-mate-workshop/",
     "ci": "https://github.com/netcodermike/orthogonal-mate-workshop/actions/workflows/verify.yml"
@@ -567,7 +603,7 @@
   {
     "name": "prime-sieve-observatory",
     "title": "Prime Sieve Observatory",
-    "description": "Step through the Sieve of Eratosthenes and graph gaps between primes.",
+    "description": "Step through the Sieve of Eratosthenes. Group confirmed prime gaps by size and inspect the first and most recent pair in each group.",
     "languages": [
       "JavaScript"
     ],
@@ -580,9 +616,12 @@
     "capture": {
       "name": "prime-sieve-observatory",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:40:53.200220+00:00",
-      "demo_data": true
+      "caption": "A sieve in progress and a frequency chart for gaps between adjacent primes.",
+      "capture_date": "2026-12-30T01:46:20.717373+00:00",
+      "demo_data": true,
+      "source_commit": "e520cb3e8a5b6d7d1135f9d29e3773050bf8234a",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/prime-sieve-observatory/",
     "ci": "https://github.com/netcodermike/prime-sieve-observatory/actions/workflows/verify.yml"
@@ -590,7 +629,7 @@
   {
     "name": "markov-chain-playground",
     "title": "Markov Chain Playground",
-    "description": "Edit transition probabilities and compare exact state probabilities with simulated walks.",
+    "description": "Edit transition probabilities and compare simulated walks with exact results. Pick a state to measure the chance of reaching it and the average first arrival step among visits.",
     "languages": [
       "JavaScript"
     ],
@@ -603,9 +642,12 @@
     "capture": {
       "name": "markov-chain-playground",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:40:36.077888+00:00",
-      "demo_data": true
+      "caption": "State probabilities over time and the chance of reaching a selected state by the final step.",
+      "capture_date": "2026-12-30T01:46:20.720332+00:00",
+      "demo_data": true,
+      "source_commit": "b0d876ad830b7b11042120b4a7471b7337794437",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/markov-chain-playground/",
     "ci": "https://github.com/netcodermike/markov-chain-playground/actions/workflows/verify.yml"
@@ -613,7 +655,7 @@
   {
     "name": "numerical-integration-race",
     "title": "Numerical Integration Race",
-    "description": "Compare three quadrature rules as the grid is refined.",
+    "description": "Compare midpoint, trapezoid and Simpson approximations. Set an error target to see how many intervals each method needs among the grids tested.",
     "languages": [
       "JavaScript"
     ],
@@ -626,9 +668,12 @@
     "capture": {
       "name": "numerical-integration-race",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:22:59.063777+00:00",
-      "demo_data": true
+      "caption": "Error curves and the first tested grid meeting a selected tolerance for each method.",
+      "capture_date": "2026-12-30T01:46:20.722928+00:00",
+      "demo_data": true,
+      "source_commit": "c368940f5aac3f9ae80faa8be78c5debd9691243",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/numerical-integration-race/",
     "ci": "https://github.com/netcodermike/numerical-integration-race/actions/workflows/verify.yml"
@@ -636,7 +681,7 @@
   {
     "name": "bayes-lab",
     "title": "Bayes Lab",
-    "description": "Adjust a base rate and a test’s accuracy to see which positive results are expected to be correct.",
+    "description": "Adjust the base rate and test accuracy, then compare how one to eight positive results change the probability under conditional independence.",
     "languages": [
       "JavaScript"
     ],
@@ -649,9 +694,12 @@
     "capture": {
       "name": "bayes-lab",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:40:36.361896+00:00",
-      "demo_data": true
+      "caption": "A posterior probability chart for repeated positive results with the same test accuracy.",
+      "capture_date": "2026-12-30T01:46:20.725844+00:00",
+      "demo_data": true,
+      "source_commit": "0563f9f42cd71aa8883cf0b6bdb39e9c997a66d3",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/bayes-lab/",
     "ci": "https://github.com/netcodermike/bayes-lab/actions/workflows/verify.yml"
@@ -659,7 +707,7 @@
   {
     "name": "pick-your-symbols",
     "title": "Pick Your Symbols",
-    "description": "Find a full transversal using exactly the symbols you request.",
+    "description": "Build a transversal with your chosen symbols. Highlight a target to find positions that keep your other picks in place.",
     "languages": [
       "JavaScript"
     ],
@@ -672,9 +720,12 @@
     "capture": {
       "name": "pick-your-symbols",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:40:12.722722+00:00",
-      "demo_data": true
+      "caption": "A highlighted target and the placements still available with other choices held fixed.",
+      "capture_date": "2026-12-30T01:46:20.728902+00:00",
+      "demo_data": true,
+      "source_commit": "6d91b82cdc744c999bc9d2416871b0936a563ad8",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/pick-your-symbols/",
     "ci": "https://github.com/netcodermike/pick-your-symbols/actions/workflows/verify.yml"
@@ -682,7 +733,7 @@
   {
     "name": "transversal-search-bench",
     "title": "Transversal Search Bench",
-    "description": "Compare greedy and exact transversal searches on generated multi-Latin squares.",
+    "description": "Compare greedy and exact searches on generated multi-Latin squares. Inspect the chosen cells and see when the search proves an optimal result.",
     "languages": [
       "JavaScript"
     ],
@@ -695,9 +746,12 @@
     "capture": {
       "name": "transversal-search-bench",
       "kind": "runtime",
-      "caption": "Browser screenshot of the app running with its built-in sample.",
-      "capture_date": "2026-12-09T02:41:46.637244+00:00",
-      "demo_data": true
+      "caption": "Search gains over the greedy baseline and a selected board’s row, column and symbol choices.",
+      "capture_date": "2026-12-30T01:46:20.732050+00:00",
+      "demo_data": true,
+      "source_commit": "ba1a3dc749f79678644e1fa9d19c16c6d7ed1391",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/transversal-search-bench/",
     "ci": "https://github.com/netcodermike/transversal-search-bench/actions/workflows/verify.yml"
@@ -5978,7 +6032,7 @@
   {
     "name": "repeat-tile-studio",
     "title": "Repeat Tile Studio",
-    "description": "Design seamless repeating tiles with rotating petal, diamond, or arch motifs, color controls, and a reusable PNG export.",
+    "description": "Build a repeating pattern from petals, diamonds or arches. Mirror the design across four quadrants and export a seamless PNG tile.",
     "languages": [
       "JavaScript"
     ],
@@ -5991,12 +6045,12 @@
     "capture": {
       "name": "repeat-tile-studio",
       "kind": "runtime",
-      "caption": "Show optional tile boundaries in the preview while exporting the unmarked master.",
-      "capture_date": "2026-12-11T01:32:17.982039+00:00",
+      "caption": "A reflected arch pattern with tile guides enabled in the preview.",
+      "capture_date": "2026-12-30T01:46:20.735419+00:00",
       "demo_data": true,
-      "source_commit": "1ccae3dce62ddd5d04b683e5ebf21dda505468bb",
+      "source_commit": "1fcb36971313f675e0040c121221ad47673ddbf2",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/repeat-tile-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/repeat-tile-studio/"
@@ -6004,7 +6058,7 @@
   {
     "name": "layered-ink-studio",
     "title": "Layered Ink Studio",
-    "description": "Draw with two independently visible ink layers, brush controls, undo, and PNG export.",
+    "description": "Draw on two independent layers with horizontal, vertical or four-way symmetry. Undo or redo a whole mirrored stroke and export the result as a PNG.",
     "languages": [
       "JavaScript"
     ],
@@ -6017,12 +6071,12 @@
     "capture": {
       "name": "layered-ink-studio",
       "kind": "runtime",
-      "caption": "Redo an undone stroke.",
-      "capture_date": "2026-12-11T01:32:18.378622+00:00",
+      "caption": "A two-layer illustration with the four-way symmetry brush selected.",
+      "capture_date": "2026-12-30T01:46:20.738578+00:00",
       "demo_data": true,
-      "source_commit": "562ed5b60013a1b2d3bacd861b062514b9f8a0e0",
+      "source_commit": "d8741a240f8b449af85a6b032ad4d22fe8fbadd0",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/layered-ink-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/layered-ink-studio/"
@@ -6030,7 +6084,7 @@
   {
     "name": "isometric-mosaic-studio",
     "title": "Isometric Mosaic Studio",
-    "description": "Paint a grid of shaded geometric facets with curated palettes, color inversion, and PNG export.",
+    "description": "Paint a grid of shaded facets. Replace every matching color in one tap, undo the group or invert the palette, then export your mosaic as a PNG.",
     "languages": [
       "JavaScript"
     ],
@@ -6043,12 +6097,12 @@
     "capture": {
       "name": "isometric-mosaic-studio",
       "kind": "runtime",
-      "caption": "Undo the last stroke, clear, or inversion.",
-      "capture_date": "2026-12-11T01:32:18.822780+00:00",
+      "caption": "A geometric mosaic recolored with the matching-facet tool.",
+      "capture_date": "2026-12-30T01:46:20.741206+00:00",
       "demo_data": true,
-      "source_commit": "d167147221930d3a7fb47e12181330bf6abbe06c",
+      "source_commit": "dbaf41af8be797907032629e3eda9b52e7d285b3",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/isometric-mosaic-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/isometric-mosaic-studio/"
@@ -6082,7 +6136,7 @@
   {
     "name": "photo-tone-lab",
     "title": "Photo Tone Lab",
-    "description": "Edit brightness, contrast, saturation, and warmth with a split preview, live RGB histogram, and PNG export.",
+    "description": "Adjust brightness, contrast, saturation and warmth. Check clipped shadows and highlights against the original in a split preview, then export a clean PNG.",
     "languages": [
       "JavaScript"
     ],
@@ -6095,12 +6149,12 @@
     "capture": {
       "name": "photo-tone-lab",
       "kind": "runtime",
-      "caption": "Adjust the fraction of the before view.",
-      "capture_date": "2026-12-11T03:11:48.811684+00:00",
+      "caption": "A split landscape preview, RGB histogram and highlight clipping check.",
+      "capture_date": "2026-12-30T01:46:20.743656+00:00",
       "demo_data": true,
-      "source_commit": "81ef9a7b2728a58708e1b709630f95ef189139c5",
+      "source_commit": "14622d571082ed2e4248cd784486041e9d906d27",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/photo-tone-lab/actions/workflows/verify.yml",
     "applicationUrl": "/apps/photo-tone-lab/"
@@ -6108,7 +6162,7 @@
   {
     "name": "quilt-block-composer",
     "title": "Quilt Block Composer",
-    "description": "Compose quilt patterns by rotating half-square triangle blocks in a grid and trying coordinated fabric palettes.",
+    "description": "Rotate a single quilt block, a row or a column to explore patterns with coordinated fabric palettes. Undo up to 50 turns as you experiment.",
     "languages": [
       "JavaScript"
     ],
@@ -6121,12 +6175,12 @@
     "capture": {
       "name": "quilt-block-composer",
       "kind": "runtime",
-      "caption": "Toggle seam guides in the preview and exported PNG.",
-      "capture_date": "2026-12-11T01:32:19.161859+00:00",
+      "caption": "A half-square triangle quilt with the whole-column rotation tool selected.",
+      "capture_date": "2026-12-30T01:46:20.746128+00:00",
       "demo_data": true,
-      "source_commit": "3f556b4095d1aa14e8a7e69ead0c2865ff00a617",
+      "source_commit": "190caa28507e2980c8a4279528ea6ca4ef73703b",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/quilt-block-composer/actions/workflows/verify.yml",
     "applicationUrl": "/apps/quilt-block-composer/"
@@ -6134,7 +6188,7 @@
   {
     "name": "crop-frame-studio",
     "title": "Crop & Frame Studio",
-    "description": "Crop local images to common aspect ratios with drag positioning, rule-of-thirds guides, and a configurable border.",
+    "description": "Frame a photo with nine precise crop anchors or drag it into place. Adjust zoom and aspect ratio, add a border and use thirds guides to check the composition.",
     "languages": [
       "JavaScript"
     ],
@@ -6147,12 +6201,12 @@
     "capture": {
       "name": "crop-frame-studio",
       "kind": "runtime",
-      "caption": "Show or hide centering guides and center a crop.",
-      "capture_date": "2026-12-11T03:11:49.250355+00:00",
+      "caption": "A landscape crop aligned to the top-left anchor with thirds guides.",
+      "capture_date": "2026-12-30T01:46:20.748953+00:00",
       "demo_data": true,
-      "source_commit": "b75ad81e0cbcc153b2a39a99b7aefcbea2068255",
+      "source_commit": "caf060f7bc7e73764873a7212a050cde92fd9428",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/crop-frame-studio/actions/workflows/verify.yml",
     "applicationUrl": "/apps/crop-frame-studio/"

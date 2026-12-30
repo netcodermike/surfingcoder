@@ -78,6 +78,7 @@ export const app={
    const {frames,dx,dt,alpha}=solvePde(opts);
    const peak=Math.max(1,...frames.map(u=>Math.max(...u.map(Math.abs))));
    badge(parent,(opts.equation==='heat'?'Diffusion ratio ':'Courant number ')+fmt(opts.equation==='heat'?alpha:Math.sqrt(alpha))+' · Time step '+fmt(dt));
+    explore(parent,'Position probe · peak |u|',inspect(frames,dx,opts.duration),Math.floor(frames[0].length/2));
    const toolbar=element('div',null,parent,'answer');
    const play=element('button','Play',toolbar);
    const label=element('label','Time',toolbar), seek=element('input',null,label);
@@ -126,3 +127,76 @@ export const app={
    return stop;
  }
 };
+
+// Each reading supplies a label, an explanation and a nonnegative bar height.
+function explore(parent,title,readings,initial=0,select=()=>{}) {
+  const box=document.createElement('section');
+  box.className='study';
+  box.setAttribute('aria-label',title);
+  const heading=document.createElement('strong');
+  heading.textContent=title;
+  const message=document.createElement('div');
+  message.setAttribute('role','status');
+  box.append(heading);
+  parent.append(box);
+  if (!readings.length) {
+    message.textContent='No entries for this selection.';
+    box.append(message);
+    return;
+  }
+  const strip=document.createElement('div');
+  strip.className='study-strip';
+  if (readings.length>80) strip.style.gap='0';
+  strip.setAttribute('aria-hidden','true');
+  const peak=Math.max(1e-15,...readings.map(row=>row[2]));
+  for (const [label,detail,value] of readings) {
+    const bar=document.createElement('i');
+    bar.style.height=100*value/peak+'%';
+    strip.append(bar);
+  }
+  const nav=document.createElement('div');
+  nav.className='study-nav';
+  const input=document.createElement('input');
+  Object.assign(input,{type:'range',min:0,max:readings.length-1,value:initial,disabled:readings.length===1});
+  input.setAttribute('aria-label',title);
+  const arrow=(text,step)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    b.setAttribute('aria-label',(step>0?'Next ':'Previous ')+title);
+    b.onclick=()=>{input.value=Number(input.value)+step; update();};
+    return b;
+  };
+  const prev=arrow('←',-1),next=arrow('→',1);
+  nav.append(prev,input,next);
+  box.append(strip,nav,message);
+  let last;
+  function update() {
+    const i=Number(input.value), [label,detail]=readings[i];
+    last?.removeAttribute('data-current');
+    last=strip.children[i];
+    last.dataset.current='true';
+    input.setAttribute('aria-valuetext',label);
+    prev.disabled=i===0;
+    next.disabled=i===readings.length-1;
+    const name=document.createElement('b');
+    name.textContent=label;
+    message.replaceChildren(name,' · '+detail);
+    select(i);
+  }
+  input.oninput=update;
+  strip.onclick=event=>{
+    const rect=strip.getBoundingClientRect();
+    input.value=Math.floor((event.clientX-rect.left)/rect.width*readings.length);
+    update();
+  };
+  update();
+}
+
+export function inspect(frames,dx,duration) {
+  return Array.from(frames[0],(_,j)=>{
+    const values=frames.map(frame=>Math.abs(frame[j]));
+    const peak=Math.max(...values), time=duration*values.indexOf(peak)/(frames.length-1);
+    return ['x = '+fmt(j*dx),'Peak '+fmt(peak)+' at t = '+fmt(time)+' · final u = '+fmt(frames.at(-1)[j]),peak];
+  });
+}

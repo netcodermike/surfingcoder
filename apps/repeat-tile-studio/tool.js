@@ -2,7 +2,8 @@ import { polygon } from './art.js'
 
 export function mount({ context, surface, choice, range, color, button, detail, exportAs }) {
   let motif = 'Petals', repeats = 4, turn = 18, ink = '#ffbe83', ground = '#28314d'
-  let guides = false
+  let guides = false, layout = 'Straight repeat'
+  const source = surface(360, 360)
   const tile = surface(360, 360)
   const ctx = tile.getContext('2d')
   function mark(x, y, size, secondary) {
@@ -43,6 +44,16 @@ export function mount({ context, surface, choice, range, color, button, detail, 
     for (const x of [90,270]) for (const y of [90,270]) {
       ctx.beginPath(); ctx.arc(x,y,6,0,Math.PI*2); ctx.fill()
     }
+    if (layout === 'Reflected repeat') {
+      source.getContext('2d').drawImage(tile,0,0)
+      for (const x of [1,-1]) for (const y of [1,-1]) {
+        ctx.save()
+        ctx.translate(x < 0 ? 360 : 0, y < 0 ? 360 : 0)
+        ctx.scale(x,y)
+        ctx.drawImage(source,0,0,180,180)
+        ctx.restore()
+      }
+    }
     const boundary = index => Math.round(index * context.canvas.width / repeats)
     const rows = Math.ceil(context.canvas.height * repeats / context.canvas.width)
     for (let col = 0; col < repeats; col++) {
@@ -69,6 +80,7 @@ export function mount({ context, surface, choice, range, color, button, detail, 
     detail(`${repeats} tiles across · 360 × 360 px master`)
   }
   const kind = choice('Motif', ['Petals','Diamonds','Arches'], motif, value => { motif = value; draw() })
+  const mode = choice('Repeat layout', ['Straight repeat','Reflected repeat'],layout,value=>{ layout=value; draw() })
   const count = range('Repeats across', 2, 8, repeats, value => { repeats = value; draw() })
   range('Motif rotation', 0, 90, turn, value => { turn = value; draw() })
   color('Motif color', ink, value => { ink = value; draw() })
@@ -89,5 +101,11 @@ export function mount({ context, surface, choice, range, color, button, detail, 
     assert(pixel === [...ctx.getImageData(0, 216, 1, 1).data].join(), 'Tile boundary blended with the preview background')
     toggle.click()
     assert(toggle.getAttribute('aria-pressed') === 'true' && tile.toDataURL() === png, 'Guides changed the exported tile')
+    update(mode,'Reflected repeat')
+    assert(tile.toDataURL() !== png,'Reflected export did not change')
+    const pixelAt = (x,y)=>ctx.getImageData(x,y,1,1).data.join()
+    for (let x=10;x<180;x+=13) assert(pixelAt(x,70) === pixelAt(359-x,289),'Broken mirror symmetry')
+    update(mode,'Straight repeat')
+    assert(tile.toDataURL() === png,'Original motif did not return')
   }
 }

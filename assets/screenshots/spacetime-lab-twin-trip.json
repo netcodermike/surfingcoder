@@ -1,8 +1,10 @@
 {
   "name": "spacetime-lab",
   "kind": "runtime",
-  "caption": "The Twin Trip diagram shows 10 Earth years and 6 ship years after a round trip of 4 light-years each way at 0.8c.",
-  "capture_date": "2026-12-09T02:38:23.900841+00:00",
+  "caption": "Earth and ship clocks after a round trip, with the age difference plotted across 21 cruise speeds.",
+  "capture_date": "2026-12-30T01:46:20.680543+00:00",
   "demo_data": true,
-  "capture_method": "Chrome workspace capture at 2x device scale"
+  "capture_method": "Actual application interface with synthetic demonstration data.",
+  "source_commit": "42459959470557b771768f5407f6ebd07d24cca5",
+  "validation_passed": true
 }

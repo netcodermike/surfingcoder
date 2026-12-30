@@ -1,7 +1,10 @@
 {
   "name": "bayes-lab",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:40:36.361896+00:00",
-  "demo_data": true
+  "caption": "A posterior probability chart for repeated positive results with the same test accuracy.",
+  "capture_date": "2026-12-30T01:46:20.725844+00:00",
+  "demo_data": true,
+  "source_commit": "0563f9f42cd71aa8883cf0b6bdb39e9c997a66d3",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

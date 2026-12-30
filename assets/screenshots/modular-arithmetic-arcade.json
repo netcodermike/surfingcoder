@@ -1,7 +1,10 @@
 {
   "name": "modular-arithmetic-arcade",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:40:11.730668+00:00",
-  "demo_data": true
+  "caption": "A solved clock arithmetic challenge and the first-try score.",
+  "capture_date": "2026-12-30T01:46:20.706408+00:00",
+  "demo_data": true,
+  "source_commit": "2c49521c71dd8b05c1bc5c9e17ceacfc99edece1",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -1,7 +1,10 @@
 {
   "name": "multi-latin-square-studio",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:40:12.052617+00:00",
-  "demo_data": true
+  "caption": "The selected symbol is highlighted across a multi-Latin square.",
+  "capture_date": "2026-12-30T01:46:20.712028+00:00",
+  "demo_data": true,
+  "source_commit": "32c8006e59fcddde8ccb57004c80f99bff7737f1",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

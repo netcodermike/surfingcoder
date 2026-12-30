@@ -1,7 +1,10 @@
 {
   "name": "pick-your-symbols",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:40:12.722722+00:00",
-  "demo_data": true
+  "caption": "A highlighted target and the placements still available with other choices held fixed.",
+  "capture_date": "2026-12-30T01:46:20.728902+00:00",
+  "demo_data": true,
+  "source_commit": "6d91b82cdc744c999bc9d2416871b0936a563ad8",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

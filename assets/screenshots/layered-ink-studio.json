@@ -1,10 +1,10 @@
 {
   "name": "layered-ink-studio",
   "kind": "runtime",
-  "caption": "Redo an undone stroke.",
-  "capture_date": "2026-12-11T01:32:18.378622+00:00",
+  "caption": "A two-layer illustration with the four-way symmetry brush selected.",
+  "capture_date": "2026-12-30T01:46:20.738578+00:00",
   "demo_data": true,
-  "source_commit": "562ed5b60013a1b2d3bacd861b062514b9f8a0e0",
+  "source_commit": "d8741a240f8b449af85a6b032ad4d22fe8fbadd0",
   "validation_passed": true,
-  "capture_method": "Headless Chrome exercising the application with demo data"
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

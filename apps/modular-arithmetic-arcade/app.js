@@ -179,6 +179,23 @@ export const app={
       }
     }
     drawClock(false);
+    const score=element('p','',p,'practice-score');
+    score.setAttribute('role','status');
+    const id=[kind,m,state.round].join('/');
+    const fresh=()=>({wins:0,streak:0,seen:new Set()});
+    state.record??=fresh();
+    const showScore=()=>{
+      const {wins,streak,seen}=state.record;
+      score.textContent='First try · '+wins+' / '+seen.size+'   ·   Streak '+streak;
+    };
+    const record=ok=>{inspect(state.record,id,ok);showScore();};
+    showScore();
+    element('button','Reset score',p,'score-reset').onclick=()=>{
+      state.record=fresh();
+      state.round++;
+      redraw();
+      p.querySelector('.score-reset').focus();
+    };
     const panel = element('div',null,p,'answer');
     const input = element('input',null,panel);
     input.setAttribute('aria-label','Answer');
@@ -189,14 +206,16 @@ export const app={
     const verify = () => {
       const guess = input.value.trim().toLowerCase();
       const correct = result===null ? guess==='none' : /^\d+$/.test(guess) && Number(guess)===result;
+      if (!guess) {message.textContent='Enter your answer first.';return;}
+      record(correct);
       if(correct) drawClock(true);
       message.textContent = correct ? 'Correct! '+solution : 'Try again or ask for a hint.';
     };
     input.onkeydown = event => { if(event.key==='Enter') verify(); };
     element('button','Check answer',panel).onclick = verify;
-    element('button','Hint',panel).onclick = () => { message.textContent=hint; };
+    element('button','Hint',panel).onclick = () => { record(false);message.textContent=hint; };
     element('button','Show solution',panel).onclick = () => {
-      message.textContent=solution;
+      record(false);message.textContent=solution;
       drawClock(true);
     };
     element('button','Next puzzle',panel).onclick = () => {
@@ -206,3 +225,11 @@ export const app={
     };
   }
 };
+
+export function inspect(record,id,success) {
+  if (record.seen.has(id)) return record;
+  record.seen.add(id);
+  record.streak=success ? record.streak+1 : 0;
+  if(success) record.wins++;
+  return record;
+}

@@ -33,21 +33,31 @@ export function mount({ context, surface, choice, range, color, button, group, p
     if (sample) context.drawImage(initial,0,0)
     for (const stroke of [...marks].sort((a,b) => Number(a.layer === 'Details') - Number(b.layer === 'Details'))) {
       if ((stroke.layer === 'Ink' && !showInk) || (stroke.layer === 'Details' && !showDetails)) continue
-      const [x,y] = stroke.points[0]
-      context.fillStyle = stroke.ink
-      context.beginPath(); context.arc(x,y,stroke.size / 2,0,Math.PI*2); context.fill()
-      context.strokeStyle = stroke.ink
-      context.lineCap = context.lineJoin = 'round'
-      context.lineWidth = stroke.size
-      context.beginPath(); context.moveTo(x,y)
-      for (const point of stroke.points.slice(1)) context.lineTo(...point)
-      context.stroke()
+      const xs = ['Left and right','Four ways'].includes(stroke.mode) ? [1,-1] : [1]
+      const ys = ['Top and bottom','Four ways'].includes(stroke.mode) ? [1,-1] : [1]
+      for (const sx of xs) for (const sy of ys) {
+        context.save()
+        context.translate(sx < 0 ? context.canvas.width : 0,sy < 0 ? context.canvas.height : 0)
+        context.scale(sx,sy)
+        const [x,y] = stroke.points[0]
+        context.fillStyle = stroke.ink
+        context.beginPath(); context.arc(x,y,stroke.size / 2,0,Math.PI*2); context.fill()
+        context.strokeStyle = stroke.ink
+        context.lineCap = context.lineJoin = 'round'
+        context.lineWidth = stroke.size
+        context.beginPath(); context.moveTo(x,y)
+        for (const point of stroke.points.slice(1)) context.lineTo(...point)
+        context.stroke()
+        context.restore()
+      }
     }
     undoButton.disabled = !marks.length
     redoButton.disabled = !redo.length
     detail(`${marks.length} strokes · 2 editable layers`)
   }
   choice('Active layer',['Ink','Details'],layer,value => { layer = value })
+  let mode='Single'
+  const symmetry=choice('Brush symmetry',['Single','Left and right','Top and bottom','Four ways'],mode,value=>{mode=value})
   color('Brush color',ink,value => { ink = value })
   range('Brush size',2,72,size,value => { size = value })
   const actions = group()
@@ -72,11 +82,11 @@ export function mount({ context, surface, choice, range, color, button, group, p
     if (layer === 'Ink' && !showInk) inkButton.click()
     if (layer === 'Details' && !showDetails) detailsButton.click()
     redo = []
-    current = { layer, ink, size, points: [[x,y]] }
+    current = { layer, ink, size, mode, points: [[x,y]] }
     marks.push(current); draw()
   }, (x,y) => { if (current) { current.points.push([x,y]); draw() } }, () => { current = null })
   draw()
-  return ({ clickCanvas, assert }) => {
+  return ({ update, clickCanvas, assert }) => {
     inkButton.click()
     assert(!showInk, 'Ink should be hidden before drawing')
     clickCanvas(166,205)
@@ -85,5 +95,15 @@ export function mount({ context, surface, choice, range, color, button, group, p
     assert(marks.length === 0 && !redoButton.disabled, 'Undo lost the stroke')
     redoButton.click()
     assert(marks.length === 1 && redoButton.disabled, 'Redo did not restore the stroke')
+    update(symmetry,'Four ways')
+    clickCanvas(90,75)
+    const mirrorPixel=()=>context.getImageData(910,565,1,1).data.join()
+    const painted=mirrorPixel()
+    assert(painted===context.getImageData(90,75,1,1).data.join(),'Missing mirror stroke')
+    update(symmetry,'Single')
+    undoButton.click()
+    assert(painted!==mirrorPixel(),'Undo left a mirrored mark')
+    redoButton.click()
+    assert(painted===mirrorPixel(),'Redo lost mirror settings')
   }
 }

@@ -1,7 +1,10 @@
 {
   "name": "sixteen-card-square",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:36:54.395934+00:00",
-  "demo_data": true
+  "caption": "The rank and suit checker highlights one line of a four-by-four card puzzle.",
+  "capture_date": "2026-12-30T01:46:20.700621+00:00",
+  "demo_data": true,
+  "source_commit": "bf3105a2a0c9afbfcb36ebab9443a0e18fd637e5",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

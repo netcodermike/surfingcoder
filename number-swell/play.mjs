@@ -1,4 +1,4 @@
-import { applyMove, createPuzzle, findSolution, firstPuzzle, makeTiles } from './puzzle.mjs';
+import { inspect, applyMove, createPuzzle, findSolution, firstPuzzle, makeTiles } from './puzzle.mjs?v=2';
 
 const $ = id => document.getElementById(id);
 const operatorButtons = [...document.querySelectorAll('[data-operator]')];
@@ -8,6 +8,18 @@ let selected = null;
 let operator = null;
 const moves = [];
 const undoneMoves = [];
+
+const possibilities=document.createElement('button');
+possibilities.type='button';
+possibilities.id='possibilities';
+possibilities.textContent='Check possible moves';
+$('hint').after(possibilities);
+possibilities.onclick=()=>{
+  const rows=inspect(tiles,puzzle.target);
+  const count=rows.reduce((n,r)=>n+r.leads,0);
+  $('status').textContent=count ? 'Solvable next moves for all tiles · '+rows.map(r=>r.operator+' '+r.leads+'/'+r.valid).join('   ')+' (solvable/legal)' :
+    'No winning move remains. Undo a move or reset.';
+};
 
 function render(message) {
   const finished = tiles.length === 1;
@@ -34,7 +46,7 @@ function render(message) {
   $('undo').disabled = !moves.length;
   $('redo').disabled = !undoneMoves.length;
   $('reset').disabled = !moves.length && !selected;
-  $('hint').disabled = finished;
+  $('hint').disabled = possibilities.disabled = finished;
   $('empty-log').hidden = moves.length > 0;
   $('log').replaceChildren(...moves.map(move => {
     const row = document.createElement('li');

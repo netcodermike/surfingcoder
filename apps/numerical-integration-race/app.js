@@ -132,6 +132,7 @@ export const app={
    badge(p,'Exact integral '+fmt(integral)+' · '+cases.at(-1)[0]+' finest intervals');
    chart(p,'Convergence',methods.map((name,i)=>({name,points:cases.map(([n],level)=>[Math.log2(n),Math.log10(Math.max(errorFloor,errors[level][i]))])})),
      {xLabel:'log₂(subintervals)',yLabel:'log₁₀(error)'});
+    explore(p,'Error target · methods reaching it',inspect(cases,integral),3);
    const names={error:'Absolute errors',estimate:'Integral estimates',order:'Observed convergence order'};
    const result=table(p,['Subintervals',...methods],cases.map(([n,r],level)=>[n,...r.map((estimate,i)=>{
      if(metric==='estimate') return fmt(estimate);
@@ -142,3 +143,79 @@ export const app={
    if(metric==='order') element('p','Order estimates require two successive errors above the numerical floor.',p);
  }
 };
+
+// Each reading supplies a label, an explanation and a nonnegative bar height.
+function explore(parent,title,readings,initial=0,select=()=>{}) {
+  const box=document.createElement('section');
+  box.className='study';
+  box.setAttribute('aria-label',title);
+  const heading=document.createElement('strong');
+  heading.textContent=title;
+  const message=document.createElement('div');
+  message.setAttribute('role','status');
+  box.append(heading);
+  parent.append(box);
+  if (!readings.length) {
+    message.textContent='No entries for this selection.';
+    box.append(message);
+    return;
+  }
+  const strip=document.createElement('div');
+  strip.className='study-strip';
+  if (readings.length>80) strip.style.gap='0';
+  strip.setAttribute('aria-hidden','true');
+  const peak=Math.max(1e-15,...readings.map(row=>row[2]));
+  for (const [label,detail,value] of readings) {
+    const bar=document.createElement('i');
+    bar.style.height=100*value/peak+'%';
+    strip.append(bar);
+  }
+  const nav=document.createElement('div');
+  nav.className='study-nav';
+  const input=document.createElement('input');
+  Object.assign(input,{type:'range',min:0,max:readings.length-1,value:initial,disabled:readings.length===1});
+  input.setAttribute('aria-label',title);
+  const arrow=(text,step)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    b.setAttribute('aria-label',(step>0?'Next ':'Previous ')+title);
+    b.onclick=()=>{input.value=Number(input.value)+step; update();};
+    return b;
+  };
+  const prev=arrow('←',-1),next=arrow('→',1);
+  nav.append(prev,input,next);
+  box.append(strip,nav,message);
+  let last;
+  function update() {
+    const i=Number(input.value), [label,detail]=readings[i];
+    last?.removeAttribute('data-current');
+    last=strip.children[i];
+    last.dataset.current='true';
+    input.setAttribute('aria-valuetext',label);
+    prev.disabled=i===0;
+    next.disabled=i===readings.length-1;
+    const name=document.createElement('b');
+    name.textContent=label;
+    message.replaceChildren(name,' · '+detail);
+    select(i);
+  }
+  input.oninput=update;
+  strip.onclick=event=>{
+    const rect=strip.getBoundingClientRect();
+    input.value=Math.floor((event.clientX-rect.left)/rect.width*readings.length);
+    update();
+  };
+  update();
+}
+
+export function inspect(cases,integral) {
+  return Array.from({length:12},(_,i)=>{
+    const goal=10**(-1-i);
+    const answers=['Midpoint','Trapezoid','Simpson'].map((name,j)=>{
+      const first=cases.find(([,r])=>Math.abs(r[j]-integral)<=goal);
+      return first?name+' '+first[0]:null;
+    });
+    return ['≤ 10^−'+(i+1),answers.map((v,j)=>v??['Midpoint unmet','Trapezoid unmet','Simpson unmet'][j]).join(' · '),answers.filter(Boolean).length];
+  });
+}

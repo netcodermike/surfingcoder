@@ -52,6 +52,83 @@ export const app={
      if(factor)element('small','÷'+factor,cell,'cell-factor');
      value.append(element('span',', '+detail,null,'visually-hidden'));
    }
+    explore(p,'Confirmed gap frequencies',inspect(primes),0);
    chart(p,'Gaps between confirmed primes',[{name:'Gap to previous prime',points:primes.slice(1).map((v,i)=>[v,v-primes[i]]),dots:true}],{xLabel:'Prime',yLabel:'Gap'});
  }
 };
+
+// Each reading supplies a label, an explanation and a nonnegative bar height.
+function explore(parent,title,readings,initial=0,select=()=>{}) {
+  const box=document.createElement('section');
+  box.className='study';
+  box.setAttribute('aria-label',title);
+  const heading=document.createElement('strong');
+  heading.textContent=title;
+  const message=document.createElement('div');
+  message.setAttribute('role','status');
+  box.append(heading);
+  parent.append(box);
+  if (!readings.length) {
+    message.textContent='No entries for this selection.';
+    box.append(message);
+    return;
+  }
+  const strip=document.createElement('div');
+  strip.className='study-strip';
+  if (readings.length>80) strip.style.gap='0';
+  strip.setAttribute('aria-hidden','true');
+  const peak=Math.max(1e-15,...readings.map(row=>row[2]));
+  for (const [label,detail,value] of readings) {
+    const bar=document.createElement('i');
+    bar.style.height=100*value/peak+'%';
+    strip.append(bar);
+  }
+  const nav=document.createElement('div');
+  nav.className='study-nav';
+  const input=document.createElement('input');
+  Object.assign(input,{type:'range',min:0,max:readings.length-1,value:initial,disabled:readings.length===1});
+  input.setAttribute('aria-label',title);
+  const arrow=(text,step)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    b.setAttribute('aria-label',(step>0?'Next ':'Previous ')+title);
+    b.onclick=()=>{input.value=Number(input.value)+step; update();};
+    return b;
+  };
+  const prev=arrow('←',-1),next=arrow('→',1);
+  nav.append(prev,input,next);
+  box.append(strip,nav,message);
+  let last;
+  function update() {
+    const i=Number(input.value), [label,detail]=readings[i];
+    last?.removeAttribute('data-current');
+    last=strip.children[i];
+    last.dataset.current='true';
+    input.setAttribute('aria-valuetext',label);
+    prev.disabled=i===0;
+    next.disabled=i===readings.length-1;
+    const name=document.createElement('b');
+    name.textContent=label;
+    message.replaceChildren(name,' · '+detail);
+    select(i);
+  }
+  input.oninput=update;
+  strip.onclick=event=>{
+    const rect=strip.getBoundingClientRect();
+    input.value=Math.floor((event.clientX-rect.left)/rect.width*readings.length);
+    update();
+  };
+  update();
+}
+
+export function inspect(primes) {
+  const bins=new Map();
+  for (let i=1;i<primes.length;i++) {
+    const gap=primes[i]-primes[i-1];
+    if(!bins.has(gap)) bins.set(gap,[]);
+    bins.get(gap).push(primes[i-1]+' → '+primes[i]);
+  }
+  return [...bins].sort(([a],[b])=>a-b).map(([gap,pairs])=>
+    ['Gap '+gap,pairs.length+' pairs · first '+pairs[0]+' · last '+pairs.at(-1),pairs.length]);
+}

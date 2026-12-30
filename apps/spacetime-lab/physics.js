@@ -102,3 +102,12 @@ export function earthClocks(altitudeKm, orbit = false) {
     speedKmPerS: orbit ? lightSpeed / 1000 * Math.sqrt(.5 * highPotential / (1 - highPotential)) : 0,
   };
 }
+
+export function inspect(distance) {
+  return Array.from({length:21},(_,i)=>{
+    const speed=i===20 ? .999 : .05+i*(.90/19);
+    const {earthYears,shipYears}=trip(distance,speed);
+    const saved=earthYears-shipYears;
+    return [speed.toFixed(4)+'c','Earth '+earthYears.toFixed(2)+' yr · ship '+shipYears.toFixed(2)+' yr · difference '+saved.toFixed(2)+' yr',saved];
+  });
+}

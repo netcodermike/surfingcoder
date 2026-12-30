@@ -94,7 +94,11 @@ export const app={
     if(!Number.isInteger(n)||n<1||n>10||!Number.isInteger(r)||r<1||r>8)throw new RangeError('Order 1–10 and symbols per cell 1–8.');
     const grid=json.trim()?JSON.parse(json):square(n,r), v=validate(grid);
     badge(parent,v.n+' × '+v.n+' · '+v.r+' per cell · '+(v.valid?'Valid board':'Repeated or missing symbols'));
-    showGrid(parent,grid,[],v.conflicts);
+    const panel=showGrid(parent,grid,[],v.conflicts);
+    const coverage=inspect(grid);
+    explore(parent,'Symbol coverage · occurrences',coverage,0,i=>{
+      [...panel.children].forEach((tile,j)=>tile.classList.toggle('inspected',grid[Math.floor(j/v.n)][j%v.n].includes(coverage[i][3])));
+    });
     if (v.repeats.length) {
       const details=element('details',null,parent);
       details.open=true;
@@ -127,4 +131,82 @@ function overlap(n,m){
     return [a,b];
   }));
   return {grid,pairs};
+}
+
+// Each reading supplies a label, an explanation and a nonnegative bar height.
+function explore(parent,title,readings,initial=0,select=()=>{}) {
+  const box=document.createElement('section');
+  box.className='study';
+  box.setAttribute('aria-label',title);
+  const heading=document.createElement('strong');
+  heading.textContent=title;
+  const message=document.createElement('div');
+  message.setAttribute('role','status');
+  box.append(heading);
+  parent.append(box);
+  if (!readings.length) {
+    message.textContent='No entries for this selection.';
+    box.append(message);
+    return;
+  }
+  const strip=document.createElement('div');
+  strip.className='study-strip';
+  if (readings.length>80) strip.style.gap='0';
+  strip.setAttribute('aria-hidden','true');
+  const peak=Math.max(1e-15,...readings.map(row=>row[2]));
+  for (const [label,detail,value] of readings) {
+    const bar=document.createElement('i');
+    bar.style.height=100*value/peak+'%';
+    strip.append(bar);
+  }
+  const nav=document.createElement('div');
+  nav.className='study-nav';
+  const input=document.createElement('input');
+  Object.assign(input,{type:'range',min:0,max:readings.length-1,value:initial,disabled:readings.length===1});
+  input.setAttribute('aria-label',title);
+  const arrow=(text,step)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    b.setAttribute('aria-label',(step>0?'Next ':'Previous ')+title);
+    b.onclick=()=>{input.value=Number(input.value)+step; update();};
+    return b;
+  };
+  const prev=arrow('←',-1),next=arrow('→',1);
+  nav.append(prev,input,next);
+  box.append(strip,nav,message);
+  let last;
+  function update() {
+    const i=Number(input.value), [label,detail]=readings[i];
+    last?.removeAttribute('data-current');
+    last=strip.children[i];
+    last.dataset.current='true';
+    input.setAttribute('aria-valuetext',label);
+    prev.disabled=i===0;
+    next.disabled=i===readings.length-1;
+    const name=document.createElement('b');
+    name.textContent=label;
+    message.replaceChildren(name,' · '+detail);
+    select(i);
+  }
+  input.oninput=update;
+  strip.onclick=event=>{
+    const rect=strip.getBoundingClientRect();
+    input.value=Math.floor((event.clientX-rect.left)/rect.width*readings.length);
+    update();
+  };
+  update();
+}
+
+export function inspect(grid) {
+  const ids=[...new Set(grid.flat(2))].sort((a,b)=>a-b);
+  return ids.map(id=>{
+    const cells=[], missing=[];
+    grid.forEach((row,i)=>row.forEach((cell,j)=>cell.forEach(s=>{if(s===id)cells.push([i,j]);})));
+    for (const i of range(grid.length)) {
+      if(!cells.some(([r])=>r===i)) missing.push('R'+(i+1));
+      if(!cells.some(([,c])=>c===i)) missing.push('C'+(i+1));
+    }
+    return ['Symbol '+id,cells.length+' occurrences · missing lines '+(missing.join(', ')||'none'),cells.length,id];
+  });
 }

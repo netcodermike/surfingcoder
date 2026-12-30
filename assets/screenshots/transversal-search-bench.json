@@ -1,7 +1,10 @@
 {
   "name": "transversal-search-bench",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:41:46.637244+00:00",
-  "demo_data": true
+  "caption": "Search gains over the greedy baseline and a selected board’s row, column and symbol choices.",
+  "capture_date": "2026-12-30T01:46:20.732050+00:00",
+  "demo_data": true,
+  "source_commit": "ba1a3dc749f79678644e1fa9d19c16c6d7ed1391",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

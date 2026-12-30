@@ -124,17 +124,21 @@ export const app={
  render(p,{mode,metric},state){
    const sites=state.sites??=[[142,98],[421,70],[634,157],[279,260],[506,287]];
    const label = mode === 'probe' ? 'Interactive nearest-neighbor regions. Use arrow keys to move the probe.' :
-     'Interactive nearest-neighbor regions. Use arrow keys to move the first site.';
+     'Interactive nearest-neighbor regions. Use arrow keys to move the site selected below.';
    const {canvas,ctx,width,height}=surface(p,label,360);
    canvas.tabIndex=0;
    const info=badge(p,'Drag a colored site or switch to Probe distances.'), data=element('p','',p);
+   const coverage=element('div',null,p);
    function draw(){
+     coverage.replaceChildren();
+     const counts=sites.map(()=>0);
      ctx.fillStyle='#111222';ctx.fillRect(0,0,width,height);
      const step=5;
      for(let y=0;y<height;y+=step)for(let x=0;x<width;x+=step){
        const chosen = nearest(sites, x + step/2, y + step/2, metric).index;
-       ctx.fillStyle=colors[chosen]+'55';ctx.fillRect(x,y,step,step);
+       counts[chosen]++;ctx.fillStyle=colors[chosen]+'55';ctx.fillRect(x,y,step,step);
      }
+    explore(coverage,'Region coverage · sampled area',inspect(counts,sites),state.site??0,i=>{state.site=i;});
      sites.forEach(([x,y],i)=>{
        ctx.fillStyle=colors[i];ctx.beginPath();ctx.arc(x,y,9,0,2*Math.PI);ctx.fill();ctx.fillStyle='#fff';ctx.font='bold 15px system-ui';ctx.fillText(i+1,x+13,y+5);
      });
@@ -147,19 +151,89 @@ export const app={
    }
    function position(e){const r=canvas.getBoundingClientRect();return [(e.clientX-r.left)*width/r.width,(e.clientY-r.top)*height/r.height];}
    let drag=null;
-   canvas.onpointerdown=e=>{const [x,y]=position(e);if(mode==='probe'){state.probe=[x,y];draw();return;}const pick=nearest(sites,x,y);if(pick.distances[pick.index]<30){drag=pick.index;canvas.setPointerCapture(e.pointerId);}};
+   canvas.onpointerdown=e=>{const [x,y]=position(e);if(mode==='probe'){state.probe=[x,y];draw();return;}const pick=nearest(sites,x,y);if(pick.distances[pick.index]<30){drag=pick.index;state.site=drag;canvas.setPointerCapture(e.pointerId);}};
    canvas.onpointermove=e=>{if(drag!==null){const [x,y]=position(e);sites[drag]=[bounds(x,5,width-5),bounds(y,5,height-5)];draw();}};
    canvas.onlostpointercapture=()=>{drag=null;};
    canvas.onkeydown = event => {
      const delta = {ArrowLeft:[-5,0],ArrowRight:[5,0],ArrowUp:[0,-5],ArrowDown:[0,5]}[event.key];
      if (!delta) return;
      event.preventDefault();
-     const source = mode === 'probe' ? state.probe ?? [width/2, height/2] : sites[0];
+     const source = mode === 'probe' ? state.probe ?? [width/2, height/2] : sites[state.site??0];
      const moved = [bounds(source[0]+delta[0],5,width-5),bounds(source[1]+delta[1],5,height-5)];
      if (mode === 'probe') state.probe = moved;
-     else sites[0] = moved;
+     else sites[state.site??0] = moved;
      draw();
    };
    draw();
  }
 };
+
+// Each reading supplies a label, an explanation and a nonnegative bar height.
+function explore(parent,title,readings,initial=0,select=()=>{}) {
+  const box=document.createElement('section');
+  box.className='study';
+  box.setAttribute('aria-label',title);
+  const heading=document.createElement('strong');
+  heading.textContent=title;
+  const message=document.createElement('div');
+  message.setAttribute('role','status');
+  box.append(heading);
+  parent.append(box);
+  if (!readings.length) {
+    message.textContent='No entries for this selection.';
+    box.append(message);
+    return;
+  }
+  const strip=document.createElement('div');
+  strip.className='study-strip';
+  if (readings.length>80) strip.style.gap='0';
+  strip.setAttribute('aria-hidden','true');
+  const peak=Math.max(1e-15,...readings.map(row=>row[2]));
+  for (const [label,detail,value] of readings) {
+    const bar=document.createElement('i');
+    bar.style.height=100*value/peak+'%';
+    strip.append(bar);
+  }
+  const nav=document.createElement('div');
+  nav.className='study-nav';
+  const input=document.createElement('input');
+  Object.assign(input,{type:'range',min:0,max:readings.length-1,value:initial,disabled:readings.length===1});
+  input.setAttribute('aria-label',title);
+  const arrow=(text,step)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    b.setAttribute('aria-label',(step>0?'Next ':'Previous ')+title);
+    b.onclick=()=>{input.value=Number(input.value)+step; update();};
+    return b;
+  };
+  const prev=arrow('←',-1),next=arrow('→',1);
+  nav.append(prev,input,next);
+  box.append(strip,nav,message);
+  let last;
+  function update() {
+    const i=Number(input.value), [label,detail]=readings[i];
+    last?.removeAttribute('data-current');
+    last=strip.children[i];
+    last.dataset.current='true';
+    input.setAttribute('aria-valuetext',label);
+    prev.disabled=i===0;
+    next.disabled=i===readings.length-1;
+    const name=document.createElement('b');
+    name.textContent=label;
+    message.replaceChildren(name,' · '+detail);
+    select(i);
+  }
+  input.oninput=update;
+  strip.onclick=event=>{
+    const rect=strip.getBoundingClientRect();
+    input.value=Math.floor((event.clientX-rect.left)/rect.width*readings.length);
+    update();
+  };
+  update();
+}
+
+export function inspect(counts,sites) {
+  const total=counts.reduce((a,b)=>a+b,0);
+  return counts.map((v,i)=>['Site '+(i+1),fmt(100*v/total)+'% of map · position '+sites[i].map(fmt).join(', '),v]);
+}

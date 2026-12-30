@@ -1,7 +1,10 @@
 {
   "name": "prime-sieve-observatory",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:40:53.200220+00:00",
-  "demo_data": true
+  "caption": "A sieve in progress and a frequency chart for gaps between adjacent primes.",
+  "capture_date": "2026-12-30T01:46:20.717373+00:00",
+  "demo_data": true,
+  "source_commit": "e520cb3e8a5b6d7d1135f9d29e3773050bf8234a",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

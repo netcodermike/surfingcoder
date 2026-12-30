@@ -1,7 +1,10 @@
 {
   "name": "markov-chain-playground",
   "kind": "runtime",
-  "caption": "Browser screenshot of the app running with its built-in sample.",
-  "capture_date": "2026-12-09T02:40:36.077888+00:00",
-  "demo_data": true
+  "caption": "State probabilities over time and the chance of reaching a selected state by the final step.",
+  "capture_date": "2026-12-30T01:46:20.720332+00:00",
+  "demo_data": true,
+  "source_commit": "b0d876ad830b7b11042120b4a7471b7337794437",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

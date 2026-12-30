@@ -10,7 +10,11 @@ export function mount({ context, surface, choice, range, button, pointer, detail
   let palette = 'Sunset', count = 6, cells = [], seams = true
   const quilt = surface(600,600)
   const ctx = quilt.getContext('2d')
+  const history=[]
+  let mode='One block'
   function reset() {
+    history.length=0
+    undo.disabled=true
     cells = Array.from({ length: count * count }, (_, index) => {
       const x = index % count, y = Math.floor(index / count)
       return (x < count / 2 ? 0 : 1) + (y < count / 2 ? 0 : 2) + (x + y) % 2
@@ -42,6 +46,13 @@ export function mount({ context, surface, choice, range, button, pointer, detail
   }
   const fabric = choice('Fabric palette', Object.keys(palettes), palette, value => { palette = value; draw() })
   const blocks = range('Blocks per side', 4, 10, count, value => { count = value; reset() })
+  const rotate=choice('Rotate',['One block','Whole row','Whole column'],mode,value=>{mode=value})
+  const undo=button('Undo turn',()=>{
+    if(!history.length)return
+    cells=history.pop()
+    undo.disabled=!history.length
+    draw()
+  })
   button('Reset layout', reset)
   const guide = button('Seam guides', () => {
     seams = !seams
@@ -52,7 +63,14 @@ export function mount({ context, surface, choice, range, button, pointer, detail
   pointer((x,y) => {
     if (x < 200 || x >= 800 || y < 20 || y >= 620) return
     const index = Math.floor((y - 20) * count / 600) * count + Math.floor((x - 200) * count / 600)
-    cells[index] = (cells[index] + 1) % 4
+    history.push(cells.slice())
+    if(history.length>50) history.shift()
+    undo.disabled=false
+    cells=cells.map((v,i)=>{
+      const turn=mode==='Whole row' ? Math.floor(index/count)===Math.floor(i/count) :
+        mode==='Whole column' ? index%count===i%count : i===index
+      return turn?(v+1)%4:v
+    })
     draw()
   })
   exportAs(() => quilt)
@@ -70,5 +88,13 @@ export function mount({ context, surface, choice, range, button, pointer, detail
     const before = cells[0]
     clickCanvas(235,55)
     assert(cells[0] === (before + 1) % 4, 'Quilt block did not rotate')
+    for (const value of ['Whole row','Whole column']) {
+      update(rotate,value)
+      const old=cells.slice()
+      clickCanvas(235,55)
+      assert(cells.filter((v,i)=>v!==old[i]).length===count,'Incorrect turn count')
+      undo.click()
+      assert(old.join()===cells.join(),'Group undo failed')
+    }
   }
 }

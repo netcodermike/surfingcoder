@@ -132,6 +132,10 @@ export const app={
       };
     });
     element('p', 'Drag cards, or select two cards to swap them.', parent);
+    explore(parent,'Rank and suit conflicts',inspect(state.cards),state.line??0,k=>{
+      state.line=k;
+      [...grid.children].forEach((tile,i)=>tile.classList.toggle('inspected',k<4?Math.floor(i/4)===k:i%4===k-4));
+    });
     const actions = element('div', null, parent, 'answer');
     const undo = element('button', 'Undo swap', actions);
     undo.disabled = state.history.length === 0;
@@ -182,4 +186,79 @@ function overlap(n,m){
     return [a,b];
   }));
   return {grid,pairs};
+}
+
+// Each reading supplies a label, an explanation and a nonnegative bar height.
+function explore(parent,title,readings,initial=0,select=()=>{}) {
+  const box=document.createElement('section');
+  box.className='study';
+  box.setAttribute('aria-label',title);
+  const heading=document.createElement('strong');
+  heading.textContent=title;
+  const message=document.createElement('div');
+  message.setAttribute('role','status');
+  box.append(heading);
+  parent.append(box);
+  if (!readings.length) {
+    message.textContent='No entries for this selection.';
+    box.append(message);
+    return;
+  }
+  const strip=document.createElement('div');
+  strip.className='study-strip';
+  if (readings.length>80) strip.style.gap='0';
+  strip.setAttribute('aria-hidden','true');
+  const peak=Math.max(1e-15,...readings.map(row=>row[2]));
+  for (const [label,detail,value] of readings) {
+    const bar=document.createElement('i');
+    bar.style.height=100*value/peak+'%';
+    strip.append(bar);
+  }
+  const nav=document.createElement('div');
+  nav.className='study-nav';
+  const input=document.createElement('input');
+  Object.assign(input,{type:'range',min:0,max:readings.length-1,value:initial,disabled:readings.length===1});
+  input.setAttribute('aria-label',title);
+  const arrow=(text,step)=>{
+    const b=document.createElement('button');
+    b.type='button';
+    b.textContent=text;
+    b.setAttribute('aria-label',(step>0?'Next ':'Previous ')+title);
+    b.onclick=()=>{input.value=Number(input.value)+step; update();};
+    return b;
+  };
+  const prev=arrow('←',-1),next=arrow('→',1);
+  nav.append(prev,input,next);
+  box.append(strip,nav,message);
+  let last;
+  function update() {
+    const i=Number(input.value), [label,detail]=readings[i];
+    last?.removeAttribute('data-current');
+    last=strip.children[i];
+    last.dataset.current='true';
+    input.setAttribute('aria-valuetext',label);
+    prev.disabled=i===0;
+    next.disabled=i===readings.length-1;
+    const name=document.createElement('b');
+    name.textContent=label;
+    message.replaceChildren(name,' · '+detail);
+    select(i);
+  }
+  input.oninput=update;
+  strip.onclick=event=>{
+    const rect=strip.getBoundingClientRect();
+    input.value=Math.floor((event.clientX-rect.left)/rect.width*readings.length);
+    update();
+  };
+  update();
+}
+
+export function inspect(cards) {
+  return range(8).map(k=>{
+    const line=range(4).map(j=>cards[k<4?k*4+j:j*4+k-4]);
+    const ranks=line.map(v=>'AKQJ'[v>>2]), suits=line.map(v=>'♠♥♦♣'[v%4]);
+    const repeats=values=>values.filter((v,i)=>values.indexOf(v)!==i);
+    const bad=[...repeats(ranks),...repeats(suits)];
+    return [(k<4?'Row ':'Column ')+(k%4+1),bad.length?'Repeats · '+bad.join(' '):'All ranks and suits distinct',bad.length];
+  });
 }
