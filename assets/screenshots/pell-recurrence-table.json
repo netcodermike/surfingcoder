@@ -1,7 +1,10 @@
 {
   "name": "pell-recurrence-table",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-25T02:39:10.652424+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Growth of exact solutions with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.788184+00:00",
+  "demo_data": true,
+  "source_commit": "991e1b38b73f5b9ea94229fd662f60bba46ff4af",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

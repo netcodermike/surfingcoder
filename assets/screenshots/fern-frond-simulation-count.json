@@ -1,7 +1,10 @@
 {
   "name": "fern-frond-simulation-count",
-  "kind": "terminal",
-  "caption": "Excerpt from an actual sample run using synthetic inputs.",
-  "capture_date": "2026-12-08T02:39:51.595031+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Branching and taper with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.802417+00:00",
+  "demo_data": true,
+  "source_commit": "71d067cab3b0a5174a1c4ef085cff5de2b953490",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

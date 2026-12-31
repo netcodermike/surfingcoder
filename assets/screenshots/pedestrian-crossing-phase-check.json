@@ -1,7 +1,10 @@
 {
   "name": "pedestrian-crossing-phase-check",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-23T02:36:30.721762+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Overlap in a 60-second cycle with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.782154+00:00",
+  "demo_data": true,
+  "source_commit": "71e02db40df0a7c4510830edd4d5fb22e75e35b8",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

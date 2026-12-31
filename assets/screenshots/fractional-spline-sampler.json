@@ -1,7 +1,10 @@
 {
   "name": "fractional-spline-sampler",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-25T02:39:11.058732+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Cubic spline and tangent with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.791307+00:00",
+  "demo_data": true,
+  "source_commit": "1264f80d53794428b3eed09a5275be88a0b9081b",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

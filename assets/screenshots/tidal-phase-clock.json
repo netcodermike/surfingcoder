@@ -1,7 +1,10 @@
 {
   "name": "tidal-phase-clock",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-15T02:31:35.926923+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "One ideal tide cycle with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.753372+00:00",
+  "demo_data": true,
+  "source_commit": "cee281b9131d72e902c175bd8774dfb5d8c48c17",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

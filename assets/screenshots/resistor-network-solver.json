@@ -1,7 +1,10 @@
 {
   "name": "resistor-network-solver",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-17T02:35:43.374519+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Current and power with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.770275+00:00",
+  "demo_data": true,
+  "source_commit": "d2f97a1e316c95b823eec481f6924b3521105391",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

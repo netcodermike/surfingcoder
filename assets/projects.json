@@ -759,11 +759,12 @@
   {
     "name": "interval-coverage-ledger",
     "title": "Interval Coverage Ledger",
-    "description": "Merge overlapping numeric intervals and report total coverage and gaps.",
+    "description": "Slide a fixed window across the intervals to find uncovered time and see where entries overlap.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/interval-coverage-ledger",
     "category": "Mathematics",
     "featured": false,
@@ -771,21 +772,26 @@
     "image": "assets/screenshots/interval-coverage-ledger.webp",
     "capture": {
       "name": "interval-coverage-ledger",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:34:40.652318+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Coverage over time with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.738989+00:00",
+      "demo_data": true,
+      "source_commit": "9b0befd3fe24ebbe3a97945b733daa11193f5319",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/interval-coverage-ledger/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/interval-coverage-ledger/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/interval-coverage-ledger/"
   },
   {
     "name": "polyomino-symmetry-lab",
     "title": "Polyomino Symmetry Lab",
-    "description": "Count rotational and reflected orientations of a grid shape and report its canonical form.",
+    "description": "Turn or reflect a grid shape. Compare every distinct orientation and the boundary of its cells.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/polyomino-symmetry-lab",
     "category": "Mathematics",
     "featured": false,
@@ -793,21 +799,26 @@
     "image": "assets/screenshots/polyomino-symmetry-lab.webp",
     "capture": {
       "name": "polyomino-symmetry-lab",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:35:07.137115+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Orientation gallery with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.742677+00:00",
+      "demo_data": true,
+      "source_commit": "98d8f9012c3961f11c7a2e73cace9370b7a57f2d",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/polyomino-symmetry-lab/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/polyomino-symmetry-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/polyomino-symmetry-lab/"
   },
   {
     "name": "lever-equilibrium-lab",
     "title": "Lever Equilibrium Lab",
-    "description": "Calculate torque about a pivot and find the force needed for equilibrium.",
+    "description": "Move two loads along a beam and find the balancing force required on the right.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/lever-equilibrium-lab",
     "category": "Mathematics",
     "featured": false,
@@ -815,21 +826,26 @@
     "image": "assets/screenshots/lever-equilibrium-lab.webp",
     "capture": {
       "name": "lever-equilibrium-lab",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:35:07.025799+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Moments about the pivot with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.746226+00:00",
+      "demo_data": true,
+      "source_commit": "515005dcfb88f891d44ccd716edb1d88d4dd3478",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/lever-equilibrium-lab/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/lever-equilibrium-lab/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/lever-equilibrium-lab/"
   },
   {
     "name": "lattice-route-counter",
     "title": "Lattice Route Counter",
-    "description": "Count monotone lattice routes around blocked coordinates using dynamic programming.",
+    "description": "Count paths that move only right or up. Move a blocked point to see where the remaining routes concentrate.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/lattice-route-counter",
     "category": "Mathematics",
     "featured": false,
@@ -837,21 +853,25 @@
     "image": "assets/screenshots/lattice-route-counter.webp",
     "capture": {
       "name": "lattice-route-counter",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:35:30.549711+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Routes through a checkpoint with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.749740+00:00",
+      "demo_data": true,
+      "source_commit": "7248705014e23e722f951749a0989ba8c07ffb83",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/lattice-route-counter/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/lattice-route-counter/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/lattice-route-counter/"
   },
   {
     "name": "tidal-phase-clock",
     "title": "Tidal Phase Clock",
-    "description": "Explore phase and modeled height in an idealized repeating tide cycle.",
+    "description": "Move the time marker and change the range to explore a repeating tide model. This is a teaching example only.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/tidal-phase-clock",
     "category": "Mathematics",
     "featured": false,
@@ -859,21 +879,25 @@
     "image": "assets/screenshots/tidal-phase-clock.webp",
     "capture": {
       "name": "tidal-phase-clock",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-15T02:31:35.926923+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "One ideal tide cycle with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.753372+00:00",
+      "demo_data": true,
+      "source_commit": "cee281b9131d72e902c175bd8774dfb5d8c48c17",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/tidal-phase-clock/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/tidal-phase-clock/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/tidal-phase-clock/"
   },
   {
     "name": "binomial-tail-table",
     "title": "Binomial Tail Table",
-    "description": "Calculate an exact-model count distribution and an at-least probability for independent trials.",
+    "description": "Explore independent trials with a constant success rate. Move the threshold to shade the upper tail.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/binomial-tail-table",
     "category": "Mathematics",
     "featured": false,
@@ -881,21 +905,26 @@
     "image": "assets/screenshots/binomial-tail-table.webp",
     "capture": {
       "name": "binomial-tail-table",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-15T02:31:35.929435+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Probability of reaching a target with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.756902+00:00",
+      "demo_data": true,
+      "source_commit": "1ab6d4620fd9844f603fd572a847f5784cf40c37",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/binomial-tail-table/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/binomial-tail-table/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/binomial-tail-table/"
   },
   {
     "name": "polygon-rotation-matcher",
     "title": "Polygon Rotation Matcher",
-    "description": "Recognize the same cyclic marker sequence after changing the starting point.",
+    "description": "Spin the observed ring to locate exact matches, repeated alignments and reversed sequences.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/polygon-rotation-matcher",
     "category": "Mathematics",
     "featured": false,
@@ -903,21 +932,25 @@
     "image": "assets/screenshots/polygon-rotation-matcher.webp",
     "capture": {
       "name": "polygon-rotation-matcher",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-15T02:31:40.671754+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Align two marker rings with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.760432+00:00",
+      "demo_data": true,
+      "source_commit": "6cbfb5bb53cf04e92da938821f6b08497c1f75f7",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/polygon-rotation-matcher/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/polygon-rotation-matcher/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/polygon-rotation-matcher/"
   },
   {
     "name": "tangram-area-auditor",
     "title": "Tangram Area Auditor",
-    "description": "Use the shoelace formula to compare a target polygon's area with the combined area of its pieces.",
+    "description": "Shift a diagonal cut and slide a second piece to see how gaps and overlaps change total area.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/tangram-area-auditor",
     "category": "Mathematics",
     "featured": false,
@@ -925,21 +958,26 @@
     "image": "assets/screenshots/tangram-area-auditor.webp",
     "capture": {
       "name": "tangram-area-auditor",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-16T02:35:53.317847+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Area balance with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.763932+00:00",
+      "demo_data": true,
+      "source_commit": "c2fe3bd66908e3aafaec71e91342086f1a40c7b2",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/tangram-area-auditor/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/tangram-area-auditor/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/tangram-area-auditor/"
   },
   {
     "name": "permutation-cycle-reader",
     "title": "Permutation Cycle Reader",
-    "description": "Decompose a finite permutation, compute its inverse, and find how many repetitions return it to the identity.",
+    "description": "Apply a permutation repeatedly or move backward through its cycles. Each row follows one starting index.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/permutation-cycle-reader",
     "category": "Mathematics",
     "featured": false,
@@ -947,21 +985,26 @@
     "image": "assets/screenshots/permutation-cycle-reader.webp",
     "capture": {
       "name": "permutation-cycle-reader",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-17T02:35:23.362401+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Permutation orbits with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.767248+00:00",
+      "demo_data": true,
+      "source_commit": "6b28a4c6b83f28ae1356bcfc4a86fa296dab4d14",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/permutation-cycle-reader/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/permutation-cycle-reader/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/permutation-cycle-reader/"
   },
   {
     "name": "resistor-network-solver",
     "title": "Resistor Network Solver",
-    "description": "Reduce nested series and parallel resistor groups and compute each branch's ideal voltage and current.",
+    "description": "Adjust the source and three resistors in a mixed network. See how current splits and where power is dissipated.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/resistor-network-solver",
     "category": "Mathematics",
     "featured": false,
@@ -969,12 +1012,16 @@
     "image": "assets/screenshots/resistor-network-solver.webp",
     "capture": {
       "name": "resistor-network-solver",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-17T02:35:43.374519+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Current and power with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.770275+00:00",
+      "demo_data": true,
+      "source_commit": "d2f97a1e316c95b823eec481f6924b3521105391",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/resistor-network-solver/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/resistor-network-solver/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/resistor-network-solver/"
   },
   {
     "name": "triangle-center-playground",
@@ -1071,11 +1118,12 @@
   {
     "name": "vector-component-splitter",
     "title": "Vector Component Splitter",
-    "description": "Decompose a vector into parallel and perpendicular components relative to a reference direction.",
+    "description": "Rotate a reference axis and see a vector split into its parallel and perpendicular parts.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/vector-component-splitter",
     "category": "Mathematics",
     "featured": false,
@@ -1083,21 +1131,26 @@
     "image": "assets/screenshots/vector-component-splitter.webp",
     "capture": {
       "name": "vector-component-splitter",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-19T02:31:31.542931+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Projection onto a direction with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.773225+00:00",
+      "demo_data": true,
+      "source_commit": "a7a4af5d0d97064c3c8bc4719b84e529c9c49df6",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/vector-component-splitter/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/vector-component-splitter/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/vector-component-splitter/"
   },
   {
     "name": "pulley-rope-travel",
     "title": "Pulley Rope Travel",
-    "description": "Estimate ideal mechanical advantage, pull force, and rope travel for a simple pulley arrangement.",
+    "description": "Compare one to ten supporting rope segments and find which arrangements fit your rope budget.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/pulley-rope-travel",
     "category": "Mathematics",
     "featured": false,
@@ -1105,12 +1158,16 @@
     "image": "assets/screenshots/pulley-rope-travel.webp",
     "capture": {
       "name": "pulley-rope-travel",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-19T02:31:32.180917+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Pull force versus rope travel with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.776238+00:00",
+      "demo_data": true,
+      "source_commit": "c9acb9b4a573bf4511741ecf9584bfcf0e27befa",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/pulley-rope-travel/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/pulley-rope-travel/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/pulley-rope-travel/"
   },
   {
     "name": "sampling-alias-studio",
@@ -1138,11 +1195,12 @@
   {
     "name": "paired-effect-bootstrap",
     "title": "Paired Effect Bootstrap",
-    "description": "Estimate a percentile interval for the mean of paired differences using seeded resampling.",
+    "description": "Compare two sets of matching measurements. Inspect how a percentile interval changes with the confidence level and sample.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/paired-effect-bootstrap",
     "category": "Mathematics",
     "featured": false,
@@ -1150,21 +1208,26 @@
     "image": "assets/screenshots/paired-effect-bootstrap.webp",
     "capture": {
       "name": "paired-effect-bootstrap",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-21T02:31:54.095728+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Paired change and uncertainty with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.779249+00:00",
+      "demo_data": true,
+      "source_commit": "33112ff7eca63ff6c9ea714d5c58d47f367087c7",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/paired-effect-bootstrap/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/paired-effect-bootstrap/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/paired-effect-bootstrap/"
   },
   {
     "name": "pedestrian-crossing-phase-check",
     "title": "Pedestrian Crossing Phase Check",
-    "description": "Explore a simplified crossing schedule and find pedestrian intervals that overlap conflicting vehicle movements.",
+    "description": "Shift a walk interval and a conflicting turn across a repeating timeline. Explore overlaps, including at the cycle boundary.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/pedestrian-crossing-phase-check",
     "category": "Mathematics",
     "featured": false,
@@ -1172,12 +1235,16 @@
     "image": "assets/screenshots/pedestrian-crossing-phase-check.webp",
     "capture": {
       "name": "pedestrian-crossing-phase-check",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-23T02:36:30.721762+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Overlap in a 60-second cycle with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.782154+00:00",
+      "demo_data": true,
+      "source_commit": "71e02db40df0a7c4510830edd4d5fb22e75e35b8",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/pedestrian-crossing-phase-check/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/pedestrian-crossing-phase-check/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/pedestrian-crossing-phase-check/"
   },
   {
     "name": "spirograph-gear-trace",
@@ -1205,11 +1272,11 @@
   {
     "name": "periodic-necklace-canon",
     "title": "Periodic Necklace Canon",
-    "description": "Group circular bead patterns by rotation and find each pattern’s shortest repeating motif.",
+    "description": "Compare circular bead patterns. Check whether turning one over changes the number of distinct designs.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/periodic-necklace-canon",
     "category": "Mathematics",
     "featured": false,
@@ -1217,21 +1284,26 @@
     "image": "assets/screenshots/periodic-necklace-canon.webp",
     "capture": {
       "name": "periodic-necklace-canon",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-24T04:59:49.763647+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Rotations and mirror classes with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.785234+00:00",
+      "demo_data": true,
+      "source_commit": "77356724313375211cd08f04df2a0df05c65f709",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/periodic-necklace-canon/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/periodic-necklace-canon/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/periodic-necklace-canon/"
   },
   {
     "name": "pell-recurrence-table",
     "title": "Pell Recurrence Table",
-    "description": "Find the smallest positive solution of a Pell equation and generate an exact sequence of larger integer solutions.",
+    "description": "Explore x² − d y² = ±1. Compare the size of successive solutions and inspect each exact pair.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/pell-recurrence-table",
     "category": "Mathematics",
     "featured": false,
@@ -1239,21 +1311,25 @@
     "image": "assets/screenshots/pell-recurrence-table.webp",
     "capture": {
       "name": "pell-recurrence-table",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-25T02:39:10.652424+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Growth of exact solutions with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.788184+00:00",
+      "demo_data": true,
+      "source_commit": "991e1b38b73f5b9ea94229fd662f60bba46ff4af",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/pell-recurrence-table/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/pell-recurrence-table/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/pell-recurrence-table/"
   },
   {
     "name": "fractional-spline-sampler",
     "title": "Fractional Spline Sampler",
-    "description": "Evaluate a B-spline at fractional parameters using a knot vector and the de Boor algorithm.",
+    "description": "Move the control points and trace a clamped cubic spline with a tangent at the selected parameter.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/fractional-spline-sampler",
     "category": "Mathematics",
     "featured": false,
@@ -1261,12 +1337,16 @@
     "image": "assets/screenshots/fractional-spline-sampler.webp",
     "capture": {
       "name": "fractional-spline-sampler",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-25T02:39:11.058732+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Cubic spline and tangent with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.791307+00:00",
+      "demo_data": true,
+      "source_commit": "1264f80d53794428b3eed09a5275be88a0b9081b",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/fractional-spline-sampler/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/fractional-spline-sampler/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/fractional-spline-sampler/"
   },
   {
     "name": "stellar-parallax-viewer",
@@ -1294,11 +1374,12 @@
   {
     "name": "degree-sequence-witness",
     "title": "Degree Sequence Witness",
-    "description": "Test whether a list of degrees can describe a simple undirected graph and build a concrete edge list when it can.",
+    "description": "Build a simple graph from vertex degrees. Highlight a vertex to trace its neighbors and check the realized degree.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/degree-sequence-witness",
     "category": "Mathematics",
     "featured": false,
@@ -1306,12 +1387,16 @@
     "image": "assets/screenshots/degree-sequence-witness.webp",
     "capture": {
       "name": "degree-sequence-witness",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-26T02:35:56.042292+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Degree sequence and graph with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.794322+00:00",
+      "demo_data": true,
+      "source_commit": "b932d804fa49f721201d3c017c658f0a9dceb4b8",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/degree-sequence-witness/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/degree-sequence-witness/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/degree-sequence-witness/"
   },
   {
     "name": "spring-resonance-sweep",
@@ -1412,11 +1497,12 @@
   {
     "name": "map-tile-pixel-envelope",
     "title": "Map Tile Pixel Envelope",
-    "description": "Convert a Web Mercator point and zoom into tile and pixel coordinates, handling antimeridian wrapping and latitude limits.",
+    "description": "Explore the Web Mercator grid. Cross the date line or approach a pole to see longitude wrap and latitude clip.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/map-tile-pixel-envelope",
     "category": "Mathematics",
     "featured": false,
@@ -1424,12 +1510,16 @@
     "image": "assets/screenshots/map-tile-pixel-envelope.webp",
     "capture": {
       "name": "map-tile-pixel-envelope",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-29T04:18:09.241905+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Locate a map pixel with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.797189+00:00",
+      "demo_data": true,
+      "source_commit": "e07ed7b9d382baaabd3782d8bedfce61d12101b2",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/map-tile-pixel-envelope/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/map-tile-pixel-envelope/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/map-tile-pixel-envelope/"
   },
   {
     "name": "polygon-area-dissection-board",
@@ -1733,11 +1823,12 @@
   {
     "name": "folding-bin-hinge-stop-check",
     "title": "Folding Bin Hinge Stop Check",
-    "description": "Compose synthetic hinge angle ranges and compare allowed orientations across linked panels.",
+    "description": "Change panel limits and compare what each hinge can reach alone with what still allows the lid to fit.",
     "languages": [
-      "F#"
+      "F#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/folding-bin-hinge-stop-check",
     "category": "Mathematics",
     "featured": false,
@@ -1745,12 +1836,16 @@
     "image": "assets/screenshots/folding-bin-hinge-stop-check.webp",
     "capture": {
       "name": "folding-bin-hinge-stop-check",
-      "kind": "terminal",
-      "caption": "Excerpt from an actual sample run using synthetic inputs.",
-      "capture_date": "2026-12-06T02:36:18.571246+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Feasible hinge angles with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.799755+00:00",
+      "demo_data": true,
+      "source_commit": "3e40d0e52aa159e08f55287349490f16a9a345ee",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/folding-bin-hinge-stop-check/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/folding-bin-hinge-stop-check/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/folding-bin-hinge-stop-check/"
   },
   {
     "name": "rational-bezier-weight-lab",
@@ -1870,11 +1965,12 @@
   {
     "name": "fern-frond-simulation-count",
     "title": "Fern Frond Simulation Count",
-    "description": "Summarize a finite synthetic branching pattern by tier, taper cutoff, and counted tips.",
+    "description": "Grow a synthetic branching pattern. Change the cutoff to see how many tips stop early and how many reach the depth limit.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/fern-frond-simulation-count",
     "category": "Mathematics",
     "featured": false,
@@ -1882,12 +1978,16 @@
     "image": "assets/screenshots/fern-frond-simulation-count.webp",
     "capture": {
       "name": "fern-frond-simulation-count",
-      "kind": "terminal",
-      "caption": "Excerpt from an actual sample run using synthetic inputs.",
-      "capture_date": "2026-12-08T02:39:51.595031+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Branching and taper with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.802417+00:00",
+      "demo_data": true,
+      "source_commit": "71d067cab3b0a5174a1c4ef085cff5de2b953490",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/fern-frond-simulation-count/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/fern-frond-simulation-count/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/fern-frond-simulation-count/"
   },
   {
     "name": "tiny-neural-network-playground",
@@ -2412,11 +2512,12 @@
   {
     "name": "rain-event-separator",
     "title": "Rain Event Separator",
-    "description": "Group timestamped rainfall readings into storms using a configurable dry gap.",
+    "description": "Adjust the dry gap to see when hourly rainfall readings belong to one event or split into several.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/rain-event-separator",
     "category": "Data & analysis",
     "featured": false,
@@ -2424,12 +2525,16 @@
     "image": "assets/screenshots/rain-event-separator.webp",
     "capture": {
       "name": "rain-event-separator",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-12T02:37:23.075958+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Storm separation with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.805484+00:00",
+      "demo_data": true,
+      "source_commit": "32f74ffc9bc996585b4ecb0ea948b4647e5c75bb",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/rain-event-separator/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/rain-event-separator/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/rain-event-separator/"
   },
   {
     "name": "birding-effort-report",
@@ -2696,11 +2801,12 @@
   {
     "name": "trail-elevation-profile",
     "title": "Trail Elevation Profile",
-    "description": "Summarize an elevation profile and identify the steepest uphill section.",
+    "description": "Inspect climbs and descents on an evenly sampled route. Change the sample spacing to see which sections exceed a grade threshold.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/trail-elevation-profile",
     "category": "Data & analysis",
     "featured": false,
@@ -2708,12 +2814,16 @@
     "image": "assets/screenshots/trail-elevation-profile.webp",
     "capture": {
       "name": "trail-elevation-profile",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:34:40.652318+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Trail profile and grade with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.808022+00:00",
+      "demo_data": true,
+      "source_commit": "24f2d19843a83bbd0e82ff4cc5c1ba51b2b7794c",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/trail-elevation-profile/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/trail-elevation-profile/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/trail-elevation-profile/"
   },
   {
     "name": "sensor-calibration-drift",
@@ -2740,11 +2850,12 @@
   {
     "name": "park-visit-distribution",
     "title": "Park Visit Distribution",
-    "description": "Compare hourly park visits, spot tied peaks and see how much of the day's traffic arrives in the busiest hour.",
+    "description": "Compare peak hours with the busiest consecutive stretch of the day. Adjust the window to see when traffic concentrates.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/park-visit-distribution",
     "category": "Data & analysis",
     "featured": false,
@@ -2752,12 +2863,16 @@
     "image": "assets/screenshots/park-visit-distribution.webp",
     "capture": {
       "name": "park-visit-distribution",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-15T02:31:34.418016+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Busiest time window with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.810734+00:00",
+      "demo_data": true,
+      "source_commit": "c9166f36c69955520a852d98e342ed53d2d23392",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/park-visit-distribution/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/park-visit-distribution/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/park-visit-distribution/"
   },
   {
     "name": "exhibit-dwell-summary",
@@ -2916,11 +3031,11 @@
   {
     "name": "median-filter-track",
     "title": "Median Filter Track",
-    "description": "Smooth spikes with a rolling median, list changed samples and locate the largest correction.",
+    "description": "Compare raw samples against a median filter. Adjust its window and inspect corrections without discarding the original data.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/median-filter-track",
     "category": "Data & analysis",
     "featured": false,
@@ -2928,12 +3043,16 @@
     "image": "assets/screenshots/median-filter-track.webp",
     "capture": {
       "name": "median-filter-track",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-19T02:31:31.930951+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Rolling median and residuals with adjustable settings and calculated results.",
+      "capture_date": "2026-12-31T01:53:01.813353+00:00",
+      "demo_data": true,
+      "source_commit": "57d579987fc233e864ae3504fe5e1f8f145552f1",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/median-filter-track/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/median-filter-track/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/median-filter-track/"
   },
   {
     "name": "sqlite-session-boundary-lab",

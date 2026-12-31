@@ -1,7 +1,10 @@
 {
   "name": "permutation-cycle-reader",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-17T02:35:23.362401+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Permutation orbits with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.767248+00:00",
+  "demo_data": true,
+  "source_commit": "6b28a4c6b83f28ae1356bcfc4a86fa296dab4d14",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

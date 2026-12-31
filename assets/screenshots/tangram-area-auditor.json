@@ -1,7 +1,10 @@
 {
   "name": "tangram-area-auditor",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-16T02:35:53.317847+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Area balance with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.763932+00:00",
+  "demo_data": true,
+  "source_commit": "c2fe3bd66908e3aafaec71e91342086f1a40c7b2",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

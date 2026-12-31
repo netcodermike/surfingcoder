@@ -1,7 +1,10 @@
 {
   "name": "paired-effect-bootstrap",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-21T02:31:54.095728+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Paired change and uncertainty with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.779249+00:00",
+  "demo_data": true,
+  "source_commit": "33112ff7eca63ff6c9ea714d5c58d47f367087c7",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

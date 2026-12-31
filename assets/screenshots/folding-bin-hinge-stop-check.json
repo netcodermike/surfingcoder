@@ -1,7 +1,10 @@
 {
   "name": "folding-bin-hinge-stop-check",
-  "kind": "terminal",
-  "caption": "Excerpt from an actual sample run using synthetic inputs.",
-  "capture_date": "2026-12-06T02:36:18.571246+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Feasible hinge angles with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.799755+00:00",
+  "demo_data": true,
+  "source_commit": "3e40d0e52aa159e08f55287349490f16a9a345ee",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -1,7 +1,10 @@
 {
   "name": "median-filter-track",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-19T02:31:31.930951+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Rolling median and residuals with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.813353+00:00",
+  "demo_data": true,
+  "source_commit": "57d579987fc233e864ae3504fe5e1f8f145552f1",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

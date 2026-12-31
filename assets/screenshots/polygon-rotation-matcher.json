@@ -1,7 +1,10 @@
 {
   "name": "polygon-rotation-matcher",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-15T02:31:40.671754+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Align two marker rings with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.760432+00:00",
+  "demo_data": true,
+  "source_commit": "6cbfb5bb53cf04e92da938821f6b08497c1f75f7",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

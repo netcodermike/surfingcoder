@@ -1,7 +1,10 @@
 {
   "name": "periodic-necklace-canon",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-24T04:59:49.763647+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Rotations and mirror classes with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.785234+00:00",
+  "demo_data": true,
+  "source_commit": "77356724313375211cd08f04df2a0df05c65f709",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

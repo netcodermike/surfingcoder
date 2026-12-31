@@ -1,0 +1,57 @@
+* { box-sizing:border-box }
+body { margin:0; color:#eeeaf7; font:16px/1.5 "Segoe UI",system-ui,sans-serif; background:radial-gradient(ellipse at 77% 0,#352542,transparent 56rem),#17151f; color-scheme:dark }
+.explorer { --ink:#f5efff; --soft:#c8bfd8; --panel:#282335; --edge:#504360; --accent:#deb2ff; --field:#1c1927; color:var(--ink); width:min(1170px,94%); margin:32px auto 60px }
+[data-theme="light"] .explorer { --ink:#221a37; --soft:#544560; --panel:#fff; --edge:#b8a9ca; --accent:#6d288f; --field:#f4eef9; color-scheme:light }
+[data-theme="dusk"] .explorer { --panel:#252539; --edge:#575877; --accent:#9ae4ef; --field:#191c2d }
+.explorer :is(h1,h2,p) { margin:0 }
+.explorer h1 { font-size:clamp(1.8rem,4.1vw,3.2rem); letter-spacing:-.047em; line-height:1.1; margin:7px 0 12px; text-wrap:balance }
+.explorer h2 { font-size:1.09rem; line-height:1.35 }
+.explorer .intro,.explorer .bar { display:flex; align-items:center; justify-content:space-between; gap:12px }
+.explorer .intro { margin-bottom:24px; align-items:end }
+.explorer .intro a,.explorer .kicker { color:var(--accent); font-weight:700 }
+.explorer .intro a { white-space:nowrap; font-size:.91rem }
+.explorer .kicker { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase }
+.explorer .workbench { display:grid; grid-template-columns:minmax(0,2fr) minmax(300px,1fr); gap:18px; align-items:start }
+.explorer :is(section,details) { min-width:0; background:var(--panel); border-radius:17px; border:1px solid var(--edge); padding:21px; box-shadow:0 12px 28px #0001 }
+.explorer .visual { padding:20px; display:grid; gap:14px }
+.explorer #graphic { border-radius:12px; overflow:hidden; background:radial-gradient(ellipse at 50% 65%,#221e39,#141221) }
+.explorer svg { display:block; width:100%; height:auto; font:600 17px "Segoe UI",sans-serif; font-variant-numeric:tabular-nums }
+.explorer #stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:9px }
+.explorer #stats div { border:1px solid var(--edge); border-radius:10px; background:var(--field); padding:10px 13px; overflow-wrap:anywhere }
+.explorer :is(#subtitle,#caption,small,#stats span) { color:var(--soft) }
+.explorer #stats span,.explorer small { font-size:.83rem; display:block }
+.explorer #stats strong { font-size:clamp(1.08rem,2.2vw,1.56rem); color:var(--accent); line-height:1.25; display:block; margin-top:4px; font-variant-numeric:tabular-nums }
+.explorer #caption { font-size:.94rem }
+.explorer #state { padding:3px 10px; background:#75efd6; color:#12342d; font-size:.78rem; font-weight:750; border-radius:16px }
+.explorer #inputs { margin:17px 0; display:grid; gap:13px }
+.explorer label { display:grid; gap:6px; color:var(--ink); font-size:.94rem; font-weight:600; min-width:0 }
+.explorer label span { display:flex; justify-content:space-between; gap:5px; flex-wrap:wrap }
+.explorer output { color:var(--accent); font-variant-numeric:tabular-nums }
+.explorer :is(input,select,button) { margin:0; min-width:0; font:inherit; background:var(--field); border:1px solid var(--edge); border-radius:8px; color:var(--ink); padding:8px 11px }
+.explorer :is(input,select) { width:100% }
+.explorer input[type=range] { padding:0; accent-color:var(--accent); height:25px; cursor:pointer }
+.explorer button,.explorer summary { cursor:pointer; font-weight:650 }
+.explorer #reset { font-size:.88rem }
+.explorer #save { width:100%; background:#d3a3fa; color:#210f33; border:0; min-height:44px; margin-bottom:10px }
+.explorer button:hover { filter:brightness(1.13) }
+.explorer button:disabled { opacity:.58; cursor:default }
+.explorer :focus-visible { outline:3px solid var(--accent); outline-offset:3px }
+.explorer #error { background:#501833; color:#ffe4ef; padding:10px; border-radius:8px; margin-bottom:12px }
+.explorer details { grid-column:1/-1; padding:14px 20px }
+.explorer #data { overflow:auto; max-height:330px; margin-top:12px }
+.explorer table { width:100%; text-align:left; border-collapse:collapse; font-variant-numeric:tabular-nums }
+.explorer :is(th,td) { padding:7px 10px; border-bottom:1px solid var(--edge); white-space:nowrap }
+.explorer th { color:var(--accent); background:var(--field); position:sticky; top:0 }
+@media(max-width:850px) {
+  .explorer { margin-top:20px }
+  .explorer .intro { flex-wrap:wrap; gap:8px; margin-bottom:15px }
+  .explorer .workbench { grid-template-columns:minmax(0,1fr); gap:12px }
+  .explorer :is(section,details) { padding:14px }
+  .explorer .visual { gap:10px }
+  .explorer #stats { gap:5px }
+  .explorer #stats div { padding:8px }
+  .explorer #stats span { font-size:.77rem }
+  .explorer input[type=range] { height:33px }
+  .explorer label { font-size:1rem }
+  .explorer svg { font-size:20px }
+}

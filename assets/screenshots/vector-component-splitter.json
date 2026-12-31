@@ -1,7 +1,10 @@
 {
   "name": "vector-component-splitter",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-19T02:31:31.542931+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Projection onto a direction with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.773225+00:00",
+  "demo_data": true,
+  "source_commit": "a7a4af5d0d97064c3c8bc4719b84e529c9c49df6",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

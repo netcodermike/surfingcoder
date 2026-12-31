@@ -1,7 +1,10 @@
 {
   "name": "binomial-tail-table",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-15T02:31:35.929435+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Probability of reaching a target with adjustable settings and calculated results.",
+  "capture_date": "2026-12-31T01:53:01.756902+00:00",
+  "demo_data": true,
+  "source_commit": "1ab6d4620fd9844f603fd572a847f5784cf40c37",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }
