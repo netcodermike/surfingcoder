@@ -1,7 +1,10 @@
 {
   "name": "waterfall-tile-traversal",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-24T04:59:56.536077+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Waterfall Tile Traversal · Downhill routes.",
+  "capture_date": "2027-01-01T01:53:23.415020+00:00",
+  "demo_data": true,
+  "source_commit": "c389d6cb297984f76da2c52acdbac56720a85f73",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

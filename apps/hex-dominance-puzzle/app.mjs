@@ -86,6 +86,11 @@ if (typeof document !== 'undefined') {
 
   function repaint() {
     const beacons = board.tiles.filter(tile => selected.has(tile.key));
+    showAnalysis(() => {
+      const audit=coverageAudit(board,selected);
+      return ['Uncovered · '+audit.free,'Covered once · '+audit.single,'Overlapping · '+audit.shared,
+        ...audit.loss.map(([name,n])=>'Remove ('+name+') · lose '+n+' tiles')];
+    });
     const open = board.tiles.filter(tile => !tile.blocked);
     const previewMode = byId('preview').checked;
     const gain = new Set(previewMode && preview !== undefined ? addedCoverage(board, preview, selected) : []);
@@ -164,4 +169,57 @@ if (typeof document !== 'undefined') {
     repaint();
   };
   load(0);
+}
+
+export function coverageAudit(board,selected) {
+  const open=board.tiles.filter(tile=>!tile.blocked);
+  const beacons=open.filter(tile=>selected.has(tile.key));
+  const costs=new Map(beacons.map(b=>[b.key,0]));
+  let free=0,single=0,shared=0;
+  for(const tile of open){
+    const hits=beacons.filter(b=>covers(b,tile));
+    if(!hits.length)free++;
+    else if(hits.length===1){
+      single++;
+      const key=hits[0].key;
+      costs.set(key,costs.get(key)+1);
+    }else shared++;
+  }
+  return {free,single,shared,loss:[...costs]};
+}
+
+// Keep the disclosure and keyboard focus in place across board updates.
+function showAnalysis(describe) {
+  let box=document.querySelector('.analysis');
+  if(!box){
+    box=document.createElement('div');
+    box.className='analysis';
+    const title=document.createElement('button');
+    title.type='button';
+    title.setAttribute('aria-expanded','false');
+    title.textContent='Coverage audit';
+    const list=document.createElement('ul');
+    list.setAttribute('aria-live','polite');
+    list.hidden=true;
+    list.id='analysis-list';
+    title.setAttribute('aria-controls',list.id);
+    title.onclick=()=>{
+      list.hidden=!list.hidden;
+      title.setAttribute('aria-expanded',String(!list.hidden));
+      if(!list.hidden)box.refreshAnalysis();
+    };
+    box.append(title,list);
+    document.querySelector('.workspace .panel.controls, .workspace .panel.settings').append(box);
+  }
+  function refresh(){
+    if(box.querySelector('ul').hidden)return;
+    const list=box.querySelector('ul');
+    list.replaceChildren(...describe().map(text=>{
+      const item=document.createElement('li');
+      item.textContent=text;
+      return item;
+    }));
+  }
+  box.refreshAnalysis=refresh;
+  refresh();
 }

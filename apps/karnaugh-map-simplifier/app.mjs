@@ -73,6 +73,9 @@ if (typeof document !== 'undefined') {
   }
   function render() {
     const { groups, expression } = simplify(mask, optional);
+    showAnalysis(() => {
+      return truthRows(mask,optional).map(({index,wanted,actual})=>bits(index)+' · input '+wanted+' → output '+actual);
+    });
     get('reading').textContent = 'F = ' + expression;
     get('summary').textContent = groups.length ? groups.length + (groups.length === 1 ? ' product term' : ' product terms') : optional ? 'No required 1 cells' : 'All minterms are zero';
     buttons.forEach((button, i) => {
@@ -102,4 +105,49 @@ if (typeof document !== 'undefined') {
   get('clear').addEventListener('click', () => { mask = 0; optional = 0; active = null; render(); });
   get('example').addEventListener('click', () => { mask = 0b11110011; optional = 0; active = null; render(); });
   render();
+}
+
+export function truthRows(mask,optional=0) {
+  const {groups}=simplify(mask,optional);
+  return Array.from({length:8},(_,index)=>{
+    const bit=1<<index;
+    return {index,wanted:(optional&bit)?'X':Number(Boolean(mask&bit)),
+      actual:Number(groups.some(group=>group.mask&bit))};
+  });
+}
+
+// Keep the disclosure and keyboard focus in place across board updates.
+function showAnalysis(describe) {
+  let box=document.querySelector('.analysis');
+  if(!box){
+    box=document.createElement('div');
+    box.className='analysis';
+    const title=document.createElement('button');
+    title.type='button';
+    title.setAttribute('aria-expanded','false');
+    title.textContent='Truth table check';
+    const list=document.createElement('ul');
+    list.setAttribute('aria-live','polite');
+    list.hidden=true;
+    list.id='analysis-list';
+    title.setAttribute('aria-controls',list.id);
+    title.onclick=()=>{
+      list.hidden=!list.hidden;
+      title.setAttribute('aria-expanded',String(!list.hidden));
+      if(!list.hidden)box.refreshAnalysis();
+    };
+    box.append(title,list);
+    document.querySelector('.workspace .panel.controls, .workspace .panel.settings').append(box);
+  }
+  function refresh(){
+    if(box.querySelector('ul').hidden)return;
+    const list=box.querySelector('ul');
+    list.replaceChildren(...describe().map(text=>{
+      const item=document.createElement('li');
+      item.textContent=text;
+      return item;
+    }));
+  }
+  box.refreshAnalysis=refresh;
+  refresh();
 }

@@ -1,7 +1,10 @@
 {
   "name": "braille-cell-converter",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-16T02:35:52.811206+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Braille Cell Converter · Braille dot patterns.",
+  "capture_date": "2027-01-01T01:53:23.394119+00:00",
+  "demo_data": true,
+  "source_commit": "d5e5e9b7c3775a51fde51b0c3c50f160a243f117",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

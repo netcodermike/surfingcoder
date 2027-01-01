@@ -1,7 +1,10 @@
 {
   "name": "balanced-scale-integer-puzzle",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-12-09T01:43:43.540595+00:00",
-  "demo_data": true
+  "caption": "Balanced Scale Integer Puzzle · One-weight changes.",
+  "capture_date": "2027-01-01T01:53:23.428450+00:00",
+  "demo_data": true,
+  "source_commit": "186c576ffcfecae228d00555e94eca4a9791a52e",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

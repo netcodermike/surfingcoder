@@ -3,3 +3,14 @@
 .loss-panel h3{margin-block:4px 2px}
 .loss-panel canvas{height:clamp(120px,20vw,225px);margin-block:6px 0}
 .loss-panel p{margin:6px 0 0;font-size:.85rem}
+
+.insight { display:grid;grid-template-columns:1fr auto;align-items:center;gap:12px;margin:16px 0;padding:16px;border:1px solid #897bac66;border-radius:14px;background:#9580d00b;min-width:0;overflow-wrap:anywhere }
+.insight h3 {margin:0;font-size:1.05rem}
+.insight select {width:auto;min-width:0;max-width:100%;margin:0;padding:7px 12px;font-size:.93rem}
+.insight p,.insight button,.insight-rows {grid-column:1/-1;margin:0;font-size:.9rem;line-height:1.45}
+.insight button[hidden] {display:none}
+.insight-rows>div {display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px 11px;align-items:baseline;font-variant-numeric:tabular-nums}
+.insight-rows>div+div {margin-top:10px}
+.insight-track {grid-column:1/-1;background:#8982ad33;border-radius:4px;overflow:hidden}
+.insight-track div {height:8px;background:linear-gradient(90deg,#9c7de3,#69cbed);border-radius:4px}
+@media(max-width:620px){.insight{grid-template-columns:minmax(0,1fr);padding:12px}.insight select{width:100%}.insight-rows>div{font-size:.82rem}}

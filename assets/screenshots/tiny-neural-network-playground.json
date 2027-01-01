@@ -1,14 +1,14 @@
 {
   "name": "tiny-neural-network-playground",
-  "capture_date": "2026-12-11T01:33:29.464977+00:00",
+  "capture_date": "2027-01-01T01:53:23.345555+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "6a91fd5f681333dc4e1b7bf4334bca388d1d1b9d",
+  "source_commit": "65d810305e5cacfac1ccb765f0fbe27f38485e05",
   "validation_commands": [
     "npm install --ignore-scripts",
     "npm test"
   ],
   "kind": "runtime",
-  "caption": "Graph loss checkpoints at exact completed epochs.",
-  "capture_method": "Headless Chrome exercising the application with demo data"
+  "caption": "Tiny Neural Network Playground · XOR threshold.",
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

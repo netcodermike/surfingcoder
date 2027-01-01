@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 
 import {range,sum,fmt,element,badge,table,colors,download} from './ui.js';
 
@@ -187,7 +188,8 @@ export const app={
      element('p','No known targets are available to train a tree.',p);
      return;
    }
-   element('h2','Candidate root splits',p);
+   p.append(showInsights(...[model]));
+  element('h2','Candidate root splits',p);
    const candidates=ranked(data,target,features);
    const bars=element('div',null,p,'bar-list tree-gains');
    const largest=candidates[0]?.gain||1;

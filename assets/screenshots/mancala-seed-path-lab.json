@@ -1,7 +1,10 @@
 {
   "name": "mancala-seed-path-lab",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-12-09T02:20:50.872936+00:00",
-  "demo_data": true
+  "caption": "Mancala Seed Path Lab · Compare legal moves.",
+  "capture_date": "2027-01-01T01:53:23.424989+00:00",
+  "demo_data": true,
+  "source_commit": "beeecf7a224cf5f75d8ea9116bfb50e1f402fa62",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

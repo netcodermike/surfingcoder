@@ -84,6 +84,13 @@ if (typeof document !== 'undefined') {
     const filled = island(board, size);
     const won = filled.size === board.length;
     const remaining = limit - history.length;
+    showAnalysis(() => {
+      if(won || remaining===0) return ['Replay to compare new routes.'];
+      const options=outlook(board,size);
+      if(remaining===1)options.sort((a,b)=>b.first-a.first);
+      return options.map(row=>names[row.color]+' · +'+row.first+' now'+
+        (remaining>1?' · +'+row.total+' total'+(row.next===null?'':' via '+names[row.next]):''));
+    });
     const grid = get('island');
     grid.replaceChildren(...board.map((color, index) => {
       const cell = document.createElement('span');
@@ -138,4 +145,53 @@ if (typeof document !== 'undefined') {
     reset();
   });
   render();
+}
+
+export function outlook(board,side) {
+  const start = island(board,side).size;
+  const choices = [];
+  for(let color=0;color<5;color++){
+    if(color===board[0])continue;
+    const step=flood(board,side,color);
+    const first=island(step,side).size-start;
+    const follow=hint(step,side);
+    choices.push({color,first,next:follow?.color??null,total:first+(follow?.gained??0)});
+  }
+  return choices.sort((a,b)=>b.total-a.total||b.first-a.first);
+}
+
+// Keep the disclosure and keyboard focus in place across board updates.
+function showAnalysis(describe) {
+  let box=document.querySelector('.analysis');
+  if(!box){
+    box=document.createElement('div');
+    box.className='analysis';
+    const title=document.createElement('button');
+    title.type='button';
+    title.setAttribute('aria-expanded','false');
+    title.textContent='Two-move outlook';
+    const list=document.createElement('ul');
+    list.setAttribute('aria-live','polite');
+    list.hidden=true;
+    list.id='analysis-list';
+    title.setAttribute('aria-controls',list.id);
+    title.onclick=()=>{
+      list.hidden=!list.hidden;
+      title.setAttribute('aria-expanded',String(!list.hidden));
+      if(!list.hidden)box.refreshAnalysis();
+    };
+    box.append(title,list);
+    document.querySelector('.workspace .panel.controls, .workspace .panel.settings').append(box);
+  }
+  function refresh(){
+    if(box.querySelector('ul').hidden)return;
+    const list=box.querySelector('ul');
+    list.replaceChildren(...describe().map(text=>{
+      const item=document.createElement('li');
+      item.textContent=text;
+      return item;
+    }));
+  }
+  box.refreshAnalysis=refresh;
+  refresh();
 }

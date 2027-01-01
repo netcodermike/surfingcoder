@@ -1,15 +1,15 @@
 {
   "name": "embedding-neighbor-map",
-  "capture_date": "2026-12-11T01:33:29.863649+00:00",
+  "capture_date": "2027-01-01T01:53:23.352861+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "179bf464fdaefa796bb96e35d4c1c3a1517c6be3",
+  "source_commit": "3770ce21dc511237233962b4017ceb90fee566d0",
   "validation_commands": [
     "npm install --ignore-scripts",
     "npm test"
   ],
   "kind": "runtime",
-  "caption": "Filter by similarity and focus on a document’s closest neighbors.",
-  "capture_method": "Headless Chrome exercising the application with demo data",
+  "caption": "Embedding Neighbor Map · Shared terms.",
+  "capture_method": "Actual application interface with synthetic demonstration data.",
   "visible_status": "Lexical TF-IDF vectors, not a pretrained semantic model."
 }

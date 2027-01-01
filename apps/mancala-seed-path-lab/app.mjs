@@ -78,6 +78,12 @@ function init() {
 
   function draw() {
     const current = move?.frames[frame];
+    showAnalysis(() => {
+      if(move)return ['Finish sowing to compare the next turn.'];
+      if(state.finished)return ['The game is complete.'];
+      return moveOptions(state).map(row=>pitName(row.pit)+' · +'+row.gain+' in store'+
+        (row.captured?' · capture '+row.captured:'')+(row.again?' · extra turn':'')+(row.finished?' · end':''));
+    });
     const counts = current?.counts ?? state.counts;
     board.replaceChildren();
     const label = side => {
@@ -177,4 +183,49 @@ function init() {
 if (typeof document !== 'undefined') {
   init();
   document.documentElement.dataset.ready = 'true';
+}
+
+export function moveOptions(state) {
+  if(state.finished)return [];
+  const store=stores[state.player];
+  return pitGroups[state.player].filter(i=>state.counts[i]>0).map(pit=>{
+    const {again,finished,captured,counts}=sow(state,pit);
+    return {pit,again,finished,captured,gain:counts[store]-state.counts[store]};
+  });
+}
+
+// Keep the disclosure and keyboard focus in place across board updates.
+function showAnalysis(describe) {
+  let box=document.querySelector('.analysis');
+  if(!box){
+    box=document.createElement('div');
+    box.className='analysis';
+    const title=document.createElement('button');
+    title.type='button';
+    title.setAttribute('aria-expanded','false');
+    title.textContent='Compare legal moves';
+    const list=document.createElement('ul');
+    list.setAttribute('aria-live','polite');
+    list.hidden=true;
+    list.id='analysis-list';
+    title.setAttribute('aria-controls',list.id);
+    title.onclick=()=>{
+      list.hidden=!list.hidden;
+      title.setAttribute('aria-expanded',String(!list.hidden));
+      if(!list.hidden)box.refreshAnalysis();
+    };
+    box.append(title,list);
+    document.querySelector('.workspace .panel.controls, .workspace .panel.settings').append(box);
+  }
+  function refresh(){
+    if(box.querySelector('ul').hidden)return;
+    const list=box.querySelector('ul');
+    list.replaceChildren(...describe().map(text=>{
+      const item=document.createElement('li');
+      item.textContent=text;
+      return item;
+    }));
+  }
+  box.refreshAnalysis=refresh;
+  refresh();
 }

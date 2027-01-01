@@ -1,15 +1,15 @@
 {
   "name": "home-energy-scenario-lab",
-  "capture_date": "2026-12-11T01:36:12.089313+00:00",
+  "capture_date": "2027-01-01T01:53:23.373540+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "06566f2dca1f03284023c9b762438bc2539abec7",
+  "source_commit": "df649093f31fcbc6c29a35cc5e798b71853c7649",
   "validation_commands": [
     "npm install --ignore-scripts",
     "npm test"
   ],
   "kind": "runtime",
-  "caption": "Include fixed daily charges and compare baseline and reduced use per appliance.",
-  "capture_method": "Headless Chrome exercising the application with demo data",
+  "caption": "Home Energy Scenario Lab · Savings by appliance.",
+  "capture_method": "Actual application interface with synthetic demonstration data.",
   "visible_status": "Constant power × active hours. Standby, taxes, fixed fees and tiered rates excluded."
 }

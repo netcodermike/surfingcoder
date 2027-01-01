@@ -53,3 +53,11 @@ label.check input { width: auto; margin: 0; accent-color: #d8a6f7; }
 .term-list button { text-align: left; }
 .term-list button[aria-pressed="true"] { background: #5e4380; }
 @media (max-width: 730px) { main { width: calc(100% - 24px); } .workspace { grid-template-columns: 1fr; } }
+
+.workspace .analysis { margin:16px 0 0;padding:12px 14px;border-radius:12px;background:#9780d51c;border:1px solid #9683bd66;min-width:0 }
+.analysis button { cursor:pointer;font-size:1rem;font-weight:700;line-height:1.45;padding:4px 0 }
+.analysis button:focus-visible { outline:2px solid currentColor;outline-offset:3px }
+.analysis ul[hidden] {display:none}
+.analysis ul:not([hidden]) { padding:0;margin:10px 0 0;list-style:none;display:grid;gap:6px }
+.analysis li { font-size:.9rem;line-height:1.42;border-left:3px solid #b599e4;padding:5px 8px;background:#a796d111;font-variant-numeric:tabular-nums }
+.analysis li:nth-child(even) { border-color:#58cfc0 }

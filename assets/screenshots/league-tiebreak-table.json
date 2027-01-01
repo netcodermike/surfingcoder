@@ -1,7 +1,10 @@
 {
   "name": "league-tiebreak-table",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-13T02:35:16.424691+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "League Tiebreak Table · League race by round.",
+  "capture_date": "2027-01-01T01:53:23.387300+00:00",
+  "demo_data": true,
+  "source_commit": "9868290923e45b7989ed0c59fc85ab8a24e8ef9f",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

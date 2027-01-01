@@ -1,7 +1,10 @@
 {
   "name": "hamming-code-trainer",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-17T02:35:23.582632+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Hamming Code Trainer · Error correction.",
+  "capture_date": "2027-01-01T01:53:23.401228+00:00",
+  "demo_data": true,
+  "source_commit": "b07c526aece46fa38a37501e9eb66073013beea3",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

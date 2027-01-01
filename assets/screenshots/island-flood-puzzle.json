@@ -1,7 +1,10 @@
 {
   "name": "island-flood-puzzle",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-12-09T02:23:15.071409+00:00",
-  "demo_data": true
+  "caption": "Island Flood Puzzle · Two-move outlook.",
+  "capture_date": "2027-01-01T01:53:23.397692+00:00",
+  "demo_data": true,
+  "source_commit": "8bd9a7227ccf7be6395cc84043963ace8b57130b",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

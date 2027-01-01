@@ -1,7 +1,10 @@
 {
   "name": "swiss-standings-audit",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-13T02:35:16.474007+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Swiss Standings Audit · Swiss standings by round.",
+  "capture_date": "2027-01-01T01:53:23.383826+00:00",
+  "demo_data": true,
+  "source_commit": "73e051900a5f048bd727e79414c88a913951f2af",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 
 import {range,sum,fmt,element,badge,table,colors,download} from './ui.js';
 
@@ -181,7 +182,8 @@ export const app={
    const {data,issues}=upload(p,state,redraw);
    const cleaned=policy==='drop'?data.filter(r=>['Food','Plants','Crafts'].some(k=>r[k]==='Y')):data;
    badge(p,cleaned.length+' exportable records · '+(data.length-cleaned.length)+' filtered · '+issues.length+' notices');
-   const commands=element('div',null,p,'answer');
+   p.append(showInsights(...[data,cleaned,fields]));
+  const commands=element('div',null,p,'answer');
    const csv=element('a','Download cleaned CSV',commands);
    csv.download='market-records.csv';
    const url=URL.createObjectURL(new Blob([cleanedCsv(cleaned)],{type:'text/csv;charset=utf-8'}));

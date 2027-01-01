@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 
 import {range,sum,fmt,element,badge,table,colors,download} from './ui.js';
 
@@ -183,7 +184,8 @@ export const app={
      .filter(rule=>consequent==='All'||rule.target===consequent)
      .sort((a,b)=>b[sort]-a[sort]);
    badge(p,found.length+' matching rules');
-   if(!found.length){
+   p.append(showInsights(...[found]));
+  if(!found.length){
      element('p','No rules match these thresholds and offering filters.',p);
      return;
    }

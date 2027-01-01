@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 import { $, area, button, download, field, on, show } from './ui.js';
 import { explain, parse, predict, train } from './src/core.js';
 
@@ -91,12 +92,20 @@ function draw() {
       + ' ' + comparison + ' ' + format.format(step.threshold) + ' · ' + step.direction);
   }
   add(trail, 'p', 'Leaf predicts ' + result.label + ' from ' + result.count + ' training examples.');
+  $('export').disabled=false;
+  $('canvas').after(showInsights(...[rows.map(row=>[row.label,predict(tree,row.x)])]));
   show(tree);
   paint(state);
   $('status').textContent = 'Chart · feature 1 across, feature 2 up. Gold marks training examples and white marks the query.';
 }
 
 on('train', draw);
+// A changed dataset must be rebuilt before it can be exported.
+$('controls').addEventListener('input',event=>{
+  if(event.target.id==='focus')return;
+  $('export').disabled=true;
+  $('status').textContent='Inputs changed. Rebuild to update the chart and enable export.';
+});
 on('export', () => download('decision-tree.json', state.tree));
 new MutationObserver(() => { if (state) paint(state); }).observe(document.documentElement, {
   attributes: true, attributeFilter: ['data-theme']

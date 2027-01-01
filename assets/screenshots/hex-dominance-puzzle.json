@@ -1,7 +1,10 @@
 {
   "name": "hex-dominance-puzzle",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-12-09T02:21:37.418892+00:00",
-  "demo_data": true
+  "caption": "Hex Dominance Puzzle · Coverage audit.",
+  "capture_date": "2027-01-01T01:53:23.418342+00:00",
+  "demo_data": true,
+  "source_commit": "3bf20ab93f0547c1bb775803220410ea77b7b399",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

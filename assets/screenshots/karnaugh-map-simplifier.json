@@ -1,7 +1,10 @@
 {
   "name": "karnaugh-map-simplifier",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-12-09T02:23:14.732543+00:00",
-  "demo_data": true
+  "caption": "Karnaugh Map Simplifier · Truth table check.",
+  "capture_date": "2027-01-01T01:53:23.404778+00:00",
+  "demo_data": true,
+  "source_commit": "7616c148286be94e97c99544bea0bde4199225e8",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

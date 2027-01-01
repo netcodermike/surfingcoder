@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 
 import {range,sum,fmt,element,badge,table,colors,download} from './ui.js';
 
@@ -190,7 +191,8 @@ export const app={
    const {records:count,total,rows}=summarizeWeights(records(p,state,redraw),division);
    badge(p,division+' · '+count+' records · '+total+' confirmed offering flags');
    if(!count)element('p','No market records in this division.',p);
-   const compare=element('section',null,p,'weight-comparison');
+   p.append(showInsights(...[rows,total]));
+  const compare=element('section',null,p,'weight-comparison');
    element('h2','T-weight and D-weight',compare);
    const legend=element('div',null,compare,'legend');
    for(const [caption,color] of [['T-weight · national share',colors[0]],['D-weight · division composition',colors[1]]]){

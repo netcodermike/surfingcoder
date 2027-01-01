@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 import { $, area, button, download, field, on, select, show } from './ui.js';
 import { buildMap } from './src/core.js';
 
@@ -16,6 +17,7 @@ let model;
 function paint() {
   const records = model.documents;
   const selected = focus.value === 'all' ? null : Number(focus.value);
+  $('canvas').after(showInsights(...[model,selected??0]));
   const style = getComputedStyle(document.documentElement);
   const theme = (key, fallback) => style.getPropertyValue('--' + key).trim() || fallback;
   ctx.fillStyle = theme('canvas-bg', '#0d1a24');
@@ -87,12 +89,19 @@ function build() {
   focus.replaceChildren(new Option('All documents','all'), ...lines.map((line,index)=>
     new Option((index+1) + '. ' + line.slice(0,54),index)));
   focus.value = previous === 'all' || Number(previous) < lines.length ? previous : 'all';
+  $('export').disabled=false;
   $('metric').textContent = model.vocab.length + ' terms';
   $('status').textContent = 'Lexical similarity compares shared terms. Line thickness follows cosine similarity.';
   paint();
 }
 on('build',build);
 focus.addEventListener('change',paint);
+// A changed dataset must be rebuilt before it can be exported.
+$('controls').addEventListener('input',event=>{
+  if(event.target.id==='focus')return;
+  $('export').disabled=true;
+  $('status').textContent='Inputs changed. Rebuild to update the chart and enable export.';
+});
 on('export',()=>download('tfidf-vectors.json',{
   documents:model.documents.map(document=>document.text), vocab:model.vocab, values:model.values
 }));

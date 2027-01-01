@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 import { $, download } from './ui.js';
 import { energy, parse } from './dist/core.js';
 
@@ -51,6 +52,7 @@ function compare() {
     'Fixed charge in each estimate: ' + measure(baseline.fixedCost),
     'Usage savings: ' + measure(baseline.usageCost - scenario.usageCost),
   ].join('\n');
+  $('visual').before(showInsights(...[baseline.rows,scenario.rows,days]));
   drawBars(baseline, scenario);
   $('status').textContent = 'Values use the same period and currency as the inputs.';
   return { days, rate, dailyCharge, reduction, baseline, scenario };
@@ -62,6 +64,7 @@ function run(action) {
     action?.(report);
   } catch (error) {
     $('metric').textContent = $('output').textContent = '';
+    document.querySelector('.insight')?.remove();
     $('visual').replaceChildren();
     $('status').textContent = error.message;
   }

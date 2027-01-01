@@ -1992,7 +1992,7 @@
   {
     "name": "tiny-neural-network-playground",
     "title": "Tiny Neural Network Playground",
-    "description": "Train a two-layer neural network on XOR and inspect its decision boundary and loss.",
+    "description": "Train a neural network and move its decision threshold to see which XOR cases change class.",
     "languages": [
       "TypeScript"
     ],
@@ -2004,17 +2004,17 @@
     "image": "assets/screenshots/tiny-neural-network-playground.webp",
     "capture": {
       "name": "tiny-neural-network-playground",
-      "capture_date": "2026-12-11T01:33:29.464977+00:00",
+      "capture_date": "2027-01-01T01:53:23.345555+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "6a91fd5f681333dc4e1b7bf4334bca388d1d1b9d",
+      "source_commit": "65d810305e5cacfac1ccb765f0fbe27f38485e05",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Graph loss checkpoints at exact completed epochs.",
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "caption": "Tiny Neural Network Playground · XOR threshold.",
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/tiny-neural-network-playground/actions",
     "applicationUrl": "/apps/tiny-neural-network-playground/"
@@ -2022,7 +2022,7 @@
   {
     "name": "decision-tree-workbench",
     "title": "Decision Tree Workbench",
-    "description": "Train a small CART classifier, inspect readable split rules, and query new feature values.",
+    "description": "Train and query a decision tree, then compare precision and recall for each label.",
     "languages": [
       "JavaScript"
     ],
@@ -2034,17 +2034,17 @@
     "image": "assets/screenshots/decision-tree-workbench.webp",
     "capture": {
       "name": "decision-tree-workbench",
-      "capture_date": "2026-12-11T01:30:29.487469+00:00",
+      "capture_date": "2027-01-01T01:53:23.349170+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "1f8ac240d89e8b249ebd3f091c89914ba7cc3527",
+      "source_commit": "f869e507950f14fbac13527bab8cb7deaa183178",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Trace the exact decision path and leaf sample count.",
-      "capture_method": "Headless Chrome exercising the application with demo data",
+      "caption": "Decision Tree Workbench · Training score by class.",
+      "capture_method": "Actual application interface with synthetic demonstration data.",
       "visible_status": "CART with Gini impurity; chart axes 0–10."
     },
     "ci": "https://github.com/netcodermike/decision-tree-workbench/actions",
@@ -2053,7 +2053,7 @@
   {
     "name": "embedding-neighbor-map",
     "title": "Embedding Neighbor Map",
-    "description": "Explore document similarity using transparent TF-IDF vectors and a nearest-neighbor graph.",
+    "description": "Explore TF-IDF neighbors and see which shared words account for each similarity score.",
     "languages": [
       "JavaScript"
     ],
@@ -2065,17 +2065,17 @@
     "image": "assets/screenshots/embedding-neighbor-map.webp",
     "capture": {
       "name": "embedding-neighbor-map",
-      "capture_date": "2026-12-11T01:33:29.863649+00:00",
+      "capture_date": "2027-01-01T01:53:23.352861+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "179bf464fdaefa796bb96e35d4c1c3a1517c6be3",
+      "source_commit": "3770ce21dc511237233962b4017ceb90fee566d0",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Filter by similarity and focus on a document’s closest neighbors.",
-      "capture_method": "Headless Chrome exercising the application with demo data",
+      "caption": "Embedding Neighbor Map · Shared terms.",
+      "capture_method": "Actual application interface with synthetic demonstration data.",
       "visible_status": "Lexical TF-IDF vectors, not a pretrained semantic model."
     },
     "ci": "https://github.com/netcodermike/embedding-neighbor-map/actions",
@@ -2583,7 +2583,7 @@
   {
     "name": "market-data-prep-studio",
     "title": "Market Data Prep Studio",
-    "description": "Convert farmers market CSV fields into a smaller analytical dataset and audit missing values.",
+    "description": "Clean market CSV files, compare missing fields before and after filtering and export the retained records.",
     "languages": [
       "JavaScript"
     ],
@@ -2596,12 +2596,12 @@
     "capture": {
       "name": "market-data-prep-studio",
       "kind": "runtime",
-      "caption": "Export cleaned CSV and visualize known offer status.",
-      "capture_date": "2026-12-11T03:09:27.177305+00:00",
+      "caption": "Market Data Prep Studio · Completeness audit.",
+      "capture_date": "2027-01-01T01:53:23.356186+00:00",
       "demo_data": true,
-      "source_commit": "f14283ab2e9d21a4cebf6cd5a0992dce9e11bfda",
+      "source_commit": "3f795e1b5c6b005b8997cf6a92191a9a2e35800d",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/market-data-prep-studio/",
     "ci": "https://github.com/netcodermike/market-data-prep-studio/actions/workflows/verify.yml"
@@ -2609,7 +2609,7 @@
   {
     "name": "market-division-explorer",
     "title": "Market Division Explorer",
-    "description": "Roll market data up into nine divisions, then drill down to individual states.",
+    "description": "Drill into regional market offerings and see how unknown responses could shift each prevalence estimate.",
     "languages": [
       "JavaScript"
     ],
@@ -2622,12 +2622,12 @@
     "capture": {
       "name": "market-division-explorer",
       "kind": "runtime",
-      "caption": "Compare prevalence across known offering responses.",
-      "capture_date": "2026-12-11T01:27:58.039738+00:00",
+      "caption": "Market Division Explorer · Prevalence bounds.",
+      "capture_date": "2027-01-01T01:53:23.359668+00:00",
       "demo_data": true,
-      "source_commit": "a1bb66cab392c5f9da904604bf0847e9606e5688",
+      "source_commit": "690edff6249572e7f440edd6f3239f89dc16eb10",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/market-division-explorer/",
     "ci": "https://github.com/netcodermike/market-division-explorer/actions/workflows/verify.yml"
@@ -2635,7 +2635,7 @@
   {
     "name": "market-weight-lab",
     "title": "Market Weight Lab",
-    "description": "Compare geographic concentration with offering composition using two distinct denominators.",
+    "description": "Compare a division’s market offerings with the national mix and measure percentage-point gaps.",
     "languages": [
       "JavaScript"
     ],
@@ -2648,12 +2648,12 @@
     "capture": {
       "name": "market-weight-lab",
       "kind": "runtime",
-      "caption": "Compare T and D on aligned percentage scales.",
-      "capture_date": "2026-12-11T01:27:58.411725+00:00",
+      "caption": "Market Weight Lab · Offering mix benchmark.",
+      "capture_date": "2027-01-01T01:53:23.363274+00:00",
       "demo_data": true,
-      "source_commit": "5f4212551090473e71d87c46add985d4be0a2974",
+      "source_commit": "cb4029fe1a660a83cbf5a8f3107fe3c47ad6d3aa",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/market-weight-lab/",
     "ci": "https://github.com/netcodermike/market-weight-lab/actions/workflows/verify.yml"
@@ -2661,7 +2661,7 @@
   {
     "name": "market-basket-rule-explorer",
     "title": "Market Basket Rule Explorer",
-    "description": "Mine co-occurring market offerings and filter rules by support and confidence.",
+    "description": "Mine market basket rules and compare conditional confidence with the baseline for eligible records.",
     "languages": [
       "JavaScript"
     ],
@@ -2674,12 +2674,12 @@
     "capture": {
       "name": "market-basket-rule-explorer",
       "kind": "runtime",
-      "caption": "Filter consequents and compare rules with counts and ranking bars.",
-      "capture_date": "2026-12-11T03:09:27.694206+00:00",
+      "caption": "Market Basket Rule Explorer · Rule strength.",
+      "capture_date": "2027-01-01T01:53:23.366704+00:00",
       "demo_data": true,
-      "source_commit": "2333edb7630e5a96a8d35115cd1800daa8279a4e",
+      "source_commit": "b7629aebbd82cda60c49e9fb15277c716afb61ef",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/market-basket-rule-explorer/",
     "ci": "https://github.com/netcodermike/market-basket-rule-explorer/actions/workflows/verify.yml"
@@ -2687,7 +2687,7 @@
   {
     "name": "market-decision-tree-lab",
     "title": "Market Decision Tree Lab",
-    "description": "Compare information gain and grow a small decision tree for a selected offering.",
+    "description": "Explore market decision trees, compare leaf error rates and locate the branches responsible for the most mistakes.",
     "languages": [
       "JavaScript"
     ],
@@ -2700,12 +2700,12 @@
     "capture": {
       "name": "market-decision-tree-lab",
       "kind": "runtime",
-      "caption": "Visualize root split gains and insufficient samples.",
-      "capture_date": "2026-12-11T03:09:28.147367+00:00",
+      "caption": "Market Decision Tree Lab · Leaf diagnostics.",
+      "capture_date": "2027-01-01T01:53:23.370074+00:00",
       "demo_data": true,
-      "source_commit": "60ccee8878f55b920a9db828ec39e60aa36b055c",
+      "source_commit": "8a80d535502ed34437ef421626668036782a6787",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "applicationUrl": "/apps/market-decision-tree-lab/",
     "ci": "https://github.com/netcodermike/market-decision-tree-lab/actions/workflows/verify.yml"
@@ -4136,7 +4136,7 @@
   {
     "name": "home-energy-scenario-lab",
     "title": "Home Energy Scenario Lab",
-    "description": "Compare appliance schedules, energy use, and tariff costs with a downloadable scenario report.",
+    "description": "Compare schedules and rank appliances by energy or cost savings, with a full-year projection.",
     "languages": [
       "TypeScript"
     ],
@@ -4148,17 +4148,17 @@
     "image": "assets/screenshots/home-energy-scenario-lab.webp",
     "capture": {
       "name": "home-energy-scenario-lab",
-      "capture_date": "2026-12-11T01:36:12.089313+00:00",
+      "capture_date": "2027-01-01T01:53:23.373540+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "06566f2dca1f03284023c9b762438bc2539abec7",
+      "source_commit": "df649093f31fcbc6c29a35cc5e798b71853c7649",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Include fixed daily charges and compare baseline and reduced use per appliance.",
-      "capture_method": "Headless Chrome exercising the application with demo data",
+      "caption": "Home Energy Scenario Lab · Savings by appliance.",
+      "capture_method": "Actual application interface with synthetic demonstration data.",
       "visible_status": "Constant power × active hours. Standby, taxes, fixed fees and tiered rates excluded."
     },
     "ci": "https://github.com/netcodermike/home-energy-scenario-lab/actions",
@@ -4167,7 +4167,7 @@
   {
     "name": "color-accessibility-studio",
     "title": "Color Accessibility Studio",
-    "description": "Compare WCAG contrast pairs, preview text sizes, and export accessible color tokens.",
+    "description": "Preview text at different opacities and check each blended color against your contrast target.",
     "languages": [
       "TypeScript"
     ],
@@ -4179,17 +4179,17 @@
     "image": "assets/screenshots/color-accessibility-studio.webp",
     "capture": {
       "name": "color-accessibility-studio",
-      "capture_date": "2026-12-11T03:13:36.399384+00:00",
+      "capture_date": "2027-01-01T01:53:23.376957+00:00",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "d3c5789bba3a403b93666a0962d1894cf05f1bfa",
+      "source_commit": "3a083c220e0e7cb16ab57d6496e1c76511a10a3e",
       "validation_commands": [
         "npm install --ignore-scripts",
         "npm test"
       ],
       "kind": "runtime",
-      "caption": "Suggest a passing foreground tint or shade and show luminance meters.",
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "caption": "Color Accessibility Studio · Opacity test.",
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/color-accessibility-studio/actions",
     "applicationUrl": "/apps/color-accessibility-studio/"
@@ -11898,11 +11898,11 @@
   {
     "name": "swim-lane-seeding",
     "title": "Swim Lane Seeding",
-    "description": "Seed swimmers into heats with the fastest entries in the center and identify open lanes in each heat.",
+    "description": "Seed swimmers by time, compare center lanes across heats and spot unused lanes before race day.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/swim-lane-seeding",
     "category": "Games & learning",
     "featured": false,
@@ -11910,21 +11910,26 @@
     "image": "assets/screenshots/swim-lane-seeding.webp",
     "capture": {
       "name": "swim-lane-seeding",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-13T02:35:10.627989+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Swim Lane Seeding · Heat sheets.",
+      "capture_date": "2027-01-01T01:53:23.380501+00:00",
+      "demo_data": true,
+      "source_commit": "64b33c5c0a6efa2727280a1e6f4426b00c3538fe",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/swim-lane-seeding/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/swim-lane-seeding/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/swim-lane-seeding/"
   },
   {
     "name": "swiss-standings-audit",
     "title": "Swiss Standings Audit",
-    "description": "Calculate Swiss tournament scores and Buchholz tie-breaks from completed games.",
+    "description": "Replay a four-player tournament, change a result and follow the effect on points, Buchholz and shared places.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/swiss-standings-audit",
     "category": "Games & learning",
     "featured": false,
@@ -11932,21 +11937,26 @@
     "image": "assets/screenshots/swiss-standings-audit.webp",
     "capture": {
       "name": "swiss-standings-audit",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-13T02:35:16.474007+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Swiss Standings Audit · Swiss standings by round.",
+      "capture_date": "2027-01-01T01:53:23.383826+00:00",
+      "demo_data": true,
+      "source_commit": "73e051900a5f048bd727e79414c88a913951f2af",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/swiss-standings-audit/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/swiss-standings-audit/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/swiss-standings-audit/"
   },
   {
     "name": "league-tiebreak-table",
     "title": "League Tiebreak Table",
-    "description": "Rank league teams by match points, goal difference and goals scored.",
+    "description": "Replay a four-team league, revise the opening score and track points, goal difference and shared ranks.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/league-tiebreak-table",
     "category": "Games & learning",
     "featured": false,
@@ -11954,21 +11964,25 @@
     "image": "assets/screenshots/league-tiebreak-table.webp",
     "capture": {
       "name": "league-tiebreak-table",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-13T02:35:16.424691+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "League Tiebreak Table · League race by round.",
+      "capture_date": "2027-01-01T01:53:23.387300+00:00",
+      "demo_data": true,
+      "source_commit": "9868290923e45b7989ed0c59fc85ab8a24e8ef9f",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/league-tiebreak-table/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/league-tiebreak-table/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/league-tiebreak-table/"
   },
   {
     "name": "deck-odds-calculator",
     "title": "Deck Odds Calculator",
-    "description": "Calculate the exact probability of drawing a target number of marked cards without replacement.",
+    "description": "Compare exact and cumulative draw odds with a live distribution for a 52-card deck.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/deck-odds-calculator",
     "category": "Games & learning",
     "featured": false,
@@ -11976,12 +11990,16 @@
     "image": "assets/screenshots/deck-odds-calculator.webp",
     "capture": {
       "name": "deck-odds-calculator",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:34:41.971708+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Deck Odds Calculator · Hand probabilities.",
+      "capture_date": "2027-01-01T01:53:23.390704+00:00",
+      "demo_data": true,
+      "source_commit": "a04f5d96be3c1b5d6d40dcd91234fcb9758cf481",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/deck-odds-calculator/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/deck-odds-calculator/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/deck-odds-calculator/"
   },
   {
     "name": "nonogram-line-enumerator",
@@ -12013,11 +12031,12 @@
   {
     "name": "braille-cell-converter",
     "title": "Braille Cell Converter",
-    "description": "Encode six-dot cell patterns as Unicode Braille or decode them back into numbered dots.",
+    "description": "Explore Unicode Braille by dot number and compare neighboring six-dot or eight-dot cells.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/braille-cell-converter",
     "category": "Games & learning",
     "featured": false,
@@ -12025,12 +12044,16 @@
     "image": "assets/screenshots/braille-cell-converter.webp",
     "capture": {
       "name": "braille-cell-converter",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-16T02:35:52.811206+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Braille Cell Converter · Braille dot patterns.",
+      "capture_date": "2027-01-01T01:53:23.394119+00:00",
+      "demo_data": true,
+      "source_commit": "d5e5e9b7c3775a51fde51b0c3c50f160a243f117",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/braille-cell-converter/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/braille-cell-converter/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/braille-cell-converter/"
   },
   {
     "name": "word-ladder-generator",
@@ -12062,7 +12085,7 @@
   {
     "name": "island-flood-puzzle",
     "title": "Island Flood Puzzle",
-    "description": "Recolor a growing connected island to fill a six-by-six board, with undo and replay.",
+    "description": "Compare color gains now and after the best follow-up move, without changing the island.",
     "languages": [
       "JavaScript"
     ],
@@ -12075,9 +12098,12 @@
     "capture": {
       "name": "island-flood-puzzle",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-09T02:23:15.071409+00:00",
-      "demo_data": true
+      "caption": "Island Flood Puzzle · Two-move outlook.",
+      "capture_date": "2027-01-01T01:53:23.397692+00:00",
+      "demo_data": true,
+      "source_commit": "8bd9a7227ccf7be6395cc84043963ace8b57130b",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/island-flood-puzzle/actions/workflows/verify.yml",
     "applicationUrl": "/apps/island-flood-puzzle/",
@@ -12086,11 +12112,11 @@
   {
     "name": "hamming-code-trainer",
     "title": "Hamming Code Trainer",
-    "description": "Generate an even-parity Hamming (7,4) codeword, introduce a single-bit error, and inspect the correction syndrome.",
+    "description": "Flip a bit and follow the parity checks through encoding, transmission and recovery in extended Hamming code.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/hamming-code-trainer",
     "category": "Games & learning",
     "featured": false,
@@ -12098,12 +12124,16 @@
     "image": "assets/screenshots/hamming-code-trainer.webp",
     "capture": {
       "name": "hamming-code-trainer",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-17T02:35:23.582632+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Hamming Code Trainer · Error correction.",
+      "capture_date": "2027-01-01T01:53:23.401228+00:00",
+      "demo_data": true,
+      "source_commit": "b07c526aece46fa38a37501e9eb66073013beea3",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/hamming-code-trainer/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/hamming-code-trainer/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/hamming-code-trainer/"
   },
   {
     "name": "robot-grid-command-replay",
@@ -12135,7 +12165,7 @@
   {
     "name": "karnaugh-map-simplifier",
     "title": "Karnaugh Map Simplifier",
-    "description": "Toggle a three-variable Karnaugh map and find an exact minimal sum-of-products expression.",
+    "description": "Inspect the minimized output for all eight inputs and see how the simplifier resolves each don’t-care cell.",
     "languages": [
       "JavaScript"
     ],
@@ -12148,9 +12178,12 @@
     "capture": {
       "name": "karnaugh-map-simplifier",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-09T02:23:14.732543+00:00",
-      "demo_data": true
+      "caption": "Karnaugh Map Simplifier · Truth table check.",
+      "capture_date": "2027-01-01T01:53:23.404778+00:00",
+      "demo_data": true,
+      "source_commit": "7616c148286be94e97c99544bea0bde4199225e8",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/karnaugh-map-simplifier/actions/workflows/verify.yml",
     "applicationUrl": "/apps/karnaugh-map-simplifier/",
@@ -12203,11 +12236,12 @@
   {
     "name": "match-record-feasibility",
     "title": "Match Record Feasibility",
-    "description": "Find every win, draw and loss combination for a target score and see the fewest wins required.",
+    "description": "Check a target score and compare every win, draw and loss record that can earn it.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/match-record-feasibility",
     "category": "Games & learning",
     "featured": false,
@@ -12215,12 +12249,16 @@
     "image": "assets/screenshots/match-record-feasibility.webp",
     "capture": {
       "name": "match-record-feasibility",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-19T02:31:31.480094+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Match Record Feasibility · Reachable scores.",
+      "capture_date": "2027-01-01T01:53:23.408172+00:00",
+      "demo_data": true,
+      "source_commit": "a81cede7e7502c49def3df8fdeb4f7ebbe343965",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/match-record-feasibility/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/match-record-feasibility/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/match-record-feasibility/"
   },
   {
     "name": "polarizer-light-lab",
@@ -12271,11 +12309,12 @@
   {
     "name": "crossword-slot-index",
     "title": "Crossword Slot Index",
-    "description": "Number crossword entries and extract across and down patterns from a rectangular grid of blocks, blanks and letters.",
+    "description": "Trace crossword entries on an editable grid, check crossing counts and spot isolated letters.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/crossword-slot-index",
     "category": "Games & learning",
     "featured": false,
@@ -12283,21 +12322,26 @@
     "image": "assets/screenshots/crossword-slot-index.webp",
     "capture": {
       "name": "crossword-slot-index",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-24T04:59:49.174877+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Crossword Slot Index · Slot crossings.",
+      "capture_date": "2027-01-01T01:53:23.411617+00:00",
+      "demo_data": true,
+      "source_commit": "1ddbb7c3a8f983104079497702ed11c0ef92202d",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/crossword-slot-index/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/crossword-slot-index/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/crossword-slot-index/"
   },
   {
     "name": "waterfall-tile-traversal",
     "title": "Waterfall Tile Traversal",
-    "description": "Find a longest downhill path through a tile grid and measure its total vertical drop.",
+    "description": "Edit terrain heights and move the starting tile to trace a longest strictly downhill route and its elevation profile.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/waterfall-tile-traversal",
     "category": "Games & learning",
     "featured": false,
@@ -12305,17 +12349,21 @@
     "image": "assets/screenshots/waterfall-tile-traversal.webp",
     "capture": {
       "name": "waterfall-tile-traversal",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-24T04:59:56.536077+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Waterfall Tile Traversal · Downhill routes.",
+      "capture_date": "2027-01-01T01:53:23.415020+00:00",
+      "demo_data": true,
+      "source_commit": "c389d6cb297984f76da2c52acdbac56720a85f73",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/waterfall-tile-traversal/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/waterfall-tile-traversal/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/waterfall-tile-traversal/"
   },
   {
     "name": "hex-dominance-puzzle",
     "title": "Hex Dominance Puzzle",
-    "description": "Place as few beacons as possible to cover an entire hex board. Solve three layouts and get hints that account for the beacons you placed.",
+    "description": "See which tiles are uncovered, protected once or covered by multiple beacons. Check the cost of removing each beacon.",
     "languages": [
       "JavaScript"
     ],
@@ -12328,9 +12376,12 @@
     "capture": {
       "name": "hex-dominance-puzzle",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-09T02:21:37.418892+00:00",
-      "demo_data": true
+      "caption": "Hex Dominance Puzzle · Coverage audit.",
+      "capture_date": "2027-01-01T01:53:23.418342+00:00",
+      "demo_data": true,
+      "source_commit": "3bf20ab93f0547c1bb775803220410ea77b7b399",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/hex-dominance-puzzle/actions/workflows/verify.yml",
     "applicationUrl": "/apps/hex-dominance-puzzle/",
@@ -12361,7 +12412,7 @@
   {
     "name": "mirror-beacon-grid",
     "title": "Mirror Beacon Grid",
-    "description": "Rotate mirrors to route a beam around a grid and light the beacon in two original puzzles.",
+    "description": "Compare the beam path after flipping each mirror, including edge exits, loops and beacon hits.",
     "languages": [
       "JavaScript"
     ],
@@ -12374,9 +12425,12 @@
     "capture": {
       "name": "mirror-beacon-grid",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-09T02:21:37.043615+00:00",
-      "demo_data": true
+      "caption": "Mirror Beacon Grid · Mirror turn preview.",
+      "capture_date": "2027-01-01T01:53:23.421677+00:00",
+      "demo_data": true,
+      "source_commit": "68f9c768f658693444a99df84f2d3a3efbb6e16a",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/mirror-beacon-grid/actions/workflows/verify.yml",
     "applicationUrl": "/apps/mirror-beacon-grid/",
@@ -12429,7 +12483,7 @@
   {
     "name": "mancala-seed-path-lab",
     "title": "Mancala Seed Path Lab",
-    "description": "Step through legal Kalah sowing, captures, extra turns, and endgame collection on an interactive practice board.",
+    "description": "Preview every legal pit, its store gain, captures, extra turns and endgame collections before sowing.",
     "languages": [
       "JavaScript"
     ],
@@ -12442,9 +12496,12 @@
     "capture": {
       "name": "mancala-seed-path-lab",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-09T02:20:50.872936+00:00",
-      "demo_data": true
+      "caption": "Mancala Seed Path Lab · Compare legal moves.",
+      "capture_date": "2027-01-01T01:53:23.424989+00:00",
+      "demo_data": true,
+      "source_commit": "beeecf7a224cf5f75d8ea9116bfb50e1f402fa62",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/mancala-seed-path-lab/actions/workflows/verify.yml",
     "applicationUrl": "/apps/mancala-seed-path-lab/",
@@ -12591,7 +12648,7 @@
   {
     "name": "balanced-scale-integer-puzzle",
     "title": "Balanced Scale Integer Puzzle",
-    "description": "Use numbered weights to solve original balance puzzles and inspect the integer equations that represent each scale.",
+    "description": "Compare every possible addition or removal and see which change brings the scale closest to balance.",
     "languages": [
       "JavaScript"
     ],
@@ -12604,9 +12661,12 @@
     "capture": {
       "name": "balanced-scale-integer-puzzle",
       "kind": "runtime",
-      "caption": "Browser capture of the running application.",
-      "capture_date": "2026-12-09T01:43:43.540595+00:00",
-      "demo_data": true
+      "caption": "Balanced Scale Integer Puzzle · One-weight changes.",
+      "capture_date": "2027-01-01T01:53:23.428450+00:00",
+      "demo_data": true,
+      "source_commit": "186c576ffcfecae228d00555e94eca4a9791a52e",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/balanced-scale-integer-puzzle/actions/workflows/verify.yml",
     "applicationUrl": "/apps/balanced-scale-integer-puzzle/",

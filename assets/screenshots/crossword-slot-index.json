@@ -1,7 +1,10 @@
 {
   "name": "crossword-slot-index",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-24T04:59:49.174877+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Crossword Slot Index · Slot crossings.",
+  "capture_date": "2027-01-01T01:53:23.411617+00:00",
+  "demo_data": true,
+  "source_commit": "1ddbb7c3a8f983104079497702ed11c0ef92202d",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

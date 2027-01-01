@@ -1,10 +1,10 @@
 {
   "name": "market-division-explorer",
   "kind": "runtime",
-  "caption": "Compare prevalence across known offering responses.",
-  "capture_date": "2026-12-11T01:27:58.039738+00:00",
+  "caption": "Market Division Explorer · Prevalence bounds.",
+  "capture_date": "2027-01-01T01:53:23.359668+00:00",
   "demo_data": true,
-  "source_commit": "a1bb66cab392c5f9da904604bf0847e9606e5688",
+  "source_commit": "690edff6249572e7f440edd6f3239f89dc16eb10",
   "validation_passed": true,
-  "capture_method": "Headless Chrome exercising the application with demo data"
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 import { $, button, download, field, on, select, show } from './ui.js';
 import { assess, formatContrast, luminance, suggestForeground } from './dist/core.js';
 
@@ -49,6 +50,7 @@ function draw() {
   hint.textContent=!suggestion?'This background makes the selected target unreachable.'
     : suggestion===foreground?'The current foreground meets the selected target.'
       :'Suggested foreground '+suggestion.toUpperCase()+' · '+formatContrast(assess(suggestion,background).ratio)+' : 1';
+  $('visual').after(showInsights(...[foreground,background,target,assess,formatContrast]));
   const pass=value=>value?'PASS':'FAIL';
   show([
     'AA normal text · '+pass(result.normalAA),

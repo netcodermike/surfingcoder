@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 import { $, button, download, field, on, show } from './ui.js';
 import { create, crossEntropy, predict, train, xor } from './dist/core.js';
 
@@ -100,6 +101,7 @@ function draw() {
   const colors = chartColors();
   drawDecision(colors);
   drawLoss(colors);
+  $('canvas').before(showInsights(...[xor.map(([x,y,target])=>[x,y,target,predict(model,[x,y]).y])]));
   $('metric').textContent = count.format(model.epochs) + ' epochs';
   show(xor.map(([x,y,target])=>x + ', ' + y + ' → ' + predict(model,[x,y]).y.toFixed(4) + ' · target ' + target).join('\n'));
 }

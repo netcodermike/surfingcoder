@@ -1,7 +1,10 @@
 {
   "name": "match-record-feasibility",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-19T02:31:31.480094+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Match Record Feasibility · Reachable scores.",
+  "capture_date": "2027-01-01T01:53:23.408172+00:00",
+  "demo_data": true,
+  "source_commit": "a81cede7e7502c49def3df8fdeb4f7ebbe343965",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

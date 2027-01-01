@@ -1,7 +1,10 @@
 {
   "name": "mirror-beacon-grid",
   "kind": "runtime",
-  "caption": "Browser capture of the running application.",
-  "capture_date": "2026-12-09T02:21:37.043615+00:00",
-  "demo_data": true
+  "caption": "Mirror Beacon Grid · Mirror turn preview.",
+  "capture_date": "2027-01-01T01:53:23.421677+00:00",
+  "demo_data": true,
+  "source_commit": "68f9c768f658693444a99df84f2d3a3efbb6e16a",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

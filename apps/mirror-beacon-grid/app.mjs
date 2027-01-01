@@ -64,6 +64,10 @@ if (typeof document !== "undefined") {
   let hint;
   function draw() {
     const {path, outcome} = traceBeam(current, mirrors);
+    showAnalysis(() => {
+      return compareTurns(current,mirrors).map(row=>'('+row.position+') · '+
+        (row.changed?row.outcome+' · '+row.length+' tiles on path':'path unchanged'));
+    });
     const selected = new Set(path.map(([x, y]) => key(x, y)));
     for (const [position, tile] of tiles) {
       tile.dataset.lit = selected.has(position);
@@ -122,4 +126,49 @@ if (typeof document !== "undefined") {
   document.querySelector("#reset").addEventListener("click", reset);
   level.addEventListener("change", reset);
   reset();
+}
+
+export function compareTurns(level,mirrors) {
+  const current=traceBeam(level,mirrors);
+  return Object.keys(mirrors).map(position=>{
+    const result=traceBeam(level,{...mirrors,[position]:turned(mirrors[position])});
+    return {position,outcome:result.outcome,length:result.path.length,
+      changed:current.outcome!==result.outcome||JSON.stringify(current.path)!==JSON.stringify(result.path)};
+  });
+}
+
+// Keep the disclosure and keyboard focus in place across board updates.
+function showAnalysis(describe) {
+  let box=document.querySelector('.analysis');
+  if(!box){
+    box=document.createElement('div');
+    box.className='analysis';
+    const title=document.createElement('button');
+    title.type='button';
+    title.setAttribute('aria-expanded','false');
+    title.textContent='Mirror turn preview';
+    const list=document.createElement('ul');
+    list.setAttribute('aria-live','polite');
+    list.hidden=true;
+    list.id='analysis-list';
+    title.setAttribute('aria-controls',list.id);
+    title.onclick=()=>{
+      list.hidden=!list.hidden;
+      title.setAttribute('aria-expanded',String(!list.hidden));
+      if(!list.hidden)box.refreshAnalysis();
+    };
+    box.append(title,list);
+    document.querySelector('.workspace .panel.controls, .workspace .panel.settings').append(box);
+  }
+  function refresh(){
+    if(box.querySelector('ul').hidden)return;
+    const list=box.querySelector('ul');
+    list.replaceChildren(...describe().map(text=>{
+      const item=document.createElement('li');
+      item.textContent=text;
+      return item;
+    }));
+  }
+  box.refreshAnalysis=refresh;
+  refresh();
 }

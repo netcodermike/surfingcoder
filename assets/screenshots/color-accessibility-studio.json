@@ -1,14 +1,14 @@
 {
   "name": "color-accessibility-studio",
-  "capture_date": "2026-12-11T03:13:36.399384+00:00",
+  "capture_date": "2027-01-01T01:53:23.376957+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "d3c5789bba3a403b93666a0962d1894cf05f1bfa",
+  "source_commit": "3a083c220e0e7cb16ab57d6496e1c76511a10a3e",
   "validation_commands": [
     "npm install --ignore-scripts",
     "npm test"
   ],
   "kind": "runtime",
-  "caption": "Suggest a passing foreground tint or shade and show luminance meters.",
-  "capture_method": "Headless Chrome exercising the application with demo data"
+  "caption": "Color Accessibility Studio · Opacity test.",
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

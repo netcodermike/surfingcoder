@@ -74,6 +74,10 @@ if (typeof document !== 'undefined') {
     get('hint-detail').textContent = '';
     const puzzle = puzzles[Number(get('puzzle').value)];
     const state = evaluate(puzzle, selected);
+    showAnalysis(() => {
+      return changes(puzzle,selected).map(row=>(row.remove?'Remove':'Add')+' #'+(row.i+1)+' ('+puzzle.weights[row.i]+') · '+
+        (row.delta?Math.abs(row.delta)+(row.delta<0?' short':' over'):'balanced'));
+    });
     const tilt = Math.max(-40, Math.min(40, state.difference * 6));
     plot.replaceChildren();
     for (const y of [55, 112, 169, 226, 283, 330]) line(30, y, 570, y);
@@ -125,4 +129,48 @@ if (typeof document !== 'undefined') {
   });
   load();
   document.documentElement.dataset.ready = 'true';
+}
+
+export function changes(puzzle,selected) {
+  const {difference}=evaluate(puzzle,selected);
+  return puzzle.weights.map((weight,i)=>{
+    const remove=selected.has(i);
+    return {i,remove,delta:difference+(remove?-weight:weight)};
+  }).sort((a,b)=>Math.abs(a.delta)-Math.abs(b.delta)||a.i-b.i);
+}
+
+// Keep the disclosure and keyboard focus in place across board updates.
+function showAnalysis(describe) {
+  let box=document.querySelector('.analysis');
+  if(!box){
+    box=document.createElement('div');
+    box.className='analysis';
+    const title=document.createElement('button');
+    title.type='button';
+    title.setAttribute('aria-expanded','false');
+    title.textContent='One-weight changes';
+    const list=document.createElement('ul');
+    list.setAttribute('aria-live','polite');
+    list.hidden=true;
+    list.id='analysis-list';
+    title.setAttribute('aria-controls',list.id);
+    title.onclick=()=>{
+      list.hidden=!list.hidden;
+      title.setAttribute('aria-expanded',String(!list.hidden));
+      if(!list.hidden)box.refreshAnalysis();
+    };
+    box.append(title,list);
+    document.querySelector('.workspace .panel.controls, .workspace .panel.settings').append(box);
+  }
+  function refresh(){
+    if(box.querySelector('ul').hidden)return;
+    const list=box.querySelector('ul');
+    list.replaceChildren(...describe().map(text=>{
+      const item=document.createElement('li');
+      item.textContent=text;
+      return item;
+    }));
+  }
+  box.refreshAnalysis=refresh;
+  refresh();
 }

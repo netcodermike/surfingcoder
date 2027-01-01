@@ -1,15 +1,15 @@
 {
   "name": "decision-tree-workbench",
-  "capture_date": "2026-12-11T01:30:29.487469+00:00",
+  "capture_date": "2027-01-01T01:53:23.349170+00:00",
   "demo_data": true,
   "validation_passed": true,
-  "source_commit": "1f8ac240d89e8b249ebd3f091c89914ba7cc3527",
+  "source_commit": "f869e507950f14fbac13527bab8cb7deaa183178",
   "validation_commands": [
     "npm install --ignore-scripts",
     "npm test"
   ],
   "kind": "runtime",
-  "caption": "Trace the exact decision path and leaf sample count.",
-  "capture_method": "Headless Chrome exercising the application with demo data",
+  "caption": "Decision Tree Workbench · Training score by class.",
+  "capture_method": "Actual application interface with synthetic demonstration data.",
   "visible_status": "CART with Gini impurity; chart axes 0–10."
 }

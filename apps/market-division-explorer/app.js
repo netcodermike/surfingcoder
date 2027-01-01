@@ -1,3 +1,4 @@
+import { display as showInsights } from './insights.js';
 
 import {range,sum,fmt,element,badge,table,colors,download} from './ui.js';
 
@@ -182,7 +183,8 @@ export const app={
    const prevalence=([n,y,u])=>n>u?y/(n-u):-1;
    rows.sort((a,b)=>chart==='Prevalence'?prevalence(b[1])-prevalence(a[1]):b[1][0]-a[1][0]);
    badge(p,division+' · '+sum(rows.map(row=>row[1][0]))+' market records');
-   const bars=element('div',null,p,'bar-list');
+   p.append(showInsights(...[rows,flag]));
+  const bars=element('div',null,p,'bar-list');
    const max=Math.max(1,...rows.map(([,v])=>v[0]));
    if(!rows.length)element('p','No records in this geographic view.',p);
    rows.forEach(([name,row],i)=>{
