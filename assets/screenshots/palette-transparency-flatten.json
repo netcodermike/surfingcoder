@@ -1,7 +1,10 @@
 {
   "name": "palette-transparency-flatten",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-23T02:36:27.546875+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Palette Transparency Flatten · Transparency preview.",
+  "capture_date": "2027-01-02T02:00:42.569574+00:00",
+  "demo_data": true,
+  "source_commit": "626a9cec58d2dbe7d1356a4367a90491e7cc291a",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

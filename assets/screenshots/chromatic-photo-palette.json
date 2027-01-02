@@ -1,10 +1,10 @@
 {
   "name": "chromatic-photo-palette",
   "kind": "runtime",
-  "caption": "Report each swatch’s share of sampled pixels.",
-  "capture_date": "2026-12-11T03:11:49.570690+00:00",
+  "caption": "Chromatic Photo Palette · Palette contrast preview.",
+  "capture_date": "2027-01-02T02:00:42.550814+00:00",
   "demo_data": true,
-  "source_commit": "b5d957e6ce8483d0b72cbbd23ee887b20621c745",
+  "source_commit": "9d573c400de15bbed8d6a6ddd444a327abc02157",
   "validation_passed": true,
-  "capture_method": "Headless Chrome exercising the application with demo data"
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

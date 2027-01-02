@@ -33,3 +33,11 @@ export function search(grid           , start      , goal      , algorithm      
     }
   }return {path:[],visited,cost:Infinity,terrainCost:Infinity};
 }
+
+export function frameAt(result, step) {
+  const count = Math.max(0, Math.min(result.visited.length, Math.trunc(step)));
+  return {
+    visited: result.visited.slice(0, count),
+    path: count === result.visited.length ? result.path : [],
+  };
+}

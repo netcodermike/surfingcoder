@@ -1,7 +1,10 @@
 {
   "name": "campground-occupancy",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-13T02:35:10.205464+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Campground Occupancy · Nightly demand.",
+  "capture_date": "2027-01-02T02:00:42.537994+00:00",
+  "demo_data": true,
+  "source_commit": "24106f16fdafdd3d81e255afc4ff48b01e1e5c95",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

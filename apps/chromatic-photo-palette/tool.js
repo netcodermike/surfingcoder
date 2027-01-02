@@ -43,12 +43,50 @@ export function extractPalette(bytes, count) {
   return colors.map((rgb, index) => ({ hex: toHex(rgb), share: totals[index] / pixels }))
 }
 
+export function contrast(a,b) {
+  function luminance(hex) {
+    if (!/^#[a-f0-9]{6}$/i.test(hex)) throw Error('Use six-digit hex colors')
+    const channels = hex.slice(1).match(/../g).map(pair => {
+      const x = parseInt(pair,16)/255
+      return x <= .04045 ? x/12.92 : ((x+.055)/1.055)**2.4
+    })
+    return channels[0]*.2126 + channels[1]*.7152 + channels[2]*.0722
+  }
+  const x=luminance(a), y=luminance(b)
+  return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)
+}
+
 export function mount({ context, surface, range, photo, button, controls, detail, status, exportAs, copyColor }) {
   let source = landscape(surface), count = 6, palette = []
   const list = document.createElement('div')
   list.className = 'swatch-list'
   const colors = range('Palette size', 3, 9, count, value => { count = value; draw() })
-  controls.append(list)
+  const sampleText=document.createElement('div')
+  sampleText.id='contrast-preview'
+  sampleText.style.cssText='padding:14px;border-radius:9px;font-size:19px;font-weight:bold'
+  sampleText.textContent='Morning light'
+  const score=document.createElement('output')
+  score.id='contrast-score'
+  const [ink,paper]=['Text','Background'].map(label=>{
+    const field=document.createElement('label')
+    field.className='field'
+    const select=document.createElement('select')
+    field.append(label,select)
+    controls.append(field)
+    select.onchange=preview
+    return select
+  })
+  controls.append(sampleText,score,list)
+
+  function preview(){
+    sampleText.hidden=!palette.length
+    if(!palette.length){ score.textContent=''; return }
+    sampleText.style.color=ink.value
+    sampleText.style.background=paper.value
+    const ratio=contrast(ink.value,paper.value)
+    const grade=ratio>=4.5?'AA normal text':ratio>=3?'AA large text only':'Below AA text thresholds'
+    score.textContent=ratio.toFixed(2)+':1 · '+grade
+  }
 
   function draw() {
     const [width, height] = sampleSize(source.width, source.height)
@@ -60,6 +98,13 @@ export function mount({ context, surface, range, photo, button, controls, detail
     context.fillStyle = '#161623'
     context.fillRect(0,0,1000,640)
     fit(context, source, 1000, 485)
+    for(const select of [ink,paper]){
+      select.replaceChildren(...palette.map(({hex})=>new Option(hex.toUpperCase(),hex)))
+      select.disabled=!palette.length
+    }
+    if(palette.length)paper.value=palette.reduce((best,{hex})=>
+      contrast(ink.value,hex)>contrast(ink.value,best)?hex:best,ink.value)
+    preview()
     list.replaceChildren()
     palette.forEach(({ hex, share }, index) => {
       const width = 1000 / palette.length

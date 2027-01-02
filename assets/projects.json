@@ -28,11 +28,12 @@
   {
     "name": "SvdStudio",
     "title": "SVD Studio",
-    "description": "See a matrix turn a circle into a tilted ellipse, then explore the stretches and rotations behind it. Start with a preset or import your own matrix to explore its rank and conditioning. Compare full and economy factorizations, read scree plots, and inspect pseudoinverses with singular value decomposition (SVD). Use the rank slider to see which details survive when you compress a grayscale image. Built in C# for Windows with WPF and the MVVM design pattern, powered by a cross-platform .NET 8 math engine.",
+    "description": "Explore singular value decomposition (SVD) by reshaping a unit circle in your browser. Adjust a 2×2 matrix, compare its principal stretches and find the rank needed to retain your target energy. Import the same matrix in SVD Studio for Windows to inspect full and economy decompositions, pseudoinverses and grayscale image compression. Built with C#, WPF, MVVM and a cross-platform .NET 8 math engine.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Windows · WPF",
+    "platform": "Windows · WPF and browser companion",
     "url": "https://github.com/netcodermike/SvdStudio",
     "category": "Mathematics",
     "featured": true,
@@ -50,7 +51,8 @@
       "capture_date": "2026-11-23T08:02:11.525007+00:00"
     },
     "ci": "https://github.com/netcodermike/SvdStudio/actions",
-    "downloadUrl": "https://github.com/netcodermike/SvdStudio/releases/download/v1.0.3/SvdStudio-win-x64.exe"
+    "downloadUrl": "https://github.com/netcodermike/SvdStudio/releases/download/v1.0.3/SvdStudio-win-x64.exe",
+    "applicationUrl": "/apps/svd-studio/"
   },
   {
     "name": "wave-pool-lab",
@@ -2253,11 +2255,12 @@
   {
     "name": "reliability-calibration-table",
     "title": "Reliability Calibration Table",
-    "description": "Compare predicted probabilities with observed outcomes and report Brier score and calibration error.",
+    "description": "Compare predicted probabilities with observed outcomes, change the bin count and inspect calibration gaps.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/reliability-calibration-table",
     "category": "AI & machine learning",
     "featured": false,
@@ -2265,12 +2268,16 @@
     "image": "assets/screenshots/reliability-calibration-table.webp",
     "capture": {
       "name": "reliability-calibration-table",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-20T02:38:37.245010+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Reliability Calibration Table · Reliability diagram.",
+      "capture_date": "2027-01-02T02:00:42.527649+00:00",
+      "demo_data": true,
+      "source_commit": "936293f5dfdae0d95d9a00a247863ffc955ceaef",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/reliability-calibration-table/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/reliability-calibration-table/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/reliability-calibration-table/"
   },
   {
     "name": "sentence-simhash-map",
@@ -2297,11 +2304,12 @@
   {
     "name": "ensemble-vote-disagreement-map",
     "title": "Ensemble Vote Disagreement Map",
-    "description": "Compare model predictions pair by pair and identify unanimous votes and cases with no majority.",
+    "description": "Compare three classifiers case by case. Inspect their votes and find ties, majorities and unanimous decisions.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/ensemble-vote-disagreement-map",
     "category": "AI & machine learning",
     "featured": false,
@@ -2309,12 +2317,16 @@
     "image": "assets/screenshots/ensemble-vote-disagreement-map.webp",
     "capture": {
       "name": "ensemble-vote-disagreement-map",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-22T02:52:19.646680+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Ensemble Vote Disagreement Map · Vote matrix.",
+      "capture_date": "2027-01-02T02:00:42.530916+00:00",
+      "demo_data": true,
+      "source_commit": "211de790b7b4fed193042164a8bd1f7d9f6cb7d5",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/ensemble-vote-disagreement-map/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/ensemble-vote-disagreement-map/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/ensemble-vote-disagreement-map/"
   },
   {
     "name": "stratified-label-audit",
@@ -2367,7 +2379,7 @@
   {
     "name": "or-tableau-studio",
     "title": "OR Tableau Studio",
-    "description": "Plan a farm with linear programming, walk every simplex pivot, compare weather scenarios, and inspect shadow prices and sensitivity ranges.",
+    "description": "Solve linear programs, explore simplex pivots and filter the binding constraints to see which limits shape the optimum.",
     "languages": [
       "JavaScript"
     ],
@@ -2379,12 +2391,12 @@
     "capture": {
       "name": "or-tableau-studio",
       "kind": "runtime",
-      "caption": "Compare exact and shadow-price estimates for a right-hand-side change.",
-      "capture_date": "2026-12-11T03:13:36.091254+00:00",
-      "capture_method": "Headless Chrome exercising the application with demo data",
+      "caption": "OR Tableau Studio · Binding constraint inspector.",
+      "capture_date": "2027-01-02T02:00:42.534408+00:00",
+      "capture_method": "Actual application interface with synthetic demonstration data.",
       "demo_data": true,
       "validation_passed": true,
-      "source_commit": "06885a2b45ead3fac61d47b36abc8ee317f10d75"
+      "source_commit": "be171ae2253fca1660fe75042d8b01d5a48b099c"
     },
     "ci": "https://github.com/netcodermike/or-tableau-studio/actions",
     "applicationUrl": "/apps/or-tableau-studio/",
@@ -2735,11 +2747,11 @@
   {
     "name": "campground-occupancy",
     "title": "Campground Occupancy",
-    "description": "Find peak campground occupancy, flag overbooked dates and total the extra site nights needed.",
+    "description": "Slide campsite capacity and shift a group booking to see nightly occupancy, overflow dates and extra sites needed.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/campground-occupancy",
     "category": "Data & analysis",
     "featured": false,
@@ -2747,12 +2759,16 @@
     "image": "assets/screenshots/campground-occupancy.webp",
     "capture": {
       "name": "campground-occupancy",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-13T02:35:10.205464+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Campground Occupancy · Nightly demand.",
+      "capture_date": "2027-01-02T02:00:42.537994+00:00",
+      "demo_data": true,
+      "source_commit": "24106f16fdafdd3d81e255afc4ff48b01e1e5c95",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/campground-occupancy/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/campground-occupancy/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/campground-occupancy/"
   },
   {
     "name": "feedback-theme-tally",
@@ -2828,11 +2844,11 @@
   {
     "name": "sensor-calibration-drift",
     "title": "Sensor Calibration Drift",
-    "description": "Measure sensor drift over time and compare the largest raw reading error with the fitted model's residual error.",
+    "description": "Plot measurement error against a fitted drift line. Adjust sample spacing and compare raw errors with corrected residuals.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/sensor-calibration-drift",
     "category": "Data & analysis",
     "featured": false,
@@ -2840,12 +2856,16 @@
     "image": "assets/screenshots/sensor-calibration-drift.webp",
     "capture": {
       "name": "sensor-calibration-drift",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:34:41.965957+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Sensor Calibration Drift · Residual inspection.",
+      "capture_date": "2027-01-02T02:00:42.541116+00:00",
+      "demo_data": true,
+      "source_commit": "7256b38f61fb40b8896cd036be47790a80108467",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/sensor-calibration-drift/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/sensor-calibration-drift/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/sensor-calibration-drift/"
   },
   {
     "name": "park-visit-distribution",
@@ -4084,7 +4104,7 @@
   {
     "name": "local-whiteboard-studio",
     "title": "Local Whiteboard Studio",
-    "description": "Sketch with pen, lines, and rectangles across layers, undo edits, save projects locally, and export flattened PNG images.",
+    "description": "Sketch on separate layers, duplicate a drawing and move it above or below other work. Undo changes and export a PNG or editable board.",
     "languages": [
       "TypeScript"
     ],
@@ -4097,12 +4117,12 @@
     "capture": {
       "name": "local-whiteboard-studio",
       "kind": "runtime",
-      "caption": "Rename layers with undo and redo.",
-      "capture_date": "2026-12-11T01:37:07.480282+00:00",
+      "caption": "Local Whiteboard Studio · Layer stacking and duplication.",
+      "capture_date": "2027-01-02T02:00:42.544721+00:00",
       "demo_data": true,
-      "source_commit": "5a23483c78d7502000564bdb307565f2731a4c90",
+      "source_commit": "3e764d0a8fcfa7bc6ae0da72d3756ad9257eb8ac",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/local-whiteboard-studio/actions/runs/42204015675",
     "applicationUrl": "/apps/local-whiteboard-studio/"
@@ -4110,7 +4130,7 @@
   {
     "name": "offline-stockroom-tracker",
     "title": "Offline Stockroom Tracker",
-    "description": "Track local inventory counts, flag reorder levels, and print numeric Code 39 labels.",
+    "description": "Track inventory and barcode labels, then turn a filtered list into a restock plan with shortages by SKU and a downloadable order file.",
     "languages": [
       "TypeScript"
     ],
@@ -4123,12 +4143,12 @@
     "capture": {
       "name": "offline-stockroom-tracker",
       "kind": "runtime",
-      "caption": "Filter stock by name, SKU, or reorder status.",
-      "capture_date": "2026-12-11T01:36:12.415690+00:00",
+      "caption": "Offline Stockroom Tracker · Filtered restock plan.",
+      "capture_date": "2027-01-02T02:00:42.547811+00:00",
       "demo_data": true,
-      "source_commit": "20495f678e848b63a904bc2b50aa8d896bbaf8e5",
+      "source_commit": "df8cad4e25b1ee79aa2adfc41ecdeac4b7564377",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/offline-stockroom-tracker/actions/runs/42205297197",
     "applicationUrl": "/apps/offline-stockroom-tracker/"
@@ -6333,7 +6353,7 @@
   {
     "name": "chromatic-photo-palette",
     "title": "Chromatic Photo Palette",
-    "description": "Extract dominant colors from a local picture, copy hex codes, and export a CSS palette.",
+    "description": "Extract colors from a photo, compare foreground and background swatches in a live type sample and check the contrast ratio before exporting CSS.",
     "languages": [
       "JavaScript"
     ],
@@ -6346,12 +6366,12 @@
     "capture": {
       "name": "chromatic-photo-palette",
       "kind": "runtime",
-      "caption": "Report each swatch’s share of sampled pixels.",
-      "capture_date": "2026-12-11T03:11:49.570690+00:00",
+      "caption": "Chromatic Photo Palette · Palette contrast preview.",
+      "capture_date": "2027-01-02T02:00:42.550814+00:00",
       "demo_data": true,
-      "source_commit": "b5d957e6ce8483d0b72cbbd23ee887b20621c745",
+      "source_commit": "9d573c400de15bbed8d6a6ddd444a327abc02157",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/chromatic-photo-palette/actions/workflows/verify.yml",
     "applicationUrl": "/apps/chromatic-photo-palette/"
@@ -6409,7 +6429,7 @@
   {
     "name": "tabletop-map-workshop",
     "title": "Tabletop Map Workshop",
-    "description": "Paint a local tabletop terrain map, flood-fill regions, place labels, undo, and export editable or flattened maps.",
+    "description": "Paint terrain and tokens, then survey connected regions, tile counts and the largest patch of each terrain on your tabletop map.",
     "languages": [
       "TypeScript"
     ],
@@ -6422,12 +6442,12 @@
     "capture": {
       "name": "tabletop-map-workshop",
       "kind": "runtime",
-      "caption": "Undo and redo whole edits, toggle the grid, and label tokens inline.",
-      "capture_date": "2026-12-11T03:14:52.897418+00:00",
+      "caption": "Tabletop Map Workshop · Connected terrain survey.",
+      "capture_date": "2027-01-02T02:00:42.553502+00:00",
       "demo_data": true,
-      "source_commit": "7a212380a4f58117d17d20af58d1058ffa9f8503",
+      "source_commit": "dc2899fbeb174656d9c6787a268da7e699858f53",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/tabletop-map-workshop/actions/runs/42206821206",
     "applicationUrl": "/apps/tabletop-map-workshop/"
@@ -6586,11 +6606,12 @@
   {
     "name": "video-storage-budget",
     "title": "Video Storage Budget",
-    "description": "Estimate video archive storage using runtime, bitrates and a configurable overhead allowance.",
+    "description": "Balance footage duration, bitrate and overhead against a storage budget. Compare the two clips and check remaining space.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/video-storage-budget",
     "category": "Creative tools",
     "featured": false,
@@ -6598,12 +6619,16 @@
     "image": "assets/screenshots/video-storage-budget.webp",
     "capture": {
       "name": "video-storage-budget",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:34:40.652318+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Video Storage Budget · Footage budget.",
+      "capture_date": "2027-01-02T02:00:42.556243+00:00",
+      "demo_data": true,
+      "source_commit": "947fe7c3b75e51ce57691e650561fb16c0bb0a78",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/video-storage-budget/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/video-storage-budget/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/video-storage-budget/"
   },
   {
     "name": "subtitle-line-pairer",
@@ -6652,11 +6677,11 @@
   {
     "name": "palette-step-builder",
     "title": "Palette Step Builder",
-    "description": "Generate intermediate hex colors and report each swatch’s relative luminance.",
+    "description": "Blend colors in linear light and compare swatches, luminance and contrast against a chosen background.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/palette-step-builder",
     "category": "Creative tools",
     "featured": false,
@@ -6664,12 +6689,16 @@
     "image": "assets/screenshots/palette-step-builder.webp",
     "capture": {
       "name": "palette-step-builder",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:34:41.985024+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Palette Step Builder · Linear-light palette.",
+      "capture_date": "2027-01-02T02:00:42.558899+00:00",
+      "demo_data": true,
+      "source_commit": "1ea387f63ee3c6e4b71dda737e2faaef13a1f359",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/palette-step-builder/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/palette-step-builder/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/palette-step-builder/"
   },
   {
     "name": "dye-bath-batch-calculator",
@@ -6762,11 +6791,12 @@
   {
     "name": "panorama-overlap-calculator",
     "title": "Panorama Overlap Calculator",
-    "description": "Choose an evenly spaced sequence of camera directions for partial or full panoramas.",
+    "description": "Plan overlapping camera frames for a partial sweep or a full panorama. Inspect the center bearings and actual overlap.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/panorama-overlap-calculator",
     "category": "Creative tools",
     "featured": false,
@@ -6774,12 +6804,16 @@
     "image": "assets/screenshots/panorama-overlap-calculator.webp",
     "capture": {
       "name": "panorama-overlap-calculator",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-16T02:35:52.814516+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Panorama Overlap Calculator · Panorama bearings.",
+      "capture_date": "2027-01-02T02:00:42.561519+00:00",
+      "demo_data": true,
+      "source_commit": "8ec5da8d1e7a94d281bcef27dcdacd063e78d4e8",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/panorama-overlap-calculator/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/panorama-overlap-calculator/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/panorama-overlap-calculator/"
   },
   {
     "name": "bezier-curve-playground",
@@ -6881,11 +6915,12 @@
   {
     "name": "camera-exposure-equivalence",
     "title": "Camera Exposure Equivalence",
-    "description": "Adjust aperture, ISO and filter strength and compare the equivalent shutter time with the original exposure.",
+    "description": "Adjust aperture, ISO and filter strength to see the shutter time needed to preserve exposure.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/camera-exposure-equivalence",
     "category": "Creative tools",
     "featured": false,
@@ -6893,12 +6928,16 @@
     "image": "assets/screenshots/camera-exposure-equivalence.webp",
     "capture": {
       "name": "camera-exposure-equivalence",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-18T14:55:11.058142+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Camera Exposure Equivalence · Exposure balance.",
+      "capture_date": "2027-01-02T02:00:42.564229+00:00",
+      "demo_data": true,
+      "source_commit": "6f6a44f28f9675e8c81a081ed380c388057754df",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/camera-exposure-equivalence/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/camera-exposure-equivalence/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/camera-exposure-equivalence/"
   },
   {
     "name": "photo-frame-gap-audit",
@@ -6969,11 +7008,11 @@
   {
     "name": "viewbox-fit-planner",
     "title": "ViewBox Fit Planner",
-    "description": "Calculate centered contain and cover layouts with scaled dimensions, offsets and cropping per edge.",
+    "description": "Resize a frame to compare contain and cover modes, inspect the crop and read exact placement offsets.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/viewbox-fit-planner",
     "category": "Creative tools",
     "featured": false,
@@ -6981,12 +7020,16 @@
     "image": "assets/screenshots/viewbox-fit-planner.webp",
     "capture": {
       "name": "viewbox-fit-planner",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-19T02:31:30.561128+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "ViewBox Fit Planner · Crop and fit preview.",
+      "capture_date": "2027-01-02T02:00:42.566953+00:00",
+      "demo_data": true,
+      "source_commit": "5eebce3a2082c43c4271954a925b7128d3cd3400",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/viewbox-fit-planner/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/viewbox-fit-planner/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/viewbox-fit-planner/"
   },
   {
     "name": "rosette-thread-studio",
@@ -7217,11 +7260,11 @@
   {
     "name": "palette-transparency-flatten",
     "title": "Palette Transparency Flatten",
-    "description": "Composite translucent color swatches onto a background using linear-light RGB and report each result as a hex color.",
+    "description": "Slide the opacity of three swatches and compare the flattened colors against a custom background.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/palette-transparency-flatten",
     "category": "Creative tools",
     "featured": false,
@@ -7229,12 +7272,16 @@
     "image": "assets/screenshots/palette-transparency-flatten.webp",
     "capture": {
       "name": "palette-transparency-flatten",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-23T02:36:27.546875+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Palette Transparency Flatten · Transparency preview.",
+      "capture_date": "2027-01-02T02:00:42.569574+00:00",
+      "demo_data": true,
+      "source_commit": "626a9cec58d2dbe7d1356a4367a90491e7cc291a",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/palette-transparency-flatten/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/palette-transparency-flatten/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/palette-transparency-flatten/"
   },
   {
     "name": "film-contact-sheet-index",
@@ -8493,7 +8540,7 @@
   {
     "name": "electric-guitar-designer",
     "title": "Electric Guitar Designer",
-    "description": "Design an electric guitar concept with three body shapes, custom finishes, pickup layouts, hardware, and PNG export.",
+    "description": "Design a custom electric guitar, choose its scale length and inspect nut-to-fret distances in millimeters and inches for every fret.",
     "languages": [
       "JavaScript"
     ],
@@ -8506,12 +8553,12 @@
     "capture": {
       "name": "electric-guitar-designer",
       "kind": "runtime",
-      "caption": "Mirror the design for a left-handed guitar.",
-      "capture_date": "2026-12-11T04:13:55.674908+00:00",
+      "caption": "Electric Guitar Designer · Scale length and fret guide.",
+      "capture_date": "2027-01-02T02:00:42.572281+00:00",
       "demo_data": true,
-      "source_commit": "184196c840a72764b6d8318f3d255b150ae5a3bd",
+      "source_commit": "417f606eab0d3d9478631e93a7ec2835e683345e",
       "validation_passed": true,
-      "capture_method": "Headless Chrome exercising the application with demo data"
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
     "ci": "https://github.com/netcodermike/electric-guitar-designer/actions/workflows/verify.yml",
     "applicationUrl": "/apps/electric-guitar-designer/"
@@ -10366,11 +10413,12 @@
   {
     "name": "reading-pace-report",
     "title": "Reading Pace Report",
-    "description": "Use your reading log to estimate pages per session and the time and sessions needed to finish a book.",
+    "description": "Set your session length and plot a path to the final page using the pace from your recent reading sessions.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/reading-pace-report",
     "category": "Everyday apps",
     "featured": false,
@@ -10378,12 +10426,16 @@
     "image": "assets/screenshots/reading-pace-report.webp",
     "capture": {
       "name": "reading-pace-report",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-12T02:37:23.057793+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Reading Pace Report · Reading schedule.",
+      "capture_date": "2027-01-02T02:00:42.574904+00:00",
+      "demo_data": true,
+      "source_commit": "d0e6736e2c010886a6d00630229de0b8202390f2",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/reading-pace-report/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/reading-pace-report/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/reading-pace-report/"
   },
   {
     "name": "clock-offset-table",
@@ -10410,11 +10462,11 @@
   {
     "name": "shelf-spacing-planner",
     "title": "Shelf Spacing Planner",
-    "description": "Find the minimum shelf width for a set of items and place them with equal gaps at both ends and between neighbors.",
+    "description": "Set the shelf width and minimum spacing to preview exact placements and measure any shortfall.",
     "languages": [
       "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/shelf-spacing-planner",
     "category": "Everyday apps",
     "featured": false,
@@ -10422,12 +10474,16 @@
     "image": "assets/screenshots/shelf-spacing-planner.webp",
     "capture": {
       "name": "shelf-spacing-planner",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-12T02:37:23.398861+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Shelf Spacing Planner · Shelf layout.",
+      "capture_date": "2027-01-02T02:00:42.577504+00:00",
+      "demo_data": true,
+      "source_commit": "43976c3f967e90f6794a5a2cb8269fd1f72685d5",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/shelf-spacing-planner/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/shelf-spacing-planner/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/shelf-spacing-planner/"
   },
   {
     "name": "weekly-meal-budget",
@@ -10542,11 +10598,12 @@
   {
     "name": "appliance-duty-energy",
     "title": "Appliance Duty Energy",
-    "description": "Estimate electricity use across active and idle stages of an appliance cycle.",
+    "description": "Change active time, standby power and daily cycles to compare time shares, energy shares and total consumption.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/appliance-duty-energy",
     "category": "Everyday apps",
     "featured": false,
@@ -10554,12 +10611,16 @@
     "image": "assets/screenshots/appliance-duty-energy.webp",
     "capture": {
       "name": "appliance-duty-energy",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-15T02:31:34.828581+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Appliance Duty Energy · Duty cycle breakdown.",
+      "capture_date": "2027-01-02T02:00:42.580124+00:00",
+      "demo_data": true,
+      "source_commit": "3c0a2e7ad56b23c813735d710785d20ecc8908be",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/appliance-duty-energy/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/appliance-duty-energy/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/appliance-duty-energy/"
   },
   {
     "name": "canoe-pace-itinerary",
@@ -10630,11 +10691,12 @@
   {
     "name": "bike-gear-range-report",
     "title": "Bike Gear Range Report",
-    "description": "Compare speeds and gear gaps at a chosen cadence and count distinct ratios across overlapping chainrings.",
+    "description": "Compare road speeds across two chainrings and a custom cassette. Adjust cadence and wheel rollout to find overlapping gears.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/bike-gear-range-report",
     "category": "Everyday apps",
     "featured": false,
@@ -10642,12 +10704,16 @@
     "image": "assets/screenshots/bike-gear-range-report.webp",
     "capture": {
       "name": "bike-gear-range-report",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic inputs.",
-      "capture_date": "2026-11-16T02:35:58.538005+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Bike Gear Range Report · Gear ladder.",
+      "capture_date": "2027-01-02T02:00:42.582635+00:00",
+      "demo_data": true,
+      "source_commit": "c04818cf16799cb8e0ba35fa715baa8cb8cf34d1",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/bike-gear-range-report/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/bike-gear-range-report/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/bike-gear-range-report/"
   },
   {
     "name": "seed-start-window-planner",
@@ -11705,7 +11771,7 @@
   {
     "name": "pathfinding-playground",
     "title": "Pathfinding Playground",
-    "description": "Build a map with walls and mud, then compare routes found by A*, Dijkstra, and breadth-first search.",
+    "description": "Compare A*, Dijkstra and breadth-first search on weighted terrain. Scrub through each visit and see when the final route emerges.",
     "languages": [
       "TypeScript"
     ],
@@ -11718,12 +11784,12 @@
     "capture": {
       "name": "pathfinding-playground",
       "kind": "runtime",
-      "capture_date": "2026-12-11T01:33:40.115883+00:00",
+      "capture_date": "2027-01-02T02:00:42.585100+00:00",
       "demo_data": true,
-      "caption": "Compare A*, Dijkstra and BFS on a weighted detour.",
-      "capture_method": "Headless Chrome exercising the application with demo data",
+      "caption": "Pathfinding Playground · Search replay.",
+      "capture_method": "Actual application interface with synthetic demonstration data.",
       "validation_passed": true,
-      "source_commit": "14a3727c5676276ab2d5e64adac89ff3fac6759b"
+      "source_commit": "5c2f9165e3d4ee5a8e801f7327e05ae517cf9131"
     },
     "ci": "https://github.com/netcodermike/pathfinding-playground/actions/runs/42198834987",
     "gameMenuLabel": "Pathfinding Playground",
@@ -12004,7 +12070,7 @@
   {
     "name": "nonogram-line-enumerator",
     "title": "Nonogram Line Enumerator",
-    "description": "Fill runs to match the clues and reveal cells that every valid arrangement has in common.",
+    "description": "Solve nonogram rows with optional cell-by-cell counts showing how often each square is filled across every valid completion.",
     "languages": [
       "JavaScript"
     ],
@@ -12017,12 +12083,12 @@
     "capture": {
       "name": "nonogram-line-enumerator",
       "kind": "runtime",
-      "capture_date": "2026-12-11T01:27:47.602728+00:00",
+      "capture_date": "2027-01-02T02:00:42.587741+00:00",
       "demo_data": true,
-      "caption": "Count compatible completions and undo a mark.",
-      "capture_method": "Headless Chrome exercising the application with demo data",
+      "caption": "Nonogram Line Enumerator · Cell completion counts.",
+      "capture_method": "Actual application interface with synthetic demonstration data.",
       "validation_passed": true,
-      "source_commit": "b7b14b47ea213fdebc91be3d038ef06806d9f88f"
+      "source_commit": "dab17a6e28435c129a081ca9862898c5fb4bc64f"
     },
     "ci": "https://github.com/netcodermike/nonogram-line-enumerator/actions/workflows/verify.yml",
     "gameMenuLabel": "Nonogram Line Puzzle",
@@ -13137,11 +13203,12 @@
   {
     "name": "run-length-inspector",
     "title": "Run Length Inspector",
-    "description": "Inspect runs in symbolic data and compare raw byte counts with a reversible run-length encoding.",
+    "description": "Repeat a byte pattern and inspect compression gains, run boundaries and the cost of short runs.",
     "languages": [
-      "Python"
+      "Python",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/run-length-inspector",
     "category": "Systems & Linux",
     "featured": false,
@@ -13149,21 +13216,26 @@
     "image": "assets/screenshots/run-length-inspector.webp",
     "capture": {
       "name": "run-length-inspector",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:34:40.652318+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Run Length Inspector · Run-length encoding.",
+      "capture_date": "2027-01-02T02:00:42.590309+00:00",
+      "demo_data": true,
+      "source_commit": "c0ccfd6e8c0b31ca5c535100ce670640c8f34a34",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/run-length-inspector/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/run-length-inspector/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/run-length-inspector/"
   },
   {
     "name": "access-cache-simulator",
     "title": "Access Cache Simulator",
-    "description": "Replay a sequence of cache accesses and compare FIFO and LRU hit percentages, hits and misses.",
+    "description": "Replay memory accesses side by side under FIFO and LRU. Track evictions and find the first point where the policies differ.",
     "languages": [
-      "C#"
+      "C#",
+      "JavaScript"
     ],
-    "platform": "Cross-platform CLI",
+    "platform": "Web and cross-platform CLI",
     "url": "https://github.com/netcodermike/access-cache-simulator",
     "category": "Systems & Linux",
     "featured": false,
@@ -13171,12 +13243,16 @@
     "image": "assets/screenshots/access-cache-simulator.webp",
     "capture": {
       "name": "access-cache-simulator",
-      "kind": "terminal",
-      "caption": "Excerpt from actual sample command output using synthetic data.",
-      "capture_date": "2026-11-14T02:35:07.121134+00:00",
-      "demo_data": true
+      "kind": "runtime",
+      "caption": "Access Cache Simulator · Cache trace.",
+      "capture_date": "2027-01-02T02:00:42.593588+00:00",
+      "demo_data": true,
+      "source_commit": "37d5c48b9a3f80c702d79ca5a2f4f3d8f3b4bf4b",
+      "validation_passed": true,
+      "capture_method": "Actual application interface with synthetic demonstration data."
     },
-    "ci": "https://github.com/netcodermike/access-cache-simulator/actions/workflows/verify.yml"
+    "ci": "https://github.com/netcodermike/access-cache-simulator/actions/workflows/verify.yml",
+    "applicationUrl": "/apps/access-cache-simulator/"
   },
   {
     "name": "folder-depth-budget",

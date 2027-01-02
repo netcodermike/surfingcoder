@@ -1,7 +1,3 @@
-
-
-
-
 export const fresh=()      =>({version:1,layers:[{name:'Layer 1',visible:true,strokes:[]}]});
 export function validate(value        )      {
  const b=value         ;
@@ -34,4 +30,20 @@ export function extendStroke(stroke       ,point      )     {
  if(stroke.tool!=='pen'&&stroke.points.length>1)stroke.points[1]=point;
  else if(stroke.points.length<10000)stroke.points.push(point);
  else stroke.points[stroke.points.length-1]=point;
+}
+
+export function editStack(board      ,index       ,action                       ){
+ const next=validate(board);
+ const target=index+(action==='lower'?-1:1);
+ if(!Number.isInteger(index)||!next.layers[index])throw Error('Select a layer.');
+ if(action==='copy'){
+   if(next.layers.length>=12)throw Error('Layer limit reached.');
+   const copy=structuredClone(next.layers[index]);
+   copy.name=copy.name.slice(0,73)+' (copy)';
+   next.layers.splice(target,0,copy);
+ }else{
+   if(!next.layers[target])throw Error('Already at the edge of the stack.');
+   [next.layers[index],next.layers[target]]=[next.layers[target],next.layers[index]];
+ }
+ return {board:validate(next),index:target};
 }

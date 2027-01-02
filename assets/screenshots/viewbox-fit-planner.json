@@ -1,7 +1,10 @@
 {
   "name": "viewbox-fit-planner",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-19T02:31:30.561128+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "ViewBox Fit Planner · Crop and fit preview.",
+  "capture_date": "2027-01-02T02:00:42.566953+00:00",
+  "demo_data": true,
+  "source_commit": "5eebce3a2082c43c4271954a925b7128d3cd3400",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -16,8 +16,54 @@ export function fretLayout(frets) {
   })
 }
 
-export function mount({ context: ctx, choice, color, range, detail }) {
+export function distances(scaleMm, count) {
+  if(!Number.isFinite(scaleMm)||scaleMm<=0||!Number.isInteger(count)||count<1||count>36)
+    throw Error('Invalid scale or fret count')
+  return Array.from({length:count},(_,i)=>scaleMm*(1-2**(-(i+1)/12)))
+}
+
+export function mount({ context: ctx, controls, choice, color, range, detail }) {
   let body = 'Double cut', finish = '#d36973', guard = '#ece0b9', hardware = 'Chrome', pickups = 'Two humbuckers', frets = 22
+  const measurements=document.createElement('div')
+  const summary=document.createElement('button')
+  summary.type='button'
+  summary.setAttribute('aria-expanded','false')
+  summary.setAttribute('aria-controls','distances')
+  summary.id='show-frets'
+  summary.onclick=()=>{
+    table.hidden=!table.hidden
+    guide.hidden=table.hidden
+    summary.setAttribute('aria-expanded',String(!table.hidden))
+    measure()
+  }
+  const table=document.createElement('table')
+  table.style.cssText='width:100%;text-align:right;font-variant-numeric:tabular-nums'
+  table.id='distances'
+  table.hidden=true
+  const guide=document.createElement('div')
+  guide.style.cssText='max-height:235px;overflow:auto'
+  guide.tabIndex=0
+  guide.setAttribute('aria-label','Fret measurements')
+  guide.hidden=true
+  measurements.append(summary,guide)
+  guide.append(table)
+  let scale=648
+  function measure(){
+    summary.textContent=(table.hidden?'▸ ':'▾ ')+'Nut to fret · '+scale+' mm scale'
+    table.replaceChildren()
+    const head=table.createTHead().insertRow()
+    head.style.cssText='position:sticky;top:0;background:var(--panel)'
+    for(const title of ['Fret','mm','inches']){
+      const th=document.createElement('th')
+      th.textContent=title
+      head.append(th)
+    }
+    const body=table.createTBody()
+    distances(scale,frets).forEach((mm,i)=>{
+      const row=body.insertRow()
+      for(const value of [i+1,mm.toFixed(2),(mm/25.4).toFixed(3)])row.insertCell().textContent=value
+    })
+  }
   let orientation = 'Right-handed'
   function rect(x,y,w,h,fill,r=4) {
     ctx.fillStyle = fill; ctx.beginPath(); ctx.roundRect(x,y,w,h,r); ctx.fill()
@@ -87,6 +133,7 @@ export function mount({ context: ctx, choice, color, range, detail }) {
       dot(x,y,11,'#3f283c'); dot(x,y,8,metal)
     }
     ctx.restore()
+    measure()
     detail(`${body} · ${frets} frets · ${orientation}`)
   }
   const shape = choice('Body shape',Object.keys(bodies),body,value => { body = value; draw() })
@@ -96,6 +143,9 @@ export function mount({ context: ctx, choice, color, range, detail }) {
   choice('Pickups',['Two humbuckers','Three single coils'],pickups,value => { pickups = value; draw() })
   range('Fret count',19,24,frets,value => { frets = value; draw() })
   const handed = choice('Orientation',['Right-handed','Left-handed'],orientation,value => { orientation = value; draw() })
+  const length=range('Scale length (mm)',560,760,scale,value=>{ scale=value; measure() })
+  length.id='scale-mm'
+  controls.append(measurements)
   draw()
   return ({ update, assert }) => {
     update(shape,'Single cut')

@@ -119,10 +119,15 @@
     <label>Import JSON <input id="import" type="file" accept=".json,application/json"></label>
   </div>
   <p id="status" role="status">Choose a tool and edit the map.</p>
+  <label><input type="checkbox" id="survey" aria-controls="report"> Terrain survey · connected patches</label>
+  <section id="report" hidden>
+    <div id="counts" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;padding:12px 0"></div>
+    <small>Tiles connect across edges. Diagonal corners and tokens do not join patches.</small>
+  </section>
   <canvas id="map" width="1200" height="800" aria-label="Editable 30 by 20 tile map"></canvas>
 </main>
 <script type="module">
-  import { fresh, fill, validate, traceTiles } from './core.js';
+  import { fresh, fill, validate, traceTiles, survey } from './core.js';
   const el = id => document.getElementById(id);
   const canvas = el('map'), context = canvas.getContext('2d');
   const colors = ['#87b97c','#5b6473','#79b6d2','#d8c5a5'];
@@ -134,7 +139,21 @@
     if (saved) map = validate(JSON.parse(saved));
   } catch (error) { report(error); }
 
+  function updateSurvey() {
+    const cards = survey(map.tiles).map(({tiles,regions,largest},i) => {
+      const card=document.createElement('div');
+      card.style.borderLeft='6px solid '+colors[i];
+      card.style.paddingLeft='10px';
+      const title=document.createElement('strong');
+      title.textContent=['Grass','Wall','Water','Floor'][i]+' · '+tiles+' tiles';
+      card.append(title,document.createElement('br'),regions+(regions===1?' patch':' patches')+' · largest '+largest);
+      return card;
+    });
+    el('counts').replaceChildren(...cards);
+  }
+  el('survey').onchange=()=>{ el('report').hidden=!el('survey').checked; updateSurvey(); };
   function draw() {
+    if(el('survey').checked)updateSurvey();
     const grid = el('grid').checked;
     context.strokeStyle = '#ffffff55';
     for (let y = 0; y < 20; y++) {

@@ -1,7 +1,10 @@
 {
   "name": "access-cache-simulator",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-14T02:35:07.121134+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Access Cache Simulator · Cache trace.",
+  "capture_date": "2027-01-02T02:00:42.593588+00:00",
+  "demo_data": true,
+  "source_commit": "37d5c48b9a3f80c702d79ca5a2f4f3d8f3b4bf4b",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -1,7 +1,10 @@
 {
   "name": "ensemble-vote-disagreement-map",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-22T02:52:19.646680+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Ensemble Vote Disagreement Map · Vote matrix.",
+  "capture_date": "2027-01-02T02:00:42.530916+00:00",
+  "demo_data": true,
+  "source_commit": "211de790b7b4fed193042164a8bd1f7d9f6cb7d5",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

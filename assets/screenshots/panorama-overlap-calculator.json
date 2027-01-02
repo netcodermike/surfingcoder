@@ -1,7 +1,10 @@
 {
   "name": "panorama-overlap-calculator",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-16T02:35:52.814516+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Panorama Overlap Calculator · Panorama bearings.",
+  "capture_date": "2027-01-02T02:00:42.561519+00:00",
+  "demo_data": true,
+  "source_commit": "8ec5da8d1e7a94d281bcef27dcdacd063e78d4e8",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

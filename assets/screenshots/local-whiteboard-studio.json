@@ -1,10 +1,10 @@
 {
   "name": "local-whiteboard-studio",
   "kind": "runtime",
-  "caption": "Rename layers with undo and redo.",
-  "capture_date": "2026-12-11T01:37:07.480282+00:00",
+  "caption": "Local Whiteboard Studio · Layer stacking and duplication.",
+  "capture_date": "2027-01-02T02:00:42.544721+00:00",
   "demo_data": true,
-  "source_commit": "5a23483c78d7502000564bdb307565f2731a4c90",
+  "source_commit": "3e764d0a8fcfa7bc6ae0da72d3756ad9257eb8ac",
   "validation_passed": true,
-  "capture_method": "Headless Chrome exercising the application with demo data"
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

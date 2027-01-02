@@ -1,5 +1,5 @@
 import { canvasCell, get, make, setStatus } from '../../assets/game-editions.mjs';
-import { search } from './rules.mjs';
+import { search, frameAt } from './rules.mjs';
 
 const board = get('board');
 const ctx = board.getContext('2d');
@@ -16,7 +16,25 @@ const describe = route => route.path.length
 let grid, cursor, start, goal, result;
 const same = (a, b) => a[0] === b[0] && a[1] === b[1];
 
+const replay = make('label', 'Replay visits ');
+const progress = make('output');
+const slider = make('input', '', {type:'range', id:'replay', min:0, step:1});
+slider.style.width = '100%';
+replay.append(progress,slider);
+get('status').before(replay);
+let displayed;
+slider.oninput = render;
+get('algorithm').onchange = () => { if (result) get('run').click(); };
+
 function render() {
+  replay.hidden = !result;
+  if (displayed !== result) {
+    displayed = result;
+    slider.max = result?.visited.length ?? 0;
+    slider.value = slider.max;
+  }
+  const frame = result && frameAt(result,slider.valueAsNumber);
+  progress.textContent = slider.value+' / '+slider.max;
   const paint = (x, y, color) => {
     ctx.fillStyle = color;
     ctx.fillRect(x * cell, y * cell, cell - 1, cell - 1);
@@ -24,8 +42,8 @@ function render() {
   ctx.fillStyle = '#251d30';
   ctx.fillRect(0, 0, board.width, board.height);
   grid.forEach((row, y) => row.forEach((tile, x) => paint(x, y, tile === 0 ? '#13101c' : tile === 5 ? '#906346' : '#40314e')));
-  result?.visited.forEach(([x, y]) => paint(x, y, '#76568f'));
-  result?.path.forEach(([x, y]) => paint(x, y, '#99e4d4'));
+  frame?.visited.forEach(([x, y]) => paint(x, y, '#76568f'));
+  frame?.path.forEach(([x, y]) => paint(x, y, '#99e4d4'));
   paint(...start, '#69cec4');
   paint(...goal, '#ffc291');
   ctx.strokeStyle = '#faebff';

@@ -1,7 +1,10 @@
 {
   "name": "camera-exposure-equivalence",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic inputs.",
-  "capture_date": "2026-11-18T14:55:11.058142+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Camera Exposure Equivalence · Exposure balance.",
+  "capture_date": "2027-01-02T02:00:42.564229+00:00",
+  "demo_data": true,
+  "source_commit": "6f6a44f28f9675e8c81a081ed380c388057754df",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

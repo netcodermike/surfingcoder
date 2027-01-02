@@ -1,7 +1,10 @@
 {
   "name": "run-length-inspector",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-14T02:34:40.652318+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Run Length Inspector · Run-length encoding.",
+  "capture_date": "2027-01-02T02:00:42.590309+00:00",
+  "demo_data": true,
+  "source_commit": "c0ccfd6e8c0b31ca5c535100ce670640c8f34a34",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

@@ -8,6 +8,19 @@ let marks, runs, history;
 const labels = ['unknown', 'filled', 'marked blank'];
 const pattern = () => marks.map(mark => '?#.'[mark]).join('');
 
+const toggle=make('button','Show cell counts',{id:'counts',type:'button','aria-pressed':'false'});
+const chart=make('div');
+chart.className='rule-grid';
+const legend=make('p','',{class:'mini-details'});
+get('hint').after(toggle);
+get('row').after(chart,legend);
+toggle.onclick=()=>{
+  const on=toggle.getAttribute('aria-pressed')==='false';
+  toggle.setAttribute('aria-pressed',String(on));
+  toggle.textContent=on?'Hide cell counts':'Show cell counts';
+  render();
+};
+
 function render(focus) {
   get('row').replaceChildren(...marks.map((mark, i) => {
     const cell = make('button', ['', '■', '×'][mark], {
@@ -20,7 +33,20 @@ function render(focus) {
     };
     return cell;
   }));
-  const { count } = analyze({ pattern: pattern(), runs });
+  const show=toggle.getAttribute('aria-pressed')==='true';
+  const {count,filled}=analyze({pattern:pattern(),runs},show);
+  chart.replaceChildren();
+  legend.textContent='';
+  chart.style.setProperty('--columns',marks.length);
+  if(show && count){
+    filled.forEach((n,i)=>{
+      const cell=make('span',String(n),{'aria-label':'Cell '+(i+1)+' filled in '+n+' of '+count});
+      cell.style.background='rgba(77,175,164,'+(.08+.45*n/count)+')';
+      cell.style.fontSize='clamp(11px,3vw,16px)';
+      chart.append(cell);
+    });
+    legend.textContent='Times each cell is filled out of '+count+' valid rows. Zero means blank.';
+  }else if(show)legend.textContent='No valid rows. Undo a conflicting mark.';
   get('clue-count').textContent = marks.length + ' cells · ' + count
     + (count === 1 ? ' possible completion' : ' possible completions');
   undo.disabled = !history.length;

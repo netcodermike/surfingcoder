@@ -1,7 +1,10 @@
 {
   "name": "appliance-duty-energy",
-  "kind": "terminal",
-  "caption": "Excerpt from actual sample command output using synthetic data.",
-  "capture_date": "2026-11-15T02:31:34.828581+00:00",
-  "demo_data": true
+  "kind": "runtime",
+  "caption": "Appliance Duty Energy · Duty cycle breakdown.",
+  "capture_date": "2027-01-02T02:00:42.580124+00:00",
+  "demo_data": true,
+  "source_commit": "3c0a2e7ad56b23c813735d710785d20ecc8908be",
+  "validation_passed": true,
+  "capture_method": "Actual application interface with synthetic demonstration data."
 }

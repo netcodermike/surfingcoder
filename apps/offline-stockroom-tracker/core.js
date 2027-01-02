@@ -1,4 +1,3 @@
-
 const isSku = (value         )                  => typeof value === 'string' && /^\d{1,16}$/.test(value);
 
 export function validate(items        )       {
@@ -21,4 +20,11 @@ export function filterItems(items       , query       , reorderOnly        )    
   const term = query.trim().toLowerCase();
   return items.filter(item => (!reorderOnly || item.qty < item.minimum) &&
     (item.sku.includes(term) || item.name.toLowerCase().includes(term)));
+}
+
+export function restock(matches       ){
+  const lines=matches.filter(i=>i.minimum>i.qty)
+    .map(({sku,name,minimum,qty})=>({sku,name,order:minimum-qty}))
+    .sort((a,b)=>b.order-a.order);
+  return {lines,units:lines.reduce((total,line)=>total+line.order,0)};
 }

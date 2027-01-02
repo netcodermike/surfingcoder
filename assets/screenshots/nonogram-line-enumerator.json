@@ -1,10 +1,10 @@
 {
   "name": "nonogram-line-enumerator",
   "kind": "runtime",
-  "capture_date": "2026-12-11T01:27:47.602728+00:00",
+  "capture_date": "2027-01-02T02:00:42.587741+00:00",
   "demo_data": true,
-  "caption": "Count compatible completions and undo a mark.",
-  "capture_method": "Headless Chrome exercising the application with demo data",
+  "caption": "Nonogram Line Enumerator · Cell completion counts.",
+  "capture_method": "Actual application interface with synthetic demonstration data.",
   "validation_passed": true,
-  "source_commit": "b7b14b47ea213fdebc91be3d038ef06806d9f88f"
+  "source_commit": "dab17a6e28435c129a081ca9862898c5fb4bc64f"
 }

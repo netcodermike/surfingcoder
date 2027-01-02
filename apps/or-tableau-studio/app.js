@@ -1,3 +1,4 @@
+import {inspectLimits} from './src/limits.js';
 import {rhsScenario,solve} from './src/simplex.js';
 import {defaults,scenarios,farmModel,compareWeather,expected,examples,worth} from './src/farm.js';
 const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -24,7 +25,7 @@ function optimize(m,farm){
  $('status').textContent=result.status==='optimal'?`Optimal · ${result.pivots} pivots · ${model.c.length} decisions · ${model.constraints.length} constraints`:({infeasible:'Infeasible: these constraints cannot all hold together.',unbounded:'Unbounded: the objective can improve without a finite bound.',iteration_limit:'Iteration limit reached; no optimality claim.',numerical_issue:'Numerical difficulty: rescale the model and check its coefficients.'}[result.status]??result.status);
  const ok=result.status==='optimal';$('export').disabled=false;
  $('metrics').innerHTML=ok?(farm?metric('Predicted year-end worth',money(result.value),settings.cowValue===35000?'Original LINGO valuation':'Using the stated $30,000 cow value')+metric('Planted acres',num(result.x[2]+result.x[3]+result.x[4]),`of ${num(settings.land)} total acres`)+metric('Additional livestock',`${num(result.x[0])} / ${num(result.x[1])}`,'cows / hens · continuous LP'):metric('Optimal objective',num(result.value),`${model.sense==='max'?'Maximum':'Minimum'} including constant ${num(model.constant??0)}`)+metric('Decision variables',String(model.c.length),'Nonnegative and continuous')+metric('Simplex pivots',String(result.pivots),'Both phases included')):metric('Solver status',result.status,'Inspect the tableau and model below.');
- renderOverview();renderTrace();renderWeather();renderSensitivity();activate(active);
+ renderOverview();renderTrace();renderWeather();renderSensitivity();document.querySelectorAll('.constraint-panel').forEach(showLimits);activate(active);
 }
 function renderOverview(){
  if(result.status!=='optimal'){$('view-overview').innerHTML='<div class="panel"><h2>No feasible finite optimum to display.</h2><p>Review the status above. Use the tableau to inspect Phase I or the improving unbounded direction, or revise the model.</p></div>';return;}
@@ -45,7 +46,30 @@ function renderTrace(){
  for(const [id,target]of [['trace-first',0],['trace-prev',step-1],['trace-next',step+1],['trace-last',h.length-1]])$(id).onclick=()=>{step=target;renderTrace();};
  $('trace-step').oninput=e=>{step=+e.target.value;renderTrace();$('trace-step').focus();};$('fractions').onchange=e=>{fractions=e.target.checked;renderTrace();};
 }
-function constraintTable(){return `<div class="scroll"><table><thead><tr><th>Constraint</th><th>Left side</th><th>RHS</th><th>Slack / residual</th><th>Shadow price</th></tr></thead><tbody>${result.residuals.map(r=>`<tr><td>${esc(r.name)}</td><td>${num(r.lhs)}</td><td>${num(r.rhs)}</td><td>${num(r.slack)}</td><td>${num(r.dual)}</td></tr>`).join('')}</tbody></table></div>`;}
+function constraintTable(){
+ return `<div class="constraint-panel">
+   <label>Show limits
+     <select class="limit-filter">
+       <option value="all">All constraints</option>
+       <option value="tight">Binding only</option>
+       <option value="spare">With slack</option>
+     </select>
+   </label>
+   <p class="small" role="status"></p><div class="scroll"></div>
+ </div>`;
+}
+function showLimits(panel){
+ const rows=inspectLimits(result.residuals,panel.querySelector('select').value);
+ panel.querySelector('p').textContent=rows.length+' of '+result.residuals.length+' limits · sorted by absolute shadow price per unit';
+ panel.querySelector('.scroll').innerHTML=rows.length
+  ? `<table><thead><tr><th>Constraint</th><th>State</th><th>Left side</th><th>RHS</th><th>Slack / residual</th><th>Shadow price</th></tr></thead>
+    <tbody>${rows.map(r=>`<tr><td>${esc(r.name)}</td><td>${r.binding?'Binding':'Slack'}</td><td>${num(r.lhs)}</td><td>${num(r.rhs)}</td><td>${num(r.slack)}</td><td>${num(r.dual)}</td></tr>`).join('')}</tbody></table>`
+  : '<p>No constraints match this filter.</p>';
+}
+document.addEventListener('change',event=>{
+ if(event.target.matches('.limit-filter'))showLimits(event.target.closest('.constraint-panel'));
+});
+
 function renderWeather(){
  if(!isFarm||result.status!=='optimal'){$('view-weather').innerHTML='<div class="panel"><h2>Weather comparisons belong to the farm model.</h2><p>Optimize a feasible farm plan from the planning desk to explore all six weather outcomes.</p></div>';return;}
  const compare=compareWeather(settings,weather),outcomes=weather.map((_,i)=>worth(farmModel({...settings,weather:String(i)},weather),result.x));

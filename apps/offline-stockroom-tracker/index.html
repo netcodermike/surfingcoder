@@ -144,6 +144,7 @@
     <label>Find by SKU or name <input id="search" type="search"></label>
     <label class="check"><input id="reorder" type="checkbox"> Below reorder minimum</label>
   </div>
+  <button id="order" type="button">Download restock plan</button>
   <p id="match-count" aria-live="polite"></p>
   <table>
     <thead><tr><th>SKU / barcode</th><th>Item</th><th>Count</th><th>Reorder</th><th>Move stock</th></tr></thead>
@@ -152,7 +153,7 @@
   <p id="status" role="status"></p>
 </main>
 <script type="module">
-  import { validate, adjust, barcode, filterItems } from './core.js';
+  import { validate, adjust, barcode, filterItems, restock } from './core.js';
 
   const el = id => document.getElementById(id);
   const svgNamespace = 'http://www.w3.org/2000/svg';
@@ -183,7 +184,7 @@
     for (const item of matches) {
       const row = document.createElement('tr');
       const low = item.qty < item.minimum;
-      for (const text of [item.sku, item.name, String(item.qty), low ? 'LOW (min ' + item.minimum + ')' : 'OK']) {
+      for (const text of [item.sku, item.name, String(item.qty), low ? 'Order ' + (item.minimum-item.qty) + ' (min ' + item.minimum + ')' : 'OK']) {
         row.insertCell().textContent = text;
       }
       row.cells[3].classList.toggle('low', low);
@@ -205,7 +206,17 @@
       rows.append(row);
     }
     el('rows').replaceChildren(rows);
-    el('match-count').textContent = matches.length + ' of ' + items.length + ' items shown';
+    const plan = restock(matches);
+    el('match-count').textContent = matches.length + ' of ' + items.length +
+      ' items shown · Restock ' + plan.units + ' units across ' + plan.lines.length + ' shown SKUs';
+    el('order').disabled = !plan.units;
+    el('order').onclick = () => {
+      const link = document.createElement('a');
+      link.download = 'restock.json';
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:'application/json'}));
+      link.click();
+      setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+    };
   }
 
   try { items = validate(JSON.parse(localStorage.getItem('stockroom') ?? '[]')); }

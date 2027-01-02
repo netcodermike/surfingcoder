@@ -1,4 +1,4 @@
-export function analyze({pattern,runs}) {
+export function analyze({pattern,runs}, includeCounts=false) {
   if(typeof pattern!=='string'||!/^[?#.]{1,18}$/.test(pattern)||!Array.isArray(runs)||
      runs.length>18||Array.from(runs).some(n=>!Number.isInteger(n)||n<1||n>18))
     throw new Error('Invalid row or clue')
@@ -19,5 +19,7 @@ export function analyze({pattern,runs}) {
   }
   place(0,'')
   const forced=solutions.length?[...solutions[0]].map((c,i)=>solutions.every(row=>row[i]===c)?c:'?').join(''):null
-  return {count:solutions.length,forced,examples:solutions.slice(0,5)}
+  const result={count:solutions.length,forced,examples:solutions.slice(0,5)}
+  if(includeCounts)result.filled=[...pattern].map((_,i)=>solutions.reduce((n,row)=>n+Number(row[i]==='#'),0))
+  return result
 }
